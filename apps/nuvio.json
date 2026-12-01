@@ -1,7 +1,7 @@
 {
   "id": "nuvio",
-  "name": "Nuvio",
-  "summary": "A media hub for Samsung TVs: catalogs, add-ons and your own sources in one place.",
+  "name": "Nuvio (voidnpe fork)",
+  "summary": "The voidnpe fork of Nuvio for Samsung TVs: catalogs, add-ons and your own sources in one place, kept close to upstream.",
   "category": "video",
   "kind": "wgt",
   "source": {
@@ -44,10 +44,10 @@
     "sha256": "cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994",
     "size": 73029
   },
-  "description": "Nuvio brings catalogs, add-ons and your own sources together in one TV app, with Trakt, Simkl and debrid services as options.\n\nThis catalog lists the voidnpe fork of NuvioTVSmart by NuvioMedia, built for Samsung TVs.",
+  "description": "Nuvio brings catalogs, add-ons and your own sources together in one TV app, with Trakt, Simkl and debrid services as options.\n\nThis is the voidnpe fork of NuvioTVSmart, made for Samsung Tizen TVs. Upstream Nuvio is updated from a computer; this fork lets the TV update Nuvio by itself and takes in upstream's changes every three hours.\n\nWhat the fork adds: updates from the TV, checked against the release's size and SHA-256 and signed for this TV, with settings, profiles and sign-in kept across a one-time reinstall; a Samsung signing certificate made on the TV after a sign-in on your phone; releases without bundled backend settings, which each TV keeps for itself; performance work and fixes for Tizen; and releases built, tested and start-checked by CI.\n\nNot affiliated with or endorsed by NuvioMedia. All credit for Nuvio goes to NuvioMedia and its contributors (github.com/NuvioMedia/NuvioTVSmart). Fork changes: github.com/voidnpe/NuvioTVSmart.",
   "license": "GPL-3.0-only",
   "links": {
-    "homepage": "https://nuvio.tv",
+    "homepage": "https://github.com/NuvioMedia/NuvioTVSmart",
     "source": "https://github.com/voidnpe/NuvioTVSmart"
   }
 }
