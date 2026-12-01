@@ -1,0 +1,51 @@
+{
+  "id": "openiptv",
+  "name": "OpenIPTV",
+  "summary": "An IPTV player for your own M3U playlists and Xtream accounts.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "shayanline/OpenIPTV",
+    "ownerId": 6969424,
+    "tag": "2.0.0",
+    "asset": "OpenIPTV.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.0.0/OpenIPTV.wgt",
+    "sha256": "95ace9a397bdd8063ae123103a6441d8701f0dac09bc665d9e5fee342038e8ac",
+    "size": 15223596
+  },
+  "author": {
+    "name": "shayanline",
+    "github": "shayanline",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/avplay",
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-01T00:00:00Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/2.0.0/public/icon.png",
+    "sha256": "46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60",
+    "size": 48828
+  },
+  "description": "OpenIPTV plays live channels from an extended M3U playlist, or the live TV, films and series of an Xtream account. Browse, search and organise channels with the remote, or pair a phone on the same network to manage playlists.\n\nIt includes no channels or subscriptions: you bring a playlist or provider you have the right to use. Playlists and favourites stay on the TV.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/shayanline/OpenIPTV"
+  }
+}
