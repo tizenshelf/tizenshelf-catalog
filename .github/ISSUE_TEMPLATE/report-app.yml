@@ -1,0 +1,35 @@
+name: Report an app
+description: A listed app does something it should not, or a version is broken.
+labels: [report]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: App id
+      description: The file name in apps/, without .json.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong
+      options:
+        - It is malicious or steals data
+        - It asks for more than it says
+        - It is broken or crashes
+        - The entry is wrong (name, author, link)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you saw, and how to see it. Remove tokens, addresses and account data first.
+    validations:
+      required: true
