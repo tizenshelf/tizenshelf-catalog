@@ -1,0 +1,80 @@
+name: bump
+
+# The update bot: every day it asks GitHub and npm for the newest version of each
+# listed app and opens a pull request per app that moved. The entry fields come
+# from the tools' own requests and from a download they measure, never from a
+# person's typing. The scan then reports on the pull request as on any other, and
+# a person merges (auto-merge is off until the dynamic checks exist).
+# BUMP_TOKEN belongs to the account named in the UPDATE_BOT variable; a pull
+# request opened with the default token would not start the scan workflow.
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: voidnpe/openshelf
+          ref: b4ea7e4c4a0dcb05116e1c8f8e934fe87bfdf098
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts && npm run build
+      - id: pack
+        run: |
+          tar -czf "$RUNNER_TEMP/tools.tgz" packages/core/package.json packages/core/dist packages/core/ca \
+            packages/catalog-tools/package.json packages/catalog-tools/dist node_modules/@openshelf
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/tools.tgz" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tools
+          path: ${{ runner.temp }}/tools.tgz
+          retention-days: 1
+
+  bump:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: tools
+          path: ${{ runner.temp }}
+      - name: Unpack the tools, checked against the build job's hash
+        env:
+          EXPECTED: ${{ needs.build.outputs.sha256 }}
+        run: |
+          echo "$EXPECTED  $RUNNER_TEMP/tools.tgz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/tools"
+          tar -xzf "$RUNNER_TEMP/tools.tgz" -C "$RUNNER_TEMP/tools"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - name: Look for newer versions
+        run: node "$RUNNER_TEMP/tools/packages/catalog-tools/dist/cli.js" bump --entries apps
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Open the pull requests
+        env:
+          UPDATE_BOT: ${{ vars.UPDATE_BOT || 'catalog-bot' }}
+          GH_TOKEN: ${{ secrets.BUMP_TOKEN }}
+          REPO: ${{ github.repository }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: bash scripts/open-bump-prs.sh
