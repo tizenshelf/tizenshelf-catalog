@@ -1,0 +1,111 @@
+name: timestamp
+
+# The timestamp expires after a day, the snapshot after a week and the targets
+# after 90 days, so this runs twice a day: it always signs a new timestamp, and
+# re-signs the snapshot (with fewer than 3 days left) and the targets (fewer
+# than 30) over the same entries, so a quiet month never lets the catalog lapse.
+# The tools are built without secrets (see publish.yml); the write token exists
+# only in the last step.
+on:
+  schedule:
+    - cron: "17 3,15 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: catalog-signing
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      sha256: ${{ steps.pack.outputs.sha256 }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: voidnpe/openshelf
+          ref: b4ea7e4c4a0dcb05116e1c8f8e934fe87bfdf098
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts && npm run build
+      - id: pack
+        run: |
+          tar -czf "$RUNNER_TEMP/tools.tgz" packages/core/package.json packages/core/dist packages/core/ca \
+            packages/catalog-tools/package.json packages/catalog-tools/dist node_modules/@openshelf
+          echo "sha256=$(sha256sum "$RUNNER_TEMP/tools.tgz" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: tools
+          path: ${{ runner.temp }}/tools.tgz
+          retention-days: 1
+
+  resign:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: catalog-signing
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          ref: gh-pages
+          path: site
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: tools
+          path: ${{ runner.temp }}
+      - name: Unpack the tools, checked against the build job's hash
+        env:
+          EXPECTED: ${{ needs.build.outputs.sha256 }}
+        run: |
+          echo "$EXPECTED  $RUNNER_TEMP/tools.tgz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/tools"
+          tar -xzf "$RUNNER_TEMP/tools.tgz" -C "$RUNNER_TEMP/tools"
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - uses: sigstore/cosign-installer@d58896d6a1865668819e1d91763c7751a165e159 # v3.9.2
+      - name: Re-sign
+        env:
+          TARGETS_KEY: ${{ secrets.ONLINE_TARGETS_KEY }}
+          SNAPSHOT_KEY: ${{ secrets.ONLINE_SNAPSHOT_KEY }}
+          TIMESTAMP_KEY: ${{ secrets.ONLINE_TIMESTAMP_KEY }}
+        run: |
+          umask 077
+          keys="$RUNNER_TEMP/keys"
+          mkdir "$keys"
+          printf '%s\n' "$TARGETS_KEY" > "$keys/targets.pem"
+          printf '%s\n' "$SNAPSHOT_KEY" > "$keys/snapshot.pem"
+          printf '%s\n' "$TIMESTAMP_KEY" > "$keys/timestamp.pem"
+          # The site is verified from the trusted root before anything is signed over it.
+          node "$RUNNER_TEMP/tools/packages/catalog-tools/dist/cli.js" resign \
+            --site site --trusted-root keys/1.root.json \
+            --targets-signer "pem:$keys/targets.pem" \
+            --snapshot-signer "pem:$keys/snapshot.pem" \
+            --timestamp-signer "pem:$keys/timestamp.pem"
+      - name: Sign for the transparency log and commit
+        env:
+          SITE: ${{ github.workspace }}/site
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash scripts/sign-and-commit.sh
+      - name: Remove the keys
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/keys"
+      # The only step with a token that can write: nothing runs after it but this push.
+      - name: Push
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: git -C site push "https://x-access-token:$GH_TOKEN@github.com/${{ github.repository }}.git" HEAD:gh-pages
