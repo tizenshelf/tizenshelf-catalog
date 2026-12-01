@@ -4,7 +4,8 @@ name: unlabel
 # the labels at once, with no checkout and no code from the pull request; the
 # next scan and report set them again. It runs from the default branch.
 on:
-  pull_request_target:
+  # Never checks out or runs pull request code (see above).
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
     types: [opened, reopened, synchronize]
 
 permissions: {}

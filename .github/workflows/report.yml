@@ -13,7 +13,8 @@ name: report
 # fast-forwards the default branch to exactly the scanned commit, so a force-push
 # after the scan, or a branch that moved on, makes the API refuse.
 on:
-  workflow_run:
+  # Never checks out or runs pull request code (see above).
+  workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [scan]
     types: [completed]
 
