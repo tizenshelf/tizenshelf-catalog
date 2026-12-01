@@ -1,9 +1,10 @@
 # Catalog entries
 
-Each app is one JSON file in [`apps/`](../apps). The files are published as
-signed [TUF](https://theupdateframework.io) metadata, so a TV only installs a
-package whose size and SHA-256 hash are the ones listed here, and only from a
-catalog that was signed by the catalog's keys.
+Each app is one JSON file in [`apps/`](../apps). The files are published in
+catalog metadata signed with [Sigstore](https://www.sigstore.dev) by this
+repository's publish workflow, so a TV only installs a package whose size and
+SHA-256 hash are the ones listed here, and only from a catalog that workflow
+signed on `main`.
 
 ## What an entry says
 

@@ -14,6 +14,15 @@ report. We publish the advisory when the fix is live, at the latest 90 days
 after the report unless we agree on another date with you, and credit you
 unless you ask us not to.
 
+## The catalog's signature
+
+No one holds a key that signs the catalog. The `publish` and `timestamp`
+workflows sign it with Sigstore keyless signing as themselves on `main`, every
+signature is in the public Rekor log, and the store checks each file offline
+against Sigstore's roots and that identity. What this trusts and how to check
+a file yourself:
+<https://github.com/voidnpe/openshelf/blob/main/SECURITY.md#the-catalogs-signature>.
+
 ## A harmful app
 
 An app in the catalog that misbehaves is not a vulnerability report: use
