@@ -141,3 +141,12 @@ and so on). In the dynamic run the module's script is injected into the site;
 page traffic to `siteHosts` is allowed, traffic the module's own script starts
 must stay in `hosts`. Changing `siteHosts` changes the entry, so it needs a
 person.
+
+## Going live
+
+Until the owner sets the repository variable `CATALOG_LIVE` to `true`, the
+workflows that need the signing keys or the `gh-pages` branch (`publish`,
+`timestamp`, `bump`) are skipped, so nothing fails before the key ceremony.
+Set it after the root is committed, `gh-pages` exists, the `catalog-signing`
+environment holds the keys, and `UPDATE_BOT`, `UPDATE_BOT_ID` and `BUMP_TOKEN`
+are set (the update workflows no longer fall back to a default bot login).

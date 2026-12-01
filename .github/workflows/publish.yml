@@ -22,6 +22,8 @@ concurrency:
 
 jobs:
   build:
+    # Nothing here runs before the key ceremony (README, Going live).
+    if: vars.CATALOG_LIVE == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -41,8 +43,12 @@ jobs:
       - id: pack
         run: |
           tar -czf "$RUNNER_TEMP/tools.tgz" packages/core/package.json packages/core/dist packages/core/ca \
+            packages/runtime/package.json packages/runtime/dist \
             packages/catalog-tools/package.json packages/catalog-tools/dist node_modules/@openshelf
           echo "sha256=$(sha256sum "$RUNNER_TEMP/tools.tgz" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          # The bundle must load on its own: unpack it elsewhere and start the tool.
+          mkdir "$RUNNER_TEMP/check" && tar -xzf "$RUNNER_TEMP/tools.tgz" -C "$RUNNER_TEMP/check"
+          node "$RUNNER_TEMP/check/packages/catalog-tools/dist/cli.js" --help > /dev/null
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: tools
@@ -87,7 +93,7 @@ jobs:
           TARGETS_KEY: ${{ secrets.ONLINE_TARGETS_KEY }}
           SNAPSHOT_KEY: ${{ secrets.ONLINE_SNAPSHOT_KEY }}
           TIMESTAMP_KEY: ${{ secrets.ONLINE_TIMESTAMP_KEY }}
-          UPDATE_BOT: ${{ vars.UPDATE_BOT || 'catalog-bot' }}
+          UPDATE_BOT: ${{ vars.UPDATE_BOT }}
         run: |
           umask 077
           keys="$RUNNER_TEMP/keys"
