@@ -1,0 +1,23 @@
+name: check
+
+# Tests of what the catalog's own scripts and rules do. Nothing here is a secret.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  yara:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - run: bash scripts/install-yara-x.sh
+      - name: Every rule hits its fixture and misses the clean ones
+        run: bash scripts/test-yara.sh

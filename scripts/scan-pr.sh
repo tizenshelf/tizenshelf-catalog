@@ -13,6 +13,22 @@ catalog="node $TOOLS/packages/catalog-tools/dist/cli.js"
 CLAMAV_IMAGE="clamav/clamav:1.4@sha256:55e069d518bf0306ed598f1b8a3c686ec48dfa58361af2515ecc95df1ae0e9a8"
 OSV_IMAGE="ghcr.io/google/osv-scanner:v2.0.0@sha256:ceea4d7c57dcb4ab65453445f7a3155d0cc9ccef66a098a516ac264677d4b61f"
 
+# Prints one line per YARA match in directory $1: rule, file, first 16 hex digits of the file's hash,
+# tab separated. Fails when yr fails, so a broken rule is never taken for a clean package. The rules
+# are this repository's own (yara/*.yar), the PR's copy of them: a pull request that changes them
+# touches more than app entries, which never merges alone.
+yara_scan() {
+  local rules rule file
+  for rules in yara/*.yar; do
+    yr scan --recursive "$rules" "$1" > "$1.yr" || return 1
+    while read -r rule file; do
+      [ -n "$rule" ] || continue
+      printf '%s\t%s\t%s\n' "$rule" "${file#"$1"/}" "$(sha256sum -- "$file" | cut -c1-16)"
+    done < "$1.yr"
+    rm -f "$1.yr"
+  done
+}
+
 rm -rf out work
 mkdir -p out work
 # Auto-merge is off until the dynamic checks exist: the label is always
@@ -69,6 +85,15 @@ for entry in "${changed[@]}"; do
     fi
   fi
 
+  # YARA: no yara file at all (a failed scan) makes the review report "could not scan".
+  yara_args=()
+  if yara_scan "$dir/new" > "$dir/yara.txt" 2> "$dir/yara.log"; then
+    yara_args=(--yara "$dir/yara.txt")
+    if [ "${#previous_args[@]}" -gt 0 ] && yara_scan "$dir/old" > "$dir/yara-previous.txt" 2>> "$dir/yara.log"; then
+      yara_args+=(--yara-previous "$dir/yara-previous.txt")
+    fi
+  fi
+
   clamav=clean
   docker run --rm -v "$PWD/$dir/new:/scan:ro" "$CLAMAV_IMAGE" \
     sh -c 'freshclam --quiet && clamscan --recursive --infected --no-summary /scan' >"$dir/clamav.log" 2>&1
@@ -79,7 +104,7 @@ for entry in "${changed[@]}"; do
   case $? in 0 | 128) ;; 1) osv=vulnerable ;; *) osv=error ;; esac
 
   if $catalog review --entry "$entry" --dir "$dir/new" "${previous_args[@]}" \
-    --artifact "$dir/artifact" --pr-author "$PR_AUTHOR" --bot "$UPDATE_BOT" \
+    "${yara_args[@]}" --artifact "$dir/artifact" --pr-author "$PR_AUTHOR" --bot "$UPDATE_BOT" \
     --clamav "$clamav" --osv "$osv" --report "$dir/report.md" --decision "$dir/decision.json" >"$dir/review.log" 2>&1; then
     cat "$dir/report.md" >> out/report.md
     grep -q '"wouldMerge":true' "$dir/decision.json" || would_merge=false

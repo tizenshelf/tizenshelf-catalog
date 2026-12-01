@@ -1,0 +1,85 @@
+name: watch
+
+# Every day: ask GitHub and npm again about every listed app. When an owner,
+# a tag, a release file or an npm maintainer no longer matches what its entry
+# pins, open (or update) one issue for that entry. It writes nothing to main; an
+# open issue makes the entry's next update pull request need a person (see
+# report.yml). Closing the issue says a person looked.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: voidnpe/openshelf
+          ref: b4ea7e4c4a0dcb05116e1c8f8e934fe87bfdf098
+          path: openshelf-tools
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: openshelf-tools
+      - run: node openshelf-tools/packages/catalog-tools/dist/cli.js watch --entries apps --out watch.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: watch-out
+          path: watch.json
+          retention-days: 3
+
+  issues:
+    needs: watch
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: watch-out
+          path: out
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const report = JSON.parse(fs.readFileSync('out/watch.json', 'utf8'));
+            const code = (text) => '`' + String(text).replace(/[`\r\n]+/g, ' ').slice(0, 200) + '`';
+            const label = 'upstream-changed';
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'open', labels: label, per_page: 100,
+            });
+            for (const item of report.changed) {
+              if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(item.id)) continue;
+              const title = `upstream-changed: ${item.id}`;
+              const body = [
+                `The upstream of ${code(item.id)} no longer matches what its entry pins:`,
+                '',
+                ...item.changes.slice(0, 20).map((change) => `- ${code(change)}`),
+                '',
+                'Until this issue is closed, the next update pull request for this app needs a person.',
+                'Close it once you looked and the entry (or the app) is fine.',
+              ].join('\n');
+              const existing = open.find((issue) => issue.title === title);
+              if (existing) {
+                if (existing.body !== body) await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
+              } else {
+                await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
+              }
+            }
+            core.info(`${report.changed.length} changed, ${report.unreachable.length} unreachable`);

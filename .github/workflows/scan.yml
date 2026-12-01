@@ -31,6 +31,7 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts && npm run build
         working-directory: openshelf-tools
+      - run: bash scripts/install-yara-x.sh
       - run: bash scripts/scan-pr.sh
         env:
           TOOLS: ${{ github.workspace }}/openshelf-tools
