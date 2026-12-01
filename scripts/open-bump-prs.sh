@@ -34,6 +34,6 @@ for file in "${changed[@]}"; do
   git push -q "$remote" "HEAD:refs/heads/$branch"
   gh pr create --repo "$REPO" --base "$BASE" --head "$branch" \
     --title "bump($id): $version" \
-    --body "Opened by the update bot with facts it resolved itself from GitHub and npm. The scan reports on it; a person merges."
+    --body "Opened by the update bot with facts it resolved itself from GitHub and npm. The scan reports on it; it merges on its own only if every check passes and automatic merging is on."
   git switch -q "$BASE"
 done

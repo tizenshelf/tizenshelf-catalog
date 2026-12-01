@@ -9,7 +9,51 @@ on:
 permissions: {}
 
 jobs:
+  # The package's own code runs in this job and in no other. It has no secret, no token beyond a
+  # read-only checkout, and leaves behind exactly one kind of file: a JSON result per entry, which
+  # the scan job validates as data.
+  dynamic:
+    runs-on: ubuntu-latest
+    # A failed or timed-out run only means the scan has no dynamic result, which a person then answers.
+    continue-on-error: true
+    timeout-minutes: 90
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: voidnpe/openshelf
+          ref: b4ea7e4c4a0dcb05116e1c8f8e934fe87bfdf098
+          path: openshelf-tools
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: openshelf-tools
+      # The browser the dynamic run starts (playwright-core is pinned in the tools' lock file).
+      - run: npx playwright-core install --with-deps chromium
+        working-directory: openshelf-tools
+      # Ubuntu 24.04 blocks unprivileged user namespaces by default; the run needs them to isolate the package.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: bash scripts/dynamic-pr.sh
+        env:
+          TOOLS: ${{ github.workspace }}/openshelf-tools
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: dynamic-out
+          path: dynamic-out/*.json
+          if-no-files-found: ignore
+          retention-days: 3
+
   scan:
+    needs: dynamic
+    # Without the dynamic results the review says so and a person decides.
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     permissions:
@@ -31,15 +75,18 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts && npm run build
         working-directory: openshelf-tools
-      # The browser the dynamic run starts (playwright-core is pinned in the tools' lock file).
-      - run: npx playwright-core install --with-deps chromium
-        working-directory: openshelf-tools
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        continue-on-error: true
+        with:
+          name: dynamic-out
+          path: ${{ runner.temp }}/dynamic-in
       - run: bash scripts/install-yara-x.sh
       - run: bash scripts/scan-pr.sh
         env:
           TOOLS: ${{ github.workspace }}/openshelf-tools
+          DYNAMIC_DIR: ${{ runner.temp }}/dynamic-in
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          UPDATE_BOT: ${{ vars.UPDATE_BOT || 'catalog-bot' }}
+          UPDATE_BOT: ${{ vars.UPDATE_BOT }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       - run: echo "$PR_NUMBER" > out/pr-number
         env:

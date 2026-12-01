@@ -1,12 +1,17 @@
 name: report
 
-# Posts the scan report and sets the label. It runs from the default branch
-# with the right to write to pull requests, so it never checks out or runs
-# anything from the pull request: it reads the files the scan produced as data,
-# and posts the report only when the pull request touches nothing but app
-# entries (otherwise the report could be anything a changed workflow wrote).
-# The label is always needs-review: auto-merge is off until the dynamic
-# checks exist, so the scan only says whether a change "would merge on its own".
+# Posts the scan report, sets the label and, only when the repository variable
+# AUTO_MERGE_ENABLED is true, merges an update bot's change that every check
+# passed. It runs from the default branch with the right to write to pull
+# requests, so it never checks out or runs anything from the pull request: it
+# reads the files the scan produced as data, and posts the report only when the
+# pull request touches nothing but app entries (otherwise the report could be
+# anything a changed workflow wrote).
+#
+# The decision to merge is scripts/merge-gate.js (from the default branch). The
+# merge itself is a second job with the only write right to the repository; it
+# fast-forwards the default branch to exactly the scanned commit, so a force-push
+# after the scan, or a branch that moved on, makes the API refuse.
 on:
   workflow_run:
     workflows: [scan]
@@ -23,21 +28,38 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read
+      contents: read
+      issues: read
       pull-requests: write
+    outputs:
+      merge: ${{ steps.report.outputs.merge }}
+      pr: ${{ steps.report.outputs.pr }}
+      sha: ${{ steps.report.outputs.sha }}
     steps:
+      # The default branch: the gate script, never the pull request.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: scan-out
-          path: out
+          path: ${{ runner.temp }}/scan-out
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
-      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+      - id: report
+        uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        env:
+          AUTO_MERGE_ENABLED: ${{ vars.AUTO_MERGE_ENABLED }}
+          # The bot's numeric user id: no default, so an unset variable means nothing merges.
+          UPDATE_BOT_ID: ${{ vars.UPDATE_BOT_ID }}
+          SCAN_OUT: ${{ runner.temp }}/scan-out
         with:
           script: |
             const fs = require('fs');
+            const { mayMerge } = require(`${process.env.GITHUB_WORKSPACE}/scripts/merge-gate.js`);
             const { owner, repo } = context.repo;
             const run = context.payload.workflow_run;
-            const prNumber = Number(fs.readFileSync('out/pr-number', 'utf8').trim());
+            const prNumber = Number(fs.readFileSync(`${process.env.SCAN_OUT}/pr-number`, 'utf8').trim());
             if (!Number.isInteger(prNumber) || prNumber <= 0) throw new Error('The scan gave no valid pull request number.');
             const pr = (await github.rest.pulls.get({ owner, repo, pull_number: prNumber })).data;
             // A report for an older head of the branch says nothing about this one.
@@ -52,10 +74,57 @@ jobs:
             const files = comparison.data.files ?? [];
             const onlyEntries = files.length > 0 && files.length < 100 &&
               files.every((file) => /^apps\/[a-z0-9-]+\.json$/.test(file.filename) && ['added', 'modified'].includes(file.status));
+            const entries = files.map((file) => file.filename.replace(/^apps\//, '').replace(/\.json$/, ''));
+            // What the scan decided: data from its artifact, only ever used as a yes that the gate then checks.
+            let decision = null;
+            try {
+              decision = JSON.parse(fs.readFileSync(`${process.env.SCAN_OUT}/decision.json`, 'utf8'));
+            } catch (error) {
+              core.warning('The scan left no readable decision.');
+            }
+            // Entries whose upstream changed (watch.yml opened an issue that is still open).
+            const watchedIssues = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'open', labels: 'upstream-changed', per_page: 100,
+            });
+            const watched = watchedIssues.map((issue) => /^upstream-changed: ([a-z0-9-]+)$/.exec(issue.title)?.[1]).filter(Boolean);
+            // Read the pull request again right before deciding: the head at this moment, not at the start.
+            const current = (await github.rest.pulls.get({ owner, repo, pull_number: prNumber })).data;
+            const botId = Number(process.env.UPDATE_BOT_ID);
+            const commits = await github.paginate(github.rest.pulls.listCommits, {
+              owner, repo, pull_number: prNumber, per_page: 100,
+            });
+            const gate = mayMerge({
+              enabled: process.env.AUTO_MERGE_ENABLED === 'true',
+              decision,
+              scannedHead: run.head_sha,
+              currentHead: current.head.sha,
+              botId,
+              pr: {
+                userId: pr.user.id,
+                headRepo: pr.head.repo ? pr.head.repo.full_name : null,
+                headRef: pr.head.ref,
+                baseRef: pr.base.ref,
+                commits: commits.map((commit) => ({ authorId: commit.author?.id, committerId: commit.committer?.id })),
+              },
+              run: { headRepositoryId: run.head_repository.id, headBranch: run.head_branch },
+              repo: { id: context.payload.repository.id, fullName: context.payload.repository.full_name, defaultBranch: context.payload.repository.default_branch },
+              onlyEntries,
+              entries,
+              watched,
+            });
             const marker = '<!-- openshelf-scan -->';
             if (onlyEntries) {
-              const report = fs.readFileSync('out/report.md', 'utf8').slice(0, 60000);
-              const body = `${marker}\n${report}\n_Head ${run.head_sha}. Auto-merge is off until the dynamic checks exist: a person merges._\n`;
+              const report = fs.readFileSync(`${process.env.SCAN_OUT}/report.md`, 'utf8').slice(0, 60000);
+              let footer;
+              if (gate.merge) {
+                footer = `_Head ${run.head_sha}. Every check passed and the update bot opened this: it merges next, if the head still is this commit._`;
+              } else if (botId > 0 && pr.user.id === botId) {
+                // Reasons are fixed texts of the gate, except the commit ids and entry ids it names.
+                footer = `**Not merged automatically:**\n\n${gate.reasons.map((reason) => `- ${reason}`).join('\n')}\n\n_Head ${run.head_sha}. A person merges._`;
+              } else {
+                footer = `_Head ${run.head_sha}. A person merges._`;
+              }
+              const body = `${marker}\n${report}\n${footer}\n`;
               const comments = await github.paginate(github.rest.issues.listComments, {
                 owner, repo, issue_number: prNumber, per_page: 100,
               });
@@ -66,9 +135,58 @@ jobs:
                 await github.rest.issues.createComment({ owner, repo, issue_number: prNumber, body });
               }
             }
+            // The label says what is true now. An auto-merge label means the next job merges.
+            const [add, remove] = gate.merge ? ['auto-merge', 'needs-review'] : ['needs-review', 'auto-merge'];
             try {
-              await github.rest.issues.removeLabel({ owner, repo, issue_number: prNumber, name: 'auto-merge' });
+              await github.rest.issues.removeLabel({ owner, repo, issue_number: prNumber, name: remove });
             } catch (error) {
               if (error.status !== 404) throw error;
             }
-            await github.rest.issues.addLabels({ owner, repo, issue_number: prNumber, labels: ['needs-review'] });
+            await github.rest.issues.addLabels({ owner, repo, issue_number: prNumber, labels: [add] });
+            core.setOutput('merge', gate.merge ? 'true' : 'false');
+            core.setOutput('pr', String(prNumber));
+            core.setOutput('sha', run.head_sha);
+
+  merge:
+    needs: report
+    # The switch again, read by this job itself.
+    if: needs.report.outputs.merge == 'true' && vars.AUTO_MERGE_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        env:
+          PR: ${{ needs.report.outputs.pr }}
+          SHA: ${{ needs.report.outputs.sha }}
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pull_number = Number(process.env.PR);
+            const sha = process.env.SHA;
+            if (!Number.isInteger(pull_number) || pull_number <= 0 || !/^[0-9a-f]{40}$/.test(sha)) {
+              throw new Error('The report job gave no valid pull request or commit.');
+            }
+            // Exactly the scanned commit, as a fast-forward of the default branch: no merge commit, no
+            // squash, so what lands is what was scanned. If the branch moved on since, the API refuses
+            // (not a fast-forward) and a person decides.
+            const current = (await github.rest.pulls.get({ owner, repo, pull_number })).data;
+            if (current.head.sha !== sha) {
+              core.warning('The head moved after the scan; not merged.');
+              return;
+            }
+            try {
+              await github.rest.git.updateRef({
+                owner, repo, ref: `heads/${context.payload.repository.default_branch}`, sha, force: false,
+              });
+            } catch (error) {
+              core.warning(`Not merged (${error.status}): a person decides.`);
+              await github.rest.issues.removeLabel({ owner, repo, issue_number: pull_number, name: 'auto-merge' }).catch(() => {});
+              await github.rest.issues.addLabels({ owner, repo, issue_number: pull_number, labels: ['needs-review'] });
+              return;
+            }
+            // A merge made with the workflow token does not start the publish workflow by itself.
+            await github.rest.actions.createWorkflowDispatch({
+              owner, repo, workflow_id: 'publish.yml', ref: context.payload.repository.default_branch,
+            });

@@ -2,7 +2,8 @@
 # Scans every app entry a pull request adds or changes and writes out/report.md
 # and out/decision.json. Runs without secrets and with a read-only token.
 # Environment: TOOLS (a built openshelf checkout), PR_AUTHOR and UPDATE_BOT (the
-# pull request's author and the update bot's login), PR_HEAD_SHA (the commit being scanned). The base is the merge
+# pull request's author and the update bot's login), PR_HEAD_SHA (the commit being scanned), DYNAMIC_DIR
+# (the dynamic job's results, optional). The base is the merge
 # commit's first parent, which is what the pull request would change on main
 # today, not the possibly older commit the branch started from.
 set -uo pipefail
@@ -95,10 +96,11 @@ for entry in "${changed[@]}"; do
     fi
   fi
 
-  # The package as it would be installed, run in the Tizen emulator at four clock settings.
+  # The dynamic run happened in another job (the package's code runs there); its result is data
+  # that the review checks for shape, entry and file before it believes a word of it.
   dynamic_args=()
-  if $catalog dynamic-run --entry "$entry" --dir "$dir/new" --out "$dir/dynamic.json" >"$dir/dynamic.log" 2>&1; then
-    dynamic_args=(--dynamic "$dir/dynamic.json")
+  if [ -n "${DYNAMIC_DIR:-}" ] && [ -f "$DYNAMIC_DIR/$id.json" ]; then
+    dynamic_args=(--dynamic "$DYNAMIC_DIR/$id.json")
   fi
 
   # Rebuilt from the source tag, when the entry says how: the source is fetched with the network,
@@ -120,7 +122,7 @@ for entry in "${changed[@]}"; do
   case $? in 0 | 128) ;; 1) osv=vulnerable ;; *) osv=error ;; esac
 
   if $catalog review --entry "$entry" --dir "$dir/new" "${previous_args[@]}" \
-    "${yara_args[@]}" "${dynamic_args[@]}" "${rebuild_args[@]}" --scanned-sha "$PR_HEAD_SHA" --artifact "$dir/artifact" --pr-author "$PR_AUTHOR" --bot "$UPDATE_BOT" \
+    "${yara_args[@]}" "${dynamic_args[@]}" "${rebuild_args[@]}" --scanned-sha "$PR_HEAD_SHA" --revocations revocations.json --artifact "$dir/artifact" --pr-author "$PR_AUTHOR" --bot "$UPDATE_BOT" \
     --clamav "$clamav" --osv "$osv" --report "$dir/report.md" --decision "$dir/decision.json" >"$dir/review.log" 2>&1; then
     cat "$dir/report.md" >> out/report.md
     grep -q '"wouldMerge":true' "$dir/decision.json" || would_merge=false
@@ -137,5 +139,5 @@ done
 
 label=needs-review
 [ "$would_merge" = true ] && label=auto-merge
-printf '{"label":"%s","wouldMerge":%s,"scannedSha":"%s"}\n' "$label" "$would_merge" "$PR_HEAD_SHA" > out/decision.json
+printf '{"label":"%s","wouldMerge":%s,"scannedSha":"%s","baseSha":"%s"}\n' "$label" "$would_merge" "$PR_HEAD_SHA" "$BASE_SHA" > out/decision.json
 echo "$label"

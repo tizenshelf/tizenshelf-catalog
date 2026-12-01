@@ -4,7 +4,8 @@ name: bump
 # listed app and opens a pull request per app that moved. The entry fields come
 # from the tools' own requests and from a download they measure, never from a
 # person's typing. The scan then reports on the pull request as on any other, and
-# a person merges (auto-merge is off until the dynamic checks exist).
+# a person merges unless every check passes and automatic merging is switched on
+# (see report.yml).
 # BUMP_TOKEN belongs to the account named in the UPDATE_BOT variable; a pull
 # request opened with the default token would not start the scan workflow.
 on:
@@ -68,7 +69,7 @@ jobs:
         with:
           node-version: 22
       - name: Look for newer versions
-        run: node "$RUNNER_TEMP/tools/packages/catalog-tools/dist/cli.js" bump --entries apps
+        run: node "$RUNNER_TEMP/tools/packages/catalog-tools/dist/cli.js" bump --entries apps --revocations revocations.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
       - name: Open the pull requests
