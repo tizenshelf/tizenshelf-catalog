@@ -70,6 +70,15 @@
     "www.youtube.com",
     "www8.plala.or.jp"
   ],
+  "siteHosts": [
+    "doubleclick.net",
+    "google.com",
+    "googlevideo.com",
+    "gstatic.com",
+    "youtube-nocookie.com",
+    "youtube.com",
+    "ytimg.com"
+  ],
   "minTizen": "5.5",
   "debugStart": true,
   "rollout": {
