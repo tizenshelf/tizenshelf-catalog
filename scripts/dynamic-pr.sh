@@ -6,7 +6,14 @@
 set -uo pipefail
 
 : "${TOOLS:?}"
-BASE_SHA=$(git rev-parse HEAD^1)
+# The weekly canary (CANARY=1) takes the first listed app as if it were new: the base is the empty tree.
+if [ -n "${CANARY:-}" ]; then
+  BASE_SHA=4b825dc642cb6eb9a060e54bf8d69288fbee4904
+  ENTRIES=$(find apps -name '*.json' | sort | head -n 1)
+else
+  BASE_SHA=$(git rev-parse HEAD^1)
+  ENTRIES='apps/*.json'
+fi
 catalog=(node "$TOOLS/packages/catalog-tools/dist/cli.js")
 rm -rf dynamic-out work-dynamic
 mkdir -p dynamic-out work-dynamic
@@ -28,4 +35,4 @@ while IFS=$'\t' read -r status file; do
       2> "work-dynamic/$id/run.log") && printf '%s\n' "$result" > "dynamic-out/$id.json" \
       || echo "dynamic run of $id failed"
   fi
-done < <(git diff --no-renames --name-status "$BASE_SHA" HEAD -- 'apps/*.json')
+done < <(git diff --no-renames --name-status "$BASE_SHA" HEAD -- "$ENTRIES")

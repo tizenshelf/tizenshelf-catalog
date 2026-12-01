@@ -3,10 +3,24 @@ name: scan
 # Runs on the pull request itself, never on pull_request_target: it has no
 # secrets and a read-only token. It only produces a report; report.yml, which
 # runs from the default branch, posts it and sets the label.
+# Every week it also scans the first listed app as if it were new (CANARY), so a
+# scanner image, a rule download or the browser that broke shows up as an issue
+# before an entry needs them.
 on:
   pull_request:
+  schedule:
+    - cron: "29 3 * * 0"
+  workflow_dispatch:
 
 permissions: {}
+
+# A new push to a pull request replaces its running scan.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CANARY: ${{ github.event_name != 'pull_request' && '1' || '' }}
 
 jobs:
   # The package's own code runs in this job and in no other. It has no secret, no token beyond a
@@ -33,10 +47,10 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - run: npm ci --ignore-scripts && npm run build
+      - run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npm ci --ignore-scripts && npm run build
         working-directory: openshelf-tools
       # The browser the dynamic run starts (playwright-core is pinned in the tools' lock file).
-      - run: npx playwright-core install --with-deps chromium
+      - run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npx playwright-core install --with-deps chromium
         working-directory: openshelf-tools
       # Ubuntu 24.04 blocks unprivileged user namespaces by default; the run needs them to isolate the package.
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
@@ -73,7 +87,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
-      - run: npm ci --ignore-scripts && npm run build
+      - run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npm ci --ignore-scripts && npm run build
         working-directory: openshelf-tools
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         continue-on-error: true
@@ -85,14 +99,31 @@ jobs:
         env:
           TOOLS: ${{ github.workspace }}/openshelf-tools
           DYNAMIC_DIR: ${{ runner.temp }}/dynamic-in
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          UPDATE_BOT: ${{ vars.UPDATE_BOT }}
-          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-      - run: echo "$PR_NUMBER" > out/pr-number
+          PR_AUTHOR: ${{ github.event.pull_request.user.login || 'canary' }}
+          UPDATE_BOT: ${{ vars.UPDATE_BOT || 'none' }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      - if: github.event_name == 'pull_request'
+        run: echo "$PR_NUMBER" > out/pr-number
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
+      # The canary fails when a tool could not do its part; what the tools found is not its business.
+      - if: env.CANARY
+        run: |
+          cat out/report.md >> "$GITHUB_STEP_SUMMARY"
+          if grep -qE 'ClamAV: error|OSV: error|YARA: did not run|Dynamic run: did not happen|could not be fetched|The review failed|nothing to scan' out/report.md; then
+            echo "::error::A scanner did not run; see the summary."
+            exit 1
+          fi
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: scan-out
           path: out
           retention-days: 7
+
+  notify:
+    needs: [dynamic, scan]
+    if: failure() && github.event_name != 'pull_request'
+    permissions:
+      issues: write
+    # actionlint 1.7.12 does not read the newer $/ form zizmor asks for.
+    uses: ./.github/workflows/ci-failure.yml # zizmor: ignore[self-repository]
