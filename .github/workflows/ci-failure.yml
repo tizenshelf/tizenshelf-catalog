@@ -1,0 +1,36 @@
+name: ci-failure
+
+# Called by the workflows that run with nobody watching (schedules, the release bot) when a run
+# fails: it opens an issue named after the workflow, or adds the run to the one already open, so a
+# broken run shows up in notifications instead of only in the Actions tab.
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  issue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const label = 'ci-failure';
+            const title = `Unattended run failing: ${context.workflow}`;
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const open = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'open', labels: label, per_page: 100,
+            });
+            const existing = open.find((issue) => issue.title === title);
+            if (existing) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: `Failed again: ${run}` });
+            } else {
+              await github.rest.issues.create({
+                owner, repo, title, labels: [label],
+                body: `${run}\n\nClose this issue once the workflow passes again.`,
+              });
+            }

@@ -13,6 +13,7 @@ permissions: {}
 jobs:
   unlabel:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     permissions:
       pull-requests: write
     steps:
