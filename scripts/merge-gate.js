@@ -64,4 +64,45 @@ function mayMerge(facts) {
   return { merge: reasons.length === 0, reasons };
 }
 
-module.exports = { mayMerge };
+/**
+ * The repository owner's last word on the pull request approves exactly this head commit. A comment
+ * changes nothing; a later "changes requested" or a dismissed review takes the approval back, and an
+ * approval of an earlier head says nothing about this one.
+ * @param {{ user: { id: number } | null, state: string, commit_id: string }[]} reviews oldest first, as the API lists them
+ * @param {number} ownerId
+ * @param {string} head
+ */
+function ownerApproved(reviews, ownerId, head) {
+  let last = null;
+  for (const review of reviews) {
+    if (review.user && review.user.id === ownerId && ["APPROVED", "CHANGES_REQUESTED", "DISMISSED"].includes(review.state)) {
+      last = review;
+    }
+  }
+  return Boolean(last && last.state === "APPROVED" && SHA.test(head || "") && last.commit_id === head);
+}
+
+// The dynamic run may fail on its own (continue-on-error); the review card then says it did not happen.
+const MAY_FAIL = ["dynamic"];
+
+/**
+ * What still stops a merge of a head commit: a check run that has not finished or did not pass, or
+ * no review card posted for that commit (report.yml's commit status "review-card").
+ * @param {{ checkRuns: { name: string, status: string, conclusion: string | null }[], card: string | undefined }} facts
+ * @returns {string[]} reasons, empty when nothing stops it
+ */
+function mergeBlockers({ checkRuns, card }) {
+  const reasons = [];
+  const name = (run) => "`" + String(run.name).replace(/[`\r\n]+/g, " ").slice(0, 80) + "`";
+  if (!checkRuns.length) reasons.push("No check has run on this commit.");
+  for (const run of checkRuns) {
+    if (run.status !== "completed") reasons.push("The check " + name(run) + " has not finished.");
+    else if (!["success", "neutral", "skipped"].includes(run.conclusion) && !MAY_FAIL.includes(run.name)) {
+      reasons.push("The check " + name(run) + " did not pass.");
+    }
+  }
+  if (card !== "success") reasons.push("No review card was posted for this commit yet.");
+  return reasons;
+}
+
+module.exports = { mayMerge, ownerApproved, mergeBlockers };

@@ -2,7 +2,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { mayMerge } = require("./merge-gate.js");
+const { mayMerge, ownerApproved, mergeBlockers } = require("./merge-gate.js");
 
 const HEAD = "a".repeat(40);
 const good = () => ({
@@ -81,4 +81,38 @@ test("anything but entries, and a watched upstream, need a person", () => {
 test("several doubts are all listed", () => {
   const result = mayMerge({ ...good(), enabled: false, ...withPr({ userId: 1 }), watched: ["tizentube"] });
   assert.equal(result.reasons.length, 3);
+});
+
+test("only the owner's latest review, approving exactly the head, counts", () => {
+  const OWNER = 9;
+  const other = "b".repeat(40);
+  const review = (id, state, commit = HEAD) => ({ user: { id }, state, commit_id: commit });
+  assert.equal(ownerApproved([review(OWNER, "APPROVED")], OWNER, HEAD), true);
+  assert.equal(ownerApproved([review(OWNER, "APPROVED"), review(OWNER, "COMMENTED")], OWNER, HEAD), true);
+  assert.equal(ownerApproved([review(77, "APPROVED")], OWNER, HEAD), false);
+  assert.equal(ownerApproved([review(OWNER, "APPROVED", other)], OWNER, HEAD), false);
+  assert.equal(ownerApproved([review(OWNER, "APPROVED"), review(OWNER, "CHANGES_REQUESTED")], OWNER, HEAD), false);
+  assert.equal(ownerApproved([review(OWNER, "APPROVED"), review(OWNER, "DISMISSED")], OWNER, HEAD), false);
+  assert.equal(ownerApproved([{ user: null, state: "APPROVED", commit_id: HEAD }], OWNER, HEAD), false);
+  assert.equal(ownerApproved([], OWNER, HEAD), false);
+  assert.equal(ownerApproved([review(OWNER, "APPROVED", "")], OWNER, ""), false);
+});
+
+test("a merge waits for every check and the review card; only the dynamic run may fail", () => {
+  const ok = (name) => ({ name, status: "completed", conclusion: "success" });
+  assert.deepEqual(mergeBlockers({ checkRuns: [ok("scan"), ok("yara")], card: "success" }), []);
+  assert.deepEqual(
+    mergeBlockers({ checkRuns: [ok("scan"), { name: "dynamic", status: "completed", conclusion: "failure" }], card: "success" }),
+    []
+  );
+  const reasons = mergeBlockers({
+    checkRuns: [{ name: "gate", status: "in_progress", conclusion: null }, { name: "y`ara\n", status: "completed", conclusion: "failure" }],
+    card: undefined,
+  });
+  assert.deepEqual(reasons, [
+    "The check `gate` has not finished.",
+    "The check `y ara ` did not pass.",
+    "No review card was posted for this commit yet.",
+  ]);
+  assert.deepEqual(mergeBlockers({ checkRuns: [], card: "success" }), ["No check has run on this commit."]);
 });

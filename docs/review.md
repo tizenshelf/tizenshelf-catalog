@@ -44,10 +44,24 @@ secrets, and it leaves one JSON file per entry that the review validates as data
 and the merge never run in that job.
 
 The merge is done by the `report` workflow, which checks out no pull request
-code. It fast-forwards the default branch to exactly the scanned commit through
-the API; after a force-push, or if the branch moved on, the API refuses and a
-person decides. It only happens while the repository variable `AUTO_MERGE_ENABLED` is
-`true`; otherwise the label says what would have happened and a person merges.
+code, with the Openshelf GitHub App's token. It merges exactly the scanned head
+commit, and only while the default branch is still the one the scan compared
+against; after a force-push, or if the branch moved on, a person decides. It only
+happens while the repository variable `AUTO_MERGE_ENABLED` is `true`; otherwise
+the label says what would have happened and a person merges.
+
+**Approval by the owner.** The bot comment is a review card: the app's icon,
+name, kind and badge, the version change, one line with every check
+(privileges and hosts added and removed, findings, ClamAV, OSV, YARA, the dynamic
+run, the rebuild), links to the release, the upstream diff and the app's pages,
+and the details below. The workflow also marks the scanned commit with the
+status `review-card`. The owner approves the pull request with a review (one tap
+in the GitHub app); the `merge` workflow then merges it through the API when that
+approval is the owner's latest review, it is for the current head commit, the
+review card was posted for that commit and every check passed (the dynamic run
+may have failed; the card then says so). A new commit needs a new approval. When
+an approved change cannot merge, a comment says why. Nothing here relaxes the
+rules above: an approval is the person's decision that the rules leave to a person.
 
 Every day `watch.yml` asks GitHub and npm again about every listed app. If an
 owner, a tag's commit, a release file or an npm maintainer no longer matches
