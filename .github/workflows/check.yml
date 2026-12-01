@@ -8,6 +8,11 @@ on:
 
 permissions: {}
 
+# A newer run for the same branch or pull request replaces this one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   yara:
     runs-on: ubuntu-latest
@@ -48,7 +53,7 @@ jobs:
           persist-credentials: false
       # Go checks the module against its checksum database, so the version pins the binary.
       - run: |
-          go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+          bash scripts/retry.sh go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
           "$(go env GOPATH)/bin/actionlint"
       - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
