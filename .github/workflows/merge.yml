@@ -1,0 +1,59 @@
+name: merge
+
+# After an approval (approval.yml): merges the pull request when the owner approved its head commit,
+# its review card shows that commit and every check passed (scripts/merge-pr.js). It runs from the
+# default branch and never checks out or runs anything from the pull request; the approval itself is
+# read through the API, not taken from the run that signalled it.
+on:
+  # Never checks out or runs pull request code (see above).
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [approval]
+    types: [completed]
+
+permissions: {}
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.path == '.github/workflows/approval.yml' &&
+      github.event.workflow_run.repository.id == github.repository_id
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The App's key is a secret of this environment, which only main may use.
+    environment: catalog-merge
+    permissions:
+      contents: read
+    steps:
+      # The default branch: the merge script, never the pull request.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.OPENSHELF_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.OPENSHELF_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-checks: read
+          permission-statuses: read
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          github-token: ${{ steps.app.outputs.token }}
+          script: |
+            const { tryMerge } = require(`${process.env.GITHUB_WORKSPACE}/scripts/merge-pr.js`);
+            const { owner, repo } = context.repo;
+            const run = context.payload.workflow_run;
+            // A fork's run lists no pull request: find it by its branch, and only while the approved
+            // commit is still its head.
+            if (!run.head_repository) return;
+            const open = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: 'open', head: `${run.head_repository.owner.login}:${run.head_branch}`, per_page: 100,
+            });
+            const pr = open.find((candidate) => candidate.head.sha === run.head_sha);
+            if (!pr) {
+              core.notice('No open pull request has the approved commit as its head.');
+              return;
+            }
+            await tryMerge({ github, context, core, pullNumber: pr.number });

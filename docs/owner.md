@@ -6,14 +6,18 @@
   force pushes. The jobs verify the site against `keys/1.root.json` before
   signing, but a protected branch keeps planted files out in the first place.
 - Environment `catalog-signing` (branch `main` only) holds the three online keys.
+- Environment `catalog-merge` (branch `main` only) holds the Openshelf GitHub
+  App's key (`OPENSHELF_BOT_PRIVATE_KEY`) and client id
+  (`OPENSHELF_BOT_CLIENT_ID`); the App merges approved pull requests and the
+  update bot's changes. The ruleset on `main` asks for the code owner's approval
+  of the last push.
 - Repository variable `AUTO_MERGE_ENABLED`: unset or anything but `true` keeps
   automatic merging off. Turn it on only after the first pull requests of the
-  update bot showed the right report and labels. It needs workflow permission to
-  write contents and to run workflows, and a branch protection that lets the
-  workflow token merge.
+  update bot showed the right report and labels, and only after adding the App
+  to the `main` ruleset's bypass list for pull requests (the bot's changes have
+  no approval).
 - Repository variable `UPDATE_BOT_ID`: the update bot account's numeric user id
-  (no default). Merging needs a branch protection that lets the workflow token
-  update the default branch by fast-forward.
+  (no default).
 - Repository variable `UPDATE_BOT`: the login that opens the update pull
   requests. Secret `BUMP_TOKEN`: a token for that account (a pull request opened
   with the default token does not start the scan workflow).

@@ -1,17 +1,19 @@
 name: report
 
-# Posts the scan report, sets the label and, only when the repository variable
-# AUTO_MERGE_ENABLED is true, merges an update bot's change that every check
-# passed. It runs from the default branch with the right to write to pull
-# requests, so it never checks out or runs anything from the pull request: it
-# reads the files the scan produced as data, and posts the report only when the
-# pull request touches nothing but app entries (otherwise the report could be
-# anything a changed workflow wrote).
+# Posts the scan report as a sticky review card, marks the head commit with the
+# status "review-card", sets the label and then tries to merge: a change the owner
+# already approved, or, only when the repository variable AUTO_MERGE_ENABLED is
+# true, an update bot's change that every check passed. It runs from the default
+# branch with the right to write to pull requests, so it never checks out or runs
+# anything from the pull request: it reads the files the scan produced as data,
+# and posts the report only when the pull request touches nothing but app entries
+# (otherwise the report could be anything a changed workflow wrote).
 #
-# The decision to merge is scripts/merge-gate.js (from the default branch). The
-# merge itself is a second job with the only write right to the repository; it
-# fast-forwards the default branch to exactly the scanned commit, so a force-push
-# after the scan, or a branch that moved on, makes the API refuse.
+# The decision for the bot is scripts/merge-gate.js (from the default branch). The
+# merge itself is a second job, scripts/merge-pr.js with the Openshelf GitHub App's
+# token, the only write right to the repository; it merges exactly the head that
+# was scanned and approved, so a force-push after the scan makes the API refuse.
+# An approval given after this ran is picked up by merge.yml.
 on:
   # Never checks out or runs pull request code (see above).
   workflow_run: # zizmor: ignore[dangerous-triggers]
@@ -24,18 +26,22 @@ jobs:
   report:
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.path == '.github/workflows/scan.yml' &&
       github.event.workflow_run.repository.id == github.repository_id
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       actions: read
       contents: read
       issues: read
       pull-requests: write
+      statuses: write # the review-card status on the scanned commit
     outputs:
       merge: ${{ steps.report.outputs.merge }}
       pr: ${{ steps.report.outputs.pr }}
       sha: ${{ steps.report.outputs.sha }}
+      base: ${{ steps.report.outputs.base }}
     steps:
       # The default branch: the gate script, never the pull request.
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
@@ -117,13 +123,14 @@ jobs:
             if (onlyEntries) {
               const report = fs.readFileSync(`${process.env.SCAN_OUT}/report.md`, 'utf8').slice(0, 60000);
               let footer;
+              const approve = `_Head ${run.head_sha}. **Approve this pull request to merge it**: it merges once every check passed._`;
               if (gate.merge) {
                 footer = `_Head ${run.head_sha}. Every check passed and the update bot opened this: it merges next, if the head still is this commit._`;
               } else if (botId > 0 && pr.user.id === botId) {
                 // Reasons are fixed texts of the gate, except the commit ids and entry ids it names.
-                footer = `**Not merged automatically:**\n\n${gate.reasons.map((reason) => `- ${reason}`).join('\n')}\n\n_Head ${run.head_sha}. A person merges._`;
+                footer = `**Not merged automatically:**\n\n${gate.reasons.map((reason) => `- ${reason}`).join('\n')}\n\n${approve}`;
               } else {
-                footer = `_Head ${run.head_sha}. A person merges._`;
+                footer = approve;
               }
               const body = `${marker}\n${report}\n${footer}\n`;
               const comments = await github.paginate(github.rest.issues.listComments, {
@@ -144,50 +151,55 @@ jobs:
               if (error.status !== 404) throw error;
             }
             await github.rest.issues.addLabels({ owner, repo, issue_number: prNumber, labels: [add] });
+            // What the owner approves is what the card showed: merge-pr.js merges only a head with this status.
+            await github.rest.repos.createCommitStatus({
+              owner, repo, sha: run.head_sha, context: 'review-card', state: 'success',
+              target_url: `${context.serverUrl}/${owner}/${repo}/pull/${prNumber}`,
+              description: onlyEntries ? 'The review card shows this commit.' : 'Not only app entries: no card, read the diff.',
+            });
             core.setOutput('merge', gate.merge ? 'true' : 'false');
             core.setOutput('pr', String(prNumber));
             core.setOutput('sha', run.head_sha);
+            core.setOutput('base', /^[0-9a-f]{40}$/.test(decision?.baseSha ?? '') ? decision.baseSha : '');
 
   merge:
     needs: report
-    # The switch again, read by this job itself.
-    if: needs.report.outputs.merge == 'true' && vars.AUTO_MERGE_ENABLED == 'true'
+    if: needs.report.outputs.pr != ''
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # The App's key is a secret of this environment, which only main may use.
+    environment: catalog-merge
     permissions:
-      contents: write
-      actions: write
+      contents: read
     steps:
+      # The default branch: the merge script, never the pull request.
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - id: app
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          client-id: ${{ vars.OPENSHELF_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.OPENSHELF_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-checks: read
+          permission-statuses: read
       - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
         env:
           PR: ${{ needs.report.outputs.pr }}
           SHA: ${{ needs.report.outputs.sha }}
+          BASE: ${{ needs.report.outputs.base }}
+          # The bot's yes, and the switch again, read by this job itself.
+          BOT_YES: ${{ needs.report.outputs.merge == 'true' && vars.AUTO_MERGE_ENABLED == 'true' }}
         with:
+          github-token: ${{ steps.app.outputs.token }}
           script: |
-            const { owner, repo } = context.repo;
-            const pull_number = Number(process.env.PR);
-            const sha = process.env.SHA;
-            if (!Number.isInteger(pull_number) || pull_number <= 0 || !/^[0-9a-f]{40}$/.test(sha)) {
+            const { tryMerge } = require(`${process.env.GITHUB_WORKSPACE}/scripts/merge-pr.js`);
+            const pullNumber = Number(process.env.PR);
+            const { SHA: sha, BASE: base } = process.env;
+            if (!Number.isInteger(pullNumber) || pullNumber <= 0 || !/^[0-9a-f]{40}$/.test(sha)) {
               throw new Error('The report job gave no valid pull request or commit.');
             }
-            // Exactly the scanned commit, as a fast-forward of the default branch: no merge commit, no
-            // squash, so what lands is what was scanned. If the branch moved on since, the API refuses
-            // (not a fast-forward) and a person decides.
-            const current = (await github.rest.pulls.get({ owner, repo, pull_number })).data;
-            if (current.head.sha !== sha) {
-              core.warning('The head moved after the scan; not merged.');
-              return;
-            }
-            try {
-              await github.rest.git.updateRef({
-                owner, repo, ref: `heads/${context.payload.repository.default_branch}`, sha, force: false,
-              });
-            } catch (error) {
-              core.warning(`Not merged (${error.status}): a person decides.`);
-              await github.rest.issues.removeLabel({ owner, repo, issue_number: pull_number, name: 'auto-merge' }).catch(() => {});
-              await github.rest.issues.addLabels({ owner, repo, issue_number: pull_number, labels: ['needs-review'] });
-              return;
-            }
-            // A merge made with the workflow token does not start the publish workflow by itself.
-            await github.rest.actions.createWorkflowDispatch({
-              owner, repo, workflow_id: 'publish.yml', ref: context.payload.repository.default_branch,
-            });
+            const bot = process.env.BOT_YES === 'true' && /^[0-9a-f]{40}$/.test(base) ? { scannedHead: sha, scannedBase: base } : null;
+            await tryMerge({ github, context, core, pullNumber, bot });

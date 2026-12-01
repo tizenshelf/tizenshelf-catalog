@@ -1,0 +1,18 @@
+name: approval
+
+# Only a signal. A review of a pull request from a fork runs without secrets, so this workflow does
+# nothing itself: when it completes, merge.yml runs from the default branch and asks the API whether
+# the owner approved the pull request's head commit.
+on:
+  pull_request_review:
+    types: [submitted]
+
+permissions: {}
+
+jobs:
+  approved:
+    if: github.event.review.state == 'approved'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "An approval; merge.yml checks it and merges."
