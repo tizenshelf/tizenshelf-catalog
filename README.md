@@ -5,8 +5,8 @@ TVs: one JSON file per app in [`apps/`](apps), pinned to one version and its
 SHA-256.
 
 > [!IMPORTANT]
-> **Not live yet.** The signing keys have not been made, so nothing is
-> published. Automatic merging is built but switched off.
+> **Not live yet.** Nothing is published yet. Automatic merging is built but
+> switched off.
 
 ## Badges
 
