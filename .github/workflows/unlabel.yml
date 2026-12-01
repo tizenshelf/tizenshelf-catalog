@@ -1,0 +1,28 @@
+name: unlabel
+
+# A new commit on a pull request makes the earlier scan stale. This removes
+# the labels at once, with no checkout and no code from the pull request; the
+# next scan and report set them again. It runs from the default branch.
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+
+permissions: {}
+
+jobs:
+  unlabel:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/github-script@60a0d83039c74a4aee543508d2ffcb1c3799cdea # v7.0.1
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            for (const name of ['needs-review', 'auto-merge']) {
+              try {
+                await github.rest.issues.removeLabel({ owner, repo, issue_number: context.payload.pull_request.number, name });
+              } catch (error) {
+                if (error.status !== 404) throw error;
+              }
+            }

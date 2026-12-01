@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Scans every app entry a pull request adds or changes and writes out/report.md
+# and out/decision.json. Runs without secrets and with a read-only token.
+# Environment: TOOLS (a built openshelf checkout), PR_AUTHOR and UPDATE_BOT (the
+# pull request's author and the update bot's login). The base is the merge
+# commit's first parent, which is what the pull request would change on main
+# today, not the possibly older commit the branch started from.
+set -uo pipefail
+
+BASE_SHA=$(git rev-parse HEAD^1)
+: "${TOOLS:?}" "${PR_AUTHOR:?}" "${UPDATE_BOT:?}"
+catalog="node $TOOLS/packages/catalog-tools/dist/cli.js"
+CLAMAV_IMAGE="clamav/clamav:1.4@sha256:55e069d518bf0306ed598f1b8a3c686ec48dfa58361af2515ecc95df1ae0e9a8"
+OSV_IMAGE="ghcr.io/google/osv-scanner:v2.0.0@sha256:ceea4d7c57dcb4ab65453445f7a3155d0cc9ccef66a098a516ac264677d4b61f"
+
+rm -rf out work
+mkdir -p out work
+# Auto-merge is off until the dynamic checks exist: the label is always
+# needs-review. wouldMerge records whether every entry would have merged alone.
+would_merge=true
+
+# Renames are shown as a removal and an addition, so a renamed entry is scanned
+# as the new app it is; a removal or any other status is never merged alone.
+changed=()
+while IFS=$'\t' read -r status file; do
+  case "$status" in
+    A | M) changed+=("$file") ;;
+    *)
+      echo "The change \`$status\` of \`$file\` needs a person." >> out/report.md
+      would_merge=false
+      ;;
+  esac
+done < <(git diff --no-renames --name-status "$BASE_SHA" HEAD -- 'apps/*.json')
+if [ "${#changed[@]}" -eq 0 ]; then
+  echo "No app entry was added or changed, so there is nothing to scan." >> out/report.md
+  would_merge=false
+fi
+
+for entry in "${changed[@]}"; do
+  id=$(basename "$entry" .json)
+  if ! [[ "$id" =~ ^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$ ]]; then
+    echo "The file name \`${entry}\` is not a valid app id." >> out/report.md
+    would_merge=false
+    continue
+  fi
+  dir="work/$id"
+  mkdir -p "$dir/new" "$dir/old"
+  echo "# Entry \`$id\`" >> out/report.md
+  echo >> out/report.md
+
+  # The same tools, from the pinned openshelf commit, for the new and the old version.
+  if ! $catalog fetch-artifact --entry "$entry" --out "$dir/new" --keep "$dir/artifact" >"$dir/fetch.log" 2>&1; then
+    {
+      echo "The artifact could not be fetched or does not match its pinned size and hash:"
+      echo
+      sed 's/^/    /' "$dir/fetch.log" | head -20
+      echo
+    } >> out/report.md
+    would_merge=false
+    continue
+  fi
+  previous_args=()
+  if git cat-file -e "$BASE_SHA:$entry" 2>/dev/null; then
+    git show "$BASE_SHA:$entry" > "$dir/previous.json"
+    if $catalog fetch-artifact --entry "$dir/previous.json" --out "$dir/old" >"$dir/fetch-old.log" 2>&1; then
+      previous_args=(--previous "$dir/previous.json" --previous-dir "$dir/old")
+    else
+      echo "The earlier version could not be fetched, so this is reviewed like a new app." >> out/report.md
+    fi
+  fi
+
+  clamav=clean
+  docker run --rm -v "$PWD/$dir/new:/scan:ro" "$CLAMAV_IMAGE" \
+    sh -c 'freshclam --quiet && clamscan --recursive --infected --no-summary /scan' >"$dir/clamav.log" 2>&1
+  case $? in 0) ;; 1) clamav=infected ;; *) clamav=error ;; esac
+
+  osv=clean
+  docker run --rm -v "$PWD/$dir/new:/scan:ro" "$OSV_IMAGE" scan source --recursive /scan >"$dir/osv.log" 2>&1
+  case $? in 0 | 128) ;; 1) osv=vulnerable ;; *) osv=error ;; esac
+
+  if $catalog review --entry "$entry" --dir "$dir/new" "${previous_args[@]}" \
+    --artifact "$dir/artifact" --pr-author "$PR_AUTHOR" --bot "$UPDATE_BOT" \
+    --clamav "$clamav" --osv "$osv" --report "$dir/report.md" --decision "$dir/decision.json" >"$dir/review.log" 2>&1; then
+    cat "$dir/report.md" >> out/report.md
+    grep -q '"wouldMerge":true' "$dir/decision.json" || would_merge=false
+  else
+    {
+      echo "The review failed:"
+      echo
+      sed 's/^/    /' "$dir/review.log" | head -20
+      echo
+    } >> out/report.md
+    would_merge=false
+  fi
+done
+
+printf '{"label":"needs-review","wouldMerge":%s}\n' "$would_merge" > out/decision.json
+echo "needs-review (would merge alone: $would_merge)"

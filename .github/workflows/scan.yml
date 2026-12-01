@@ -1,0 +1,46 @@
+name: scan
+
+# Runs on the pull request itself, never on pull_request_target: it has no
+# secrets and a read-only token. It only produces a report; report.yml, which
+# runs from the default branch, posts it and sets the label.
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      # The tools, from a pinned openshelf commit (repin when openshelf moves).
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          repository: voidnpe/openshelf
+          ref: b4ea7e4c4a0dcb05116e1c8f8e934fe87bfdf098
+          path: openshelf-tools
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: openshelf-tools
+      - run: bash scripts/scan-pr.sh
+        env:
+          TOOLS: ${{ github.workspace }}/openshelf-tools
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          UPDATE_BOT: ${{ vars.UPDATE_BOT || 'catalog-bot' }}
+      - run: echo "$PR_NUMBER" > out/pr-number
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: scan-out
+          path: out
+          retention-days: 7
