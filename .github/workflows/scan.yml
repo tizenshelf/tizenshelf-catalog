@@ -11,7 +11,7 @@ permissions: {}
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     permissions:
       contents: read
     steps:
@@ -31,12 +31,16 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts && npm run build
         working-directory: openshelf-tools
+      # The browser the dynamic run starts (playwright-core is pinned in the tools' lock file).
+      - run: npx playwright-core install --with-deps chromium
+        working-directory: openshelf-tools
       - run: bash scripts/install-yara-x.sh
       - run: bash scripts/scan-pr.sh
         env:
           TOOLS: ${{ github.workspace }}/openshelf-tools
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           UPDATE_BOT: ${{ vars.UPDATE_BOT || 'catalog-bot' }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       - run: echo "$PR_NUMBER" > out/pr-number
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}

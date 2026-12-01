@@ -2,13 +2,14 @@
 # Scans every app entry a pull request adds or changes and writes out/report.md
 # and out/decision.json. Runs without secrets and with a read-only token.
 # Environment: TOOLS (a built openshelf checkout), PR_AUTHOR and UPDATE_BOT (the
-# pull request's author and the update bot's login). The base is the merge
+# pull request's author and the update bot's login), PR_HEAD_SHA (the commit being scanned). The base is the merge
 # commit's first parent, which is what the pull request would change on main
 # today, not the possibly older commit the branch started from.
 set -uo pipefail
 
 BASE_SHA=$(git rev-parse HEAD^1)
-: "${TOOLS:?}" "${PR_AUTHOR:?}" "${UPDATE_BOT:?}"
+: "${TOOLS:?}" "${PR_AUTHOR:?}" "${UPDATE_BOT:?}" "${PR_HEAD_SHA:?}"
+[[ "$PR_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "PR_HEAD_SHA is not a commit" >&2; exit 2; }
 catalog="node $TOOLS/packages/catalog-tools/dist/cli.js"
 CLAMAV_IMAGE="clamav/clamav:1.4@sha256:55e069d518bf0306ed598f1b8a3c686ec48dfa58361af2515ecc95df1ae0e9a8"
 OSV_IMAGE="ghcr.io/google/osv-scanner:v2.0.0@sha256:ceea4d7c57dcb4ab65453445f7a3155d0cc9ccef66a098a516ac264677d4b61f"
@@ -31,8 +32,8 @@ yara_scan() {
 
 rm -rf out work
 mkdir -p out work
-# Auto-merge is off until the dynamic checks exist: the label is always
-# needs-review. wouldMerge records whether every entry would have merged alone.
+# wouldMerge records whether every entry passed the merge rule; report.yml decides
+# whether that is then acted on.
 would_merge=true
 
 # Renames are shown as a removal and an addition, so a renamed entry is scanned
@@ -94,6 +95,21 @@ for entry in "${changed[@]}"; do
     fi
   fi
 
+  # The package as it would be installed, run in the Tizen emulator at four clock settings.
+  dynamic_args=()
+  if $catalog dynamic-run --entry "$entry" --dir "$dir/new" --out "$dir/dynamic.json" >"$dir/dynamic.log" 2>&1; then
+    dynamic_args=(--dynamic "$dir/dynamic.json")
+  fi
+
+  # Rebuilt from the source tag, when the entry says how: the source is fetched with the network,
+  # the build steps run in a container with none.
+  rebuild_args=()
+  if jq -e '.build' "$entry" > /dev/null; then
+    if $catalog rebuild --entry "$entry" --artifact "$dir/artifact" --out "$dir/rebuild.json" >"$dir/rebuild.log" 2>&1; then
+      rebuild_args=(--rebuild "$dir/rebuild.json")
+    fi
+  fi
+
   clamav=clean
   docker run --rm -v "$PWD/$dir/new:/scan:ro" "$CLAMAV_IMAGE" \
     sh -c 'freshclam --quiet && clamscan --recursive --infected --no-summary /scan' >"$dir/clamav.log" 2>&1
@@ -104,7 +120,7 @@ for entry in "${changed[@]}"; do
   case $? in 0 | 128) ;; 1) osv=vulnerable ;; *) osv=error ;; esac
 
   if $catalog review --entry "$entry" --dir "$dir/new" "${previous_args[@]}" \
-    "${yara_args[@]}" --artifact "$dir/artifact" --pr-author "$PR_AUTHOR" --bot "$UPDATE_BOT" \
+    "${yara_args[@]}" "${dynamic_args[@]}" "${rebuild_args[@]}" --scanned-sha "$PR_HEAD_SHA" --artifact "$dir/artifact" --pr-author "$PR_AUTHOR" --bot "$UPDATE_BOT" \
     --clamav "$clamav" --osv "$osv" --report "$dir/report.md" --decision "$dir/decision.json" >"$dir/review.log" 2>&1; then
     cat "$dir/report.md" >> out/report.md
     grep -q '"wouldMerge":true' "$dir/decision.json" || would_merge=false
@@ -119,5 +135,7 @@ for entry in "${changed[@]}"; do
   fi
 done
 
-printf '{"label":"needs-review","wouldMerge":%s}\n' "$would_merge" > out/decision.json
-echo "needs-review (would merge alone: $would_merge)"
+label=needs-review
+[ "$would_merge" = true ] && label=auto-merge
+printf '{"label":"%s","wouldMerge":%s,"scannedSha":"%s"}\n' "$label" "$would_merge" "$PR_HEAD_SHA" > out/decision.json
+echo "$label"
