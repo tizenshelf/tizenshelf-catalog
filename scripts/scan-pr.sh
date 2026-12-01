@@ -8,7 +8,14 @@
 # today, not the possibly older commit the branch started from.
 set -uo pipefail
 
-BASE_SHA=$(git rev-parse HEAD^1)
+# The weekly canary (CANARY=1) takes the first listed app as if it were new: the base is the empty tree.
+if [ -n "${CANARY:-}" ]; then
+  BASE_SHA=4b825dc642cb6eb9a060e54bf8d69288fbee4904
+  ENTRIES=$(find apps -name '*.json' | sort | head -n 1)
+else
+  BASE_SHA=$(git rev-parse HEAD^1)
+  ENTRIES='apps/*.json'
+fi
 : "${TOOLS:?}" "${PR_AUTHOR:?}" "${UPDATE_BOT:?}" "${PR_HEAD_SHA:?}"
 [[ "$PR_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "PR_HEAD_SHA is not a commit" >&2; exit 2; }
 catalog="node $TOOLS/packages/catalog-tools/dist/cli.js"
@@ -33,6 +40,10 @@ yara_scan() {
 
 rm -rf out work
 mkdir -p out work
+# The scanner images, pulled once with retries; a pull that still fails shows up as a scanner error.
+for image in "$CLAMAV_IMAGE" "$OSV_IMAGE"; do
+  bash scripts/retry.sh docker pull -q "$image" > /dev/null || true
+done
 # wouldMerge records whether every entry passed the merge rule; report.yml decides
 # whether that is then acted on.
 would_merge=true
@@ -48,7 +59,7 @@ while IFS=$'\t' read -r status file; do
       would_merge=false
       ;;
   esac
-done < <(git diff --no-renames --name-status "$BASE_SHA" HEAD -- 'apps/*.json')
+done < <(git diff --no-renames --name-status "$BASE_SHA" HEAD -- "$ENTRIES")
 if [ "${#changed[@]}" -eq 0 ]; then
   echo "No app entry was added or changed, so there is nothing to scan." >> out/report.md
   would_merge=false
@@ -123,14 +134,25 @@ for entry in "${changed[@]}"; do
     fi
   fi
 
+  # The signature update is a download that often has a bad minute: three tries before it is an error.
   clamav=clean
-  docker run --rm -v "$PWD/$dir/new:/scan:ro" "$CLAMAV_IMAGE" \
-    sh -c 'freshclam --quiet && clamscan --recursive --infected --no-summary /scan' >"$dir/clamav.log" 2>&1
+  # shellcheck disable=SC2016 # for the shell in the container
+  docker run --rm -v "$PWD/$dir/new:/scan:ro" "$CLAMAV_IMAGE" sh -c '
+    for wait in 20 60 0; do
+      freshclam --quiet && exec clamscan --recursive --infected --no-summary /scan
+      [ "$wait" -eq 0 ] || sleep "$wait"
+    done
+    exit 2' >"$dir/clamav.log" 2>&1
   case $? in 0) ;; 1) clamav=infected ;; *) clamav=error ;; esac
 
-  osv=clean
-  docker run --rm -v "$PWD/$dir/new:/scan:ro" "$OSV_IMAGE" scan source --recursive /scan >"$dir/osv.log" 2>&1
-  case $? in 0 | 128) ;; 1) osv=vulnerable ;; *) osv=error ;; esac
+  # OSV asks osv.dev: an exit other than clean (0), vulnerable (1) or nothing to scan (128) is tried again.
+  for wait in 20 60 0; do
+    docker run --rm -v "$PWD/$dir/new:/scan:ro" "$OSV_IMAGE" scan source --recursive /scan >"$dir/osv.log" 2>&1
+    code=$?
+    case $code in 0 | 1 | 128) break ;; esac
+    [ "$wait" -eq 0 ] || sleep "$wait"
+  done
+  case $code in 0 | 128) osv=clean ;; 1) osv=vulnerable ;; *) osv=error ;; esac
 
   if $catalog review --entry "$entry" --dir "$dir/new" "${previous_args[@]}" \
     "${yara_args[@]}" "${dynamic_args[@]}" "${rebuild_args[@]}" --scanned-sha "$PR_HEAD_SHA" --revocations revocations.json --artifact "$dir/artifact" --pr-author "$PR_AUTHOR" --bot "$UPDATE_BOT" \
