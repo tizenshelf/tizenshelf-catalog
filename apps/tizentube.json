@@ -1,0 +1,79 @@
+{
+  "id": "tizentube",
+  "name": "TizenTube",
+  "summary": "YouTube on the TV with ad blocking, SponsorBlock and DeArrow, as a TizenBrew module.",
+  "category": "video",
+  "kind": "tizenbrew-mods",
+  "source": {
+    "type": "npm",
+    "package": "@foxreis/tizentube",
+    "version": "1.15.2",
+    "maintainers": [
+      "foxreis"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/@foxreis/tizentube/-/tizentube-1.15.2.tgz",
+    "sha256": "1284a8f02fcde97ea20eb9674afccc0c731254f6a130076e7be20685fa5a4df1",
+    "size": 547836
+  },
+  "author": {
+    "name": "reisxd",
+    "github": "reisxd",
+    "confirmed": false
+  },
+  "badge": "reviewed",
+  "privileges": [],
+  "hosts": [
+    "api.example.com",
+    "api.github.com",
+    "bugs.chromium.org",
+    "bugzilla.mozilla.org",
+    "dearrow-thumb.ajay.app",
+    "dearrow.ajay.app",
+    "developer.mozilla.org",
+    "discord.gg",
+    "docs.python.org",
+    "ejs.co",
+    "en.wikipedia.org",
+    "encoding.spec.whatwg.org",
+    "example.com",
+    "feross.org",
+    "fleegix.org",
+    "fsf.org",
+    "git.io",
+    "github.com",
+    "i.ytimg.com",
+    "icu-project.org",
+    "localhost",
+    "locize.com",
+    "mathiasbynens.be",
+    "me.abelcheung.org",
+    "moztw.org",
+    "mths.be",
+    "source.icu-project.org",
+    "sponsor.ajay.app",
+    "stackoverflow.com",
+    "t.me",
+    "tizen.org",
+    "tizentube.6513006.xyz",
+    "tools.ietf.org",
+    "www.apache.org",
+    "www.buymeacoffee.com",
+    "www.gnu.org",
+    "www.gstatic.com",
+    "www.haible.de",
+    "www.i18next.com",
+    "www.khngai.com",
+    "www.ogcio.gov.hk",
+    "www.unicode.org",
+    "www.youtube.com",
+    "www8.plala.or.jp"
+  ],
+  "minTizen": "5.5",
+  "debugStart": true,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-01T00:00:00Z"
+  }
+}
