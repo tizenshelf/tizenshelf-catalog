@@ -1,11 +1,12 @@
 name: publish
 
-# On every merge to main: sign the catalog with the online keys and publish it.
-# The tools are built in a job with no secrets and no write rights, from a pinned
-# openshelf commit with install scripts off; the signing job takes only their
-# built files, checked by hash. The keys are secrets of the catalog-signing
-# environment (only main may use it); the site is the gh-pages branch, which
-# also carries the metadata history. The write token exists only in the last step.
+# On every merge to main: sign the catalog with Sigstore keyless signing and publish it.
+# There is no key: cosign trades this job's OIDC token for a short-lived Fulcio
+# certificate naming this workflow on main, and logs each signature in Rekor; the
+# TV accepts only that identity. The tools are built in a job with no token and no
+# write rights, from a pinned openshelf commit with install scripts off; the signing
+# job takes only their built files, checked by hash. The site is the gh-pages branch,
+# which also carries the metadata history. The write token exists only in the last step.
 on:
   push:
     branches: [main]
@@ -22,7 +23,7 @@ concurrency:
 
 jobs:
   build:
-    # Nothing here runs before the key ceremony (README, Going live).
+    # Nothing here runs before the owner turns it on (docs/owner.md, Going live).
     if: vars.CATALOG_LIVE == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -46,7 +47,7 @@ jobs:
       - id: pack
         run: |
           tar -czf "$RUNNER_TEMP/tools.tgz" packages/core/package.json packages/core/dist packages/core/ca \
-            packages/runtime/package.json packages/runtime/dist \
+            packages/runtime/package.json packages/runtime/dist packages/store/src/service/trusted-root.json \
             packages/catalog-tools/package.json packages/catalog-tools/dist node_modules/@openshelf
           echo "sha256=$(sha256sum "$RUNNER_TEMP/tools.tgz" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           # The bundle must load on its own: unpack it elsewhere and start the tool.
@@ -61,7 +62,6 @@ jobs:
   publish:
     needs: build
     runs-on: ubuntu-latest
-    environment: catalog-signing
     timeout-minutes: 15
     permissions:
       contents: write
@@ -93,34 +93,22 @@ jobs:
       - uses: sigstore/cosign-installer@d58896d6a1865668819e1d91763c7751a165e159 # v3.9.2
       - name: Publish
         env:
-          TARGETS_KEY: ${{ secrets.ONLINE_TARGETS_KEY }}
-          SNAPSHOT_KEY: ${{ secrets.ONLINE_SNAPSHOT_KEY }}
-          TIMESTAMP_KEY: ${{ secrets.ONLINE_TIMESTAMP_KEY }}
           UPDATE_BOT: ${{ vars.UPDATE_BOT }}
         run: |
-          umask 077
-          keys="$RUNNER_TEMP/keys"
-          mkdir "$keys"
-          printf '%s\n' "$TARGETS_KEY" > "$keys/targets.pem"
-          printf '%s\n' "$SNAPSHOT_KEY" > "$keys/snapshot.pem"
-          printf '%s\n' "$TIMESTAMP_KEY" > "$keys/timestamp.pem"
           catalog="node $RUNNER_TEMP/tools/packages/catalog-tools/dist/cli.js"
           # The rollout comes from git history and the bot's login, never from an entry.
           $catalog stamp-rollout --repo . --entries apps --bot "$UPDATE_BOT" --out "$RUNNER_TEMP/rollout.json"
+          # Each file is signed through cosign and checked as the TV checks it before it is
+          # written; the site already there is verified the same way before it is signed over.
           $catalog publish \
             --site site --entries apps --rollout "$RUNNER_TEMP/rollout.json" \
-            --revocations revocations.json --trusted-root keys/1.root.json \
-            --targets-signer "pem:$keys/targets.pem" \
-            --snapshot-signer "pem:$keys/snapshot.pem" \
-            --timestamp-signer "pem:$keys/timestamp.pem"
-      - name: Sign for the transparency log and commit
+            --revocations revocations.json \
+            --trust "$RUNNER_TEMP/tools/packages/store/src/service/trusted-root.json"
+      - name: Commit
         env:
           SITE: ${{ github.workspace }}/site
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: bash scripts/sign-and-commit.sh
-      - name: Remove the keys
-        if: always()
-        run: rm -rf "$RUNNER_TEMP/keys"
+        run: bash scripts/commit-site.sh
       # The only step with a token that can write: nothing runs after it but this push.
       - name: Push
         env:
