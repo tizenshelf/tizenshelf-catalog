@@ -77,6 +77,17 @@ for entry in "${changed[@]}"; do
     would_merge=false
     continue
   fi
+  # The icon and screenshots: pinned like the artifact, checked like it, never merged unchecked.
+  if ! $catalog check-media --entry "$entry" >"$dir/media.log" 2>&1; then
+    {
+      echo "The icon or a screenshot could not be fetched, does not match its pin, or is not a PNG or JPEG within the limits:"
+      echo
+      sed 's/^/    /' "$dir/media.log" | head -20
+      echo
+    } >> out/report.md
+    would_merge=false
+    continue
+  fi
   previous_args=()
   if git cat-file -e "$BASE_SHA:$entry" 2>/dev/null; then
     git show "$BASE_SHA:$entry" > "$dir/previous.json"
