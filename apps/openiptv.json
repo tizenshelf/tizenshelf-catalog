@@ -8,18 +8,18 @@
     "type": "github-release",
     "repo": "shayanline/OpenIPTV",
     "ownerId": 6969424,
-    "tag": "2.0.0",
+    "tag": "2.1.0",
     "asset": "OpenIPTV.wgt"
   },
   "artifact": {
-    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.0.0/OpenIPTV.wgt",
-    "sha256": "95ace9a397bdd8063ae123103a6441d8701f0dac09bc665d9e5fee342038e8ac",
-    "size": 15223596
+    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.1.0/OpenIPTV.wgt",
+    "sha256": "86f00490b314a1d437abfdc3bdc3e48770daf35c8e56e7b02be455f6a0609088",
+    "size": 15337362
   },
   "author": {
     "name": "shayanline",
-    "github": "shayanline",
-    "confirmed": false
+    "confirmed": false,
+    "github": "shayanline"
   },
   "badge": "community",
   "privileges": [
