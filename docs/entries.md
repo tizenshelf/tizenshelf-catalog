@@ -49,6 +49,18 @@ A packed module can reach only these hosts. Addresses that only appear in
 the files are not hosts: licence links, documents, test fixtures. The scan
 report lists them as a hint, nothing more.
 
+`background` lists the start features of a widget's own `config.xml` that the
+store keeps when it repacks the app. Without it, the store removes them all:
+
+- `app-control`: the app's `tizen:app-control` hooks, for example a picked
+  Smart Hub tile that reaches the running app;
+- `preview`: the `use.preview` metadata for Smart Hub preview tiles;
+- `prelaunch`: the `prelaunch.support` metadata;
+- `service-start`: a service's `on-boot` and `auto-restart`.
+
+List only what the app's own `config.xml` has and needs. Any change to the
+list needs a reviewer.
+
 `observedHosts` are the hosts that the app reached in the emulator run, at
 all clock settings together. They do not include the website's own
 `siteHosts`. The scan report prints the list to copy. While the list misses
