@@ -11,7 +11,21 @@ const REKOR = "https://rekor.sigstore.dev/api/v1/log/entries?logIndex=";
 // 1.3.6.1.4.1.57264.1.21, Fulcio's "Run Invocation URI", as DER.
 const RUN_OID = Buffer.from("060a2b0601040183bf300115", "hex");
 const RUN_URI = /^https:\/\/github\.com\/([^/]+\/[^/]+)\/actions\/runs\/(\d+)(\/attempts\/\d+)?$/;
-const WORKFLOWS = [".github/workflows/publish.yml", ".github/workflows/timestamp.yml"];
+const WORKFLOWS = [
+  ".github/workflows/publish.yml",
+  ".github/workflows/timestamp.yml",
+  ".github/workflows/recovery.yml"
+];
+
+/**
+ * The certificate subjects the monitor searches for: the identities a TV trusts (the signing
+ * workflows and the recovery workflow on main), not every workflow here (scorecard.yml signs too).
+ * Written for RE2 (rekor-monitor) and JavaScript alike.
+ */
+function subjectPattern(repo) {
+  const escaped = ("https://github.com/" + repo).replace(/[.]/g, "\\.");
+  return "^" + escaped + "/\\.github/workflows/(publish|timestamp|recovery)\\.yml@refs/heads/main$";
+}
 
 /** Reads a DER length at `at`; returns [length, offset of the value]. */
 function length(der, at) {
@@ -89,7 +103,9 @@ async function main(env, io) {
   return bad.length === 0;
 }
 
-if (require.main === module) {
+if (require.main === module && process.argv[2] === "subject") {
+  process.stdout.write(subjectPattern(process.argv[3]));
+} else if (require.main === module) {
   const json = async (url, headers) => {
     const res = await fetch(url, { headers });
     if (res.status === 404) return null;
@@ -113,4 +129,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { runUri, certificateOf, problem, foundIndexes, main };
+module.exports = { runUri, certificateOf, problem, foundIndexes, main, subjectPattern };

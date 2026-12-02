@@ -48,7 +48,7 @@ jobs:
         env:
           REPO: ${{ github.repository }}
         run: |
-          subject="https://github\\.com/${REPO//./\\.}/\\.github/workflows/.*"
+          subject=$(node scripts/rekor-check.js subject "$REPO")
           config=$(printf '%s\n' \
             'monitoredValues:' \
             '  certIdentities:' \
