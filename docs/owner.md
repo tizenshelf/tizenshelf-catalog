@@ -10,12 +10,12 @@
   force pushes. The jobs verify the site as the TV does before signing over it,
   but a protected branch keeps planted files out in the first place.
 - Watch the transparency log: every signature is in Rekor under the identity
-  `https://github.com/voidnpe/openshelf-catalog/.github/workflows/publish.yml@refs/heads/main`
+  `https://github.com/voidnpe/tizenshelf-catalog/.github/workflows/publish.yml@refs/heads/main`
   (or `timestamp.yml`). One that no workflow run explains means `main` or
   GitHub was abused.
-- Environment `catalog-merge` (branch `main` only) holds the Openshelf GitHub
-  App's key (`OPENSHELF_BOT_PRIVATE_KEY`) and client id
-  (`OPENSHELF_BOT_CLIENT_ID`); the App merges approved pull requests and the
+- Environment `catalog-merge` (branch `main` only) holds the TizenShelf GitHub
+  App's key (`TIZENSHELF_BOT_PRIVATE_KEY`) and client id
+  (`TIZENSHELF_BOT_CLIENT_ID`); the App merges approved pull requests and the
   update bot's changes. The ruleset on `main` asks for the code owner's approval
   of the last push.
 - Repository variable `AUTO_MERGE_ENABLED`: unset or anything but `true` keeps

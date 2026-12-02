@@ -13,7 +13,7 @@ tag or an npm package, with the numeric owner id or the npm maintainers), the
 package's URL, size and SHA-256, the privileges and hosts the scanner found in
 it, the lowest Tizen version it runs on, its badge, and when and how it was
 approved. The format is checked by the same code that runs on the TV
-(`validateEntry` in `@openshelf/core`).
+(`validateEntry` in `@tizenshelf/core`).
 
 An entry can also describe the app to people. None of this changes what
 the app may do:
