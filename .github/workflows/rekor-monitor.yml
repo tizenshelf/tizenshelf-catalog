@@ -1,0 +1,95 @@
+name: rekor-monitor
+
+# Watches the public Rekor log for signatures made as any workflow of this repository, and checks
+# each one against this repository's runs (scripts/rekor-check.js). The TV trusts a signature from
+# publish.yml or timestamp.yml on main; one that no such run made means the signing identity was
+# used outside the catalog's workflows, and this run fails and opens an issue. The log position is
+# kept in the Actions cache between runs.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: rekor-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: monitor
+    if: vars.CATALOG_LIVE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sigstore/rekor-monitor
+          ref: fbc5fc49d94db706999e29ac53acac8ec8e1fdea
+          path: .rekor-monitor
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: .rekor-monitor/go.mod
+          cache: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: checkpoint_log.txt
+          key: rekor-checkpoint-${{ github.run_id }}
+          restore-keys: rekor-checkpoint-
+      - name: Search the log since the last run
+        env:
+          REPO: ${{ github.repository }}
+        run: |
+          subject="https://github\\.com/${REPO//./\\.}/\\.github/workflows/.*"
+          config=$(printf '%s\n' \
+            'monitoredValues:' \
+            '  certIdentities:' \
+            "    - certSubject: '$subject'" \
+            '      issuers:' \
+            "        - 'https://token\\.actions\\.githubusercontent\\.com'" \
+            "outputIdentities: $PWD/found.json" \
+            'outputIdentitiesFormat: json')
+          cd .rekor-monitor
+          go run ./cmd/rekor_monitor --file "$GITHUB_WORKSPACE/checkpoint_log.txt" --once=true \
+            --user-agent "tizenshelf-catalog-rekor-monitor" --config "$config"
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: checkpoint_log.txt
+          key: rekor-checkpoint-${{ github.run_id }}
+      - name: Check each signature against this repository's runs
+        env:
+          FOUND: found.json
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/rekor-check.js
+
+  alert:
+    name: alert
+    needs: monitor
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Rekor monitor: a catalog signature needs a look"
+          open=$(gh issue list --repo "$REPO" --state open --search "\"$title\" in:title" --json number --jq length)
+          if [ "$open" -eq 0 ]; then
+            gh issue create --repo "$REPO" --title "$title" --body "The Rekor monitor failed in $RUN.
+
+          Either it could not read the log, or Rekor holds a signature made as one of this repository's workflows that no publish.yml or timestamp.yml run on main explains. The run's log names the entries. Treat an unexplained entry as a compromised signing identity: see docs/owner.md."
+          else
+            gh issue comment --repo "$REPO" "$(gh issue list --repo "$REPO" --state open --search "\"$title\" in:title" --json number --jq '.[0].number')" --body "Failed again in $RUN."
+          fi
