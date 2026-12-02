@@ -51,6 +51,17 @@
   by them. A pull request opened with the default token does not start the
   scan workflow. So the App's token opens them.
 
+## Moving the tools pin
+
+The signing workflows build the catalog tools from one pinned tizenshelf commit and use them
+only when the build matches `tools.sha256` byte for byte. To move the pin:
+
+1. Change the commit in `publish.yml`, `timestamp.yml`, `bump.yml` (and the scan workflows).
+2. On your own computer, check out that commit, run `npm ci --ignore-scripts && npm run build`,
+   then `scripts/pack-tools.sh <checkout> tools.tar` from this repository, and write the
+   SHA-256 of `tools.tar` into `tools.sha256`.
+3. The `tools` check rebuilds it on GitHub and must agree.
+
 ## Going live
 
 The catalog is live. The workflows that sign, or need the `gh-pages`
