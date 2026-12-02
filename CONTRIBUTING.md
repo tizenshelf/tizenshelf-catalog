@@ -41,6 +41,7 @@ The scan checks:
   `child_process`, the shared folder, the debug bridge, obfuscated code and
   native binaries;
 - ClamAV, OSV-Scanner and the YARA rules;
+- a VirusTotal lookup by hash, when the catalog has a VirusTotal key;
 - an emulator run with the clock at now, +30, +90 and +365 days. A request
   to a host that the entry does not declare is a finding;
 - a rebuild from source, if the entry has a `build` recipe;
