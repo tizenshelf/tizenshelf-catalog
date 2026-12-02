@@ -8,18 +8,18 @@
     "type": "github-release",
     "repo": "Kepler75/StremioK",
     "ownerId": 5480393,
-    "tag": "v2.4.17",
-    "asset": "StremioK-2.4.17.wgt"
+    "tag": "v2.4.19",
+    "asset": "StremioK-2.4.19.wgt"
   },
   "artifact": {
-    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.17/StremioK-2.4.17.wgt",
-    "sha256": "51ea3110aeb3460686ad44d30c64617befd3542679ee1c3f26b8d6b8e3bda1d8",
-    "size": 3297440
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.19/StremioK-2.4.19.wgt",
+    "sha256": "a41d7b5cb1ce3bc39e8e466fa29debddd7f4bdb897aaa4b0fbc94503c4544a1c",
+    "size": 3308963
   },
   "author": {
     "name": "Kepler75",
-    "github": "Kepler75",
-    "confirmed": false
+    "confirmed": false,
+    "github": "Kepler75"
   },
   "badge": "community",
   "privileges": [
