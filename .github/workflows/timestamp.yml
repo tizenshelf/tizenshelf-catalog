@@ -49,7 +49,7 @@ jobs:
           # The bundle must load on its own: unpack it elsewhere and start the tool.
           mkdir "$RUNNER_TEMP/check" && tar -xzf "$RUNNER_TEMP/tools.tgz" -C "$RUNNER_TEMP/check"
           node "$RUNNER_TEMP/check/packages/catalog-tools/dist/cli.js" --help > /dev/null
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tools
           path: ${{ runner.temp }}/tools.tgz
