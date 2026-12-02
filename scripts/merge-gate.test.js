@@ -16,7 +16,7 @@ const good = () => ({
     headRepo: "owner/catalog",
     headRef: "bump/tizentube-1.16.0",
     baseRef: "main",
-    commits: [{ authorId: 77, committerId: 77 }]
+    commits: [{ authorId: 77, committerId: 77, verified: true }]
   },
   run: { headRepositoryId: 5, headBranch: "bump/tizentube-1.16.0" },
   repo: { id: 5, fullName: "owner/catalog", defaultBranch: "main" },
@@ -63,6 +63,8 @@ test("the pull request must be the bot's own bump branch in this repository", ()
   refused(withPr({ commits: [] }), /Not every commit/);
   refused(withPr({ commits: [{ authorId: 77, committerId: 77 }, { authorId: 9, committerId: 77 }] }), /Not every commit/);
   refused(withPr({ commits: [{ authorId: 77, committerId: 9 }] }), /Not every commit/);
+  refused(withPr({ commits: [{ authorId: 77, committerId: 77, verified: false }] }), /signature GitHub verified/);
+  refused(withPr({ commits: [{ authorId: 77, committerId: 77 }] }), /signature GitHub verified/);
 });
 
 test("a force-push after the scan stops the merge", () => {
@@ -121,6 +123,7 @@ test("a merge waits for every check and the review card; only the dynamic run ma
 test("a VirusTotal detection, a failed lookup or none at all need a person", () => {
   refused({ virustotal: { status: "detected" } }, /VirusTotal engines flag/);
   refused({ virustotal: { status: "error" } }, /VirusTotal lookup failed/);
+  refused({ virustotal: { status: "unknown" } }, /VirusTotal has never seen/);
   refused({ virustotal: undefined }, /VirusTotal lookup failed/);
   assert.equal(mayMerge({ ...good(), virustotal: { status: "not-configured" } }).merge, true);
 });

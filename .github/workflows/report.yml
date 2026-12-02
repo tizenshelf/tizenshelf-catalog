@@ -201,7 +201,7 @@ jobs:
                 headRepo: pr.head.repo ? pr.head.repo.full_name : null,
                 headRef: pr.head.ref,
                 baseRef: pr.base.ref,
-                commits: commits.map((commit) => ({ authorId: commit.author?.id, committerId: commit.committer?.id })),
+                commits: commits.map((commit) => ({ authorId: commit.author?.id, committerId: commit.committer?.id, verified: commit.commit?.verification?.verified === true })),
               },
               run: { headRepositoryId: run.head_repository.id, headBranch: run.head_branch },
               repo: { id: context.payload.repository.id, fullName: context.payload.repository.full_name, defaultBranch: context.payload.repository.default_branch },
