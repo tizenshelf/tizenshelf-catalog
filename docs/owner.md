@@ -23,11 +23,16 @@
   update bot showed the right report and labels, and only after adding the App
   to the `main` ruleset's bypass list for pull requests (the bot's changes have
   no approval).
-- Repository variable `UPDATE_BOT_ID`: the update bot account's numeric user id
-  (no default).
-- Repository variable `UPDATE_BOT`: the login that opens the update pull
-  requests. Secret `BUMP_TOKEN`: a token for that account (a pull request opened
-  with the default token does not start the scan workflow).
+- The update bot is the `tizenshelf-update` GitHub App, installed on this
+  repository only, with Contents and Pull requests read and write. Its Client ID
+  is the variable `UPDATE_APP_CLIENT_ID` and its private key the secret
+  `UPDATE_APP_PRIVATE_KEY`, both in the environment `catalog-bump` (branch
+  `main` only, no reviewers). It is a different App from the one that merges, so
+  the key that opens update pull requests cannot merge them.
+- Repository variables `UPDATE_BOT` (the App's bot login, `<slug>[bot]`) and
+  `UPDATE_BOT_ID` (that bot user's numeric id): the rollout stamp and the merge
+  rules recognise the bot's commits by them. A pull request opened with the
+  default token does not start the scan workflow, so the App's token opens them.
 
 ## Going live
 
@@ -46,5 +51,6 @@ set. There are no keys to make or store.
   TV does before they sign over it.
 - `publish` and `timestamp` need nothing more. Without `UPDATE_BOT` every entry
   is stamped as approved by a person.
-- `bump` needs `UPDATE_BOT` and `BUMP_TOKEN`, and the report workflow needs
-  `UPDATE_BOT_ID`, before the update bot's pull requests work.
+- `bump` needs the `catalog-bump` environment, `UPDATE_BOT` and
+  `UPDATE_BOT_ID`, and the report workflow needs `UPDATE_BOT_ID`, before the
+  update bot's pull requests work.
