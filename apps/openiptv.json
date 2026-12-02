@@ -29,6 +29,9 @@
     "http://tizen.org/privilege/tv.audio",
     "http://tizen.org/privilege/tv.inputdevice"
   ],
+  "background": [
+    "prelaunch"
+  ],
   "hosts": [
     "*"
   ],
