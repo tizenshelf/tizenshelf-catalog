@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TizenShelf catalog</title>
+    <meta
+      name="description"
+      content="The signed app catalog of TizenShelf, the open-source app store for Samsung TVs."
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #0a1830;
+        --fg: #e8eef8;
+        --dim: #9fb0c8;
+        --c: #5fdc9f;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font:
+          17px/1.6 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 38rem;
+        margin: 0 auto;
+        padding: 4rem max(1.25rem, env(safe-area-inset-left)) 4rem;
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.2;
+        margin: 1.25rem 0 0.5rem;
+      }
+      p {
+        color: var(--dim);
+      }
+      a {
+        color: var(--c);
+      }
+      ul {
+        padding-left: 1.2rem;
+        color: var(--dim);
+      }
+      code {
+        color: var(--fg);
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="16" fill="#5fdc9f" />
+        <text
+          x="32"
+          y="43"
+          text-anchor="middle"
+          font-family="system-ui, sans-serif"
+          font-size="30"
+          font-weight="900"
+          fill="#0a1830"
+        >
+          C
+        </text>
+      </svg>
+      <h1>TizenShelf catalog</h1>
+      <p>
+        This address serves the signed app list that
+        <a href="https://voidnpe.github.io/tizenshelf/">TizenShelf</a> reads on
+        Samsung TVs. It is made for the TV, not for reading: every file carries
+        a Sigstore signature that the TV checks.
+      </p>
+      <ul>
+        <li>
+          <a href="https://voidnpe.github.io/tizenshelf/">TizenShelf website</a
+          >: what it is and how to install it
+        </li>
+        <li>
+          <a href="https://github.com/voidnpe/tizenshelf-catalog"
+            >The catalog on GitHub</a
+          >: one file per app, how apps get in, how to propose one
+        </li>
+        <li>
+          <a href="timestamp.json"><code>timestamp.json</code></a
+          >: where the TV starts
+        </li>
+      </ul>
+    </main>
+  </body>
+</html>
