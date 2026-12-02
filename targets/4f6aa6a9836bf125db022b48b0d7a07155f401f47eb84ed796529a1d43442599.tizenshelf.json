@@ -1,0 +1,53 @@
+{
+  "id": "tizenshelf",
+  "name": "TizenShelf",
+  "summary": "The TizenShelf store itself, listed so that it can offer its own updates.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "tizenshelf/tizenshelf",
+    "ownerId": 363950801,
+    "tag": "v0.2.0",
+    "asset": "tizenshelf-store-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.2.0/tizenshelf-store-unsigned.wgt",
+    "sha256": "6b8c72bf2749a9fca8e56e40d1438462e662dde0e185a8274e1299033a007b25",
+    "size": 2425633
+  },
+  "author": {
+    "name": "TizenShelf",
+    "confirmed": true,
+    "github": "tizenshelf"
+  },
+  "badge": "reviewed",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "auto",
+    "mergedAt": "2026-12-02T20:50:59Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/v0.1.0/packages/runtime/assets/mark.png",
+    "sha256": "170eb907922d2a39cf7d9dbecec264e77b27da7e925745a7b530b341f7f5f0e8",
+    "size": 2478
+  },
+  "description": "TizenShelf installs and updates the apps of this catalog on the TV. This entry is the store's own package: the store-unsigned.wgt of each TizenShelf release, built reproducibly from its tag and signed on the TV with the TV's own certificate.\n\nIt is how the store learns of its own new versions. The store asks before it updates itself.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://tizenshelf.github.io/tizenshelf/",
+    "source": "https://github.com/tizenshelf/tizenshelf"
+  }
+}
