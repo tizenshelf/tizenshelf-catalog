@@ -1,6 +1,6 @@
-# Openshelf catalog
+# TizenShelf catalog
 
-The apps [Openshelf](https://github.com/voidnpe/openshelf) offers on Samsung
+The apps [TizenShelf](https://github.com/voidnpe/tizenshelf) offers on Samsung
 TVs: one JSON file per app in [`apps/`](apps), pinned to one version and its
 SHA-256.
 
@@ -26,8 +26,8 @@ emulator at four dates) before it can merge.
 2. Open a pull request. The scan runs and comments with what it found.
 3. A person reviews the new app and merges it.
 
-The `openshelf submit` command of the
-[Openshelf CLI](https://github.com/voidnpe/openshelf/blob/main/docs/developers.md)
+The `tizenshelf submit` command of the
+[TizenShelf CLI](https://github.com/voidnpe/tizenshelf/blob/main/docs/developers.md)
 opens the pull request for you. What the scan checks and when a change merges
 alone: [docs/review.md](docs/review.md).
 

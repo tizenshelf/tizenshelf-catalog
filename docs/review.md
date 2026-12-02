@@ -11,7 +11,7 @@ checked against the pinned size and hash, unpacked, scanned (privileges, hosts,
 `eval`, remote scripts, `child_process`, the shared folder, sdbd's port,
 obfuscated code, native binaries; every file is read, whatever its name),
 run through ClamAV, OSV-Scanner and YARA ([`yara/`](../yara)), run in the public
-Tizen emulator of the Openshelf repository with the clock at now, +30, +90 and
+Tizen emulator of the TizenShelf repository with the clock at now, +30, +90 and
 +365 days (every request to a host the entry does not declare is a finding,
 whatever the date and whatever the app thinks it runs on), rebuilt from source
 when the entry has a `build` recipe, and compared with the earlier version. The
@@ -44,7 +44,7 @@ secrets, and it leaves one JSON file per entry that the review validates as data
 and the merge never run in that job.
 
 The merge is done by the `report` workflow, which checks out no pull request
-code, with the Openshelf GitHub App's token. It merges exactly the scanned head
+code, with the TizenShelf GitHub App's token. It merges exactly the scanned head
 commit, and only while the default branch is still the one the scan compared
 against; after a force-push, or if the branch moved on, a person decides. It only
 happens while the repository variable `AUTO_MERGE_ENABLED` is `true`; otherwise
@@ -85,7 +85,7 @@ from the entry: a pull request cannot make its own update reach every TV at once
   recipe: an image pinned by digest, the steps, the output file; the steps run
   with no network) and every file matches the published one (signature files and
   zip timestamps aside), the dynamic run is clean, the author confirmed the
-  catalog id in `.openshelf/author.json` in their repository, and a person
+  catalog id in `.tizenshelf/author.json` in their repository, and a person
   approved it once. The catalog tools refuse to list the badge without a recipe
   and the author's confirmation.
 
@@ -96,4 +96,4 @@ added to `revocations.json` and to the entry's `revoked` list. The list is
 published as a signed part of the catalog (the target `revocations.json`), the
 lists may only grow, and a version on either list cannot be pinned again; a
 revoked version is never offered again, by update or by undo. Vulnerabilities in
-Openshelf itself go to its security advisories, not here.
+TizenShelf itself go to its security advisories, not here.
