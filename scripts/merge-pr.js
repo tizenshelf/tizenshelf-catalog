@@ -1,4 +1,4 @@
-// Merges one pull request with the Openshelf GitHub App's token (its push starts publish.yml) when
+// Merges one pull request with the TizenShelf GitHub App's token (its push starts publish.yml) when
 // the repository owner approved the pull request's head commit, or when report.yml's gate let an
 // update bot change through and main has not moved since the scan. report.yml and merge.yml run it
 // from the default branch; it reads the pull request only through the API and runs nothing from it.
@@ -6,7 +6,7 @@
 
 const { ownerApproved, mergeBlockers } = require("./merge-gate.js");
 
-const MARKER = "<!-- openshelf-merge -->";
+const MARKER = "<!-- tizenshelf-merge -->";
 
 /**
  * @param {object} args

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Scans every app entry a pull request adds or changes and writes out/report.md
 # and out/decision.json. Runs without secrets and with a read-only token.
-# Environment: TOOLS (a built openshelf checkout), PR_AUTHOR and UPDATE_BOT (the
+# Environment: TOOLS (a built tizenshelf checkout), PR_AUTHOR and UPDATE_BOT (the
 # pull request's author and the update bot's login), PR_HEAD_SHA (the commit being scanned), DYNAMIC_DIR
 # (the dynamic job's results, optional). The base is the merge
 # commit's first parent, which is what the pull request would change on main
@@ -77,7 +77,7 @@ for entry in "${changed[@]}"; do
   echo "# Entry \`$id\`" >> out/report.md
   echo >> out/report.md
 
-  # The same tools, from the pinned openshelf commit, for the new and the old version.
+  # The same tools, from the pinned tizenshelf commit, for the new and the old version.
   if ! $catalog fetch-artifact --entry "$entry" --out "$dir/new" --keep "$dir/artifact" >"$dir/fetch.log" 2>&1; then
     {
       echo "The artifact could not be fetched or does not match its pinned size and hash:"

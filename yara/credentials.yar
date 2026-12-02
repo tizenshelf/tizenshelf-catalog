@@ -10,7 +10,7 @@ rule credential_files
     $author_p12 = "author.p12"
     $distributor_p12 = "distributor.p12"
     $tizenbrew_share = "/home/owner/share/tizenbrew"
-    $shared_openshelf = "/home/owner/share/openshelf"
+    $shared_tizenshelf = "/home/owner/share/tizenshelf"
   condition:
     any of them
 }
