@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Opens one pull request per app entry the bump command changed in the working
-# tree. Environment: UPDATE_BOT (the bot's login), UPDATE_BOT_ID (its user id, so
-# GitHub ties each commit to that bot), GH_TOKEN (the update App's token), REPO
-# (owner/name), BASE (the default branch).
+# tree. Environment: UPDATE_BOT (the bot's login), UPDATE_BOT_ID (its user id),
+# GH_TOKEN (the update App's token), REPO (owner/name), BASE (the default branch).
+# Each commit is made through GitHub's contents API, so GitHub signs it as the
+# App: the merge gate takes only verified commits, which a pushed commit with a
+# borrowed name and email is not.
 set -euo pipefail
 : "${UPDATE_BOT:?}" "${UPDATE_BOT_ID:?}" "${GH_TOKEN:?}" "${REPO:?}" "${BASE:?}"
 
@@ -28,13 +30,18 @@ for file in "${changed[@]}"; do
     git checkout -q -- apps
     continue
   fi
-  git switch -q -c "$branch"
-  git add "$file"
-  git -c "user.name=$UPDATE_BOT" -c "user.email=${UPDATE_BOT_ID}+${UPDATE_BOT}@users.noreply.github.com" \
-    commit -q -m "bump($id): $version" -m "Resolved from GitHub and npm by the update bot."
-  git push -q "$remote" "HEAD:refs/heads/$branch"
+  base_sha=$(gh api "repos/$REPO/git/ref/heads/$BASE" --jq .object.sha)
+  gh api "repos/$REPO/git/refs" -f "ref=refs/heads/$branch" -f "sha=$base_sha" > /dev/null
+  put=(-X PUT "repos/$REPO/contents/$file" -f "branch=$branch"
+    -f "message=bump($id): $version
+
+Resolved from GitHub and npm by the update bot." -f "content=$(base64 -w0 "$file")")
+  if old=$(gh api "repos/$REPO/contents/$file?ref=$branch" --jq .sha 2> /dev/null); then
+    put+=(-f "sha=$old")
+  fi
+  gh api "${put[@]}" > /dev/null
   gh pr create --repo "$REPO" --base "$BASE" --head "$branch" \
     --title "bump($id): $version" \
     --body "Opened by the update bot with facts it resolved itself from GitHub and npm. The scan reports on it; it merges on its own only if every check passes and automatic merging is on."
-  git switch -q "$BASE"
+  git checkout -q -- apps
 done

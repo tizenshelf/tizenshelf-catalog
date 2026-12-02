@@ -12,7 +12,7 @@ const SHA = /^[0-9a-f]{40}$/;
  * @param {object|null} facts.decision the scan's decision.json: { label, wouldMerge, scannedSha }
  * @param {string} facts.scannedHead   the pull request head the scan workflow ran on (workflow_run.head_sha)
  * @param {string} facts.currentHead   the head the API reports now
- * @param {object} facts.pr            what the API says about the pull request now: { userId, userType, headRepo, headRef, baseRef, commits: [{ authorId, committerId }] }
+ * @param {object} facts.pr            what the API says about the pull request now: { userId, userType, headRepo, headRef, baseRef, commits: [{ authorId, committerId, verified }] }
  * @param {object} facts.run           the scan run: { headRepositoryId, headBranch }
  * @param {object} facts.repo          this repository: { id, fullName, defaultBranch }
  * @param {number} facts.botId         the update bot's numeric user id (a repository variable, no default)
@@ -49,6 +49,9 @@ function mayMerge(facts) {
     pr.commits.some((commit) => commit.authorId !== facts.botId || commit.committerId !== facts.botId)
   ) {
     reasons.push("Not every commit of the pull request was authored and committed by the update bot.");
+  } else if (pr.commits.some((commit) => commit.verified !== true)) {
+    // The ids come from the commit's email, which anyone who can push may borrow; a signature cannot be.
+    reasons.push("Not every commit of the pull request has a signature GitHub verified.");
   }
   if (!facts.onlyEntries || facts.entries.length === 0) reasons.push("The change touches more than app entries.");
   if (!SHA.test(facts.scannedHead || "") || !SHA.test(facts.currentHead || "")) {
@@ -64,6 +67,7 @@ function mayMerge(facts) {
   }
   const vt = facts.virustotal && facts.virustotal.status;
   if (vt === "detected") reasons.push("VirusTotal engines flag a package of this change (see the report above).");
+  else if (vt === "unknown") reasons.push("VirusTotal has never seen a package of this change.");
   else if (vt !== "clean" && vt !== "not-configured") reasons.push("The VirusTotal lookup failed or gave no result.");
   return { merge: reasons.length === 0, reasons };
 }

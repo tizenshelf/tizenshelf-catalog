@@ -55,7 +55,9 @@ A change merges without a reviewer only when all of these are true:
   merges.
 - The pull request comes from one of the bot's `bump/...` branches in this
   repository.
-- The bot authored and committed every commit.
+- The bot authored and committed every commit, and GitHub verified each
+  commit's signature. The bot makes its commits through GitHub's API, which
+  signs them.
 - The pull request changes only app entries.
 - A reviewer approved the app before: it has a `reviewed` or `verified`
   badge.
