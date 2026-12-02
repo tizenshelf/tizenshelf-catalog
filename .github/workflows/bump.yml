@@ -25,7 +25,7 @@ concurrency:
 jobs:
   build:
     name: build
-    # Nothing here runs before the key ceremony (README, Going live).
+    # Nothing here runs until the catalog is live (docs/owner.md, Going live).
     if: vars.CATALOG_LIVE == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
