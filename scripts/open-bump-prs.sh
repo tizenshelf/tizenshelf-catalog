@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Opens one pull request per app entry the bump command changed in the working
-# tree. Environment: UPDATE_BOT (the account's login), GH_TOKEN (that account's
-# token, from BUMP_TOKEN), REPO (owner/name), BASE (the default branch).
+# tree. Environment: UPDATE_BOT (the bot's login), UPDATE_BOT_ID (its user id, so
+# GitHub ties each commit to that bot), GH_TOKEN (the update App's token), REPO
+# (owner/name), BASE (the default branch).
 set -euo pipefail
-: "${UPDATE_BOT:?}" "${GH_TOKEN:?}" "${REPO:?}" "${BASE:?}"
+: "${UPDATE_BOT:?}" "${UPDATE_BOT_ID:?}" "${GH_TOKEN:?}" "${REPO:?}" "${BASE:?}"
 
 work=$(mktemp -d)
 mapfile -t changed < <(git diff --name-only -- 'apps/*.json')
@@ -29,7 +30,7 @@ for file in "${changed[@]}"; do
   fi
   git switch -q -c "$branch"
   git add "$file"
-  git -c "user.name=$UPDATE_BOT" -c "user.email=$UPDATE_BOT@users.noreply.github.com" \
+  git -c "user.name=$UPDATE_BOT" -c "user.email=${UPDATE_BOT_ID}+${UPDATE_BOT}@users.noreply.github.com" \
     commit -q -m "bump($id): $version" -m "Resolved from GitHub and npm by the update bot."
   git push -q "$remote" "HEAD:refs/heads/$branch"
   gh pr create --repo "$REPO" --base "$BASE" --head "$branch" \

@@ -6,8 +6,10 @@ name: bump
 # person's typing. The scan then reports on the pull request as on any other, and
 # a person merges unless every check passes and automatic merging is switched on
 # (see report.yml).
-# BUMP_TOKEN belongs to the account named in the UPDATE_BOT variable; a pull
-# request opened with the default token would not start the scan workflow.
+# The pull requests come from the tizenshelf-update GitHub App (UPDATE_BOT is its bot login,
+# UPDATE_BOT_ID its bot user id): it may only push branches and open pull requests here, and its
+# key lives in the catalog-bump environment, open to main only. A pull request opened with the
+# default token would not start the scan workflow.
 on:
   schedule:
     - cron: "41 4 * * *"
@@ -57,6 +59,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment: catalog-bump
     permissions:
       contents: read
     steps:
@@ -81,10 +84,18 @@ jobs:
         run: node "$RUNNER_TEMP/tools/packages/catalog-tools/dist/cli.js" bump --entries apps --revocations revocations.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.UPDATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.UPDATE_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
       - name: Open the pull requests
         env:
           UPDATE_BOT: ${{ vars.UPDATE_BOT }}
-          GH_TOKEN: ${{ secrets.BUMP_TOKEN }}
+          UPDATE_BOT_ID: ${{ vars.UPDATE_BOT_ID }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
           REPO: ${{ github.repository }}
           BASE: ${{ github.event.repository.default_branch }}
         run: bash scripts/open-bump-prs.sh
