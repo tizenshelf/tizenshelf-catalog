@@ -1,0 +1,104 @@
+name: rescan
+
+# Every week: fetch every listed package again and scan it with ClamAV, with signatures fetched
+# now, and the catalog's YARA rules (scripts/rescan.sh). A package that was clean when it merged
+# can match a newer signature. A match opens one issue per package and version; while it is open,
+# the app's next update pull request needs a person (report.yml). Closing the issue says a person
+# looked, and the same finding is not reported again. Nothing here runs a package's code.
+on:
+  schedule:
+    - cron: "53 2 * * 3"
+  workflow_dispatch:
+
+permissions: {}
+
+# One re-scan at a time.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  rescan:
+    name: rescan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The tools, from the pinned tizenshelf commit the scan uses.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: voidnpe/tizenshelf
+          ref: 07b55ab823c68e33d349dbc7aba59eaabe1df905
+          path: tizenshelf-tools
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npm ci --ignore-scripts && npm run build
+        working-directory: tizenshelf-tools
+      - run: bash scripts/install-yara-x.sh
+      - run: bash scripts/rescan.sh
+        env:
+          TOOLS: ${{ github.workspace }}/tizenshelf-tools
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rescan-out
+          path: out/rescan.json
+          retention-days: 7
+
+  issues:
+    name: issues
+    needs: rescan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      issues: write # open or update the rescan-match issue
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: rescan-out
+          path: out
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const report = JSON.parse(fs.readFileSync('out/rescan.json', 'utf8'));
+            const code = (text) => '`' + String(text).replace(/[`\r\n]+/g, ' ').slice(0, 200) + '`';
+            const label = 'rescan-match';
+            // Closed ones too: a finding a person already looked at is not reported again.
+            const known = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'all', labels: label, per_page: 100,
+            });
+            for (const item of report.matches) {
+              if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(item.id)) continue;
+              const title = `rescan-match: ${item.id}`;
+              const body = [
+                `The weekly re-scan matched the listed package of ${code(item.id)} (sha256 ${code(item.sha256)}):`,
+                '',
+                ...item.findings.slice(0, 30).map((finding) => `- ${code(finding)}`),
+                '',
+                'Until this issue is closed, the next update pull request for this app needs a person.',
+                'Look at the package; withdraw the version (revocations.json) if it is bad, or close this if the match is wrong.',
+              ].join('\n');
+              const same = known.filter((issue) => issue.title === title);
+              if (same.some((issue) => issue.body === body)) continue;
+              const open = same.find((issue) => issue.state === 'open');
+              if (open) await github.rest.issues.update({ owner, repo, issue_number: open.number, body });
+              else await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
+            }
+            if (report.unfetched.length) core.warning(`Not fetched: ${report.unfetched.join(', ')}`);
+            core.info(`${report.matches.length} packages matched`);
+
+  notify:
+    name: notify
+    needs: [rescan, issues]
+    if: failure() && github.event_name == 'schedule'
+    permissions:
+      issues: write # open or update the failure issue
+    # actionlint 1.7.12 does not read the newer $/ form zizmor asks for.
+    uses: ./.github/workflows/ci-failure.yml # zizmor: ignore[self-repository]

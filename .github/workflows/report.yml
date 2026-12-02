@@ -118,7 +118,7 @@ jobs:
     permissions:
       actions: read # download the scan's artifact
       contents: read
-      issues: read # read the open upstream-changed issues
+      issues: read # read the open upstream-changed and rescan-match issues
       pull-requests: write # post the review card and set the label
       statuses: write # the review-card status on the scanned commit
     outputs:
@@ -176,10 +176,14 @@ jobs:
               core.warning('The scan left no readable decision.');
             }
             // Entries whose upstream changed (watch.yml opened an issue that is still open).
-            const watchedIssues = await github.paginate(github.rest.issues.listForRepo, {
-              owner, repo, state: 'open', labels: 'upstream-changed', per_page: 100,
-            });
-            const watched = watchedIssues.map((issue) => /^upstream-changed: ([a-z0-9-]+)$/.exec(issue.title)?.[1]).filter(Boolean);
+            // Entries a weekly re-scan flagged (rescan.yml) count the same way.
+            const watchedIssues = [];
+            for (const label of ['upstream-changed', 'rescan-match']) {
+              watchedIssues.push(...await github.paginate(github.rest.issues.listForRepo, {
+                owner, repo, state: 'open', labels: label, per_page: 100,
+              }));
+            }
+            const watched = watchedIssues.map((issue) => /^(?:upstream-changed|rescan-match): ([a-z0-9-]+)$/.exec(issue.title)?.[1]).filter(Boolean);
             // Read the pull request again right before deciding: the head at this moment, not at the start.
             const current = (await github.rest.pulls.get({ owner, repo, pull_number: prNumber })).data;
             const botId = Number(process.env.UPDATE_BOT_ID);
