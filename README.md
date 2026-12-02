@@ -39,7 +39,9 @@ Samsung TVs. Each one is checked before it reaches a TV, in public.
 - **Signed without keys:** the `publish` and `timestamp` workflows sign the
   catalog with Sigstore, as themselves on `main`. The TV accepts no other
   signer.
-- **Live:** nine apps today, two of them reviewed, at
+- **Live:** two reviewed apps today, TizenTube and Nuvio. The other apps
+  are scanned but not reviewed: they carry the Community badge and stay
+  hidden until you allow unreviewed apps. The live catalog is at
   [tizenshelf.github.io/tizenshelf-catalog](https://tizenshelf.github.io/tizenshelf-catalog/).
 
 ## Get started
@@ -50,7 +52,8 @@ itself. To add an app to the catalog:
 1. Add `apps/<id>.json`. It pins one version: the URL, the size in bytes and
    the SHA-256 hash. [docs/entries.md](docs/entries.md) lists the fields.
 2. Open a pull request. The scan runs and posts a review card.
-3. A reviewer reviews the new app and approves it.
+3. The maintainer merges it. The app keeps the Community badge until a
+   reviewer has looked at the package and its entry.
 
 The `tizenshelf submit` command of the
 [TizenShelf CLI](https://github.com/tizenshelf/tizenshelf/blob/main/docs/developers.md#tizenshelf-submit)
@@ -64,7 +67,11 @@ check.
 | ------------- | ----------------------------------------------------------------------------------------------- |
 | **Verified**  | Rebuilt from source and identical, clean in the TV emulator, confirmed by its author, approved. |
 | **Reviewed**  | Scanned, and a reviewer looked at the package and its entry.                                    |
-| **Community** | Scanned, not reviewed. The store hides it by default and never updates it.                      |
+| **Community** | Scanned, not reviewed. Hidden until you allow unreviewed apps.                                  |
+
+A Community app with a file in `apps/` still gets new versions: the update bot
+bumps its entry, and the store offers the update as the app's update setting
+says. A Community app that the daily search only found is never updated.
 
 ## Report an app
 
@@ -75,8 +82,8 @@ store never offers it again.
 
 ## How it stays safe
 
-Each version is pinned by its hash and scanned. A reviewer approves each new
-app. The workflows sign the catalog with Sigstore, and Rekor logs each
+Each version is pinned by its hash and scanned. Only apps with the Reviewed or
+Verified badge had a person look at the package. The workflows sign the catalog with Sigstore, and Rekor logs each
 signature in public. The TV checks the signature, the hash and the
 revocations before each install.
 [How it stays safe](https://tizenshelf.github.io/tizenshelf/docs/security-model.html)
