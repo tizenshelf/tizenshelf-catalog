@@ -8,18 +8,18 @@
     "type": "github-release",
     "repo": "tizenshelf/tizenshelf",
     "ownerId": 363950801,
-    "tag": "v0.1.0",
+    "tag": "v0.2.0",
     "asset": "tizenshelf-store-unsigned.wgt"
   },
   "artifact": {
-    "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.1.0/tizenshelf-store-unsigned.wgt",
-    "sha256": "1d9fd21ce9f4b550aff470bbd96e6851a5875dc8f1c0fb277249219d4c1ef4c6",
+    "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.2.0/tizenshelf-store-unsigned.wgt",
+    "sha256": "6b8c72bf2749a9fca8e56e40d1438462e662dde0e185a8274e1299033a007b25",
     "size": 2425633
   },
   "author": {
     "name": "TizenShelf",
-    "github": "tizenshelf",
-    "confirmed": true
+    "confirmed": true,
+    "github": "tizenshelf"
   },
   "badge": "reviewed",
   "privileges": [
@@ -30,7 +30,9 @@
     "http://tizen.org/privilege/internet",
     "http://tizen.org/privilege/tv.inputdevice"
   ],
-  "hosts": ["*"],
+  "hosts": [
+    "*"
+  ],
   "minTizen": "3.0",
   "debugStart": false,
   "rollout": {
