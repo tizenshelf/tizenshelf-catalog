@@ -2,14 +2,18 @@
 
 ## Settings the workflows rely on
 
-- **Protect `main`.** Every change goes through a reviewed pull request. No
-  force pushes. There is no signing key. The `publish` and `timestamp`
-  workflows sign with Sigstore as themselves on `main` (GitHub OIDC, Fulcio,
-  Rekor). The store accepts no other signer. So whoever can change `main`
-  can sign.
-- **Protect the `gh-pages` branch.** Only the signing workflows push to it.
-  No force pushes. The jobs verify the site as the TV does before they sign
-  over it. A protected branch also keeps planted files out.
+- **Protect `main`.** Every change goes through a pull request, and no one
+  can force-push. One maintainer merges today, and the ruleset lets an
+  admin bypass the approval, so most pull requests merge without a second
+  person. There is no signing key. The `publish` and `timestamp` workflows
+  sign with Sigstore as themselves on `main` (GitHub OIDC, Fulcio, Rekor).
+  The store accepts no other signer. So whoever can change `main` can sign,
+  and every signature is public in Rekor.
+- **The `gh-pages` branch.** Its ruleset blocks deletion and force pushes.
+  The signing workflows publish to it. GitHub cannot limit pushes to these
+  workflows while they push with the workflow token, so the branch is not
+  what keeps the catalog safe: every TV checks the Sigstore signatures and
+  the pinned hashes, and refuses anything a stray push put there.
 - **Watch the transparency log.** Rekor holds every signature under the
   identity
   `https://github.com/tizenshelf/tizenshelf-catalog/.github/workflows/publish.yml@refs/heads/main`,
@@ -59,10 +63,10 @@ no keys to make or store.
   The second mirror is jsDelivr's copy of `gh-pages`.
 - The branch started as one commit with only `.nojekyll`. The first
   `publish` run wrote the targets and the timestamp onto it.
-- The `gh-pages` ruleset blocks deletion and force pushes. A personal
-  repository cannot let only GitHub Actions push to a branch. So any account
-  with write access still can. `publish` and `timestamp` verify the site as
-  the TV does before they sign over it.
+- The `gh-pages` ruleset blocks deletion and force pushes. Any account with
+  write access can still push to it. `publish` and `timestamp` verify the
+  site as the TV does before they sign over it, and the TV verifies it
+  again.
 - `publish` and `timestamp` need nothing more. Without `UPDATE_BOT`, every
   entry is stamped as approved by a reviewer.
 - `bump` needs the `catalog-bump` environment, `UPDATE_BOT` and
