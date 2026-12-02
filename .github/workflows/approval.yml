@@ -9,8 +9,14 @@ on:
 
 permissions: {}
 
+# One approval run per pull request at a time.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
 jobs:
   approved:
+    name: approved
     if: github.event.review.state == 'approved'
     runs-on: ubuntu-latest
     timeout-minutes: 2
