@@ -5,7 +5,7 @@ The apps in the catalog belong to their authors:
 - [TizenTube](https://github.com/reisxd/TizenTube) and
   [TizenBrew](https://github.com/reisxd/TizenBrew): reisxd.
 - [NuvioTVSmart](https://github.com/NuvioMedia/NuvioTVSmart): NuvioMedia.
-  The catalog lists the releases of the voidnpe fork.
+  The catalog lists NuvioMedia's own releases.
 - [Moonlight Tizen](https://github.com/brightcraft/moonlight-tizen):
   brightcraft. A port of Moonlight ChromeOS by the Moonlight project.
 - [Jellyfin for Tizen](https://github.com/jellyfin/jellyfin-tizen): the
