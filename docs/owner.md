@@ -31,9 +31,20 @@
 
 ## Going live
 
-Until the owner sets the repository variable `CATALOG_LIVE` to `true`, the
-workflows that sign or need the `gh-pages` branch (`publish`, `timestamp`,
-`bump`) are skipped, so nothing fails before the catalog is ready. Set it after
-`gh-pages` exists and `UPDATE_BOT`, `UPDATE_BOT_ID` and `BUMP_TOKEN` are set
-(the update workflows no longer fall back to a default bot login). There are no
-keys to make or store.
+The workflows that sign or need the `gh-pages` branch (`publish`, `timestamp`,
+`bump`) run only while the repository variable `CATALOG_LIVE` is `true`; it is
+set. There are no keys to make or store.
+
+- `gh-pages` holds the signed site and GitHub Pages serves it at
+  `https://voidnpe.github.io/tizenshelf-catalog/`, the store's first mirror (the
+  second is jsDelivr's copy of `gh-pages`). The branch started as one commit
+  with only `.nojekyll`; the first `publish` run writes the targets and the
+  timestamp onto it.
+- The `gh-pages` ruleset blocks deletion and force pushes. A personal
+  repository cannot let only GitHub Actions push to a branch, so any account
+  with write access still can; `publish` and `timestamp` verify the site as the
+  TV does before they sign over it.
+- `publish` and `timestamp` need nothing more. Without `UPDATE_BOT` every entry
+  is stamped as approved by a person.
+- `bump` needs `UPDATE_BOT` and `BUMP_TOKEN`, and the report workflow needs
+  `UPDATE_BOT_ID`, before the update bot's pull requests work.
