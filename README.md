@@ -26,7 +26,7 @@
 </p>
 
 <p align="center">
-  <img src="https://voidnpe.github.io/assets/work/catalog-1600.webp" width="800" alt="The TizenShelf app page of a catalog app on a TV." />
+  <img src="https://tizenshelf.github.io/tizenshelf/assets/screens/app-1600.webp" width="800" alt="The TizenShelf app page of a catalog app on a TV." />
 </p>
 
 The apps that [TizenShelf](https://github.com/tizenshelf/tizenshelf) offers on
