@@ -4,8 +4,9 @@ name: publish
 # There is no key: cosign trades this job's OIDC token for a short-lived Fulcio
 # certificate naming this workflow on main, and logs each signature in Rekor; the
 # TV accepts only that identity. The tools are built in a job with no token and no
-# write rights, from a pinned tizenshelf commit with install scripts off; the signing
-# job takes only their built files, checked by hash. The site is the gh-pages branch,
+# write rights, from a pinned tizenshelf commit with install scripts off; they must
+# match tools.sha256 in this repository byte for byte, and the signing job checks
+# that hash again before it runs them. The site is the gh-pages branch,
 # which also carries the metadata history. The write token exists only in the last step.
 on:
   push:
@@ -30,13 +31,20 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: read
-    outputs:
-      sha256: ${{ steps.pack.outputs.sha256 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tizenshelf/tizenshelf
           ref: 5f3c66a0a979d9f9f68b48ca2dc6f16ad226858d
+          persist-credentials: false
+      # This repository's packing script and the tools' expected hash (tools.sha256).
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: .catalog
+          sparse-checkout: |
+            scripts/pack-tools.sh
+            tools.sha256
+          sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -47,17 +55,17 @@ jobs:
           npm_config_fetch_retries: "5"
       - id: pack
         run: |
-          tar -czf "$RUNNER_TEMP/tools.tgz" packages/core/package.json packages/core/dist packages/core/ca \
-            packages/runtime/package.json packages/runtime/dist packages/store/src/service/trusted-root.json \
-            packages/catalog-tools/package.json packages/catalog-tools/dist node_modules/@tizenshelf
-          echo "sha256=$(sha256sum "$RUNNER_TEMP/tools.tgz" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+          # The tools build byte for byte the same: a build that differs from the hash this
+          # repository holds (made apart from these workflows) is not used.
+          bash .catalog/scripts/pack-tools.sh . "$RUNNER_TEMP/tools.tar"
+          echo "$(cat .catalog/tools.sha256)  $RUNNER_TEMP/tools.tar" | sha256sum -c -
           # The bundle must load on its own: unpack it elsewhere and start the tool.
-          mkdir "$RUNNER_TEMP/check" && tar -xzf "$RUNNER_TEMP/tools.tgz" -C "$RUNNER_TEMP/check"
+          mkdir "$RUNNER_TEMP/check" && tar -xf "$RUNNER_TEMP/tools.tar" -C "$RUNNER_TEMP/check"
           node "$RUNNER_TEMP/check/packages/catalog-tools/dist/cli.js" help > /dev/null
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tools
-          path: ${{ runner.temp }}/tools.tgz
+          path: ${{ runner.temp }}/tools.tar
           retention-days: 1
 
   publish:
@@ -82,13 +90,11 @@ jobs:
         with:
           name: tools
           path: ${{ runner.temp }}
-      - name: Unpack the tools, checked against the build job's hash
-        env:
-          EXPECTED: ${{ needs.build.outputs.sha256 }}
+      - name: Unpack the tools, checked against the hash this repository holds
         run: |
-          echo "$EXPECTED  $RUNNER_TEMP/tools.tgz" | sha256sum -c -
+          echo "$(cat tools.sha256)  $RUNNER_TEMP/tools.tar" | sha256sum -c -
           mkdir "$RUNNER_TEMP/tools"
-          tar -xzf "$RUNNER_TEMP/tools.tgz" -C "$RUNNER_TEMP/tools"
+          tar -xf "$RUNNER_TEMP/tools.tar" -C "$RUNNER_TEMP/tools"
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22

@@ -50,11 +50,46 @@ jobs:
           advanced-security: false
           annotations: true
 
+  # The pinned tools still build to tools.sha256, so a pin or hash change that does not
+  # reproduce fails here and not in the signing workflows.
+  tools:
+    name: tools
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: .catalog
+          persist-credentials: false
+      - id: pin
+        run: |
+          refs=$(grep -ho 'ref: [0-9a-f]\{40\}' .catalog/.github/workflows/{publish,timestamp,bump}.yml | sort -u)
+          [ "$(wc -l <<< "$refs")" -eq 1 ] || { echo "::error::The signing workflows pin different tools"; exit 1; }
+          echo "ref=${refs#ref: }" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tizenshelf/tizenshelf
+          ref: ${{ steps.pin.outputs.ref }}
+          path: tizenshelf
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts && npm run build
+        working-directory: tizenshelf
+        env:
+          npm_config_fetch_retries: "5"
+      - run: |
+          bash .catalog/scripts/pack-tools.sh tizenshelf "$RUNNER_TEMP/tools.tar"
+          echo "$(cat .catalog/tools.sha256)  $RUNNER_TEMP/tools.tar" | sha256sum -c -
+
   # The one check the main ruleset requires from this workflow: it fails when any job above failed
   # or was cancelled.
   required:
     name: required
-    needs: [check]
+    needs: [check, tools]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
