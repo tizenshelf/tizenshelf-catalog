@@ -1,5 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Report a vulnerability in Openshelf itself
-    url: https://github.com/voidnpe/openshelf/security/advisories/new
+  - name: Report a vulnerability in TizenShelf itself
+    url: https://github.com/voidnpe/tizenshelf/security/advisories/new
     about: Please report vulnerabilities privately, not as public issues.

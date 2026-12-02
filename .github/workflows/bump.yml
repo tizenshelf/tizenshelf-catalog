@@ -28,8 +28,8 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          repository: voidnpe/openshelf
-          ref: a4d7616fc73482cfa70fc1f8d1aa805765a7cc8a
+          repository: voidnpe/tizenshelf
+          ref: 07b55ab823c68e33d349dbc7aba59eaabe1df905
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
@@ -42,7 +42,7 @@ jobs:
         run: |
           tar -czf "$RUNNER_TEMP/tools.tgz" packages/core/package.json packages/core/dist packages/core/ca \
             packages/runtime/package.json packages/runtime/dist \
-            packages/catalog-tools/package.json packages/catalog-tools/dist node_modules/@openshelf
+            packages/catalog-tools/package.json packages/catalog-tools/dist node_modules/@tizenshelf
           echo "sha256=$(sha256sum "$RUNNER_TEMP/tools.tgz" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
           # The bundle must load on its own: unpack it elsewhere and start the tool.
           mkdir "$RUNNER_TEMP/check" && tar -xzf "$RUNNER_TEMP/tools.tgz" -C "$RUNNER_TEMP/check"

@@ -10,7 +10,7 @@ name: report
 # (otherwise the report could be anything a changed workflow wrote).
 #
 # The decision for the bot is scripts/merge-gate.js (from the default branch). The
-# merge itself is a second job, scripts/merge-pr.js with the Openshelf GitHub App's
+# merge itself is a second job, scripts/merge-pr.js with the TizenShelf GitHub App's
 # token, the only write right to the repository; it merges exactly the head that
 # was scanned and approved, so a force-push after the scan makes the API refuse.
 # An approval given after this ran is picked up by merge.yml.
@@ -119,7 +119,7 @@ jobs:
               entries,
               watched,
             });
-            const marker = '<!-- openshelf-scan -->';
+            const marker = '<!-- tizenshelf-scan -->';
             if (onlyEntries) {
               const report = fs.readFileSync(`${process.env.SCAN_OUT}/report.md`, 'utf8').slice(0, 60000);
               let footer;
@@ -179,8 +179,8 @@ jobs:
       - id: app
         uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
         with:
-          client-id: ${{ vars.OPENSHELF_BOT_CLIENT_ID }}
-          private-key: ${{ secrets.OPENSHELF_BOT_PRIVATE_KEY }}
+          client-id: ${{ vars.TIZENSHELF_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.TIZENSHELF_BOT_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
           permission-checks: read

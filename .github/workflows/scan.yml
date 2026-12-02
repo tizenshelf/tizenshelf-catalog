@@ -40,23 +40,23 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          repository: voidnpe/openshelf
-          ref: a4d7616fc73482cfa70fc1f8d1aa805765a7cc8a
-          path: openshelf-tools
+          repository: voidnpe/tizenshelf
+          ref: 07b55ab823c68e33d349dbc7aba59eaabe1df905
+          path: tizenshelf-tools
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       - run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npm ci --ignore-scripts && npm run build
-        working-directory: openshelf-tools
+        working-directory: tizenshelf-tools
       # The browser the dynamic run starts (playwright-core is pinned in the tools' lock file).
       - run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npx playwright-core install --with-deps chromium
-        working-directory: openshelf-tools
+        working-directory: tizenshelf-tools
       # Ubuntu 24.04 blocks unprivileged user namespaces by default; the run needs them to isolate the package.
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: bash scripts/dynamic-pr.sh
         env:
-          TOOLS: ${{ github.workspace }}/openshelf-tools
+          TOOLS: ${{ github.workspace }}/tizenshelf-tools
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: dynamic-out
@@ -77,18 +77,18 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      # The tools, from a pinned openshelf commit (repin when openshelf moves).
+      # The tools, from a pinned tizenshelf commit (repin when tizenshelf moves).
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
-          repository: voidnpe/openshelf
-          ref: a4d7616fc73482cfa70fc1f8d1aa805765a7cc8a
-          path: openshelf-tools
+          repository: voidnpe/tizenshelf
+          ref: 07b55ab823c68e33d349dbc7aba59eaabe1df905
+          path: tizenshelf-tools
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
       - run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npm ci --ignore-scripts && npm run build
-        working-directory: openshelf-tools
+        working-directory: tizenshelf-tools
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         continue-on-error: true
         with:
@@ -97,7 +97,7 @@ jobs:
       - run: bash scripts/install-yara-x.sh
       - run: bash scripts/scan-pr.sh
         env:
-          TOOLS: ${{ github.workspace }}/openshelf-tools
+          TOOLS: ${{ github.workspace }}/tizenshelf-tools
           DYNAMIC_DIR: ${{ runner.temp }}/dynamic-in
           PR_AUTHOR: ${{ github.event.pull_request.user.login || 'canary' }}
           UPDATE_BOT: ${{ vars.UPDATE_BOT || 'none' }}

@@ -2,7 +2,7 @@
 # Runs every app entry a pull request adds or changes in the Tizen emulator (the package's own code
 # runs here) and writes dynamic-out/<id>.json. This job has no secrets and decides nothing: the scan
 # job reads these files as data and checks their shape, the entry and the file they are about.
-# Environment: TOOLS (a built openshelf checkout).
+# Environment: TOOLS (a built tizenshelf checkout).
 set -uo pipefail
 
 : "${TOOLS:?}"
