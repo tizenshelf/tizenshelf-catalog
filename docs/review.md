@@ -69,7 +69,8 @@ A change merges without a reviewer only when all of these are true:
 - The emulator run is clean at every clock setting.
 - YARA has no new match. ClamAV and OSV are clean.
 - No VirusTotal engine flags the package. When the lookup is set up, it did
-  not fail.
+  not fail and VirusTotal knows every package. A package it has never seen
+  waits for a person.
 - The revoked versions only grew.
 - No `upstream-changed` or `rescan-match` issue is open for the entry (see
   below).
