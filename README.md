@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://voidnpe.github.io/tizenshelf/assets/mark.svg" width="96" height="96" alt="" />
+  <img src="https://tizenshelf.github.io/tizenshelf/assets/mark.svg" width="96" height="96" alt="" />
 </p>
 
 <h1 align="center">TizenShelf catalog</h1>
@@ -9,17 +9,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/publish.yml"><img src="https://img.shields.io/github/actions/workflow/status/voidnpe/tizenshelf-catalog/publish.yml?branch=main&label=publish" alt="Publish status" /></a>
-  <a href="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/voidnpe/tizenshelf-catalog/check.yml?branch=main&label=CI" alt="CI status" /></a>
-  <a href="https://securityscorecards.dev/viewer/?uri=github.com/voidnpe/tizenshelf-catalog"><img src="https://img.shields.io/ossf-scorecard/github.com/voidnpe/tizenshelf-catalog?label=OpenSSF%20Scorecard" alt="OpenSSF Scorecard" /></a>
-  <a href="https://voidnpe.github.io/tizenshelf/docs/security-model.html#4-sigstore-keyless-signing"><img src="https://img.shields.io/badge/signed-Sigstore-blue" alt="Signed with Sigstore" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/voidnpe/tizenshelf-catalog?label=licence" alt="Licence: CC0-1.0" /></a>
+  <a href="https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/publish.yml"><img src="https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/publish.yml?branch=main&label=publish" alt="Publish status" /></a>
+  <a href="https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/check.yml?branch=main&label=CI" alt="CI status" /></a>
+  <a href="https://securityscorecards.dev/viewer/?uri=github.com/tizenshelf/tizenshelf-catalog"><img src="https://img.shields.io/ossf-scorecard/github.com/tizenshelf/tizenshelf-catalog?label=OpenSSF%20Scorecard" alt="OpenSSF Scorecard" /></a>
+  <a href="https://tizenshelf.github.io/tizenshelf/docs/security-model.html#4-sigstore-keyless-signing"><img src="https://img.shields.io/badge/signed-Sigstore-blue" alt="Signed with Sigstore" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/tizenshelf/tizenshelf-catalog?label=licence" alt="Licence: CC0-1.0" /></a>
 </p>
 
 <p align="center">
-  <a href="https://voidnpe.github.io/tizenshelf-catalog/">Live catalog</a> ·
-  <a href="https://voidnpe.github.io/tizenshelf/apps.html">Browse the apps</a> ·
-  <a href="https://voidnpe.github.io/tizenshelf/docs/security-model.html">How it stays safe</a> ·
+  <a href="https://tizenshelf.github.io/tizenshelf-catalog/">Live catalog</a> ·
+  <a href="https://tizenshelf.github.io/tizenshelf/apps.html">Browse the apps</a> ·
+  <a href="https://tizenshelf.github.io/tizenshelf/docs/security-model.html">How it stays safe</a> ·
   <a href="docs/review.md">Review</a> ·
   <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="SECURITY.md">Security</a>
@@ -29,7 +29,7 @@
   <img src="https://voidnpe.github.io/assets/work/catalog-1600.webp" width="800" alt="The TizenShelf app page of a catalog app on a TV." />
 </p>
 
-The apps that [TizenShelf](https://github.com/voidnpe/tizenshelf) offers on
+The apps that [TizenShelf](https://github.com/tizenshelf/tizenshelf) offers on
 Samsung TVs. Each one is checked before it reaches a TV, in public.
 
 - **One JSON file per app** in [`apps/`](apps), pinned to one version by its
@@ -40,7 +40,7 @@ Samsung TVs. Each one is checked before it reaches a TV, in public.
   catalog with Sigstore, as themselves on `main`. The TV accepts no other
   signer.
 - **Live:** nine apps today, two of them reviewed, at
-  [voidnpe.github.io/tizenshelf-catalog](https://voidnpe.github.io/tizenshelf-catalog/).
+  [tizenshelf.github.io/tizenshelf-catalog](https://tizenshelf.github.io/tizenshelf-catalog/).
 
 ## Get started
 
@@ -53,7 +53,7 @@ itself. To add an app to the catalog:
 3. A reviewer reviews the new app and approves it.
 
 The `tizenshelf submit` command of the
-[TizenShelf CLI](https://github.com/voidnpe/tizenshelf/blob/main/docs/developers.md#tizenshelf-submit)
+[TizenShelf CLI](https://github.com/tizenshelf/tizenshelf/blob/main/docs/developers.md#tizenshelf-submit)
 opens the pull request for you.
 [CONTRIBUTING.md](CONTRIBUTING.md) explains what the scan and the review
 check.
@@ -69,7 +69,7 @@ check.
 ## Report an app
 
 Use the "Report an app" form in the
-[issues](https://github.com/voidnpe/tizenshelf-catalog/issues/new/choose), or
+[issues](https://github.com/tizenshelf/tizenshelf-catalog/issues/new/choose), or
 **Report this app** on the TV. A version that proves unsafe is revoked. The
 store never offers it again.
 
@@ -79,7 +79,7 @@ Each version is pinned by its hash and scanned. A reviewer approves each new
 app. The workflows sign the catalog with Sigstore, and Rekor logs each
 signature in public. The TV checks the signature, the hash and the
 revocations before each install.
-[How it stays safe](https://voidnpe.github.io/tizenshelf/docs/security-model.html)
+[How it stays safe](https://tizenshelf.github.io/tizenshelf/docs/security-model.html)
 explains each step.
 
 ## Help and contributing

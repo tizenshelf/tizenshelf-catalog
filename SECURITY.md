@@ -4,9 +4,9 @@
 
 Report a weakness in the catalog's workflows, scripts, rules or signing
 privately, in a GitHub security advisory:
-<https://github.com/voidnpe/tizenshelf-catalog/security/advisories/new>.
+<https://github.com/tizenshelf/tizenshelf-catalog/security/advisories/new>.
 Report a weakness in the store or the installers at
-<https://github.com/voidnpe/tizenshelf/security/advisories/new>. Never open a
+<https://github.com/tizenshelf/tizenshelf/security/advisories/new>. Never open a
 public issue for a vulnerability.
 
 - We answer within 7 days.
@@ -21,9 +21,9 @@ Nobody holds a key that signs the catalog. The `publish` and `timestamp`
 workflows sign it on `main`, with Sigstore keyless signing. Every signature
 is in the public Rekor log. The store checks each file offline, against
 Sigstore's trusted root and that identity.
-[How it stays safe](https://voidnpe.github.io/tizenshelf/docs/security-model.html)
+[How it stays safe](https://tizenshelf.github.io/tizenshelf/docs/security-model.html)
 explains each step. TizenShelf's
-[SECURITY.md](https://github.com/voidnpe/tizenshelf/blob/main/SECURITY.md#the-catalogs-signature)
+[SECURITY.md](https://github.com/tizenshelf/tizenshelf/blob/main/SECURITY.md#the-catalogs-signature)
 says what this trusts, and how to check a file yourself.
 
 ## A harmful app

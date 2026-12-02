@@ -5,7 +5,7 @@ and with each report that keeps it safe. By taking part, you agree to the
 [code of conduct](CODE_OF_CONDUCT.md).
 
 The main guide is
-[TizenShelf's CONTRIBUTING.md](https://github.com/voidnpe/tizenshelf/blob/main/CONTRIBUTING.md).
+[TizenShelf's CONTRIBUTING.md](https://github.com/tizenshelf/tizenshelf/blob/main/CONTRIBUTING.md).
 It covers the ways to help, the development setup and where to ask. This page
 covers what is special to the catalog.
 
@@ -14,12 +14,12 @@ covers what is special to the catalog.
 - **Propose an app.** Open source, for Samsung TVs. See below.
 - **Report an app.** An app does something it should not, or a version is
   broken: use the
-  [report form](https://github.com/voidnpe/tizenshelf-catalog/issues/new/choose).
+  [report form](https://github.com/tizenshelf/tizenshelf-catalog/issues/new/choose).
 - **Improve the rules.** The workflows, the scripts in `scripts/` and the
   YARA rules in `yara/`. Issues labelled
-  [`good first issue`](https://github.com/voidnpe/tizenshelf-catalog/labels/good%20first%20issue)
+  [`good first issue`](https://github.com/tizenshelf/tizenshelf-catalog/labels/good%20first%20issue)
   and
-  [`help wanted`](https://github.com/voidnpe/tizenshelf-catalog/labels/help%20wanted)
+  [`help wanted`](https://github.com/tizenshelf/tizenshelf-catalog/labels/help%20wanted)
   are a good start.
 
 ## Propose an app to the catalog
@@ -28,7 +28,7 @@ covers what is special to the catalog.
    characters. The entry pins one version: the URL, the size in bytes and
    the SHA-256 hash. [docs/entries.md](docs/entries.md) lists every field.
 2. Open a pull request. The `tizenshelf submit` command of the
-   [TizenShelf CLI](https://github.com/voidnpe/tizenshelf/blob/main/docs/developers.md#tizenshelf-submit)
+   [TizenShelf CLI](https://github.com/tizenshelf/tizenshelf/blob/main/docs/developers.md#tizenshelf-submit)
    does steps 1 and 2 for you. `tizenshelf check` runs the same scan on your
    computer first.
 3. The scan runs. A bot posts a review card with the result.
