@@ -4,9 +4,11 @@ The apps [TizenShelf](https://github.com/voidnpe/tizenshelf) offers on Samsung
 TVs: one JSON file per app in [`apps/`](apps), pinned to one version and its
 SHA-256.
 
-> [!IMPORTANT]
-> **Not live yet.** Nothing is published yet. Automatic merging is built but
-> switched off.
+The signed catalog is served from
+[voidnpe.github.io/tizenshelf-catalog](https://voidnpe.github.io/tizenshelf-catalog/)
+and its jsDelivr mirror. Every file carries a Sigstore signature from this
+repository's `publish` workflow. Automatic merging is built but switched off:
+a person merges every change.
 
 ## Badges
 
