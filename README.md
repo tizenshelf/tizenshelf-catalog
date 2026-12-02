@@ -9,19 +9,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/publish.yml"><img src="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/publish.yml/badge.svg" alt="Publish" /></a>
-  <a href="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/check.yml"><img src="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/check.yml/badge.svg" alt="Check" /></a>
-  <a href="https://securityscorecards.dev/viewer/?uri=github.com/voidnpe/tizenshelf-catalog"><img src="https://api.securityscorecards.dev/projects/github.com/voidnpe/tizenshelf-catalog/badge" alt="OpenSSF Scorecard" /></a>
-  <a href=".github/workflows/publish.yml"><img src="https://img.shields.io/badge/signed-Sigstore-5fdc9f.svg" alt="Signed with Sigstore" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0--1.0-blue.svg" alt="Entry data: CC0 1.0" /></a>
+  <a href="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/publish.yml"><img src="https://img.shields.io/github/actions/workflow/status/voidnpe/tizenshelf-catalog/publish.yml?branch=main&label=publish" alt="Publish status" /></a>
+  <a href="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/voidnpe/tizenshelf-catalog/check.yml?branch=main&label=CI" alt="CI status" /></a>
+  <a href="https://securityscorecards.dev/viewer/?uri=github.com/voidnpe/tizenshelf-catalog"><img src="https://img.shields.io/ossf-scorecard/github.com/voidnpe/tizenshelf-catalog?label=OpenSSF%20Scorecard" alt="OpenSSF Scorecard" /></a>
+  <a href="https://voidnpe.github.io/tizenshelf/docs/security-model.html#4-sigstore-keyless-signing"><img src="https://img.shields.io/badge/signed-Sigstore-blue" alt="Signed with Sigstore" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/voidnpe/tizenshelf-catalog?label=licence" alt="Licence: CC0-1.0" /></a>
 </p>
 
 <p align="center">
-  <a href="https://voidnpe.github.io/tizenshelf/">TizenShelf</a> ·
-  <a href="https://voidnpe.github.io/tizenshelf/apps.html">Browse the apps</a> ·
   <a href="https://voidnpe.github.io/tizenshelf-catalog/">Live catalog</a> ·
-  <a href="docs/entries.md">Entries</a> ·
+  <a href="https://voidnpe.github.io/tizenshelf/apps.html">Browse the apps</a> ·
+  <a href="https://voidnpe.github.io/tizenshelf/docs/security-model.html">How it stays safe</a> ·
   <a href="docs/review.md">Review</a> ·
+  <a href="CONTRIBUTING.md">Contributing</a> ·
   <a href="SECURITY.md">Security</a>
 </p>
 
@@ -29,48 +29,70 @@
   <img src="https://voidnpe.github.io/assets/work/catalog-1600.webp" width="800" alt="The TizenShelf app page of a catalog app on a TV." />
 </p>
 
+The apps that [TizenShelf](https://github.com/voidnpe/tizenshelf) offers on
+Samsung TVs. Each one is checked before it reaches a TV, in public.
+
 - **One JSON file per app** in [`apps/`](apps), pinned to one version by its
-  size and SHA-256.
-- **Scanned before it merges:** malware scanners, a static scan, and a run in a
-  TV emulator at four dates.
-- **Signed without keys:** the `publish` workflow signs every file with Sigstore
-  as itself on `main`, and the TV accepts no other signer.
-- **Updated daily:** the update bot opens a pull request when an app releases a
-  new version; a person merges it.
+  size and SHA-256 hash.
+- **Scanned before it merges:** malware scanners, a static scan, and a run in
+  the TV emulator at four dates.
+- **Signed without keys:** the `publish` and `timestamp` workflows sign the
+  catalog with Sigstore, as themselves on `main`. The TV accepts no other
+  signer.
+- **Live:** nine apps today, two of them reviewed, at
+  [voidnpe.github.io/tizenshelf-catalog](https://voidnpe.github.io/tizenshelf-catalog/).
+
+## Get started
+
+On the TV, open TizenShelf and choose an app. The store reads this catalog by
+itself. To add an app to the catalog:
+
+1. Add `apps/<id>.json`. It pins one version: the URL, the size in bytes and
+   the SHA-256 hash. [docs/entries.md](docs/entries.md) lists the fields.
+2. Open a pull request. The scan runs and posts a review card.
+3. A reviewer reviews the new app and approves it.
+
+The `tizenshelf submit` command of the
+[TizenShelf CLI](https://github.com/voidnpe/tizenshelf/blob/main/docs/developers.md#tizenshelf-submit)
+opens the pull request for you.
+[CONTRIBUTING.md](CONTRIBUTING.md) explains what the scan and the review
+check.
 
 ## Badges
 
-| Badge         | Means                                                                                                      |
-| ------------- | ---------------------------------------------------------------------------------------------------------- |
-| **Verified**  | Rebuilt from source and identical, clean in the TV emulator, confirmed by its author, approved by a person |
-| **Reviewed**  | A person looked at the package and its entry                                                               |
-| **Community** | Listed and scanned, not reviewed in depth                                                                  |
+| Badge         | What it means                                                                                   |
+| ------------- | ----------------------------------------------------------------------------------------------- |
+| **Verified**  | Rebuilt from source and identical, clean in the TV emulator, confirmed by its author, approved. |
+| **Reviewed**  | Scanned, and a reviewer looked at the package and its entry.                                    |
+| **Community** | Scanned, not reviewed. The store hides it by default and never updates it.                      |
 
-Every version is scanned (malware scanners, a static scan, a run in a TV
-emulator at four dates) before it can merge.
+## Report an app
 
-## Propose an app
+Use the "Report an app" form in the
+[issues](https://github.com/voidnpe/tizenshelf-catalog/issues/new/choose), or
+**Report this app** on the TV. A version that proves unsafe is revoked. The
+store never offers it again.
 
-1. Add `apps/<id>.json`, pinning one version: its URL, size in bytes and
-   SHA-256. The fields: [docs/entries.md](docs/entries.md).
-2. Open a pull request. The scan runs and comments with what it found.
-3. A person reviews the new app and merges it.
+## How it stays safe
 
-The `tizenshelf submit` command of the
-[TizenShelf CLI](https://github.com/voidnpe/tizenshelf/blob/main/docs/developers.md)
-opens the pull request for you. What the scan checks and when a change merges
-alone: [docs/review.md](docs/review.md).
+Each version is pinned by its hash and scanned. A reviewer approves each new
+app. The workflows sign the catalog with Sigstore, and Rekor logs each
+signature in public. The TV checks the signature, the hash and the
+revocations before each install.
+[How it stays safe](https://voidnpe.github.io/tizenshelf/docs/security-model.html)
+explains each step.
 
-## Report a problem
+## Help and contributing
 
-Use the "Report an app" form in the issues. An unsafe version is revoked and
-never offered again. Vulnerabilities: [SECURITY.md](SECURITY.md).
+- Questions: [SUPPORT.md](SUPPORT.md).
+- Propose an app or improve the rules: [CONTRIBUTING.md](CONTRIBUTING.md).
+- Vulnerabilities: report them privately, as [SECURITY.md](SECURITY.md) says.
+- More documents: [Entries](docs/entries.md) ·
+  [Review and merging](docs/review.md) · [For the owner](docs/owner.md) ·
+  [Credits](docs/credits.md).
 
-## Links
+## Licence and credits
 
-[Entries](docs/entries.md) · [Review and merging](docs/review.md) ·
-[For the owner](docs/owner.md) · [Credits](docs/credits.md) ·
-[Security](SECURITY.md)
-
-The entry data is released under [CC0 1.0](LICENSE); the listed apps keep their
-own licences.
+The entry data is under [CC0 1.0](LICENSE). The listed apps keep their own
+licences. [Credits](docs/credits.md) names the authors of the apps. Not
+affiliated with Samsung.
