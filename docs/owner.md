@@ -12,7 +12,7 @@
   over it. A protected branch also keeps planted files out.
 - **Watch the transparency log.** Rekor holds every signature under the
   identity
-  `https://github.com/voidnpe/tizenshelf-catalog/.github/workflows/publish.yml@refs/heads/main`,
+  `https://github.com/tizenshelf/tizenshelf-catalog/.github/workflows/publish.yml@refs/heads/main`,
   or `timestamp.yml`. A signature that no workflow run explains means that
   someone abused `main` or GitHub.
 - **Environment `catalog-merge`** (branch `main` only). It holds the
@@ -55,7 +55,7 @@ These are `publish`, `timestamp` and `bump`. The variable is set. There are
 no keys to make or store.
 
 - `gh-pages` holds the signed site. GitHub Pages serves it at
-  `https://voidnpe.github.io/tizenshelf-catalog/`, the store's first mirror.
+  `https://tizenshelf.github.io/tizenshelf-catalog/`, the store's first mirror.
   The second mirror is jsDelivr's copy of `gh-pages`.
 - The branch started as one commit with only `.nojekyll`. The first
   `publish` run wrote the targets and the timestamp onto it.

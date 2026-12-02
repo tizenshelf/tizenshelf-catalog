@@ -171,5 +171,5 @@ goes into `revocations.json` and into the entry's `revoked` list.
   undo.
 
 Vulnerabilities in TizenShelf itself go to
-[its security advisories](https://github.com/voidnpe/tizenshelf/security/advisories/new),
+[its security advisories](https://github.com/tizenshelf/tizenshelf/security/advisories/new),
 not here.
