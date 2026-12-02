@@ -22,9 +22,93 @@ on:
 
 permissions: {}
 
+# One report per branch at a time; a waiting older one gives way to a newer one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
 jobs:
-  report:
+  # The package hashes of exactly the scanned commit, read through the API from its entries.
+  hashes:
+    name: hashes
     if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.path == '.github/workflows/scan.yml' &&
+      github.event.workflow_run.repository.id == github.repository_id
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read # download the scan's artifact
+      contents: read
+    outputs:
+      hashes: ${{ steps.hashes.outputs.hashes }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: scan-out
+          path: ${{ runner.temp }}/scan-out
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      - id: hashes
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          SCAN_OUT: ${{ runner.temp }}/scan-out
+        with:
+          script: |
+            const fs = require('fs');
+            const { owner, repo } = context.repo;
+            const run = context.payload.workflow_run;
+            const prNumber = Number(fs.readFileSync(`${process.env.SCAN_OUT}/pr-number`, 'utf8').trim());
+            if (!Number.isInteger(prNumber) || prNumber <= 0) throw new Error('The scan gave no valid pull request number.');
+            const pr = (await github.rest.pulls.get({ owner, repo, pull_number: prNumber })).data;
+            const comparison = await github.rest.repos.compareCommitsWithBasehead({
+              owner, repo, basehead: `${pr.base.sha}...${run.head_sha}`, per_page: 100,
+            });
+            const hashes = {};
+            for (const file of (comparison.data.files ?? []).slice(0, 20)) {
+              const id = /^apps\/([a-z0-9][a-z0-9-]{1,38}[a-z0-9])\.json$/.exec(file.filename)?.[1];
+              if (!id || !['added', 'modified'].includes(file.status)) continue;
+              const content = (await github.rest.repos.getContent({ owner, repo, path: file.filename, ref: run.head_sha })).data;
+              try {
+                const sha = JSON.parse(Buffer.from(content.content, 'base64').toString('utf8')).artifact.sha256;
+                hashes[id] = /^[0-9a-f]{64}$/.test(sha) ? sha : '';
+              } catch {
+                hashes[id] = '';
+              }
+            }
+            core.setOutput('hashes', JSON.stringify(hashes));
+
+  # VirusTotal by hash only (scripts/virustotal.js, never an upload). The key goes to this one step;
+  # the job can only read this repository, and the step does not get even that token.
+  virustotal:
+    name: virustotal
+    needs: hashes
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # VT_API_KEY is a secret of this environment, which only main may use.
+    environment: catalog-virustotal
+    permissions:
+      contents: read
+    outputs:
+      result: ${{ steps.lookup.outputs.result }}
+    steps:
+      # The default branch: the lookup script, never the pull request.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: lookup
+        env:
+          HASHES: ${{ needs.hashes.outputs.hashes }}
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        run: node scripts/virustotal.js
+
+  report:
+    name: report
+    needs: [hashes, virustotal]
+    # It runs when the lookup failed too: the gate then reads "no result" and leaves it to a person.
+    if: >-
+      !cancelled() &&
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.path == '.github/workflows/scan.yml' &&
@@ -32,10 +116,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      actions: read
+      actions: read # download the scan's artifact
       contents: read
-      issues: read
-      pull-requests: write
+      issues: read # read the open upstream-changed and rescan-match issues
+      pull-requests: write # post the review card and set the label
       statuses: write # the review-card status on the scanned commit
     outputs:
       merge: ${{ steps.report.outputs.merge }}
@@ -60,10 +144,12 @@ jobs:
           # The bot's numeric user id: no default, so an unset variable means nothing merges.
           UPDATE_BOT_ID: ${{ vars.UPDATE_BOT_ID }}
           SCAN_OUT: ${{ runner.temp }}/scan-out
+          VT_RESULT: ${{ needs.virustotal.outputs.result }}
         with:
           script: |
             const fs = require('fs');
             const { mayMerge } = require(`${process.env.GITHUB_WORKSPACE}/scripts/merge-gate.js`);
+            const virustotal = require(`${process.env.GITHUB_WORKSPACE}/scripts/virustotal.js`).parse(process.env.VT_RESULT || '');
             const { owner, repo } = context.repo;
             const run = context.payload.workflow_run;
             const prNumber = Number(fs.readFileSync(`${process.env.SCAN_OUT}/pr-number`, 'utf8').trim());
@@ -90,10 +176,14 @@ jobs:
               core.warning('The scan left no readable decision.');
             }
             // Entries whose upstream changed (watch.yml opened an issue that is still open).
-            const watchedIssues = await github.paginate(github.rest.issues.listForRepo, {
-              owner, repo, state: 'open', labels: 'upstream-changed', per_page: 100,
-            });
-            const watched = watchedIssues.map((issue) => /^upstream-changed: ([a-z0-9-]+)$/.exec(issue.title)?.[1]).filter(Boolean);
+            // Entries a weekly re-scan flagged (rescan.yml) count the same way.
+            const watchedIssues = [];
+            for (const label of ['upstream-changed', 'rescan-match']) {
+              watchedIssues.push(...await github.paginate(github.rest.issues.listForRepo, {
+                owner, repo, state: 'open', labels: label, per_page: 100,
+              }));
+            }
+            const watched = watchedIssues.map((issue) => /^(?:upstream-changed|rescan-match): ([a-z0-9-]+)$/.exec(issue.title)?.[1]).filter(Boolean);
             // Read the pull request again right before deciding: the head at this moment, not at the start.
             const current = (await github.rest.pulls.get({ owner, repo, pull_number: prNumber })).data;
             const botId = Number(process.env.UPDATE_BOT_ID);
@@ -118,10 +208,12 @@ jobs:
               onlyEntries,
               entries,
               watched,
+              virustotal,
             });
             const marker = '<!-- tizenshelf-scan -->';
             if (onlyEntries) {
-              const report = fs.readFileSync(`${process.env.SCAN_OUT}/report.md`, 'utf8').slice(0, 60000);
+              const report = fs.readFileSync(`${process.env.SCAN_OUT}/report.md`, 'utf8').slice(0, 60000) +
+              '\n' + require(`${process.env.GITHUB_WORKSPACE}/scripts/virustotal.js`).summarize(virustotal);
               let footer;
               const approve = `_Head ${run.head_sha}. **Approve this pull request to merge it**: it merges once every check passed._`;
               if (gate.merge) {
@@ -163,6 +255,7 @@ jobs:
             core.setOutput('base', /^[0-9a-f]{40}$/.test(decision?.baseSha ?? '') ? decision.baseSha : '');
 
   merge:
+    name: merge
     needs: report
     if: needs.report.outputs.pr != ''
     runs-on: ubuntu-latest

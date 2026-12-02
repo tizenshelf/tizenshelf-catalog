@@ -22,7 +22,8 @@ const good = () => ({
   repo: { id: 5, fullName: "owner/catalog", defaultBranch: "main" },
   onlyEntries: true,
   entries: ["tizentube"],
-  watched: []
+  watched: [],
+  virustotal: { status: "clean" }
 });
 const refused = (change, pattern) => {
   const result = mayMerge({ ...good(), ...change });
@@ -74,7 +75,7 @@ test("a force-push after the scan stops the merge", () => {
 test("anything but entries, and a watched upstream, need a person", () => {
   refused({ onlyEntries: false }, /more than app entries/);
   refused({ entries: [] }, /more than app entries/);
-  refused({ watched: ["tizentube"] }, /upstream of tizentube changed/);
+  refused({ watched: ["tizentube"] }, /issue about tizentube is still open/);
   assert.equal(mayMerge({ ...good(), watched: ["other"] }).merge, true);
 });
 
@@ -115,4 +116,11 @@ test("a merge waits for every check and the review card; only the dynamic run ma
     "No review card was posted for this commit yet.",
   ]);
   assert.deepEqual(mergeBlockers({ checkRuns: [], card: "success" }), ["No check has run on this commit."]);
+});
+
+test("a VirusTotal detection, a failed lookup or none at all need a person", () => {
+  refused({ virustotal: { status: "detected" } }, /VirusTotal engines flag/);
+  refused({ virustotal: { status: "error" } }, /VirusTotal lookup failed/);
+  refused({ virustotal: undefined }, /VirusTotal lookup failed/);
+  assert.equal(mayMerge({ ...good(), virustotal: { status: "not-configured" } }).merge, true);
 });

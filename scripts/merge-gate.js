@@ -18,7 +18,8 @@ const SHA = /^[0-9a-f]{40}$/;
  * @param {number} facts.botId         the update bot's numeric user id (a repository variable, no default)
  * @param {boolean} facts.onlyEntries  the change touches nothing but app entries
  * @param {string[]} facts.entries     the entry ids the change touches
- * @param {string[]} facts.watched     entry ids with an open "upstream-changed" issue
+ * @param {string[]} facts.watched     entry ids with an open "upstream-changed" or "rescan-match" issue
+ * @param {{ status: string }} facts.virustotal the VirusTotal lookup (scripts/virustotal.js): not-configured, clean, detected or error
  * @returns {{ merge: boolean, reasons: string[] }}
  */
 function mayMerge(facts) {
@@ -59,8 +60,11 @@ function mayMerge(facts) {
   }
   const watched = facts.entries.filter((id) => facts.watched.includes(id));
   if (watched.length) {
-    reasons.push("The upstream of " + watched.join(", ") + " changed and an issue about it is still open.");
+    reasons.push("An issue about " + watched.join(", ") + " is still open (its upstream changed, or a re-scan matched).");
   }
+  const vt = facts.virustotal && facts.virustotal.status;
+  if (vt === "detected") reasons.push("VirusTotal engines flag a package of this change (see the report above).");
+  else if (vt !== "clean" && vt !== "not-configured") reasons.push("The VirusTotal lookup failed or gave no result.");
   return { merge: reasons.length === 0, reasons };
 }
 

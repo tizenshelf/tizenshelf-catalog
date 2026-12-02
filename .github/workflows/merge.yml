@@ -12,8 +12,14 @@ on:
 
 permissions: {}
 
+# One merge attempt per branch at a time.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
 jobs:
   merge:
+    name: merge
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.path == '.github/workflows/approval.yml' &&

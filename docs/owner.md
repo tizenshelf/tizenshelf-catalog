@@ -36,6 +36,11 @@
   It is a different App from the App that merges. So the key that opens
   update pull requests cannot merge them.
 
+- **Environment `catalog-virustotal`** (branch `main` only, no reviewers).
+  It holds the secret `VT_API_KEY`, a VirusTotal API key. The free public key
+  is enough. Only the lookup step of `report.yml` gets it, and the step only
+  looks up hashes. Without the key, the review card says "VirusTotal: not
+  configured".
 - **Repository variables `UPDATE_BOT` and `UPDATE_BOT_ID`.** `UPDATE_BOT` is
   the App's bot login, `<slug>[bot]`. `UPDATE_BOT_ID` is that bot user's
   numeric id. The rollout stamp and the merge rules find the bot's commits

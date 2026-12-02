@@ -32,8 +32,14 @@ The scan also asks GitHub and npm itself about the entry's source:
 - the commit that a tag points at;
 - npm's tarball, integrity and maintainers.
 
-The scan never takes these facts from the pull request. A bot comment shows
-the result and sets the label `needs-review`.
+The scan never takes these facts from the pull request.
+
+When the `VT_API_KEY` secret is set, the scan also looks up each package on
+VirusTotal by its SHA-256 hash. It never uploads the package. The comment
+shows the verdicts of the engines. A package that VirusTotal has not seen is
+"not known", not clean.
+
+A bot comment shows the result and sets the label `needs-review`.
 
 The package's own code runs only in the `dynamic` job of the scan workflow.
 That job has no secrets. It leaves one JSON file per entry. The review
@@ -60,8 +66,11 @@ A change merges without a reviewer only when all of these are true:
 - No scan finding is new. A changed file counts all its findings as new.
 - The emulator run is clean at every clock setting.
 - YARA has no new match. ClamAV and OSV are clean.
+- No VirusTotal engine flags the package. When the lookup is set up, it did
+  not fail.
 - The revoked versions only grew.
-- No `upstream-changed` issue is open for the entry (see below).
+- No `upstream-changed` or `rescan-match` issue is open for the entry (see
+  below).
 - The head commit of the pull request is still the scanned commit.
 
 A new app always needs a reviewer. So does a change to `rollout`, and any
@@ -112,6 +121,13 @@ the entry. Then `watch.yml` opens one issue per app, labelled
 `upstream-changed`. It writes nothing to `main`. While that issue is open,
 update pull requests of that app need a reviewer. A reviewer closes the issue
 after a look.
+
+Every week, `rescan.yml` fetches every listed package again. It scans each
+one with ClamAV, with signatures fetched that day, and with the YARA rules.
+So it can catch a version that was clean when it merged. A match opens one
+issue per package and version, labelled `rescan-match`. The issue has the
+same effect as `upstream-changed`. A finding that someone already closed is
+not reported again.
 
 ## Updates
 

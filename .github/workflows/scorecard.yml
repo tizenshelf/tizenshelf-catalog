@@ -14,6 +14,7 @@ concurrency:
 
 jobs:
   analysis:
+    name: analysis
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -35,9 +36,10 @@ jobs:
           sarif_file: results.sarif
 
   notify:
+    name: notify
     needs: analysis
     if: failure() && github.event_name == 'schedule'
     permissions:
-      issues: write
+      issues: write # open or update the failure issue
     # actionlint 1.7.12 does not read the newer $/ form zizmor asks for.
     uses: ./.github/workflows/ci-failure.yml # zizmor: ignore[self-repository]
