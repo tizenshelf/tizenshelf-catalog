@@ -27,6 +27,20 @@ jobs:
       - name: Every rule hits its fixture and misses the clean ones
         run: bash scripts/test-yara.sh
 
+  jail:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      # As in scan.yml: Ubuntu 24.04 blocks unprivileged user namespaces by default.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: The dynamic run's jail keeps the package's code in
+        run: bash scripts/test-jail.sh
+
   gate:
     runs-on: ubuntu-latest
     timeout-minutes: 5
