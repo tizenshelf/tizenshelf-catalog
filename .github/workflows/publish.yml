@@ -97,7 +97,8 @@ jobs:
           cosign-release: v2.5.3
       - name: Publish
         env:
-          UPDATE_BOT: ${{ vars.UPDATE_BOT }}
+          # Without an update bot nothing is "auto": an empty login would match every author.
+          UPDATE_BOT: ${{ vars.UPDATE_BOT || 'none' }}
         run: |
           catalog="node $RUNNER_TEMP/tools/packages/catalog-tools/dist/cli.js"
           # The rollout comes from git history and the bot's login, never from an entry.
