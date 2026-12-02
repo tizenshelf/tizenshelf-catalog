@@ -8,18 +8,18 @@
     "type": "github-release",
     "repo": "voidnpe/NuvioTVSmart",
     "ownerId": 362398322,
-    "tag": "1.5.329",
-    "asset": "NuvioTV-Tizen-1.5.329.wgt"
+    "tag": "1.5.401",
+    "asset": "NuvioTV-Tizen-1.5.401.wgt"
   },
   "artifact": {
-    "url": "https://github.com/voidnpe/NuvioTVSmart/releases/download/1.5.329/NuvioTV-Tizen-1.5.329.wgt",
-    "sha256": "ae827162d8fe88010e46cb98a03455c00142d14d17035501873c792645c359ca",
-    "size": 12832842
+    "url": "https://github.com/voidnpe/NuvioTVSmart/releases/download/1.5.401/NuvioTV-Tizen-1.5.401.wgt",
+    "sha256": "695bd098a61adaab132949b2ef0fd9929c8769064967026c0082b2ba5b2bab14",
+    "size": 12833063
   },
   "author": {
     "name": "voidnpe",
-    "github": "voidnpe",
-    "confirmed": true
+    "confirmed": true,
+    "github": "voidnpe"
   },
   "badge": "reviewed",
   "privileges": [
