@@ -1,5 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Report a vulnerability in TizenShelf itself
-    url: https://github.com/voidnpe/tizenshelf/security/advisories/new
-    about: Please report vulnerabilities privately, not as public issues.
+  - name: A problem with the store on the TV
+    url: https://github.com/voidnpe/tizenshelf/issues/new/choose
+    about: TizenShelf itself, not an app in the catalog.
+  - name: Report a vulnerability
+    url: https://github.com/voidnpe/tizenshelf-catalog/security/advisories/new
+    about: Report vulnerabilities privately, never in a public issue.
