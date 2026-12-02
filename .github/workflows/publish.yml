@@ -10,7 +10,7 @@ name: publish
 on:
   push:
     branches: [main]
-    paths: ["apps/**", "revocations.json"]
+    paths: ["apps/**", "revocations.json", "pages/**"]
   # Merges are made by a person or by the TizenShelf GitHub App (report.yml, merge.yml),
   # and both start the push above; this is for running it by hand.
   workflow_dispatch:
