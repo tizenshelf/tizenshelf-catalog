@@ -1,14 +1,41 @@
-# TizenShelf catalog
+<p align="center">
+  <img src="https://voidnpe.github.io/tizenshelf/assets/mark.svg" width="96" height="96" alt="" />
+</p>
 
-The apps [TizenShelf](https://github.com/voidnpe/tizenshelf) offers on Samsung
-TVs: one JSON file per app in [`apps/`](apps), pinned to one version and its
-SHA-256.
+<h1 align="center">TizenShelf catalog</h1>
 
-The signed catalog is served from
-[voidnpe.github.io/tizenshelf-catalog](https://voidnpe.github.io/tizenshelf-catalog/)
-and its jsDelivr mirror. Every file carries a Sigstore signature from this
-repository's `publish` workflow. Automatic merging is built but switched off:
-a person merges every change.
+<p align="center">
+  <b>The signed list of apps that TizenShelf offers on Samsung TVs.</b>
+</p>
+
+<p align="center">
+  <a href="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/publish.yml"><img src="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/publish.yml/badge.svg" alt="Publish" /></a>
+  <a href="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/check.yml"><img src="https://github.com/voidnpe/tizenshelf-catalog/actions/workflows/check.yml/badge.svg" alt="Check" /></a>
+  <a href="https://securityscorecards.dev/viewer/?uri=github.com/voidnpe/tizenshelf-catalog"><img src="https://api.securityscorecards.dev/projects/github.com/voidnpe/tizenshelf-catalog/badge" alt="OpenSSF Scorecard" /></a>
+  <a href=".github/workflows/publish.yml"><img src="https://img.shields.io/badge/signed-Sigstore-5fdc9f.svg" alt="Signed with Sigstore" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/data-CC0--1.0-blue.svg" alt="Entry data: CC0 1.0" /></a>
+</p>
+
+<p align="center">
+  <a href="https://voidnpe.github.io/tizenshelf/">TizenShelf</a> ·
+  <a href="https://voidnpe.github.io/tizenshelf-catalog/">Live catalog</a> ·
+  <a href="docs/entries.md">Entries</a> ·
+  <a href="docs/review.md">Review</a> ·
+  <a href="SECURITY.md">Security</a>
+</p>
+
+<p align="center">
+  <img src="https://voidnpe.github.io/assets/work/catalog-1600.webp" width="800" alt="The TizenShelf app page of a catalog app on a TV." />
+</p>
+
+- **One JSON file per app** in [`apps/`](apps), pinned to one version by its
+  size and SHA-256.
+- **Scanned before it merges:** malware scanners, a static scan, and a run in a
+  TV emulator at four dates.
+- **Signed without keys:** the `publish` workflow signs every file with Sigstore
+  as itself on `main`, and the TV accepts no other signer.
+- **Updated daily:** the update bot opens a pull request when an app releases a
+  new version; a person merges it.
 
 ## Badges
 
