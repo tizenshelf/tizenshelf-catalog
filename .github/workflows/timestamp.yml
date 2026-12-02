@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
         with:
           repository: voidnpe/openshelf
-          ref: efc7261eb53e50793eba6ffe574cdb6ae40bdc82
+          ref: a4d7616fc73482cfa70fc1f8d1aa805765a7cc8a
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
