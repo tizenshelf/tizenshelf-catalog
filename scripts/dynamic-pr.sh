@@ -24,13 +24,10 @@ while IFS=$'\t' read -r status file; do
   [[ "$id" =~ ^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$ ]] || continue
   mkdir -p "work-dynamic/$id"
   if "${catalog[@]}" fetch-artifact --entry "$file" --out "work-dynamic/$id/pkg" > "work-dynamic/$id/fetch.log" 2>&1; then
-    # Three minutes per clock setting, as the plan says. The package's code runs inside its own pid
-    # namespace (everything in it dies when the supervisor ends) with the tools read-only; the result
-    # leaves through the supervisor's stdout into a shell variable and is written to disk only after
-    # the namespace is gone, so no process of the package can touch the file.
-    # shellcheck disable=SC2016 # the $1 and $@ are for the inner shell
-    result=$(unshare --pid --fork --kill-child --mount-proc --mount --map-root-user \
-      sh -c 'mount --bind "$1" "$1" && mount -o remount,bind,ro "$1" && shift && exec "$@"' sh "$TOOLS" \
+    # Three minutes per clock setting, as the plan says. The package's code runs in the jail
+    # (scripts/jail.sh); the result leaves through its stdout into a shell variable and is written
+    # to disk only after the jail is gone, so no process of the package can touch the file.
+    result=$(bash scripts/jail.sh \
       "${catalog[@]}" dynamic-run --entry "$file" --dir "work-dynamic/$id/pkg" --duration-ms 180000 --out - \
       2> "work-dynamic/$id/run.log") && printf '%s\n' "$result" > "dynamic-out/$id.json" \
       || echo "dynamic run of $id failed"
