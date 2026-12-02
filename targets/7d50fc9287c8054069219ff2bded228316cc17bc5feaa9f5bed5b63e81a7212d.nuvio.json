@@ -1,0 +1,52 @@
+{
+  "id": "nuvio",
+  "name": "Nuvio",
+  "summary": "Catalogs, add-ons and your own sources in one TV app, from NuvioMedia.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "NuvioMedia/NuvioTVSmart",
+    "ownerId": 267417830,
+    "tag": "1.5.3",
+    "asset": "NuvioTV-Tizen-1.5.3.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.5.3/NuvioTV-Tizen-1.5.3.wgt",
+    "sha256": "314d03fc778a915afa804cad6f15cd045d29b2385d78bf975113286127119426",
+    "size": 8938727
+  },
+  "author": {
+    "name": "NuvioMedia",
+    "github": "NuvioMedia",
+    "confirmed": false
+  },
+  "badge": "reviewed",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/unlimitedstorage"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-02T11:04:03Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/1.5.3/assets/images/tizenIcon.png",
+    "sha256": "cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994",
+    "size": 73029
+  },
+  "description": "Nuvio brings catalogs, add-ons and your own sources together in one TV app, with Trakt, Simkl and debrid services as options.\n\nThis is NuvioMedia's own Tizen build, listed as published in their releases. All credit for Nuvio goes to NuvioMedia and its contributors.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://github.com/NuvioMedia/NuvioTVSmart",
+    "source": "https://github.com/NuvioMedia/NuvioTVSmart"
+  }
+}
