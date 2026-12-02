@@ -18,6 +18,7 @@
 
 <p align="center">
   <a href="https://voidnpe.github.io/tizenshelf/">TizenShelf</a> ·
+  <a href="https://voidnpe.github.io/tizenshelf/apps.html">Browse the apps</a> ·
   <a href="https://voidnpe.github.io/tizenshelf-catalog/">Live catalog</a> ·
   <a href="docs/entries.md">Entries</a> ·
   <a href="docs/review.md">Review</a> ·
