@@ -72,3 +72,16 @@ no keys to make or store.
 - `bump` needs the `catalog-bump` environment, `UPDATE_BOT` and
   `UPDATE_BOT_ID`. The `report` workflow needs `UPDATE_BOT_ID`. The update
   bot's pull requests work only after both are set.
+
+## Rekor monitor
+
+`rekor-monitor.yml` runs every hour once the catalog is live. It reads the
+public Rekor log from where the last run stopped and finds every signature
+made as one of this repository's workflows. For each one, it checks that a
+`publish.yml` or `timestamp.yml` run on `main` of this repository made it.
+
+When a signature has no such run, or the log cannot be read, the run fails and
+opens the issue "Rekor monitor: a catalog signature needs a look". An
+unexplained signature means someone signed as the catalog outside its
+workflows. Stop the signing workflows (unset `CATALOG_LIVE`), find out how,
+and follow the trust recovery plan in the store repository's security docs.
