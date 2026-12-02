@@ -14,36 +14,10 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  yara:
+  # One job: each part takes seconds, and a job waits minutes for a runner.
+  check:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - run: bash scripts/install-yara-x.sh
-      - name: Every rule hits its fixture and misses the clean ones
-        run: bash scripts/test-yara.sh
-
-  jail:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      # As in scan.yml: Ubuntu 24.04 blocks unprivileged user namespaces by default.
-      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
-      - name: The dynamic run's jail keeps the package's code in
-        run: bash scripts/test-jail.sh
-
-  gate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -55,18 +29,16 @@ jobs:
           node-version: 22
       - name: The merge gate refuses every doubtful case
         run: node --test scripts/*.test.js
-
-  workflows:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
+      - run: bash scripts/install-yara-x.sh
+      - name: Every rule hits its fixture and misses the clean ones
+        run: bash scripts/test-yara.sh
+      # As in scan.yml: Ubuntu 24.04 blocks unprivileged user namespaces by default.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: The dynamic run's jail keeps the package's code in
+        run: bash scripts/test-jail.sh
       # Go checks the module against its checksum database, so the version pins the binary.
-      - run: |
+      - name: actionlint
+        run: |
           bash scripts/retry.sh go install github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
           "$(go env GOPATH)/bin/actionlint"
       - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
@@ -74,3 +46,18 @@ jobs:
           version: 1.32.0
           advanced-security: false
           annotations: true
+
+  # The one check the main ruleset requires from this workflow: it fails when any job above failed
+  # or was cancelled.
+  required:
+    needs: [check]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          case " $RESULTS " in *" failure "* | *" cancelled "*) exit 1 ;; esac
