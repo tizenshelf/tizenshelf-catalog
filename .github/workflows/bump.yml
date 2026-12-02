@@ -17,8 +17,14 @@ on:
 
 permissions: {}
 
+# One update bot run at a time: two would race for the same bump branches.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
 jobs:
   build:
+    name: build
     # Nothing here runs before the key ceremony (README, Going live).
     if: vars.CATALOG_LIVE == 'true'
     runs-on: ubuntu-latest
@@ -56,6 +62,7 @@ jobs:
           retention-days: 1
 
   bump:
+    name: bump
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -101,9 +108,10 @@ jobs:
         run: bash scripts/open-bump-prs.sh
 
   notify:
+    name: notify
     needs: [build, bump]
     if: failure() && github.event_name == 'schedule'
     permissions:
-      issues: write
+      issues: write # open or update the failure issue
     # actionlint 1.7.12 does not read the newer $/ form zizmor asks for.
     uses: ./.github/workflows/ci-failure.yml # zizmor: ignore[self-repository]

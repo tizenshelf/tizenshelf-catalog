@@ -16,6 +16,7 @@ concurrency:
 jobs:
   # One job: each part takes seconds, and a job waits minutes for a runner.
   check:
+    name: check
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -44,12 +45,15 @@ jobs:
       - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
         with:
           version: 1.32.0
+          # The strictest audits: undocumented permissions, unnamed jobs and the like fail too.
+          persona: pedantic
           advanced-security: false
           annotations: true
 
   # The one check the main ruleset requires from this workflow: it fails when any job above failed
   # or was cancelled.
   required:
+    name: required
     needs: [check]
     if: always()
     runs-on: ubuntu-latest

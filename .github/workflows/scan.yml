@@ -27,6 +27,7 @@ jobs:
   # read-only checkout, and leaves behind exactly one kind of file: a JSON result per entry, which
   # the scan job validates as data.
   dynamic:
+    name: dynamic
     runs-on: ubuntu-latest
     # A failed or timed-out run only means the scan has no dynamic result, which a person then answers.
     continue-on-error: true
@@ -65,6 +66,7 @@ jobs:
           retention-days: 3
 
   scan:
+    name: scan
     needs: dynamic
     # Without the dynamic results the review says so and a person decides.
     if: ${{ !cancelled() }}
@@ -121,9 +123,10 @@ jobs:
           retention-days: 7
 
   notify:
+    name: notify
     needs: [dynamic, scan]
     if: failure() && github.event_name != 'pull_request'
     permissions:
-      issues: write
+      issues: write # open or update the failure issue
     # actionlint 1.7.12 does not read the newer $/ form zizmor asks for.
     uses: ./.github/workflows/ci-failure.yml # zizmor: ignore[self-repository]

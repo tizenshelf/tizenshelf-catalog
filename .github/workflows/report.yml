@@ -22,8 +22,14 @@ on:
 
 permissions: {}
 
+# One report per branch at a time; a waiting older one gives way to a newer one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.workflow_run.head_repository.id }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
 jobs:
   report:
+    name: report
     if: >-
       github.event.workflow_run.conclusion == 'success' &&
       github.event.workflow_run.event == 'pull_request' &&
@@ -32,10 +38,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      actions: read
+      actions: read # download the scan's artifact
       contents: read
-      issues: read
-      pull-requests: write
+      issues: read # read the open upstream-changed issues
+      pull-requests: write # post the review card and set the label
       statuses: write # the review-card status on the scanned commit
     outputs:
       merge: ${{ steps.report.outputs.merge }}
@@ -163,6 +169,7 @@ jobs:
             core.setOutput('base', /^[0-9a-f]{40}$/.test(decision?.baseSha ?? '') ? decision.baseSha : '');
 
   merge:
+    name: merge
     needs: report
     if: needs.report.outputs.pr != ''
     runs-on: ubuntu-latest
