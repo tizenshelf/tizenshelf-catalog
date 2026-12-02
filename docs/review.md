@@ -18,8 +18,10 @@ when the entry has a `build` recipe, and compared with the earlier version. The
 scan also asks GitHub and npm itself about the entry's source (the owner's
 numeric id, the release file's address and digest, the commit a tag points at,
 npm's tarball, integrity and maintainers) and never takes those facts from the
-pull request. A bot comment shows the result and sets the label
-`needs-review`.
+pull request. When the `VT_API_KEY` secret is set, each package is also looked
+up on VirusTotal by its SHA-256 (never uploaded); the comment shows the
+engines' verdicts, and a package VirusTotal has not seen is "not known", not
+clean. A bot comment shows the result and sets the label `needs-review`.
 
 **Auto-merge.** A change merges without a person only when all of this holds:
 the pull request was opened by the update bot (matched by its numeric user id,
@@ -31,8 +33,9 @@ version pins (the `source` tag, version, commit and asset, and the `artifact`)
 is unchanged; the facts GitHub and npm give match the entry; nothing it asks for
 or talks to grew and no scan finding is new (a changed file counts all its
 findings as new); the dynamic run is clean at every clock setting; YARA has no
-new match; ClamAV and OSV are clean; the revoked versions only grew; no
-`upstream-changed` issue is open for the entry (see below); and the pull
+new match; ClamAV and OSV are clean; no VirusTotal engine flags the package
+and the lookup, when set up, did not fail; the revoked versions only grew; no
+`upstream-changed` or `rescan-match` issue is open for the entry (see below); and the pull
 request's head commit is still the commit that was scanned. A new app, a
 change to `rollout` and anything that touches more than app entries always
 needs a person. When the update bot's change does not qualify, the comment on
@@ -68,6 +71,12 @@ owner, a tag's commit, a release file or an npm maintainer no longer matches
 what the entry pins, it opens one issue per app labelled `upstream-changed`
 and writes nothing to `main`. While that issue is open the app's update pull
 requests need a person. Closing the issue says someone looked.
+
+Every week `rescan.yml` fetches every listed package again and scans it with
+ClamAV, with signatures fetched that day, and the YARA rules, so a version that
+was clean when it merged can still be caught. A match opens one issue per
+package and version labelled `rescan-match`, with the same effect as
+`upstream-changed`; a finding someone already closed is not reported again.
 
 Updates of listed apps normally come from the bot: a scheduled workflow asks
 GitHub and npm for the newest version of every entry and opens a pull request

@@ -29,6 +29,10 @@
   `UPDATE_APP_PRIVATE_KEY`, both in the environment `catalog-bump` (branch
   `main` only, no reviewers). It is a different App from the one that merges, so
   the key that opens update pull requests cannot merge them.
+- Environment `catalog-virustotal` (branch `main` only, no reviewers) holds
+  the secret `VT_API_KEY`, a VirusTotal API key; the free public key is
+  enough. Only the lookup step of `report.yml` gets it, and it only looks
+  hashes up. Without it the review card says VirusTotal: not configured.
 - Repository variables `UPDATE_BOT` (the App's bot login, `<slug>[bot]`) and
   `UPDATE_BOT_ID` (that bot user's numeric id): the rollout stamp and the merge
   rules recognise the bot's commits by them. A pull request opened with the
