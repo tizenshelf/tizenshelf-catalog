@@ -7,6 +7,9 @@ updates:
     # A release gets a week in the wild before it is proposed here.
     cooldown:
       default-days: 7
+    open-pull-requests-limit: 3
+    # Every update in one pull request, majors included: one CI run a week instead of one per action.
     groups:
-      actions-minor-patch:
-        update-types: ["minor", "patch"]
+      actions:
+        patterns: ["*"]
+        update-types: ["major", "minor", "patch"]
