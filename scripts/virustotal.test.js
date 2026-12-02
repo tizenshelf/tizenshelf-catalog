@@ -59,10 +59,12 @@ test("without a key nothing is asked", async () => {
   assert.equal(fake.calls.length, 0);
 });
 
-test("the overall status: a detection wins, then an error; unknown packages are clean", async () => {
+test("the overall status: a detection wins, then an error, then a package VirusTotal does not know", async () => {
   const clean = reply(200, { data: { attributes: { last_analysis_stats: stats(0) } } });
   const bad = reply(200, { data: { attributes: { last_analysis_stats: stats(3) } } });
-  assert.equal((await lookupAll({ one: HASH, two: HASH }, io(clean, reply(404)))).status, "clean");
+  assert.equal((await lookupAll({ one: HASH, two: HASH }, io(clean, reply(404)))).status, "unknown");
+  assert.equal((await lookupAll({ one: HASH, two: HASH }, io(clean, clean))).status, "clean");
+  assert.equal((await lookupAll({ one: HASH, two: HASH }, io(reply(404), reply(500)))).status, "error");
   assert.equal((await lookupAll({ one: HASH, two: HASH }, io(reply(500), bad))).status, "detected");
   assert.equal((await lookupAll({ one: HASH, two: HASH }, io(clean, reply(500)))).status, "error");
   assert.equal((await lookupAll({}, io())).status, "error");
@@ -80,7 +82,7 @@ test("a bad id or hash is never sent", async () => {
 
 test("parse keeps only known shapes", () => {
   assert.deepEqual(parse("not json"), { status: "error", results: [] });
-  const good = { status: "clean", results: [{ id: "app", hash: HASH, status: "unknown" }] };
+  const good = { status: "unknown", results: [{ id: "app", hash: HASH, status: "unknown" }] };
   assert.deepEqual(parse(JSON.stringify(good)), good);
   assert.deepEqual(parse('{"status":"great","results":[]}'), { status: "error", results: [] });
   assert.deepEqual(parse('{"status":"clean"}'), { status: "error", results: [] });
@@ -121,7 +123,7 @@ test("main prints not configured without the key, and the summary with it", asyn
   assert.equal((await main({ HASHES: JSON.stringify({ app: HASH }) }, quiet)).status, "not-configured");
   assert.deepEqual(logs, ["VirusTotal: not configured"]);
   const fake = { ...io(reply(404)), log: (text) => logs.push(text) };
-  assert.equal((await main({ HASHES: JSON.stringify({ app: HASH }), VT_API_KEY: "k" }, fake)).status, "clean");
+  assert.equal((await main({ HASHES: JSON.stringify({ app: HASH }), VT_API_KEY: "k" }, fake)).status, "unknown");
   assert.match(logs[1], /`app`: not known/);
   assert.equal((await main({ HASHES: "{", VT_API_KEY: "k" }, { ...io(), log: () => {} })).status, "error");
   assert.equal((await main({ VT_API_KEY: "k" }, { ...io(), log: () => {} })).status, "error");

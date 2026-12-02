@@ -64,7 +64,14 @@ async function lookupAll(hashes, io) {
     results.push({ id, hash, ...(await lookup(hash, io)) });
   }
   const any = (status) => results.some((result) => result.status === status);
-  const status = any("detected") ? "detected" : any("error") || results.length === 0 ? "error" : "clean";
+  // A package VirusTotal never saw says nothing about it: "unknown", which a person answers.
+  const status = any("detected")
+    ? "detected"
+    : any("error") || results.length === 0
+      ? "error"
+      : any("unknown")
+        ? "unknown"
+        : "clean";
   return { status, results };
 }
 
@@ -79,7 +86,7 @@ function parse(text) {
   } catch {
     return { status: "error", results: [] };
   }
-  const statuses = ["not-configured", "clean", "detected", "error"];
+  const statuses = ["not-configured", "clean", "detected", "unknown", "error"];
   if (!value || !statuses.includes(value.status) || !Array.isArray(value.results)) return { status: "error", results: [] };
   const results = value.results.slice(0, 100).map((result) => ({
     id: result && ID.test(result.id) ? result.id : "?",
