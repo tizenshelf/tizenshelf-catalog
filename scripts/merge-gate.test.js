@@ -75,7 +75,7 @@ test("a force-push after the scan stops the merge", () => {
 test("anything but entries, and a watched upstream, need a person", () => {
   refused({ onlyEntries: false }, /more than app entries/);
   refused({ entries: [] }, /more than app entries/);
-  refused({ watched: ["tizentube"] }, /upstream of tizentube changed/);
+  refused({ watched: ["tizentube"] }, /issue about tizentube is still open/);
   assert.equal(mayMerge({ ...good(), watched: ["other"] }).merge, true);
 });
 
