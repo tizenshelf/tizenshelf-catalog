@@ -8,90 +8,533 @@
       name="description"
       content="The signed app catalog of TizenShelf, the open-source app store for Samsung TVs."
     />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0a1530" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#eef2f9" media="(prefers-color-scheme: light)" />
+    <link rel="canonical" href="https://voidnpe.github.io/tizenshelf-catalog/" />
+    <link rel="icon" href="https://voidnpe.github.io/tizenshelf/assets/mark.svg" type="image/svg+xml" />
+    <!-- One file: the style is inline. The font comes from the TizenShelf site; without it the
+         page falls back to the system sans and still reads the same. -->
     <style>
+      @font-face {
+        font-family: "Overpass";
+        src: url(https://voidnpe.github.io/tizenshelf/assets/fonts/Overpass-latin.woff2)
+          format("woff2");
+        font-weight: 400 900;
+        font-display: swap;
+      }
+
+      /* Direction A "Night line", the same tokens as the TizenShelf site. */
       :root {
+        --ground: #0a1530;
+        --raised: #1d2d51;
+        --overlay: #2c406d;
+        --text: #f2f5fb;
+        --text-2: #cdd7ea;
+        --muted: #a3b3d0;
+        --focus: #ffc72c;
+        --catalog: #5fdc9f;
+        --on-plate: #0a1530;
+        --ring-c: var(--focus);
+        --sh: rgba(0, 4, 16, 0.55);
+        --rim: rgba(190, 210, 255, 0.1);
+        --field: 1;
+        --r-s: 12px;
+        --r-l: 28px;
+        --panel: inset 0 1px 0 var(--rim), 0 2px 6px var(--sh), 0 18px 44px var(--sh);
+        --lift: 0 22px 48px var(--sh), 0 6px 14px var(--sh);
+        --ring: 0 0 0 3px var(--ground), 0 0 0 6px var(--ring-c);
+        --edge: max(16px, calc((100vw - 1180px) / 2));
         color-scheme: dark;
-        --bg: #0a1830;
-        --fg: #e8eef8;
-        --dim: #9fb0c8;
-        --c: #5fdc9f;
       }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --ground: #eef2f9;
+          --raised: #ffffff;
+          --overlay: #dbe3f1;
+          --text: #0a1530;
+          --text-2: #26385e;
+          --muted: #4a5c80;
+          --ring-c: #0a1530;
+          --sh: rgba(16, 36, 84, 0.14);
+          --rim: rgba(255, 255, 255, 0.9);
+          --field: 0.5;
+          color-scheme: light;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        scrollbar-color: var(--overlay) var(--ground);
+      }
+
       body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
         margin: 0;
-        background: var(--bg);
-        color: var(--fg);
+        background: var(--ground);
+        color: var(--text-2);
         font:
-          17px/1.6 system-ui,
+          400 18px/1.6 "Overpass",
+          system-ui,
           sans-serif;
+        font-variant-numeric: tabular-nums;
+        overflow-x: hidden;
       }
-      main {
-        max-width: 38rem;
-        margin: 0 auto;
-        padding: 4rem max(1.25rem, env(safe-area-inset-left)) 4rem;
+
+      ::selection {
+        background: var(--focus);
+        color: var(--on-plate);
       }
-      h1 {
-        font-size: 2rem;
-        line-height: 1.2;
-        margin: 1.25rem 0 0.5rem;
+
+      h1,
+      h2 {
+        margin: 0;
+        color: var(--text);
+        text-wrap: balance;
       }
+
       p {
-        color: var(--dim);
+        margin: 0;
+        text-wrap: pretty;
       }
+
       a {
-        color: var(--c);
+        color: var(--text);
+        text-decoration-color: var(--focus);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 4px;
       }
-      ul {
-        padding-left: 1.2rem;
-        color: var(--dim);
+
+      a:hover {
+        text-decoration-thickness: 3px;
       }
+
+      :focus-visible {
+        outline: none;
+        box-shadow: var(--ring);
+        border-radius: 6px;
+      }
+
       code {
-        color: var(--fg);
+        padding: 2px 7px;
+        border-radius: 8px;
+        background: var(--raised);
+        color: var(--text);
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 0.88em;
+      }
+
+      svg {
+        flex: none;
+      }
+
+      .wrap {
+        padding-inline: var(--edge);
+      }
+
+      .skip {
+        position: absolute;
+        left: 16px;
+        top: -100px;
+        z-index: 2;
+        padding: 10px 16px;
+        border-radius: var(--r-s);
+        background: var(--focus);
+        color: var(--on-plate);
+        font-weight: 800;
+      }
+
+      .skip:focus {
+        top: 16px;
+      }
+
+      /* Header and footer: the same metrics as the TizenShelf site. */
+      .top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 32px;
+        padding-block: 24px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--text);
+        font-size: 24px;
+        font-weight: 900;
+        letter-spacing: -0.01em;
+        text-decoration: none;
+      }
+
+      .brand svg {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        box-shadow: 0 6px 16px var(--sh);
+      }
+
+      .top ul,
+      .foot ul {
+        display: flex;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .top ul {
+        gap: 4px;
+        margin-right: -12px;
+      }
+
+      .top nav a {
+        display: block;
+        padding: 8px 12px 6px;
+        border-radius: var(--r-s);
+        color: var(--muted);
+        font-size: 17px;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .top nav a:hover {
+        color: var(--text);
+        background: var(--raised);
+      }
+
+      main {
+        position: relative;
+        flex: 1;
+        padding-block: 72px 0;
+        isolation: isolate;
+      }
+
+      /* Ambient field in the catalog's line colour. */
+      main::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: -160px 0 30% 30%;
+        background: radial-gradient(
+          ellipse 55% 60% at 70% 30%,
+          rgba(95, 220, 159, 0.14),
+          transparent 72%
+        );
+        opacity: var(--field);
+        pointer-events: none;
+      }
+
+      .intro {
+        display: grid;
+        grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+        gap: 24px 56px;
+        align-items: end;
+      }
+
+      h1 {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font-size: clamp(40px, 4.6vw, 64px);
+        font-weight: 900;
+        line-height: 1.02;
+        letter-spacing: -0.03em;
+      }
+
+      .roundel {
+        display: grid;
+        place-items: center;
+        width: 1.1em;
+        height: 1.1em;
+        padding-top: 0.08em;
+        border-radius: 50%;
+        background: var(--catalog);
+        color: #0a1530;
+        font-size: 0.8em;
+        letter-spacing: 0;
+      }
+
+      .lede {
+        max-width: 44ch;
+        font-size: clamp(19px, 1.5vw, 22px);
+        line-height: 1.5;
+      }
+
+      .links {
+        margin: 64px -28px 0;
+        padding: 8px 28px;
+        border-radius: var(--r-l);
+        background: var(--raised);
+        box-shadow: var(--panel);
+        list-style: none;
+      }
+
+      .links li + li {
+        border-top: 2px solid var(--overlay);
+      }
+
+      .links a {
+        display: grid;
+        grid-template-columns: minmax(0, 4fr) minmax(0, 7fr) 24px;
+        align-items: center;
+        gap: 4px 32px;
+        padding: 24px 0;
+        text-decoration: none;
+      }
+
+      .links a:focus-visible {
+        border-radius: var(--r-s);
+      }
+
+      .links strong {
+        color: var(--text);
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.25;
+      }
+
+      .links span {
+        color: var(--text-2);
+      }
+
+      .links svg {
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: var(--muted);
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .links a:hover strong {
+        text-decoration: underline;
+        text-decoration-color: var(--focus);
+        text-decoration-thickness: 3px;
+      }
+
+      .links a:hover svg {
+        stroke: var(--text);
+      }
+
+      .for-tv {
+        max-width: 70ch;
+        margin-top: 40px;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .foot {
+        margin-top: 112px;
+        padding-block: 32px 48px;
+        border-top: 2px solid var(--overlay);
+        color: var(--muted);
+        font-size: 15px;
+      }
+
+      .foot .row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px 32px;
+      }
+
+      .foot .brand {
+        font-size: 20px;
+      }
+
+      .foot .brand svg {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+      }
+
+      .foot ul {
+        flex-wrap: wrap;
+        gap: 4px 24px;
+      }
+
+      .foot ul a {
+        color: var(--text-2);
+        font-size: 16px;
+      }
+
+      .foot p {
+        max-width: 80ch;
+        margin-top: 20px;
+      }
+
+      @media (max-width: 900px) {
+        .intro {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .links a {
+          grid-template-columns: minmax(0, 1fr) 24px;
+        }
+
+        .links span {
+          grid-column: 1;
+        }
+
+        .links svg {
+          grid-column: 2;
+          grid-row: 1 / span 2;
+        }
+      }
+
+      @media (max-width: 760px) {
+        body {
+          font-size: 17px;
+        }
+
+        .top {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 12px;
+          padding-block: 20px 4px;
+        }
+
+        .top ul {
+          gap: 0;
+          margin: 0 0 0 -10px;
+        }
+
+        .top nav a {
+          padding: 8px 10px 6px;
+          font-size: 16px;
+        }
+
+        main {
+          padding-top: 40px;
+        }
+
+        .links {
+          margin: 48px -12px 0;
+          padding: 4px 16px;
+        }
+
+        .links a {
+          padding: 20px 0;
+        }
+
+        .links strong {
+          font-size: 19px;
+        }
       }
     </style>
   </head>
   <body>
-    <main>
-      <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true">
-        <rect width="64" height="64" rx="16" fill="#5fdc9f" />
-        <text
-          x="32"
-          y="43"
-          text-anchor="middle"
-          font-family="system-ui, sans-serif"
-          font-size="30"
-          font-weight="900"
-          fill="#0a1830"
-        >
-          C
-        </text>
-      </svg>
-      <h1>TizenShelf catalog</h1>
-      <p>
-        This address serves the signed app list that
-        <a href="https://voidnpe.github.io/tizenshelf/">TizenShelf</a> reads on
-        Samsung TVs. It is made for the TV, not for reading: every file carries
-        a Sigstore signature that the TV checks.
-      </p>
-      <ul>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="wrap top">
+      <a class="brand" href="https://voidnpe.github.io/tizenshelf/" aria-label="TizenShelf home">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#ffc72c" />
+          <path
+            d="M17 28v15a5 5 0 0 0 5 5h20a5 5 0 0 0 5-5V28"
+            fill="none"
+            stroke="#0a1830"
+            stroke-width="6"
+            stroke-linecap="round"
+          />
+          <rect x="25" y="14" width="14" height="14" rx="3.5" fill="#0a1830" />
+        </svg>
+        TizenShelf
+      </a>
+      <nav aria-label="Site">
+        <ul>
+          <li><a href="https://voidnpe.github.io/tizenshelf/apps.html">Apps</a></li>
+          <li><a href="https://voidnpe.github.io/tizenshelf/safety.html">Safety</a></li>
+          <li><a href="https://voidnpe.github.io/tizenshelf/#install">Install</a></li>
+          <li><a href="https://voidnpe.github.io/tizenshelf/docs/">Docs</a></li>
+          <li><a href="https://github.com/voidnpe/tizenshelf-catalog">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="wrap">
+      <div class="intro">
+        <h1><span class="roundel" aria-hidden="true">C</span>The catalog.</h1>
+        <p class="lede">
+          This address serves the signed app list that TizenShelf reads on Samsung TVs. It is made
+          for the TV, not for reading.
+        </p>
+      </div>
+
+      <ul class="links">
         <li>
-          <a href="https://voidnpe.github.io/tizenshelf/apps.html"
-            >Browse the apps</a
-          >: every listed app, its version, permissions and review
+          <a href="https://voidnpe.github.io/tizenshelf/apps.html">
+            <strong>Browse the apps</strong>
+            <span>Every app, with its version, its access and its badge.</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
         </li>
         <li>
-          <a href="https://voidnpe.github.io/tizenshelf/">TizenShelf website</a
-          >: what it is and how to install it
+          <a href="https://voidnpe.github.io/tizenshelf/safety.html">
+            <strong>How your TV stays safe</strong>
+            <span>Pinned, scanned, reviewed and signed here, then checked again on the TV.</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
         </li>
         <li>
-          <a href="https://github.com/voidnpe/tizenshelf-catalog"
-            >The catalog on GitHub</a
-          >: one file per app, how apps get in, how to propose one
-        </li>
-        <li>
-          <a href="timestamp.json"><code>timestamp.json</code></a
-          >: where the TV starts
+          <a href="https://github.com/voidnpe/tizenshelf-catalog">
+            <strong>The catalog on GitHub</strong>
+            <span>One file per app. How apps get in, and how to propose one.</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
         </li>
       </ul>
+
+      <p class="for-tv">
+        The TV starts at <a href="timestamp.json"><code>timestamp.json</code></a>. Every file here
+        carries a Sigstore signature, and the TV checks it before it uses the file.
+      </p>
     </main>
+
+    <footer class="wrap foot">
+      <div class="row">
+        <a class="brand" href="https://voidnpe.github.io/tizenshelf/" aria-label="TizenShelf home">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="16" fill="#ffc72c" />
+            <path
+              d="M17 28v15a5 5 0 0 0 5 5h20a5 5 0 0 0 5-5V28"
+              fill="none"
+              stroke="#0a1830"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+            <rect x="25" y="14" width="14" height="14" rx="3.5" fill="#0a1830" />
+          </svg>
+          TizenShelf
+        </a>
+        <ul>
+          <li><a href="https://github.com/voidnpe/tizenshelf">Source</a></li>
+          <li><a href="https://github.com/voidnpe/tizenshelf-catalog">Catalog</a></li>
+          <li>
+            <a href="https://github.com/voidnpe/tizenshelf-catalog/blob/main/SECURITY.md"
+              >Security policy</a
+            >
+          </li>
+          <li><a href="https://voidnpe.github.io/">voidnpe</a></li>
+        </ul>
+      </div>
+      <p>
+        The catalog is under CC0 1.0, and TizenShelf under the GNU General Public License 3.0. Not
+        affiliated with Samsung. No cookies, no tracking.
+      </p>
+    </footer>
   </body>
 </html>
