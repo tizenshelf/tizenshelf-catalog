@@ -8,18 +8,18 @@
     "type": "github-release",
     "repo": "Kepler75/StremioK",
     "ownerId": 5480393,
-    "tag": "v2.4.17",
-    "asset": "StremioK-2.4.17.wgt"
+    "tag": "v2.4.20",
+    "asset": "StremioK-2.4.20.wgt"
   },
   "artifact": {
-    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.17/StremioK-2.4.17.wgt",
-    "sha256": "51ea3110aeb3460686ad44d30c64617befd3542679ee1c3f26b8d6b8e3bda1d8",
-    "size": 3297440
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.20/StremioK-2.4.20.wgt",
+    "sha256": "8830e8cb69f1cbb2ceeab617ea88b0796a21d1a35034cb00e6f258c8e53cbf0a",
+    "size": 3322177
   },
   "author": {
     "name": "Kepler75",
-    "github": "Kepler75",
-    "confirmed": false
+    "confirmed": false,
+    "github": "Kepler75"
   },
   "badge": "community",
   "privileges": [
@@ -31,10 +31,6 @@
     "http://tizen.org/privilege/internet",
     "http://tizen.org/privilege/tv.inputdevice"
   ],
-  "background": [
-    "app-control",
-    "preview"
-  ],
   "hosts": [
     "*"
   ],
@@ -44,6 +40,10 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-01T00:00:00Z"
   },
+  "background": [
+    "app-control",
+    "preview"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/Kepler75/StremioK/v2.4.17/icon.png",
     "sha256": "56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc",
