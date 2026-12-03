@@ -8,18 +8,18 @@
     "type": "github-release",
     "repo": "simbasjungles/free-my-tv",
     "ownerId": 192837953,
-    "tag": "v1.5.0",
+    "tag": "v2.0.0",
     "asset": "FreeMyTV-tizen.wgt"
   },
   "artifact": {
-    "url": "https://github.com/simbasjungles/free-my-tv/releases/download/v1.5.0/FreeMyTV-tizen.wgt",
-    "sha256": "2b0215ca6e0776106e71a983cf63023e726bf83c1dc337e6e0102b0b15e1cae9",
-    "size": 1551687
+    "url": "https://github.com/simbasjungles/free-my-tv/releases/download/v2.0.0/FreeMyTV-tizen.wgt",
+    "sha256": "d419f925504cd1c374334f2aa2eabc93852c9d7bc7ace5600f1ab759e18830cb",
+    "size": 1592946
   },
   "author": {
     "name": "simbasjungles",
-    "github": "simbasjungles",
-    "confirmed": false
+    "confirmed": false,
+    "github": "simbasjungles"
   },
   "badge": "community",
   "privileges": [
