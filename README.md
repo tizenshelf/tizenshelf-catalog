@@ -1,33 +1,14 @@
-<p align="center">
-  <img src="https://tizenshelf.github.io/tizenshelf/assets/mark.svg" width="96" height="96" alt="" />
-</p>
+<img src="https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/main/docs/assets/mark.png" width="96" height="96" alt="TizenShelf logo" />
 
-<h1 align="center">TizenShelf catalog</h1>
+# TizenShelf catalog
 
-<p align="center">
-  <b>The signed list of apps that TizenShelf offers on Samsung TVs.</b>
-</p>
+The signed list of apps that TizenShelf offers on Samsung TVs.
 
-<p align="center">
-  <a href="https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/publish.yml"><img src="https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/publish.yml?branch=main&label=publish" alt="Publish status" /></a>
-  <a href="https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/check.yml?branch=main&label=CI" alt="CI status" /></a>
-  <a href="https://securityscorecards.dev/viewer/?uri=github.com/tizenshelf/tizenshelf-catalog"><img src="https://img.shields.io/ossf-scorecard/github.com/tizenshelf/tizenshelf-catalog?label=OpenSSF%20Scorecard" alt="OpenSSF Scorecard" /></a>
-  <a href="https://tizenshelf.github.io/tizenshelf/docs/security-model.html#4-sigstore-keyless-signing"><img src="https://img.shields.io/badge/signed-Sigstore-blue" alt="Signed with Sigstore" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/tizenshelf/tizenshelf-catalog?label=licence" alt="Licence: CC0-1.0" /></a>
-</p>
+[![Publish status](https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/publish.yml?branch=main&label=publish)](https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/publish.yml)
+[![CI status](https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/check.yml?branch=main&label=CI)](https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/check.yml)
+[![Licence: CC0-1.0](https://img.shields.io/github/license/tizenshelf/tizenshelf-catalog?label=licence)](LICENSE)
 
-<p align="center">
-  <a href="https://tizenshelf.github.io/tizenshelf-catalog/">Live catalog</a> ·
-  <a href="https://tizenshelf.github.io/tizenshelf/apps.html">Browse the apps</a> ·
-  <a href="https://tizenshelf.github.io/tizenshelf/docs/security-model.html">How it stays safe</a> ·
-  <a href="docs/review.md">Review</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a> ·
-  <a href="SECURITY.md">Security</a>
-</p>
-
-<p align="center">
-  <img src="https://tizenshelf.github.io/tizenshelf/assets/screens/app-1600.webp" width="800" alt="The TizenShelf app page of a catalog app on a TV." />
-</p>
+![The TizenTube page in the TizenShelf store on a TV: author, pinned version 1.15.2, the line from source to your TV, and the sites it may reach.](https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/main/docs/assets/app.jpg)
 
 This repository is the list of apps that
 [TizenShelf](https://github.com/tizenshelf/tizenshelf) offers on Samsung TVs.
@@ -41,8 +22,8 @@ The catalog is published at
 [tizenshelf.github.io/tizenshelf-catalog](https://tizenshelf.github.io/tizenshelf-catalog/).
 Two apps are reviewed today, TizenTube and Nuvio. `apps/tizenshelf.json` is
 the store's own entry, so that installed stores can update themselves. The
-other apps are scanned but not reviewed: they carry the Community badge and stay hidden on the TV until
-you allow unreviewed apps.
+other apps are scanned but not reviewed: they carry the Community badge and
+stay hidden on the TV until you allow unreviewed apps.
 
 ## Who it is for
 
@@ -66,11 +47,11 @@ the scan and the review check.
 
 ## Badges
 
-| Badge         | What it means                                                                                   |
-| ------------- | ----------------------------------------------------------------------------------------------- |
-| **Verified**  | Rebuilt from source and identical, clean in the TV emulator, confirmed by its author, approved. |
-| **Reviewed**  | Scanned, and a reviewer looked at the package and its entry.                                    |
-| **Community** | Scanned, not reviewed. Hidden until you allow unreviewed apps.                                  |
+- **Verified**: rebuilt from source and identical, clean in the TV emulator,
+  confirmed by its author, and approved by a reviewer.
+- **Reviewed**: scanned, and a reviewer looked at the package and its entry.
+- **Community**: scanned, not reviewed. Hidden on the TV until you allow
+  unreviewed apps.
 
 A Community app still gets new versions: the update bot bumps its entry, and
 the store offers the update as the app's update setting says.
@@ -93,6 +74,8 @@ explains each step.
 
 ## Where to go next
 
+- The [live catalog](https://tizenshelf.github.io/tizenshelf-catalog/) and the
+  [list of apps](https://tizenshelf.github.io/tizenshelf/apps.html).
 - Questions: [SUPPORT.md](SUPPORT.md).
 - Propose an app or improve the rules: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Vulnerabilities: report them privately, as [SECURITY.md](SECURITY.md) says.
