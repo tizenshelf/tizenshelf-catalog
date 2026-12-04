@@ -17,3 +17,8 @@ The apps in the catalog belong to their authors:
 - [OpenIPTV](https://github.com/shayanline/OpenIPTV): shayanline.
 - [FAKE-08 for Samsung TVs](https://github.com/giobauermeister/fake08_tv):
   Giovanni Bauermeister, on FAKE-08 by jtothebell.
+
+The pictures that an entry pins stay with their authors and are shown
+unchanged. The Jellyfin screenshots are by the Jellyfin project, from
+[jellyfin.org](https://github.com/jellyfin/jellyfin.org), under
+[CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
