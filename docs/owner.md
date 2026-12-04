@@ -95,4 +95,5 @@ When a signature has no such run, or the log cannot be read, the run fails and
 opens the issue "Rekor monitor: a catalog signature needs a look". An
 unexplained signature means someone signed as the catalog outside its
 workflows. Stop the signing workflows (unset `CATALOG_LIVE`), find out how,
-and follow the trust recovery plan in the store repository's security docs.
+and follow
+[trust recovery](https://github.com/tizenshelf/tizenshelf/blob/main/docs/security/trust-recovery.md).

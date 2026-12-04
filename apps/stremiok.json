@@ -31,6 +31,10 @@
     "http://tizen.org/privilege/internet",
     "http://tizen.org/privilege/tv.inputdevice"
   ],
+  "background": [
+    "app-control",
+    "preview"
+  ],
   "hosts": [
     "*"
   ],

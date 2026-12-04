@@ -29,6 +29,9 @@
     "http://tizen.org/privilege/tv.audio",
     "http://tizen.org/privilege/tv.inputdevice"
   ],
+  "background": [
+    "prelaunch"
+  ],
   "hosts": [
     "*"
   ],
@@ -43,6 +46,48 @@
     "sha256": "46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60",
     "size": 48828
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/02-channels.png",
+      "sha256": "238fe103e366cd63aae677403e3cef68a6dd4406f62881b9068139d2cf6fc908",
+      "size": 70619
+    },
+    {
+      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/01-first-run.png",
+      "sha256": "77f445bdabd7ad5d810e235c5504e55e37b334342ed1cfaf01c06157081b9955",
+      "size": 101364
+    },
+    {
+      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/03-categories.png",
+      "sha256": "ee42a50fe11ba116d6126285ec89781afd21af56d580f873509eae0e06634492",
+      "size": 69034
+    },
+    {
+      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/04-search.png",
+      "sha256": "c770533773a0758a6cfea8c518bf865451041ce57d1da6f12b0a90781ae38fc9",
+      "size": 43569
+    },
+    {
+      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/05-favourites.png",
+      "sha256": "4479256b227060d0ddede3de5e9a84882dde39ca85a8a41a6323a4dbb47ec0a6",
+      "size": 61171
+    },
+    {
+      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/06-settings.png",
+      "sha256": "736cabf0e8d1690bd4057069746bbd409f38a4d5b32ab508870c7f9f4a77191d",
+      "size": 119715
+    },
+    {
+      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/07-category-management.png",
+      "sha256": "f6b818622ece0da3120ef9f1f5dbe3958f7c874b73061f58fd5f4acf85ace8f0",
+      "size": 66211
+    },
+    {
+      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/08-playback-information.png",
+      "sha256": "2568bb780715259fa6a7ca1a8f30aad3c3f123be98759d791d67e98558dc2c76",
+      "size": 111128
+    }
+  ],
   "description": "OpenIPTV plays live channels from an extended M3U playlist, or the live TV, films and series of an Xtream account. Browse, search and organise channels with the remote, or pair a phone on the same network to manage playlists.\n\nIt includes no channels or subscriptions: you bring a playlist or provider you have the right to use. Playlists and favourites stay on the TV.",
   "license": "MIT",
   "links": {
