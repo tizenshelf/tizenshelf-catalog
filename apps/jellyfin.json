@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2026-12-01-2346",
+    "tag": "2026-12-04-1941",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-01-2346/Jellyfin.wgt",
-    "sha256": "daba25dc32141f3241df88f0d810c80f419189cac21faee83286b4e7f6539562",
-    "size": 10768525
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-04-1941/Jellyfin.wgt",
+    "sha256": "4af325b3edbde9b450dd6682565573dd52298911539c6fccea5c0c1d79f20f8e",
+    "size": 10768528
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
