@@ -31,7 +31,9 @@ jobs:
     runs-on: ubuntu-latest
     # A failed or timed-out run only means the scan has no dynamic result, which a person then answers.
     continue-on-error: true
-    timeout-minutes: 90
+    # Setting up (the browser's system packages alone have taken 18 minutes) plus dynamic-pr.sh's
+    # RUN_BUDGET of 45 minutes: three entries at most, each cut off after 15.
+    timeout-minutes: 70
     permissions:
       contents: read
     steps:
@@ -42,7 +44,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tizenshelf/tizenshelf
-          ref: e683397ec51fefc3e58dc18fd007c074fcea451b
+          ref: cfbb8f6aa5ed844803afb41e91c798c10c54a4c8
           path: tizenshelf-tools
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -64,6 +66,15 @@ jobs:
           path: dynamic-out/*.json
           if-no-files-found: ignore
           retention-days: 3
+      # A pull request that changes the dynamic run also runs the canary: the first listed app must
+      # load at every clock setting on this runner, or this step fails.
+      - if: github.event_name == 'pull_request'
+        run: |
+          git diff --quiet HEAD^1 HEAD -- scripts/jail.sh scripts/dynamic-pr.sh .github/workflows/scan.yml && exit 0
+          CANARY=1 OUT=canary-out bash scripts/dynamic-pr.sh
+          jq -e -s 'length == 1 and all(.[]; [.perClock[].loaded] | all)' canary-out/*.json
+        env:
+          TOOLS: ${{ github.workspace }}/tizenshelf-tools
 
   scan:
     name: scan
@@ -83,7 +94,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tizenshelf/tizenshelf
-          ref: e683397ec51fefc3e58dc18fd007c074fcea451b
+          ref: cfbb8f6aa5ed844803afb41e91c798c10c54a4c8
           path: tizenshelf-tools
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -112,7 +123,7 @@ jobs:
       - if: env.CANARY
         run: |
           cat out/report.md >> "$GITHUB_STEP_SUMMARY"
-          if grep -qE 'ClamAV: error|OSV: error|YARA: did not run|Dynamic run: did not happen|could not be fetched|The review failed|nothing to scan' out/report.md; then
+          if grep -qE 'ClamAV: error|OSV: error|YARA: did not run|Dynamic run: did not happen|did not load the app at every clock setting|could not be fetched|The review failed|nothing to scan' out/report.md; then
             echo "::error::A scanner did not run; see the summary."
             exit 1
           fi
