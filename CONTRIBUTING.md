@@ -1,8 +1,7 @@
 # Contributing to the TizenShelf catalog
 
-Thank you for helping. The catalog grows with each app that people propose,
-and with each report that keeps it safe. By taking part, you agree to the
-[code of conduct](CODE_OF_CONDUCT.md).
+How to propose an app, report one, or change the catalog's rules. By taking
+part, you agree to the [code of conduct](CODE_OF_CONDUCT.md).
 
 The main guide is
 [TizenShelf's CONTRIBUTING.md](https://github.com/tizenshelf/tizenshelf/blob/main/CONTRIBUTING.md).
@@ -34,18 +33,7 @@ covers what is special to the catalog.
 3. The scan runs. A bot posts a review card with the result.
 4. A reviewer reads the review card and the package, and approves the app.
 
-The scan checks:
-
-- the pinned size and hash of the package;
-- every file, for risky code: privileges, hosts, `eval`, remote scripts,
-  `child_process`, the shared folder, the debug bridge, obfuscated code and
-  native binaries;
-- ClamAV, OSV-Scanner and the YARA rules;
-- a VirusTotal lookup by hash, when the catalog has a VirusTotal key;
-- an emulator run with the clock at now, +30, +90 and +365 days. A request
-  to a host that the entry does not declare is a finding;
-- a rebuild from source, if the entry has a `build` recipe;
-- the source on GitHub or npm, which the scan asks directly.
+[The scan](docs/review.md#the-scan) lists each check.
 
 The reviewer checks that the app does what its entry says. The reviewer
 also checks that its hosts and privileges fit what it does. [docs/review.md](docs/review.md) has
