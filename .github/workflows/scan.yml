@@ -66,6 +66,15 @@ jobs:
           path: dynamic-out/*.json
           if-no-files-found: ignore
           retention-days: 3
+      # A pull request that changes the dynamic run also runs the canary: the first listed app must
+      # load at every clock setting on this runner, or this step fails.
+      - if: github.event_name == 'pull_request'
+        run: |
+          git diff --quiet HEAD^1 HEAD -- scripts/jail.sh scripts/dynamic-pr.sh .github/workflows/scan.yml && exit 0
+          CANARY=1 OUT=canary-out bash scripts/dynamic-pr.sh
+          jq -e -s 'length == 1 and all(.[]; [.perClock[].loaded] | all)' canary-out/*.json
+        env:
+          TOOLS: ${{ github.workspace }}/tizenshelf-tools
 
   scan:
     name: scan
@@ -114,7 +123,7 @@ jobs:
       - if: env.CANARY
         run: |
           cat out/report.md >> "$GITHUB_STEP_SUMMARY"
-          if grep -qE 'ClamAV: error|OSV: error|YARA: did not run|Dynamic run: did not happen|could not be fetched|The review failed|nothing to scan' out/report.md; then
+          if grep -qE 'ClamAV: error|OSV: error|YARA: did not run|Dynamic run: did not happen|did not load the app at every clock setting|could not be fetched|The review failed|nothing to scan' out/report.md; then
             echo "::error::A scanner did not run; see the summary."
             exit 1
           fi
