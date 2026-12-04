@@ -31,7 +31,9 @@ jobs:
     runs-on: ubuntu-latest
     # A failed or timed-out run only means the scan has no dynamic result, which a person then answers.
     continue-on-error: true
-    timeout-minutes: 90
+    # Setting up (the browser's system packages alone have taken 18 minutes) plus dynamic-pr.sh's
+    # RUN_BUDGET of 45 minutes: three entries at most, each cut off after 15.
+    timeout-minutes: 70
     permissions:
       contents: read
     steps:
