@@ -37,8 +37,10 @@ while IFS=$'\t' read -r status file; do
     # Three minutes per clock setting, as the plan says. The package's code runs in the jail
     # (scripts/jail.sh); the result leaves through its stdout into a shell variable and is written
     # to disk only after the jail is gone, so no process of the package can touch the file.
-    # timeout signals its whole process group; the jail's unshare then kills everything in it.
-    result=$(timeout --kill-after=30 "$ENTRY_LIMIT" bash scripts/jail.sh \
+    # SIGKILL at once: the run inside is the jail's init, which ignores SIGTERM, and on the runner
+    # a SIGTERM ended nothing (only the SIGKILL 30 s later did). A killed unshare takes the whole
+    # jail with it (--kill-child).
+    result=$(timeout -s KILL "$ENTRY_LIMIT" bash scripts/jail.sh \
       "${catalog[@]}" dynamic-run --entry "$file" --dir "work-dynamic/$id/pkg" --duration-ms 180000 --out - \
       2> "work-dynamic/$id/run.log")
     status=$?

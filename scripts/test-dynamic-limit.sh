@@ -32,8 +32,9 @@ if [ "$out" != "dynamic run of stuck-app did not finish within 3 s" ]; then
   echo "unexpected output: $out" >&2
   fail=1
 fi
-if [ "$took" -gt 30 ]; then
-  echo "the run took $took s" >&2
+# Cut off at the limit; the rest is git and starting node on a shared runner.
+if [ "$took" -gt 15 ]; then
+  echo "the run took $took s for a limit of 3 s" >&2
   fail=1
 fi
 sleep 1
