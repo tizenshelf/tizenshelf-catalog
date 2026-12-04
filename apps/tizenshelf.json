@@ -8,18 +8,18 @@
     "type": "github-release",
     "repo": "tizenshelf/tizenshelf",
     "ownerId": 363950801,
-    "tag": "v0.1.0",
+    "tag": "v0.5.0",
     "asset": "tizenshelf-store-unsigned.wgt"
   },
   "artifact": {
-    "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.1.0/tizenshelf-store-unsigned.wgt",
-    "sha256": "1d9fd21ce9f4b550aff470bbd96e6851a5875dc8f1c0fb277249219d4c1ef4c6",
-    "size": 2425633
+    "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.5.0/tizenshelf-store-unsigned.wgt",
+    "sha256": "394c06968a316be746333d796a51fe802b7487c929226222a71ce81496067253",
+    "size": 2718812
   },
   "author": {
     "name": "TizenShelf",
-    "github": "tizenshelf",
-    "confirmed": true
+    "confirmed": true,
+    "github": "tizenshelf"
   },
   "badge": "reviewed",
   "privileges": [
@@ -30,7 +30,9 @@
     "http://tizen.org/privilege/internet",
     "http://tizen.org/privilege/tv.inputdevice"
   ],
-  "hosts": ["*"],
+  "hosts": [
+    "*"
+  ],
   "minTizen": "3.0",
   "debugStart": false,
   "rollout": {
@@ -38,9 +40,9 @@
     "mergedAt": "2026-12-02T00:00:00Z"
   },
   "icon": {
-    "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/v0.1.0/packages/runtime/assets/mark.png",
-    "sha256": "170eb907922d2a39cf7d9dbecec264e77b27da7e925745a7b530b341f7f5f0e8",
-    "size": 2478
+    "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/v0.5.0/packages/runtime/assets/mark.png",
+    "sha256": "583cb208fd63f53c97f6cf08b428696f960dcfccb682349ab32ec9acce7ab324",
+    "size": 16606
   },
   "description": "TizenShelf installs and updates the apps of this catalog on the TV. This entry is the store's own package: the store-unsigned.wgt of each TizenShelf release, built reproducibly from its tag and signed on the TV with the TV's own certificate.\n\nIt is how the store learns of its own new versions. The store asks before it updates itself.",
   "license": "GPL-3.0-only",

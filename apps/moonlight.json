@@ -39,6 +39,11 @@
     "http://tizen.org/privilege/tv.inputdevice",
     "http://tizen.org/privilege/unlimitedstorage"
   ],
+  "background": [
+    "app-control",
+    "preview",
+    "service-start"
+  ],
   "hosts": [
     "*"
   ],

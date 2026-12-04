@@ -40,6 +40,13 @@
     "sha256": "7d6d3bb571b8eff106f864daedc8e2d7b6b41762126903b48f891c6d4ef82bb8",
     "size": 253130
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/giobauermeister/fake08_tv/48b44036a34a1e5d4343593c471993c7d4b9745e/cover.jpg",
+      "sha256": "50c3893f7969f95d204d7c6dec8fbd13f6d914132cf13fafdfe0115a0b163632",
+      "size": 235183
+    }
+  ],
   "description": "A cart player for .p8 and .p8.png carts made for PICO-8, built on FAKE-08 (an independent player) compiled to WebAssembly. It ships without games.\n\nFAKE-08 and this port are not affiliated with or endorsed by Lexaloffle Games.",
   "license": "MIT",
   "links": {

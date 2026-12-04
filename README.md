@@ -1,53 +1,44 @@
-<p align="center">
-  <img src="https://tizenshelf.github.io/tizenshelf/assets/mark.svg" width="96" height="96" alt="" />
-</p>
+<div align="center">
 
-<h1 align="center">TizenShelf catalog</h1>
+<img src="https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/main/docs/assets/mark.png" width="88" height="88" alt="TizenShelf logo" />
 
-<p align="center">
-  <b>The signed list of apps that TizenShelf offers on Samsung TVs.</b>
-</p>
+# TizenShelf catalog
 
-<p align="center">
-  <a href="https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/publish.yml"><img src="https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/publish.yml?branch=main&label=publish" alt="Publish status" /></a>
-  <a href="https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/check.yml?branch=main&label=CI" alt="CI status" /></a>
-  <a href="https://securityscorecards.dev/viewer/?uri=github.com/tizenshelf/tizenshelf-catalog"><img src="https://img.shields.io/ossf-scorecard/github.com/tizenshelf/tizenshelf-catalog?label=OpenSSF%20Scorecard" alt="OpenSSF Scorecard" /></a>
-  <a href="https://tizenshelf.github.io/tizenshelf/docs/security-model.html#4-sigstore-keyless-signing"><img src="https://img.shields.io/badge/signed-Sigstore-blue" alt="Signed with Sigstore" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/github/license/tizenshelf/tizenshelf-catalog?label=licence" alt="Licence: CC0-1.0" /></a>
-</p>
+The signed list of apps that TizenShelf installs on Samsung TVs.
 
-<p align="center">
-  <a href="https://tizenshelf.github.io/tizenshelf-catalog/">Live catalog</a> ·
-  <a href="https://tizenshelf.github.io/tizenshelf/apps.html">Browse the apps</a> ·
-  <a href="https://tizenshelf.github.io/tizenshelf/docs/security-model.html">How it stays safe</a> ·
-  <a href="docs/review.md">Review</a> ·
-  <a href="CONTRIBUTING.md">Contributing</a> ·
-  <a href="SECURITY.md">Security</a>
-</p>
+[![Apps in the catalog](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ftizenshelf.github.io%2Ftizenshelf-catalog%2Fcounts.json&query=%24.apps&label=apps)](https://tizenshelf.github.io/tizenshelf/apps.html)
+[![Reviewed apps](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ftizenshelf.github.io%2Ftizenshelf-catalog%2Fcounts.json&query=%24.reviewed&label=reviewed)](https://tizenshelf.github.io/tizenshelf/apps.html)
+[![Publish](https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/publish.yml?branch=main&label=publish)](https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/publish.yml)
+[![Last change](https://img.shields.io/github/last-commit/tizenshelf/tizenshelf-catalog?label=last%20change)](https://github.com/tizenshelf/tizenshelf-catalog/commits/main)
+[![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/tizenshelf/tizenshelf-catalog?label=OpenSSF)](https://securityscorecards.dev/viewer/?uri=github.com/tizenshelf/tizenshelf-catalog)
+[![Licence](https://img.shields.io/github/license/tizenshelf/tizenshelf-catalog?label=licence)](LICENSE)
 
-<p align="center">
-  <img src="https://tizenshelf.github.io/tizenshelf/assets/screens/app-1600.webp" width="800" alt="The TizenShelf app page of a catalog app on a TV." />
-</p>
+</div>
 
-The apps that [TizenShelf](https://github.com/tizenshelf/tizenshelf) offers on
-Samsung TVs. Each one is checked before it reaches a TV, in public.
+![The TizenTube page in the TizenShelf store on a TV: its version, size and review, what it can access, and the line from its source to your TV.](https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/main/docs/assets/app.jpg)
 
-- **One JSON file per app** in [`apps/`](apps), pinned to one version by its
-  size and SHA-256 hash.
-- **Scanned before it merges:** malware scanners, a static scan, and a run in
-  the TV emulator at four dates.
-- **Signed without keys:** the `publish` and `timestamp` workflows sign the
-  catalog with Sigstore, as themselves on `main`. The TV accepts no other
-  signer.
-- **Live:** two reviewed apps today, TizenTube and Nuvio. The other apps
-  are scanned but not reviewed: they carry the Community badge and stay
-  hidden until you allow unreviewed apps. The live catalog is at
-  [tizenshelf.github.io/tizenshelf-catalog](https://tizenshelf.github.io/tizenshelf-catalog/).
+Each app is one JSON file in [`apps/`](apps) that pins one version of the app
+by its size and SHA-256 hash. Every proposed version is scanned: malware
+scanners, a static scan, and a run in the TV emulator at four dates. After a
+merge, the `publish` and `timestamp` workflows sign the catalog with
+Sigstore, as themselves on `main`; the TV accepts no other signer. The
+[TizenShelf](https://github.com/tizenshelf/tizenshelf) store reads the
+published catalog at
+[tizenshelf.github.io/tizenshelf-catalog](https://tizenshelf.github.io/tizenshelf-catalog/).
 
-## Get started
+TizenTube and Nuvio are reviewed today. `apps/tizenshelf.json` is the store's
+own entry, so that installed stores can update themselves; the counts above
+leave it out. The other apps are scanned but not reviewed: they carry the
+Community badge and stay hidden on the TV until you allow unreviewed apps.
 
-On the TV, open TizenShelf and choose an app. The store reads this catalog by
-itself. To add an app to the catalog:
+## Who it is for
+
+- People with TizenShelf on their TV. The store reads this catalog by
+  itself; there is nothing to do here.
+- Authors who want their TV app or TizenBrew module in TizenShelf.
+- Anyone who wants to check what the catalog lists and how it was reviewed.
+
+## Add an app
 
 1. Add `apps/<id>.json`. It pins one version: the URL, the size in bytes and
    the SHA-256 hash. [docs/entries.md](docs/entries.md) lists the fields.
@@ -57,21 +48,30 @@ itself. To add an app to the catalog:
 
 The `tizenshelf submit` command of the
 [TizenShelf CLI](https://github.com/tizenshelf/tizenshelf/blob/main/docs/developers.md#tizenshelf-submit)
-opens the pull request for you.
-[CONTRIBUTING.md](CONTRIBUTING.md) explains what the scan and the review
-check.
+does steps 1 and 2 for you. [CONTRIBUTING.md](CONTRIBUTING.md) explains what
+the scan and the review check.
 
 ## Badges
 
-| Badge         | What it means                                                                                   |
-| ------------- | ----------------------------------------------------------------------------------------------- |
-| **Verified**  | Rebuilt from source and identical, clean in the TV emulator, confirmed by its author, approved. |
-| **Reviewed**  | Scanned, and a reviewer looked at the package and its entry.                                    |
-| **Community** | Scanned, not reviewed. Hidden until you allow unreviewed apps.                                  |
+- **Verified**: rebuilt from source and identical, clean in the TV emulator,
+  confirmed by its author, and approved by a reviewer.
+- **Reviewed**: scanned, and a reviewer looked at the package and its entry.
+- **Community**: scanned, not reviewed. Hidden on the TV until you allow
+  unreviewed apps.
 
-A Community app with a file in `apps/` still gets new versions: the update bot
-bumps its entry, and the store offers the update as the app's update setting
-says. A Community app that the daily search only found is never updated.
+## How updates are reviewed
+
+Every day the update bot asks GitHub and npm for the newest version of each
+app and opens a pull request that changes only the version pins. Each one is
+scanned like a new app. An update of a Reviewed or Verified app may merge
+without a person only when nothing it asks for or talks to grew and every
+scan is clean; automatic merging is off today, so a reviewer merges each one.
+A new app always needs a reviewer. Every week all listed packages are scanned
+again, and a match blocks further automatic updates of that app.
+[Review and merging](docs/review.md) has every rule.
+
+A Community app still gets new versions: the update bot bumps its entry, and
+the store offers the update as the app's update setting says.
 
 ## Report an app
 
@@ -82,15 +82,17 @@ store never offers it again.
 
 ## How it stays safe
 
-Each version is pinned by its hash and scanned. Only apps with the Reviewed or
-Verified badge had a person look at the package. The workflows sign the catalog with Sigstore, and Rekor logs each
-signature in public. The TV checks the signature, the hash and the
-revocations before each install.
+Only apps with the Reviewed or Verified badge had a person look at the
+package. Rekor, Sigstore's public log, records each signature of the
+catalog. The TV checks the signature, the hash and the revoked versions
+before each install.
 [How it stays safe](https://tizenshelf.github.io/tizenshelf/docs/security-model.html)
 explains each step.
 
-## Help and contributing
+## Where to go next
 
+- The [live catalog](https://tizenshelf.github.io/tizenshelf-catalog/) and the
+  [list of apps](https://tizenshelf.github.io/tizenshelf/apps.html).
 - Questions: [SUPPORT.md](SUPPORT.md).
 - Propose an app or improve the rules: [CONTRIBUTING.md](CONTRIBUTING.md).
 - Vulnerabilities: report them privately, as [SECURITY.md](SECURITY.md) says.

@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tizenshelf/tizenshelf
-          ref: 5f3c66a0a979d9f9f68b48ca2dc6f16ad226858d
+          ref: cfbb8f6aa5ed844803afb41e91c798c10c54a4c8
           persist-credentials: false
       # This repository's packing script and the tools' expected hash (tools.sha256).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -119,6 +119,13 @@ jobs:
             --trust "$RUNNER_TEMP/tools/packages/store/src/service/trusted-root.json"
       # A page for people who open the site's address; the TV reads only the metadata.
       - run: cp pages/index.html site/index.html
+      # The counts on the readme's badges; the TV never reads this file. The store's own entry
+      # is not counted as an app.
+      - name: Count the apps
+        run: >-
+          jq -s '{apps: map(select(.id != "tizenshelf")) | length,
+          reviewed: map(select(.id != "tizenshelf" and .badge != "community")) | length}'
+          apps/*.json > site/counts.json
       - name: Commit
         env:
           SITE: ${{ github.workspace }}/site
