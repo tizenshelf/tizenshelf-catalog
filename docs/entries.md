@@ -24,7 +24,7 @@ The same code that runs on the TV checks the format: `validateEntry` in
 An entry can also describe the app to people. These fields do not change
 what the app may do:
 
-- `icon`: the app's own icon. A PNG of at most 256 KiB, 64 to 2048 pixels a
+- `icon`: the app's own icon. A PNG of at most 256 KiB, 512 to 2048 pixels a
   side, pinned like the package (`url` over https, `sha256`, `size`). The TV
   downloads it once, checks it and keeps it. An installed app also shows it
   on the TV's home screen.
