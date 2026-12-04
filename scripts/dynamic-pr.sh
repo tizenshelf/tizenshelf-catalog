@@ -2,7 +2,7 @@
 # Runs every app entry a pull request adds or changes in the Tizen emulator (the package's own code
 # runs here) and writes dynamic-out/<id>.json. This job has no secrets and decides nothing: the scan
 # job reads these files as data and checks their shape, the entry and the file they are about.
-# Environment: TOOLS (a built tizenshelf checkout).
+# Environment: TOOLS (a built tizenshelf checkout), OUT (the results folder, dynamic-out by default).
 set -uo pipefail
 
 : "${TOOLS:?}"
@@ -15,8 +15,9 @@ else
   ENTRIES='apps/*.json'
 fi
 catalog=(node "$TOOLS/packages/catalog-tools/dist/cli.js")
-rm -rf dynamic-out work-dynamic
-mkdir -p dynamic-out work-dynamic
+OUT=${OUT:-dynamic-out}
+rm -rf "$OUT" work-dynamic
+mkdir -p "$OUT" work-dynamic
 # The plan: four clock settings of three minutes each, plus starting the browser each time. A run
 # past ENTRY_LIMIT did not finish: it is killed with everything in its jail, and the next entry
 # runs. No run starts that could not end within RUN_BUDGET, so the job ends within its timeout
@@ -45,7 +46,7 @@ while IFS=$'\t' read -r status file; do
       2> "work-dynamic/$id/run.log")
     status=$?
     if [ "$status" -eq 0 ]; then
-      printf '%s\n' "$result" > "dynamic-out/$id.json"
+      printf '%s\n' "$result" > "$OUT/$id.json"
     elif [ "$status" -eq 124 ] || [ "$status" -eq 137 ]; then
       echo "dynamic run of $id did not finish within $ENTRY_LIMIT s"
     else

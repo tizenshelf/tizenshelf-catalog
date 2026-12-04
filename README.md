@@ -1,29 +1,35 @@
-<img src="https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/main/docs/assets/mark.png" width="96" height="96" alt="TizenShelf logo" />
+<div align="center">
+
+<img src="https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/main/docs/assets/mark.png" width="88" height="88" alt="TizenShelf logo" />
 
 # TizenShelf catalog
 
-The signed list of apps that TizenShelf offers on Samsung TVs.
+The signed list of apps that TizenShelf installs on Samsung TVs.
 
-[![Publish status](https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/publish.yml?branch=main&label=publish)](https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/publish.yml)
-[![CI status](https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/check.yml?branch=main&label=CI)](https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/check.yml)
-[![Licence: CC0-1.0](https://img.shields.io/github/license/tizenshelf/tizenshelf-catalog?label=licence)](LICENSE)
+[![Apps in the catalog](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ftizenshelf.github.io%2Ftizenshelf-catalog%2Fcounts.json&query=%24.apps&label=apps)](https://tizenshelf.github.io/tizenshelf/apps.html)
+[![Reviewed apps](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Ftizenshelf.github.io%2Ftizenshelf-catalog%2Fcounts.json&query=%24.reviewed&label=reviewed)](https://tizenshelf.github.io/tizenshelf/apps.html)
+[![Publish](https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/publish.yml?branch=main&label=publish)](https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/publish.yml)
+[![Last change](https://img.shields.io/github/last-commit/tizenshelf/tizenshelf-catalog?label=last%20change)](https://github.com/tizenshelf/tizenshelf-catalog/commits/main)
+[![OpenSSF Scorecard](https://img.shields.io/ossf-scorecard/github.com/tizenshelf/tizenshelf-catalog?label=OpenSSF)](https://securityscorecards.dev/viewer/?uri=github.com/tizenshelf/tizenshelf-catalog)
+[![Licence](https://img.shields.io/github/license/tizenshelf/tizenshelf-catalog?label=licence)](LICENSE)
 
-![The TizenTube page in the TizenShelf store on a TV: author, pinned version 1.15.2, the line from source to your TV, and the sites it may reach.](https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/main/docs/assets/app.jpg)
+</div>
 
-This repository is the list of apps that
-[TizenShelf](https://github.com/tizenshelf/tizenshelf) offers on Samsung TVs.
+![The TizenTube page in the TizenShelf store on a TV: its version, size and review, what it can access, and the line from its source to your TV.](https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/main/docs/assets/app.jpg)
+
 Each app is one JSON file in [`apps/`](apps) that pins one version of the app
 by its size and SHA-256 hash. Every proposed version is scanned: malware
 scanners, a static scan, and a run in the TV emulator at four dates. After a
 merge, the `publish` and `timestamp` workflows sign the catalog with
-Sigstore, as themselves on `main`. The TV accepts no other signer.
-
-The catalog is published at
+Sigstore, as themselves on `main`; the TV accepts no other signer. The
+[TizenShelf](https://github.com/tizenshelf/tizenshelf) store reads the
+published catalog at
 [tizenshelf.github.io/tizenshelf-catalog](https://tizenshelf.github.io/tizenshelf-catalog/).
-Two apps are reviewed today, TizenTube and Nuvio. `apps/tizenshelf.json` is
-the store's own entry, so that installed stores can update themselves. The
-other apps are scanned but not reviewed: they carry the Community badge and
-stay hidden on the TV until you allow unreviewed apps.
+
+TizenTube and Nuvio are reviewed today. `apps/tizenshelf.json` is the store's
+own entry, so that installed stores can update themselves; the counts above
+leave it out. The other apps are scanned but not reviewed: they carry the
+Community badge and stay hidden on the TV until you allow unreviewed apps.
 
 ## Who it is for
 
@@ -52,6 +58,17 @@ the scan and the review check.
 - **Reviewed**: scanned, and a reviewer looked at the package and its entry.
 - **Community**: scanned, not reviewed. Hidden on the TV until you allow
   unreviewed apps.
+
+## How updates are reviewed
+
+Every day the update bot asks GitHub and npm for the newest version of each
+app and opens a pull request that changes only the version pins. Each one is
+scanned like a new app. An update of a Reviewed or Verified app may merge
+without a person only when nothing it asks for or talks to grew and every
+scan is clean; automatic merging is off today, so a reviewer merges each one.
+A new app always needs a reviewer. Every week all listed packages are scanned
+again, and a match blocks further automatic updates of that app.
+[Review and merging](docs/review.md) has every rule.
 
 A Community app still gets new versions: the update bot bumps its entry, and
 the store offers the update as the app's update setting says.
