@@ -37,6 +37,8 @@ jobs:
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - name: The dynamic run's jail keeps the package's code in
         run: bash scripts/test-jail.sh
+      - name: A dynamic run that never ends is cut off and leaves nothing running
+        run: bash scripts/test-dynamic-limit.sh
       # Go checks the module against its checksum database, so the version pins the binary.
       - name: actionlint
         run: |
