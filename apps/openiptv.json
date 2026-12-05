@@ -41,6 +41,34 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-01T00:00:00Z"
   },
+  "tags": [
+    "iptv",
+    "m3u",
+    "xtream",
+    "live-tv"
+  ],
+  "released": "2026-12-02",
+  "listed": "2026-12-01",
+  "changes": "Playback information and track choices follow quality and format changes. Audio and subtitle choices show full language names, and Samsung TVs recover missing subtitle labels from Matroska files. Search opens the keyboard on entry. Auto is the default screen fit. Held seeking waits for release. Pause stays in effect while a video loads.",
+  "languages": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fa",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pt",
+    "ru",
+    "tr",
+    "zh-CN"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/2.0.0/public/icon.png",
     "sha256": "46c1cc43a7f6aa2cd171e1134756cccec918638e1ebafce2eb1558502451bc60",
@@ -91,6 +119,7 @@
   "description": "OpenIPTV plays live channels from an extended M3U playlist, or the live TV, films and series of an Xtream account. Browse, search and organise channels with the remote, or pair a phone on the same network to manage playlists.\n\nIt includes no channels or subscriptions: you bring a playlist or provider you have the right to use. Playlists and favourites stay on the TV.",
   "license": "MIT",
   "links": {
+    "support": "https://github.com/shayanline/OpenIPTV/issues",
     "source": "https://github.com/shayanline/OpenIPTV"
   }
 }
