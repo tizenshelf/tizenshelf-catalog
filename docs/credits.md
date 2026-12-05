@@ -22,3 +22,5 @@ The pictures that an entry pins stay with their authors and are shown
 unchanged. The Jellyfin screenshots are by the Jellyfin project, from
 [jellyfin.org](https://github.com/jellyfin/jellyfin.org), under
 [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/).
+The Nuvio screenshots are by NuvioMedia, from the store assets in
+[NuvioTVSmart](https://github.com/NuvioMedia/NuvioTVSmart), under GPL-3.0.

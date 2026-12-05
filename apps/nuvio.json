@@ -94,6 +94,11 @@
   },
   "screenshots": [
     {
+      "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/5b1d09bcf6c0f349abae2149e4042a15346ebcc8/store-assets/samsung/03-search-results-1920x1080.jpg",
+      "sha256": "4fab10f5bcc3fefd6985873d0c91c34bd9fab31411cb6080d00e3f6a4dda3681",
+      "size": 425574
+    },
+    {
       "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/5b1d09bcf6c0f349abae2149e4042a15346ebcc8/store-assets/samsung/01-home-1920x1080.jpg",
       "sha256": "13fc45304552edc5a6bcbfd1bdb7aa8645150e309540d135ae4a865ebbffa570",
       "size": 359105
