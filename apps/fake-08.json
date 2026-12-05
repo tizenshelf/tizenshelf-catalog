@@ -35,6 +35,15 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-01T00:00:00Z"
   },
+  "tags": [
+    "pico-8",
+    "emulator"
+  ],
+  "released": "2026-09-28",
+  "listed": "2026-12-01",
+  "requires": [
+    "gamepad"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/giobauermeister/fake08_tv/v1.0.1/app/icon.png",
     "sha256": "7d6d3bb571b8eff106f864daedc8e2d7b6b41762126903b48f891c6d4ef82bb8",
@@ -50,6 +59,7 @@
   "description": "A cart player for .p8 and .p8.png carts made for PICO-8, built on FAKE-08 (an independent player) compiled to WebAssembly. It ships without games.\n\nFAKE-08 and this port are not affiliated with or endorsed by Lexaloffle Games.",
   "license": "MIT",
   "links": {
+    "support": "https://github.com/giobauermeister/fake08_tv/issues",
     "source": "https://github.com/giobauermeister/fake08_tv"
   }
 }
