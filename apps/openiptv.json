@@ -81,11 +81,6 @@
       "size": 70619
     },
     {
-      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/01-first-run.png",
-      "sha256": "77f445bdabd7ad5d810e235c5504e55e37b334342ed1cfaf01c06157081b9955",
-      "size": 101364
-    },
-    {
       "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/03-categories.png",
       "sha256": "ee42a50fe11ba116d6126285ec89781afd21af56d580f873509eae0e06634492",
       "size": 69034
@@ -101,14 +96,9 @@
       "size": 61171
     },
     {
-      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/06-settings.png",
-      "sha256": "736cabf0e8d1690bd4057069746bbd409f38a4d5b32ab508870c7f9f4a77191d",
-      "size": 119715
-    },
-    {
-      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/07-category-management.png",
-      "sha256": "f6b818622ece0da3120ef9f1f5dbe3958f7c874b73061f58fd5f4acf85ace8f0",
-      "size": 66211
+      "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/01-first-run.png",
+      "sha256": "77f445bdabd7ad5d810e235c5504e55e37b334342ed1cfaf01c06157081b9955",
+      "size": 101364
     },
     {
       "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/deb5c6decc2ce67a1fa35e41e3156b9ad57cb31a/docs/screenshots/08-playback-information.png",
