@@ -1,0 +1,122 @@
+{
+  "id": "jellyfin",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "jeppevinkel/jellyfin-tizen-builds",
+    "ownerId": 1492684,
+    "tag": "2026-12-01-2346",
+    "asset": "Jellyfin.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-01-2346/Jellyfin.wgt",
+    "sha256": "daba25dc32141f3241df88f0d810c80f419189cac21faee83286b4e7f6539562",
+    "size": 10768525
+  },
+  "author": {
+    "name": "Jellyfin project (build by jeppevinkel)",
+    "confirmed": false,
+    "github": "jeppevinkel"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "4.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "auto",
+    "mergedAt": "2026-12-02T11:06:59Z"
+  },
+  "name": "Jellyfin",
+  "summary": "Watch your own Jellyfin media server's films, shows and music on the TV.",
+  "category": "video",
+  "icon": {
+    "url": "https://raw.githubusercontent.com/jellyfin/jellyfin-tizen/31408c121e34e73c9f50c4e201c05e95140675df/icon.png",
+    "sha256": "fe3c2a0bb677b3bd74a79b5667f1bfcbfff88c789955d88bfa32dac5593b1a0b",
+    "size": 38341
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/jellyfin/jellyfin.org/b0662715c1c6e0f5feba2ebf18c1c1a930eeffca/static/images/screenshots/home/10.8-library.png",
+      "sha256": "52d83f4eaa6bac6d575aef53397ab208e6e749d2014173e80a86160da675d841",
+      "size": 764687
+    },
+    {
+      "url": "https://raw.githubusercontent.com/jellyfin/jellyfin.org/b0662715c1c6e0f5feba2ebf18c1c1a930eeffca/static/images/screenshots/home/10.8-playback.png",
+      "sha256": "6eb564f410cf7db679cd29e327805f6efcda35f49447db4ca82b0c66a803d9e1",
+      "size": 694121
+    }
+  ],
+  "description": "The Jellyfin client for Samsung TVs: the Jellyfin web client in the jellyfin-tizen wrapper, connected to a Jellyfin server you run yourself.\n\nThis is the stable build from jeppevinkel's automatic builds of jellyfin/jellyfin-tizen, made with the latest stable release of jellyfin-web. TVs from before 2018 are reported to work poorly.",
+  "license": "MPL-2.0 AND GPL-2.0-or-later",
+  "links": {
+    "homepage": "https://jellyfin.org",
+    "source": "https://github.com/jeppevinkel/jellyfin-tizen-builds"
+  },
+  "staged": {
+    "id": "jellyfin",
+    "name": "Jellyfin",
+    "summary": "Watch your own Jellyfin media server's films, shows and music on the TV.",
+    "category": "video",
+    "kind": "wgt",
+    "source": {
+      "type": "github-release",
+      "repo": "jeppevinkel/jellyfin-tizen-builds",
+      "ownerId": 1492684,
+      "tag": "2026-12-04-1941",
+      "asset": "Jellyfin.wgt"
+    },
+    "artifact": {
+      "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-04-1941/Jellyfin.wgt",
+      "sha256": "4af325b3edbde9b450dd6682565573dd52298911539c6fccea5c0c1d79f20f8e",
+      "size": 10768528
+    },
+    "author": {
+      "name": "Jellyfin project (build by jeppevinkel)",
+      "confirmed": false,
+      "github": "jeppevinkel"
+    },
+    "badge": "community",
+    "privileges": [
+      "http://developer.samsung.com/privilege/productinfo",
+      "http://tizen.org/privilege/tv.inputdevice"
+    ],
+    "hosts": [
+      "*"
+    ],
+    "minTizen": "4.0",
+    "debugStart": false,
+    "rollout": {
+      "approvedBy": "auto",
+      "mergedAt": "2026-12-04T23:37:45Z"
+    },
+    "icon": {
+      "url": "https://raw.githubusercontent.com/jellyfin/jellyfin-tizen/31408c121e34e73c9f50c4e201c05e95140675df/icon.png",
+      "sha256": "fe3c2a0bb677b3bd74a79b5667f1bfcbfff88c789955d88bfa32dac5593b1a0b",
+      "size": 38341
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/jellyfin/jellyfin.org/b0662715c1c6e0f5feba2ebf18c1c1a930eeffca/static/images/screenshots/home/10.8-library.png",
+        "sha256": "52d83f4eaa6bac6d575aef53397ab208e6e749d2014173e80a86160da675d841",
+        "size": 764687
+      },
+      {
+        "url": "https://raw.githubusercontent.com/jellyfin/jellyfin.org/b0662715c1c6e0f5feba2ebf18c1c1a930eeffca/static/images/screenshots/home/10.8-playback.png",
+        "sha256": "6eb564f410cf7db679cd29e327805f6efcda35f49447db4ca82b0c66a803d9e1",
+        "size": 694121
+      }
+    ],
+    "description": "The Jellyfin client for Samsung TVs: the Jellyfin web client in the jellyfin-tizen wrapper, connected to a Jellyfin server you run yourself.\n\nThis is the stable build from jeppevinkel's automatic builds of jellyfin/jellyfin-tizen, made with the latest stable release of jellyfin-web. TVs from before 2018 are reported to work poorly.",
+    "license": "MPL-2.0 AND GPL-2.0-or-later",
+    "links": {
+      "homepage": "https://jellyfin.org",
+      "source": "https://github.com/jeppevinkel/jellyfin-tizen-builds"
+    }
+  }
+}

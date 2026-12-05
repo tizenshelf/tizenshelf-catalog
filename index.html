@@ -3,12 +3,12 @@
   <head>
     <meta charset="utf-8" />
     <!-- Pages cannot send headers. This site shares its origin with the TizenShelf website, so it
-         allows no script at all: its own inline style, the site's font and mark, and the apps'
-         icons from GitHub. The list of apps is written into this file when the catalog is
-         published (scripts/render-page.sh); the TV never reads this page. -->
+         allows no script at all: its own inline style and the site's font and mark. The version
+         and counts are written into this file when the catalog is published
+         (scripts/render-page.sh); the TV never reads this page. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'"
+      content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -196,8 +196,7 @@
 
       .top ul,
       .foot ul,
-      .links,
-      .apps {
+      .links {
         margin: 0;
         padding: 0;
         list-style: none;
@@ -211,9 +210,10 @@
       }
 
       .top nav a {
-        display: block;
+        display: flex;
+        align-items: center;
+        min-height: 44px;
         padding: 7px 12px 5px;
-        border-radius: 999px;
         color: var(--muted);
         font-size: 16px;
         font-weight: 600;
@@ -240,11 +240,6 @@
         margin-top: 22px;
         font-size: clamp(19px, 1.6vw, 21px);
         line-height: 1.5;
-      }
-
-      .counts {
-        margin-top: 14px;
-        color: var(--muted);
       }
 
       .links {
@@ -287,62 +282,52 @@
         letter-spacing: -0.025em;
       }
 
-      .apps {
+      /* The status: three facts in a row, each a label over its value. */
+      .status {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        column-gap: 48px;
-      }
-
-      .app {
-        display: grid;
-        grid-template-columns: 56px minmax(0, 1fr) auto;
-        align-items: center;
-        gap: 4px 18px;
+        grid-template-columns: repeat(3, auto);
+        justify-content: start;
+        gap: 16px 56px;
+        margin: 40px 0 0;
         padding-block: 20px;
-        border-bottom: 1px solid var(--hair);
+        border-block: 1px solid var(--hair);
       }
 
-      .app img,
-      .app .noicon {
-        width: 56px;
-        height: 56px;
-        border-radius: 22.5%;
-        background: var(--overlay);
-        box-shadow: 0 6px 16px var(--sh);
-      }
-
-      .app .name {
-        color: var(--text);
-        font-size: 19px;
-        font-weight: 700;
-        line-height: 1.3;
-      }
-
-      .app .version {
-        margin-left: 8px;
+      .status dt {
         color: var(--muted);
         font-size: 15px;
         font-weight: 600;
       }
 
-      .app .summary {
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.45;
-      }
-
-      .badge {
-        align-self: start;
-        margin-top: 4px;
-        color: var(--muted);
-        font-size: 14px;
+      .status dd {
+        margin: 2px 0 0;
+        color: var(--text);
+        font-size: 20px;
         font-weight: 700;
-        white-space: nowrap;
       }
 
-      .badge.reviewed,
-      .badge.verified {
-        color: var(--ok-ink);
+      pre {
+        max-width: 920px;
+        margin: 20px 0 0;
+        padding: 22px 24px;
+        overflow-x: auto;
+        border-radius: var(--r-l);
+        background: #151312;
+        color: #e9e7e4;
+        font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      pre code {
+        padding: 0;
+        background: none;
+        color: inherit;
+      }
+
+      pre b {
+        color: #ff8a4c;
+        font-weight: 400;
       }
 
       .note {
@@ -383,12 +368,6 @@
         color: var(--text-2);
       }
 
-      @media (max-width: 900px) {
-        .apps {
-          grid-template-columns: minmax(0, 1fr);
-        }
-      }
-
       @media (max-width: 760px) {
         body {
           font-size: 17px;
@@ -423,19 +402,14 @@
           margin-top: 72px;
         }
 
-        .app {
-          grid-template-columns: 48px minmax(0, 1fr);
+        .status {
+          grid-template-columns: minmax(0, 1fr);
+          gap: 12px;
         }
 
-        .app img,
-        .app .noicon {
-          width: 48px;
-          height: 48px;
-        }
-
-        .badge {
-          grid-column: 2;
-          margin: 0;
+        pre {
+          padding: 18px;
+          font-size: 13px;
         }
       }
 
@@ -494,58 +468,59 @@
 
     <main id="main" class="wrap">
       <div class="head">
-        <h1>The TizenShelf catalog.</h1>
+        <h1>TizenShelf catalog</h1>
         <p class="lede">
           The signed list of apps that TizenShelf installs on Samsung TVs. Each
           app is pinned to one version, scanned, and signed in public.
         </p>
-<p class="counts">9 apps, 2 of them reviewed by a person.</p>
+        <dl
+          class="status"
+          data-catalog-version="18"
+          data-apps="9"
+          data-reviewed="2"
+        >
+          <div><dt>Version</dt><dd>18</dd></div>
+          <div><dt>Signed</dt><dd><time datetime="2026-12-05T20:43Z">5 Dec 2026, 20:43 UTC</time></dd></div>
+          <div><dt>Apps</dt><dd>9 apps, 2 reviewed by a person</dd></div>
+        </dl>
         <ul class="links">
           <li>
-            <a class="primary" href="https://tizenshelf.github.io/tizenshelf/#install"
-              >Get TizenShelf</a
+            <a
+              class="primary"
+              href="https://tizenshelf.github.io/tizenshelf/apps.html"
+              >Browse the apps</a
             >
           </li>
           <li>
             <a
-              href="https://github.com/tizenshelf/tizenshelf-catalog#add-an-app"
-              >Add an app</a
-            >
-          </li>
-          <li>
-            <a
-              href="https://github.com/tizenshelf/tizenshelf-catalog#how-updates-are-reviewed"
-              >How updates are reviewed</a
-            >
-          </li>
-          <li>
-            <a href="https://github.com/tizenshelf/tizenshelf-catalog"
-              >The repository</a
+              href="https://github.com/tizenshelf/tizenshelf-catalog/blob/main/docs/entries.md"
+              >Propose an app</a
             >
           </li>
         </ul>
       </div>
 
-      <h2>The apps</h2>
-<ul class="apps">
-  <li class="app"><img src="https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/1.5.3/assets/images/tizenIcon.png" width="56" height="56" alt="" loading="lazy" /><div><p><span class="name">Nuvio</span><span class="version">1.5.5</span></p><p class="summary">Catalogs, add-ons and your own sources in one TV app, from NuvioMedia.</p></div><span class="badge reviewed">Reviewed</span></li>
-  <li class="app"><img src="https://raw.githubusercontent.com/reisxd/TizenTube/f99945a84ff767bf14ad8c1146e8e3fd49a3d628/standalone/icon.png" width="56" height="56" alt="" loading="lazy" /><div><p><span class="name">TizenTube</span><span class="version">1.15.2</span></p><p class="summary">YouTube on the TV with ad blocking, SponsorBlock and DeArrow, as a TizenBrew module.</p></div><span class="badge reviewed">Reviewed</span></li>
-  <li class="app"><img src="https://raw.githubusercontent.com/giobauermeister/fake08_tv/v1.0.1/app/icon.png" width="56" height="56" alt="" loading="lazy" /><div><p><span class="name">FAKE-08</span><span class="version">v1.0.1</span></p><p class="summary">Play PICO-8 carts on the TV with a Bluetooth gamepad.</p></div><span class="badge community">Community</span></li>
-  <li class="app"><img src="https://raw.githubusercontent.com/simbasjungles/free-my-tv/v1.5.0/tizen/icon.png" width="56" height="56" alt="" loading="lazy" /><div><p><span class="name">Free My TV</span><span class="version">v2.0.0</span></p><p class="summary">An ad-free home screen: your apps on one shelf, trending picks and the weather.</p></div><span class="badge community">Community</span></li>
-  <li class="app"><img src="https://raw.githubusercontent.com/jellyfin/jellyfin-tizen/31408c121e34e73c9f50c4e201c05e95140675df/icon.png" width="56" height="56" alt="" loading="lazy" /><div><p><span class="name">Jellyfin</span><span class="version">2026-12-04-1941</span></p><p class="summary">Watch your own Jellyfin media server&apos;s films, shows and music on the TV.</p></div><span class="badge community">Community</span></li>
-  <li class="app"><img src="https://raw.githubusercontent.com/brightcraft/moonlight-tizen/v1.20.0/res/icon.png" width="56" height="56" alt="" loading="lazy" /><div><p><span class="name">Moonlight</span><span class="version">v1.20.0</span></p><p class="summary">Stream games from your PC to the TV with NVIDIA GameStream or Sunshine.</p></div><span class="badge community">Community</span></li>
-  <li class="app"><img src="https://raw.githubusercontent.com/shayanline/OpenIPTV/2.0.0/public/icon.png" width="56" height="56" alt="" loading="lazy" /><div><p><span class="name">OpenIPTV</span><span class="version">2.1.0</span></p><p class="summary">An IPTV player for your own M3U playlists and Xtream accounts.</p></div><span class="badge community">Community</span></li>
-  <li class="app"><img src="https://raw.githubusercontent.com/Kepler75/StremioK/v2.4.17/icon.png" width="56" height="56" alt="" loading="lazy" /><div><p><span class="name">StremioK</span><span class="version">v2.4.21</span></p><p class="summary">A Stremio add-on client for Tizen 3.0 and newer: catalogs, sources, subtitles and Trakt.</p></div><span class="badge community">Community</span></li>
-  <li class="app"><img src="https://raw.githubusercontent.com/nkatchik/smarttv-twitch/4.0.3/src/assets/icon/icon.png" width="56" height="56" alt="" loading="lazy" /><div><p><span class="name">Twellie</span><span class="version">4.0.3</span></p><p class="summary">An unofficial Twitch client for the TV: live streams, chat, VODs and clips.</p></div><span class="badge community">Community</span></li>
-</ul>
-
+      <h2>Check the signature</h2>
       <p class="note">
-        Reviewed apps were read by a person. Community apps are scanned but not
-        reviewed, and stay hidden on the TV until you allow unreviewed apps. The
-        TV reads only the signed files here, starting at
+        The TV reads only the signed files here, starting at
         <a href="timestamp.json"><code>timestamp.json</code></a
         >, and checks each Sigstore signature before it uses a file; it never
-        reads this page.
+        reads this page. To check the signature yourself with
+        <a href="https://docs.sigstore.dev/cosign/system_config/installation/"
+          >cosign</a
+        >:
+      </p>
+      <pre><code><b>$</b> curl -sO https://tizenshelf.github.io/tizenshelf-catalog/timestamp.json
+<b>$</b> jq -cjS .signed timestamp.json > signed.json
+<b>$</b> jq .bundle timestamp.json > bundle.sigstore.json
+<b>$</b> cosign verify-blob --bundle bundle.sigstore.json \
+    --certificate-identity-regexp '^https://github.com/tizenshelf/tizenshelf-catalog/\.github/workflows/(publish|timestamp)\.yml@refs/heads/main$' \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com signed.json</code></pre>
+      <p class="note">
+        <a href="https://tizenshelf.github.io/tizenshelf/docs/trust.html#the-catalogs-signature"
+          >Catalog and trust</a
+        >
+        explains each step.
       </p>
     </main>
 
