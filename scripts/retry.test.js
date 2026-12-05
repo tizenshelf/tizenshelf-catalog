@@ -9,8 +9,9 @@ const path = require("node:path");
 const test = require("node:test");
 
 const script = path.join(__dirname, "retry.sh");
-const retry = (shell) =>
-  spawnSync("bash", [script, "bash", "-c", shell], {
+// The shell text is fixed; anything from outside (a path) goes in as an argument: $1, $2...
+const retry = (shell, ...args) =>
+  spawnSync("bash", [script, "bash", "-c", shell, "bash", ...args], {
     encoding: "utf8",
     env: { ...process.env, RETRY_WAITS: "0 0" }
   });
@@ -33,7 +34,10 @@ test("a command that comes through on a later try passes", () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "retry-"));
   try {
     const mark = path.join(dir, "tried");
-    const r = retry(`[ -e "${mark}" ] && exit 0; touch "${mark}"; echo "npm error code ETIMEDOUT"; exit 1`);
+    const r = retry(
+      '[ -e "$1" ] && exit 0; touch "$1"; echo "npm error code ETIMEDOUT"; exit 1',
+      mark
+    );
     assert.equal(r.status, 0);
     assert.match(r.stdout, /trying again/);
   } finally {
