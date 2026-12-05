@@ -1,8 +1,16 @@
 // Run with: node --test scripts/
+// The same cases as alarm.test.mjs in tizenshelf, which keeps an equal copy of alarm.js.
 "use strict";
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { cronPeriodHours, schedulePeriodHours, verdict, timestampVerdict, plan, sweep } = require("./alarm.js");
+const {
+  cronPeriodHours,
+  schedulePeriodHours,
+  verdict,
+  timestampVerdict,
+  plan,
+  sweep
+} = require("./alarm.js");
 
 const NOW = Date.parse("2026-12-05T12:00:00Z");
 const at = (hoursAgo) => new Date(NOW - hoursAgo * 3600 * 1000).toISOString();
@@ -20,7 +28,12 @@ test("schedules read as their period", () => {
   assert.equal(cronPeriodHours("17 3,15 * * *"), 12);
   assert.equal(cronPeriodHours("41 4 * * *"), 24);
   assert.equal(cronPeriodHours("29 3 * * 0"), 168);
-  assert.equal(schedulePeriodHours('on:\n  schedule:\n    - cron: "29 3 * * 0"\n    - cron: \'17 3,15 * * *\'\n'), 12);
+  assert.equal(
+    schedulePeriodHours(
+      "on:\n  schedule:\n    - cron: \"29 3 * * 0\"\n    - cron: '17 3,15 * * *'\n"
+    ),
+    12
+  );
   assert.equal(schedulePeriodHours("on:\n  push:\n"), null);
 });
 
@@ -36,30 +49,61 @@ test("the latest run that counts decides", () => {
   // row, or a run that could not start, are an alarm at once.
   assert.equal(verdict([run(1, "failure"), run(2, "success")], 24, NOW).failing, false);
   assert.equal(verdict([run(1, "failure")], 24, NOW, at(3)).failing, false);
-  const twice = verdict([run(1, "failure"), run(1.5, "success", "push"), run(2, "timed_out")], 24, NOW);
+  const twice = verdict(
+    [run(1, "failure"), run(1.5, "success", "push"), run(2, "timed_out")],
+    24,
+    NOW
+  );
   assert.equal(twice.failing, true);
   assert.equal(twice.url, "https://example.test/runs/1");
   assert.equal(verdict([run(1, "startup_failure"), run(2, "success")], 24, NOW).failing, true);
   // Running, skipped and failing pull request runs say nothing about the unattended runs.
   const running = { ...run(0, null), status: "in_progress" };
-  assert.equal(verdict([running, run(0.5, "skipped"), run(0.7, "failure", "pull_request"), run(1, "success")], 24, NOW).failing, false);
+  assert.equal(
+    verdict(
+      [running, run(0.5, "skipped"), run(0.7, "failure", "pull_request"), run(1, "success")],
+      24,
+      NOW
+    ).failing,
+    false
+  );
 });
 
 test("a run cut off at its limit fails; one replaced by a newer run does not", () => {
-  const cutOff = verdict([run(1, "cancelled", "schedule", 45), run(2, "cancelled", "schedule", 45)], 1, NOW);
+  const cutOff = verdict(
+    [run(1, "cancelled", "schedule", 45), run(2, "cancelled", "schedule", 45)],
+    1,
+    NOW
+  );
   assert.deepEqual([cutOff.failing, /time limit/.test(cutOff.reason)], [true, true]);
   const running = (hoursAgo) => ({ ...run(hoursAgo, null, "push"), status: "in_progress" });
   // Replaced: the newer run started while the older one still ran.
   assert.equal(verdict([running(1), run(1.01, "cancelled", "push", 30)], null, NOW).failing, false);
   // Not replaced: the newer run started after the older one had ended.
-  assert.equal(verdict([running(0.2), run(1.01, "cancelled", "push", 30)], null, NOW).failing, true);
+  assert.equal(
+    verdict([running(0.2), run(1.01, "cancelled", "push", 30)], null, NOW).failing,
+    true
+  );
 });
 
 test("a pull request workflow counts its startup failures and its successes", () => {
-  assert.equal(verdict([run(1, "startup_failure", "pull_request_target")], null, NOW).failing, true);
-  assert.equal(verdict([run(1, "success", "pull_request_target"), run(2, "startup_failure", "pull_request_target")], null, NOW).failing, false);
+  assert.equal(
+    verdict([run(1, "startup_failure", "pull_request_target")], null, NOW).failing,
+    true
+  );
+  assert.equal(
+    verdict(
+      [run(1, "success", "pull_request_target"), run(2, "startup_failure", "pull_request_target")],
+      null,
+      NOW
+    ).failing,
+    false
+  );
   // With unattended runs, a pull request's success does not clear their failure.
-  assert.equal(verdict([run(1, "success", "pull_request"), run(2, "failure")], 168, NOW).failing, true);
+  assert.equal(
+    verdict([run(1, "success", "pull_request"), run(2, "failure")], 168, NOW).failing,
+    true
+  );
 });
 
 test("a schedule that has not succeeded within twice its period is stale", () => {
@@ -68,7 +112,11 @@ test("a schedule that has not succeeded within twice its period is stale", () =>
   assert.match(stale.reason, /every 12 hours.*last 24/);
   assert.equal(stale.url, "https://example.test/runs/30");
   assert.equal(verdict([run(20, "success")], 12, NOW).failing, false);
-  assert.deepEqual(verdict([], 24, NOW), { failing: true, reason: "It runs every 24 hours and has not succeeded in the last 48.", url: null });
+  assert.deepEqual(verdict([], 24, NOW), {
+    failing: true,
+    reason: "It runs every 24 hours and has not succeeded in the last 48.",
+    url: null
+  });
   assert.equal(verdict([], null, NOW).failing, false);
   // A new schedule has two periods before it can be stale.
   assert.equal(verdict([], 168, NOW, at(100)).failing, false);
@@ -82,27 +130,51 @@ test("the timestamp alarms below its margin", () => {
   assert.match(timestampVerdict(null, NOW, 10).reason, /no readable expiry/);
 });
 
-test("one issue per workflow: opened, reminded every 12 hours, closed on success", () => {
-  const failing = { failing: true, reason: "Broke.", url: "https://example.test/runs/9" };
-  const open = (number, title, hoursAgo) => ({ number, title, updated_at: at(hoursAgo) });
-  const steps = plan(
-    new Map([
-      ["A", failing],
-      ["B", failing],
-      ["C", failing],
-      ["D", { failing: false }],
-      ["E", { failing: false }],
-      ["F", { failing: true, reason: "Stale.", url: null }]
-    ]),
-    [open(1, "B", 2), open(2, "C", 13), open(3, "D", 50)],
-    NOW
-  );
-  assert.deepEqual(steps, [
-    { kind: "create", title: "A", body: "Broke.\n\nhttps://example.test/runs/9\n\nThis issue closes itself once it succeeds again." },
-    { kind: "comment", number: 2, body: "Still failing. Broke.\n\nhttps://example.test/runs/9" },
-    { kind: "close", number: 3, body: "It succeeds again; closing." },
-    { kind: "create", title: "F", body: "Stale.\n\nThis issue closes itself once it succeeds again." }
+test("one issue lists what fails", () => {
+  const broke = { failing: true, reason: "Broke.", url: "https://example.test/runs/9" };
+  const stale = { failing: true, reason: "Stale.", url: null };
+  const ok = { failing: false };
+  const body = (...list) =>
+    `Failing now:\n\n${list.join("\n")}\n\nThis issue closes itself once nothing fails.`;
+  const a = "- **A**: Broke. https://example.test/runs/9";
+  const b = "- **B**: Stale.";
+  const issue = (hoursAgo, text) => ({
+    number: 1,
+    title: "Automation status",
+    body: text,
+    updated_at: at(hoursAgo)
+  });
+  const states = (...entries) => new Map(entries);
+  // Opened when something fails; nothing when nothing does.
+  assert.deepEqual(plan(states(["A", broke], ["B", stale], ["C", ok]), [], NOW), [
+    { kind: "create", title: "Automation status", body: body(a, b) }
   ]);
+  assert.deepEqual(plan(states(["C", ok]), [], NOW), []);
+  // The same list: quiet, then reminded after 12 hours.
+  assert.deepEqual(plan(states(["A", broke]), [issue(2, body(a))], NOW), []);
+  assert.deepEqual(plan(states(["A", broke]), [issue(13, body(a))], NOW), [
+    { kind: "comment", number: 1, body: `Still failing:\n\n${a}` }
+  ]);
+  // A longer list is told at once; a shorter one is rewritten quietly.
+  assert.deepEqual(plan(states(["A", broke], ["B", stale]), [issue(2, body(a))], NOW), [
+    { kind: "edit", number: 1, body: body(a, b) },
+    { kind: "comment", number: 1, body: `Now failing:\n\n${b}` }
+  ]);
+  assert.deepEqual(plan(states(["A", broke]), [issue(20, body(a, b))], NOW), [
+    { kind: "edit", number: 1, body: body(a) }
+  ]);
+  // Closed once nothing fails; an older alarm issue is closed for good.
+  assert.deepEqual(
+    plan(
+      states(["A", ok]),
+      [{ number: 3, title: "Unattended run failing: A" }, issue(2, body(a))],
+      NOW
+    ),
+    [
+      { kind: "close", number: 3, body: 'Replaced by "Automation status"; closing.' },
+      { kind: "close", number: 1, body: "Nothing fails now; closing." }
+    ]
+  );
 });
 
 test("the sweep reads every workflow and the timestamp, then acts on the issues", async () => {
@@ -113,13 +185,33 @@ test("the sweep reads every workflow and the timestamp, then acts on the issues"
     { id: 3, name: "old", path: ".github/workflows/old.yml", state: "disabled_manually" },
     { id: 4, name: "gone", path: ".github/workflows/gone.yml", state: "active" },
     { id: 5, name: "Dependabot", path: "dynamic/dependabot/dependabot-updates", state: "active" },
-    { id: 6, name: "scan", path: ".github/workflows/scan.yml", state: "active", created_at: at(1000) }
+    {
+      id: 6,
+      name: "scan",
+      path: ".github/workflows/scan.yml",
+      state: "active",
+      created_at: at(1000)
+    }
   ];
-  const runs = { 1: [run(1, "success", "push")], 2: [run(30, "failure", "push")], 4: [], 6: [run(1, "success", "pull_request")] };
+  const runs = {
+    1: [run(1, "success", "push")],
+    2: [run(30, "failure", "push")],
+    4: [],
+    6: [run(1, "success", "pull_request")]
+  };
   // The last scheduled success is fetched apart: 6 has only pull request runs among the recent ones.
-  const scheduled = { 2: [{ ...run(30, "success"), id: 20 }], 6: [{ ...run(100, "success"), id: 60 }] };
+  const scheduled = {
+    2: [{ ...run(30, "success"), id: 20 }],
+    6: [{ ...run(100, "success"), id: 60 }]
+  };
   const github = {
-    paginate: async (method) => (method === "workflows" ? workflows : [{ number: 1, title: "Unattended run failing: release-pr", updated_at: at(20) }]),
+    paginate: async (method) =>
+      method === "workflows"
+        ? workflows
+        : [
+            { number: 1, title: "Unattended run failing: release-pr", updated_at: at(20) },
+            { number: 2, title: "Automation status", body: "- **scan**: x", updated_at: at(1) }
+          ],
     rest: {
       actions: {
         listRepoWorkflows: "workflows",
@@ -131,7 +223,7 @@ test("the sweep reads every workflow and the timestamp, then acts on the issues"
         listForRepo: "issues",
         create: async (args) => calls.push(["create", args.title, args.labels]),
         createComment: async (args) => calls.push(["comment", args.issue_number]),
-        update: async (args) => calls.push(["update", args.issue_number, args.state])
+        update: async (args) => calls.push(["update", args.issue_number, args.state ?? args.body])
       }
     }
   };
@@ -147,22 +239,55 @@ test("the sweep reads every workflow and the timestamp, then acts on the issues"
     }
   };
   const context = { repo: { owner: "o", repo: "r" } };
-  const env = { TIMESTAMP_URL: "https://example.test/timestamp.json", TIMESTAMP_MARGIN_HOURS: "10" };
-  await sweep({ github, context, fs, env, now: NOW, fetchJson: async () => ({ signed: { expires: at(-5) } }) });
-  assert.deepEqual(calls, [
+  const env = {
+    TIMESTAMP_URL: "https://example.test/timestamp.json",
+    TIMESTAMP_MARGIN_HOURS: "10"
+  };
+  await sweep({
+    github,
+    context,
+    fs,
+    env,
+    now: NOW,
+    fetchJson: async () => ({ signed: { expires: at(-5) } })
+  });
+  const listed = [
+    "Failing now:",
+    "",
+    "- **timestamp**: The latest push run ended failure. https://example.test/runs/30",
+    "- **timestamp expiry**: The live timestamp.json expires in 5.0 hours (alarm below 10).",
+    "",
+    "This issue closes itself once nothing fails."
+  ].join("\n");
+  assert.deepEqual(calls.slice(0, 4), [
     ["comment", 1],
     ["update", 1, "closed"],
-    ["create", "Unattended run failing: timestamp", ["ci-failure"]],
-    ["create", "Unattended run failing: timestamp expiry", ["ci-failure"]]
+    ["update", 2, listed],
+    ["comment", 2]
   ]);
+  assert.equal(calls.length, 4);
   // An unreadable timestamp is an alarm too.
   calls.length = 0;
-  await sweep({ github, context, fs, env, now: NOW, fetchJson: async () => { throw new Error("offline"); } });
-  assert.deepEqual(calls.at(-1), ["create", "Unattended run failing: timestamp expiry", ["ci-failure"]]);
+  await sweep({
+    github,
+    context,
+    fs,
+    env,
+    now: NOW,
+    fetchJson: async () => {
+      throw new Error("offline");
+    }
+  });
+  assert.match(calls[2][2], /timestamp expiry\*\*: The live timestamp.json has no readable expiry/);
 });
 
-test("an alarm whose workflow no longer exists is closed", () => {
-  const gone = { number: 7, title: "Gone", updated_at: new Date(0).toISOString() };
+test("a workflow that no longer exists drops out of the list", () => {
+  const gone = {
+    number: 7,
+    title: "Automation status",
+    body: "- **Gone**: Broke.",
+    updated_at: new Date(0).toISOString()
+  };
   const steps = plan(new Map([["A", { failing: false }]]), [gone], Date.now());
-  assert.deepEqual(steps, [{ kind: "close", number: 7, body: "Its workflow is gone; closing." }]);
+  assert.deepEqual(steps, [{ kind: "close", number: 7, body: "Nothing fails now; closing." }]);
 });
