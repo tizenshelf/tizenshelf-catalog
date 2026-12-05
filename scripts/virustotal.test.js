@@ -37,7 +37,8 @@ test("one malicious or suspicious engine is a detection", async () => {
 test("an unknown hash is not known, never clean; odd answers are errors", async () => {
   assert.deepEqual(await lookup(HASH, io(reply(404))), { status: "unknown" });
   assert.deepEqual(await lookup(HASH, io(reply(401))), { status: "error" });
-  assert.deepEqual(await lookup(HASH, io(new Error("offline"))), { status: "error" });
+  const offline = new Error("offline");
+  assert.deepEqual(await lookup(HASH, io(offline, offline, offline)), { status: "error" });
   assert.deepEqual(await lookup(HASH, io(reply(200, new Error("not json")))), { status: "error" });
   // Missing or odd counts read as zero.
   assert.deepEqual(await lookup(HASH, io(reply(200, { data: { attributes: { last_analysis_stats: { malicious: "9" } } } }))), {
@@ -46,11 +47,14 @@ test("an unknown hash is not known, never clean; odd answers are errors", async 
   });
 });
 
-test("the rate limit waits and tries again, three times at most", async () => {
+test("a refusal, a server error or a lost connection waits and tries again, three times at most", async () => {
   const fake = io(reply(429), reply(404));
   assert.equal((await lookup(HASH, fake)).status, "unknown");
   assert.equal(fake.calls.filter((c) => c === "sleep").length, 1);
   assert.equal((await lookup(HASH, io(reply(429), reply(429), reply(429)))).status, "error");
+  // A broken or unreachable service gets the same tries; a scan's verdict never comes from it.
+  assert.equal((await lookup(HASH, io(reply(503), new Error("reset"), reply(404)))).status, "unknown");
+  assert.equal((await lookup(HASH, io(reply(502), reply(503), reply(500)))).status, "error");
 });
 
 test("without a key nothing is asked", async () => {
@@ -64,9 +68,9 @@ test("the overall status: a detection wins, then an error, then a package VirusT
   const bad = reply(200, { data: { attributes: { last_analysis_stats: stats(3) } } });
   assert.equal((await lookupAll({ one: HASH, two: HASH }, io(clean, reply(404)))).status, "unknown");
   assert.equal((await lookupAll({ one: HASH, two: HASH }, io(clean, clean))).status, "clean");
-  assert.equal((await lookupAll({ one: HASH, two: HASH }, io(reply(404), reply(500)))).status, "error");
-  assert.equal((await lookupAll({ one: HASH, two: HASH }, io(reply(500), bad))).status, "detected");
-  assert.equal((await lookupAll({ one: HASH, two: HASH }, io(clean, reply(500)))).status, "error");
+  assert.equal((await lookupAll({ one: HASH, two: HASH }, io(reply(404), reply(401)))).status, "error");
+  assert.equal((await lookupAll({ one: HASH, two: HASH }, io(reply(401), bad))).status, "detected");
+  assert.equal((await lookupAll({ one: HASH, two: HASH }, io(clean, reply(401)))).status, "error");
   assert.equal((await lookupAll({}, io())).status, "error");
 });
 
