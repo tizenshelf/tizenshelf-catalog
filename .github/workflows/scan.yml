@@ -33,7 +33,7 @@ jobs:
     continue-on-error: true
     # Setting up (the browser's system packages alone have taken 18 minutes) plus dynamic-pr.sh's
     # RUN_BUDGET of 45 minutes: three entries at most, each cut off after 15.
-    timeout-minutes: 70
+    timeout-minutes: 85
     permissions:
       contents: read
     steps:
@@ -82,7 +82,7 @@ jobs:
     # Without the dynamic results the review says so and a person decides.
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     permissions:
       contents: read
     steps:

@@ -28,7 +28,7 @@ jobs:
     # Nothing here runs until the catalog is live (docs/owner.md, Going live).
     if: vars.CATALOG_LIVE == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -43,6 +43,7 @@ jobs:
           path: .catalog
           sparse-checkout: |
             scripts/pack-tools.sh
+            scripts/retry.sh
             tools.sha256
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -50,7 +51,7 @@ jobs:
         with:
           node-version: 22
       # The tools' dependencies: npm tries each download five times before the step fails.
-      - run: npm ci --ignore-scripts && npm run build
+      - run: bash .catalog/scripts/retry.sh npm ci --ignore-scripts && npm run build
         env:
           npm_config_fetch_retries: "5"
       - id: pack
