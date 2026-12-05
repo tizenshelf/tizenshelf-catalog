@@ -11,7 +11,7 @@ name: publish
 on:
   push:
     branches: [main]
-    paths: ["apps/**", "revocations.json", "pages/**"]
+    paths: ["apps/**", "revocations.json", "pages/**", "scripts/render-page.sh"]
   # Merges are made by a person or by the TizenShelf GitHub App (report.yml, merge.yml),
   # and both start the push above; this is for running it by hand.
   workflow_dispatch:
@@ -117,8 +117,9 @@ jobs:
             --site site --entries apps --rollout "$RUNNER_TEMP/rollout.json" \
             --revocations revocations.json \
             --trust "$RUNNER_TEMP/tools/packages/store/src/service/trusted-root.json"
-      # A page for people who open the site's address; the TV reads only the metadata.
-      - run: cp pages/index.html site/index.html
+      # A page for people who open the site's address, with the apps filled in from apps/*.json;
+      # the TV reads only the signed metadata, never this page.
+      - run: bash scripts/render-page.sh site/index.html
       # The counts on the readme's badges; the TV never reads this file. The store's own entry
       # is not counted as an app.
       - name: Count the apps
