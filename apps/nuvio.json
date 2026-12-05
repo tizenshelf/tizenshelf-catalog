@@ -45,14 +45,14 @@
   },
   "screenshots": [
     {
+      "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/5b1d09bcf6c0f349abae2149e4042a15346ebcc8/store-assets/samsung/01-home-1920x1080.jpg",
+      "sha256": "13fc45304552edc5a6bcbfd1bdb7aa8645150e309540d135ae4a865ebbffa570",
+      "size": 359105
+    },
+    {
       "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/5b1d09bcf6c0f349abae2149e4042a15346ebcc8/store-assets/samsung/05-appearance-1920x1080.jpg",
       "sha256": "f29d2e5e06f0ad871d09faff225f532063cb9612bb0f956b2a99ca051c32239e",
       "size": 176315
-    },
-    {
-      "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/5b1d09bcf6c0f349abae2149e4042a15346ebcc8/store-assets/samsung/04-library-1920x1080.jpg",
-      "sha256": "6a4f339fad90ce280d4fea6e58fffd1657ff345b5009fc4b6497df64aa8c7b8c",
-      "size": 73417
     }
   ],
   "description": "Nuvio brings catalogs, add-ons and your own sources together in one TV app, with Trakt, Simkl and debrid services as options.\n\nThis is NuvioMedia's own Tizen build, listed as published in their releases. All credit for Nuvio goes to NuvioMedia and its contributors.",
