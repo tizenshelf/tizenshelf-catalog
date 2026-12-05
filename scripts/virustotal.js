@@ -8,7 +8,8 @@ const API = "https://www.virustotal.com/api/v3/files/";
 const ID = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
 const HASH = /^[0-9a-f]{64}$/;
 const STATS = ["malicious", "suspicious", "undetected", "harmless"];
-// The public API answers four requests a minute; a 429 waits for the next minute.
+// The public API answers four requests a minute; a 429, a 5xx or a network error waits for the
+// next minute, three tries in all.
 const TRIES = 3;
 const WAIT_MS = 61000;
 
@@ -30,10 +31,13 @@ async function lookup(hash, io, attempt = 1) {
   try {
     res = await io.fetch(API + hash, { headers: { "x-apikey": io.apiKey, accept: "application/json" } });
   } catch {
-    return { status: "error" };
+    // unreachable or timed out: the same wait as a refusal, then an error
+    if (attempt >= TRIES) return { status: "error" };
+    await io.sleep(WAIT_MS);
+    return lookup(hash, io, attempt + 1);
   }
   if (res.status === 404) return { status: "unknown" };
-  if (res.status === 429 && attempt < TRIES) {
+  if ((res.status === 429 || res.status >= 500) && attempt < TRIES) {
     await io.sleep(WAIT_MS);
     return lookup(hash, io, attempt + 1);
   }
