@@ -12,6 +12,10 @@ on:
   push:
     branches: [main]
     paths: ["apps/**", "revocations.json", "pages/**", "scripts/render-page.sh"]
+  # A rollout advances with time, not with a merge: a staged version moves to the top of
+  # its entry once it has reached every TV.
+  schedule:
+    - cron: "47 4 * * *"
   # Merges are made by a person or by the TizenShelf GitHub App (report.yml, merge.yml),
   # and both start the push above; this is for running it by hand.
   workflow_dispatch:
@@ -35,7 +39,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tizenshelf/tizenshelf
-          ref: cfbb8f6aa5ed844803afb41e91c798c10c54a4c8
+          ref: aeba83939e5d52708c02d31c7dfeedadffebda67
           persist-credentials: false
       # This repository's packing script and the tools' expected hash (tools.sha256).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
