@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "tizenshelf/tizenshelf",
     "ownerId": 363950801,
-    "tag": "v0.5.0",
+    "tag": "v0.5.2",
     "asset": "tizenshelf-store-unsigned.wgt"
   },
   "artifact": {
-    "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.5.0/tizenshelf-store-unsigned.wgt",
-    "sha256": "394c06968a316be746333d796a51fe802b7487c929226222a71ce81496067253",
-    "size": 2718812
+    "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.5.2/tizenshelf-store-unsigned.wgt",
+    "sha256": "f107f2ee7aa5261e6258373e91afd84f556d28404b4ab3beab226f9f52c24aa4",
+    "size": 2718757
   },
   "author": {
     "name": "TizenShelf",
