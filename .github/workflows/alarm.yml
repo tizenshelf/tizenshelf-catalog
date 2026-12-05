@@ -1,9 +1,9 @@
 name: alarm
 
 # Every hour, scripts/alarm.js looks at every workflow's recent runs from the outside and keeps one
-# issue per workflow (label ci-failure): open while its latest unattended run failed, timed out,
-# was cut off at its time limit or could not start, or while a schedule has not succeeded within
-# twice its period; closed once it succeeds again. It also alarms when the live timestamp.json
+# issue, "Automation status" (label ci-failure), that lists each workflow whose latest unattended
+# run failed, timed out, was cut off at its time limit or could not start, or whose schedule has
+# not succeeded within twice its period; closed once nothing fails. It also alarms when the live timestamp.json
 # has 10 hours or less left: timestamp.yml signs one valid for 24 hours every 12, so 12 hours is
 # the least an on-time catalog has, and below 10 a signing was missed. A failed sweep is reported
 # by the next one, as any other workflow.
@@ -26,7 +26,7 @@ jobs:
     permissions:
       contents: read # the script and the workflow files' schedules
       actions: read # every workflow's runs
-      issues: write # open, remind and close the alarm issues
+      issues: write # open, update, remind and close the status issue
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
