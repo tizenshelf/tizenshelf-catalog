@@ -14,11 +14,12 @@
   workflows while they push with the workflow token, so the branch is not
   what keeps the catalog safe: every TV checks the Sigstore signatures and
   the pinned hashes, and refuses anything a stray push put there.
-- **Watch the transparency log.** Rekor holds every signature under the
+- **Watch the transparency log.** Fulcio logs every certificate for the
   identity
   `https://github.com/tizenshelf/tizenshelf-catalog/.github/workflows/publish.yml@refs/heads/main`,
-  or `timestamp.yml`. A signature that no workflow run explains means that
-  someone abused `main` or GitHub.
+  or `timestamp.yml`, and `cert-watch.yml` checks each one against our runs
+  every hour (see [Certificate watch](#certificate-watch)). A certificate that
+  no workflow run explains means that someone abused `main` or GitHub.
 - **Environment `catalog-merge`** (branch `main` only). It holds the
   TizenShelf GitHub App's key (`TIZENSHELF_BOT_PRIVATE_KEY`) and client id
   (`TIZENSHELF_BOT_CLIENT_ID`). The App merges approved pull requests and the
@@ -84,16 +85,31 @@ no keys to make or store.
   `UPDATE_BOT_ID`. The `report` workflow needs `UPDATE_BOT_ID`. The update
   bot's pull requests work only after both are set.
 
-## Rekor monitor
+## Certificate watch
 
-`rekor-monitor.yml` runs every hour once the catalog is live. It reads the
-public Rekor log from where the last run stopped and finds every signature
-made as one of this repository's workflows. For each one, it checks that a
-`publish.yml` or `timestamp.yml` run on `main` of this repository made it.
+`cert-watch.yml` runs every hour once the catalog is live. A signature the store
+accepts needs a Fulcio certificate for one of the catalog's identities, and
+Fulcio logs every certificate it issues in its Certificate Transparency log
+(`ctfe.sigstore.dev/2022`) before handing it out. The watch reads that whole log
+from where the last run stopped (about 125000 certificates an hour; one hour
+takes under a minute) and checks each certificate for the identity: the run it
+names must be a `publish.yml`, `timestamp.yml` or `recovery.yml` run on `main`
+of this repository, at the commit the certificate names, and the certificate
+must be issued while that run ran. Every `timestamp.yml` run in the part read
+must show up in it, which proves the watch reads the log Fulcio writes to.
 
-When a signature has no such run, or the log cannot be read, the run fails and
-opens the issue "Rekor monitor: a catalog signature needs a look". An
-unexplained signature means someone signed as the catalog outside its
+What it does not see: a certificate from a Fulcio that was itself broken into
+and left the log out, and a signature made inside one of our own runs (its
+certificate names that run). Rekor itself is not searched: its index cannot be
+asked by workflow, and it grows ten times faster than one run can read.
+
+When a certificate has no such run, the log cannot be read, or the watch falls
+more than six hours behind, the run fails and the alarm workflow opens "Unattended
+run failing: cert-watch". The run's log names the log entries. A batch with an
+unexplained certificate is never passed, so every run fails until it is dealt
+with. If the checkpoint is lost (an Actions cache unused for a week), run the
+workflow by hand with `start` set to the last index a run reported, or to `now`.
+An unexplained certificate means someone signed as the catalog outside its
 workflows. Stop the signing workflows (unset `CATALOG_LIVE`), find out how,
 and follow
 [trust recovery](https://github.com/tizenshelf/tizenshelf/blob/main/docs/security/trust-recovery.md).
