@@ -169,7 +169,7 @@ async function leaves(io, start, count) {
 
 /**
  * Checks the log from the checkpoint on. Returns { ok, lines, next }: `next` is the first index
- * not yet passed, written to the checkpoint after every batch.
+ * not yet passed, written to the checkpoint at the start and after every batch.
  */
 async function watch(io, { start, now, budgetMs = BUDGET_MS }) {
   const lines = [];
@@ -179,6 +179,9 @@ async function watch(io, { start, now, budgetMs = BUDGET_MS }) {
   if (!Number.isSafeInteger(next) || next < 0 || next > end) {
     throw new Error(`the checkpoint ${start} is not an index of a log of ${end} entries`);
   }
+  // Kept from the start: a watch begun at "now", or one stopped by its first batch, still leaves
+  // the next run a place to begin (else every scheduled run fails with no checkpoint).
+  io.save(next);
   const firstIndex = next;
   const started = io.started ?? now();
   const seen = new Set();
@@ -238,11 +241,24 @@ async function watch(io, { start, now, budgetMs = BUDGET_MS }) {
 if (require.main === module) {
   const file = process.argv[2];
   const repo = process.env.GITHUB_REPOSITORY;
-  const json = async (url, headers) => {
-    const res = await fetch(url, { headers });
-    if (res.status === 404) return null;
-    if (!res.ok) throw new Error(url + " answered " + res.status);
-    return res.json();
+  // The CT log and GitHub's API refuse or break now and then: a 429, a 5xx or a network error is
+  // tried again twice, after 10 and 30 s or the Retry-After asked (up to 2 minutes). Anything
+  // else, or the third failure, fails the run as before.
+  const json = async (url, headers, attempt = 1) => {
+    let res;
+    try {
+      res = await fetch(url, { headers, signal: AbortSignal.timeout(60000) });
+    } catch (error) {
+      if (attempt >= 3) throw error;
+    }
+    if (res && res.status === 404) return null;
+    if (res && res.ok) return res.json();
+    const transient = !res || res.status === 429 || res.status >= 500;
+    if (!transient || attempt >= 3) throw new Error(url + " answered " + res.status);
+    const asked = Number(res && res.headers.get("retry-after"));
+    const wait = Number.isFinite(asked) && asked > 0 ? Math.min(asked, 120) : attempt === 1 ? 10 : 30;
+    await new Promise((resolve) => setTimeout(resolve, wait * 1000));
+    return json(url, headers, attempt + 1);
   };
   const github = (path) =>
     json("https://api.github.com/repos/" + repo + path, {

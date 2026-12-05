@@ -95,7 +95,7 @@ test("the watch reads to the end of the log and saves after every batch", async 
   const { io, saved } = fakeIo({ size: 2600, oursAt: 2100 });
   const result = await watch(io, { start: "100", now: () => 1796467953870 + 60000 });
   assert.equal(result.ok, true, result.lines.join("\n"));
-  assert.deepEqual(saved, [600, 1100, 1600, 2100, 2600]);
+  assert.deepEqual(saved, [100, 600, 1100, 1600, 2100, 2600]);
   assert.match(result.lines[0], /^Read log entries 100 to 2599 \(2500\); 1 certificate\(s\) for the identity, all from our runs; 0 left/);
 });
 
@@ -105,7 +105,7 @@ test("an unexplained certificate stops the watch before its batch, every time", 
   assert.equal(result.ok, false);
   assert.match(result.lines[0], new RegExp(`^Log entry 2100 \\(.*publish\\.yml@refs/heads/main\\) names run ${RUN.id}, which`));
   assert.match(result.lines[1], /checkpoint stays at 2100/);
-  assert.deepEqual(saved, [600, 1100, 1600, 2100]);
+  assert.deepEqual(saved, [100, 600, 1100, 1600, 2100]);
 });
 
 test("a timestamp run the log does not show fails the watch", async () => {
@@ -120,8 +120,10 @@ test("a log that cannot be read, a bad checkpoint or a watch far behind fail lou
   await assert.rejects(watch(fakeIo({ size: 600, oursAt: -1, failAt: 300 }).io, { start: "0", now: () => 0 }), /503/);
   await assert.rejects(watch(fakeIo({ size: 600, oursAt: -1 }).io, { start: "700", now: () => 0 }), /not an index/);
   // "now" starts at the end: nothing to read yet.
-  const fresh = await watch(fakeIo({ size: 600, oursAt: -1 }).io, { start: "now", now: () => 0 });
+  const begun = fakeIo({ size: 600, oursAt: -1 });
+  const fresh = await watch(begun.io, { start: "now", now: () => 0 });
   assert.deepEqual([fresh.ok, fresh.next], [true, 600]);
+  assert.deepEqual(begun.saved, [600], "the next run starts where this one began");
   // Out of time with entries left, and the last one read seven hours old.
   const { io } = fakeIo({ size: 5000, oursAt: 100 });
   let clock = 1796467953870 + 7 * 3600000;
