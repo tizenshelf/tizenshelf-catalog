@@ -22,8 +22,7 @@ workflows sign it on `main`, with Sigstore keyless signing. Every signature
 is in the public Rekor log. The store checks each file offline, against
 Sigstore's trusted root and that identity.
 [How it stays safe](https://tizenshelf.github.io/tizenshelf/docs/security-model.html)
-explains each step. TizenShelf's
-[SECURITY.md](https://github.com/tizenshelf/tizenshelf/blob/main/SECURITY.md#the-catalogs-signature)
+explains each step. [Catalog and trust](https://tizenshelf.github.io/tizenshelf/docs/trust.html#the-catalogs-signature)
 says what this trusts, and how to check a file yourself.
 
 ## A harmful app
