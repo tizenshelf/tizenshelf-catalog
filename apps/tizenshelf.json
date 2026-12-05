@@ -87,5 +87,32 @@
     "support": "https://github.com/tizenshelf/tizenshelf/blob/main/SUPPORT.md",
     "homepage": "https://tizenshelf.github.io/tizenshelf/",
     "source": "https://github.com/tizenshelf/tizenshelf"
-  }
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/e95b2b29bf2191b2e69057e3a1d32d252386ac63/site/assets/screens/home-1600.jpg",
+      "sha256": "4d05218c3c67a3a3f197baef47e754dbe49e77a72e723924e1658e29cbda6c15",
+      "size": 79198
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/e95b2b29bf2191b2e69057e3a1d32d252386ac63/site/assets/screens/app-1600.jpg",
+      "sha256": "0c0b8f212d54e6add2cdfec6a65b1247542fb42968b287ed5c483c1057212442",
+      "size": 87443
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/e95b2b29bf2191b2e69057e3a1d32d252386ac63/site/assets/screens/updates-1600.jpg",
+      "sha256": "0ae0faf7707d8fddefc39a0f4f707c6e42d661296cb2fe243f3c03a8a7546f7c",
+      "size": 58763
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/e95b2b29bf2191b2e69057e3a1d32d252386ac63/site/assets/screens/phone-1600.jpg",
+      "sha256": "abe319e42bc0b32a6dfff38c9db617f755b54946350d5972ceb43fa6342284f3",
+      "size": 76804
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/e95b2b29bf2191b2e69057e3a1d32d252386ac63/site/assets/screens/install-1600.jpg",
+      "sha256": "0f7e9429b9f6d4519ba247411568bc50eae0fd2f22501aa98a43e1e2d406d1bc",
+      "size": 96842
+    }
+  ]
 }

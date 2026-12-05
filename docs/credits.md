@@ -26,3 +26,4 @@ The Nuvio screenshots are by NuvioMedia, from the store assets in
 [NuvioTVSmart](https://github.com/NuvioMedia/NuvioTVSmart), under GPL-3.0.
 The OpenIPTV screenshots are by shayanline, from
 [OpenIPTV](https://github.com/shayanline/OpenIPTV), under MIT.
+The TizenShelf screenshots are from the project's site, under GPL-3.0.
