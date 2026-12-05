@@ -40,6 +40,36 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-01T00:00:00Z"
   },
+  "tags": [
+    "stremio",
+    "addons",
+    "iptv",
+    "jellyfin",
+    "plex",
+    "trakt"
+  ],
+  "released": "2026-12-03",
+  "listed": "2026-12-01",
+  "changes": "INFO works as a held OK outside the player, for remotes whose held OK does not reach the TV. A setting to play USB files through StremioK's service: always, over 2 GB only, or never.",
+  "languages": [
+    "en",
+    "ar",
+    "ca",
+    "de",
+    "es",
+    "fi",
+    "fr",
+    "he",
+    "hi",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "pt-BR",
+    "ru",
+    "tr",
+    "zh-CN"
+  ],
   "background": [
     "app-control",
     "preview"
@@ -52,6 +82,8 @@
   "description": "StremioK is a from-scratch client for Stremio add-ons, written in ES5 for the old Chromium of Tizen 3.0 TVs and tested up to Tizen 6.0. Catalogs, sources and subtitles come from the add-ons you add.\n\nIt syncs Continue Watching with Trakt or Stremio, plays through Samsung's AVPlay with resume and skip intro, and also handles IPTV playlists and radio.",
   "license": "MIT",
   "links": {
+    "support": "https://github.com/Kepler75/StremioK/issues",
+    "privacy": "https://github.com/Kepler75/StremioK/blob/v2.4.21/docs/PRIVACY.md",
     "source": "https://github.com/Kepler75/StremioK"
   }
 }
