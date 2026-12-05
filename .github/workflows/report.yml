@@ -55,6 +55,8 @@ jobs:
         env:
           SCAN_OUT: ${{ runner.temp }}/scan-out
         with:
+          # GitHub's API answers a 5xx now and then: up to three more tries.
+          retries: 3
           script: |
             const fs = require('fs');
             const { owner, repo } = context.repo;
@@ -146,6 +148,8 @@ jobs:
           SCAN_OUT: ${{ runner.temp }}/scan-out
           VT_RESULT: ${{ needs.virustotal.outputs.result }}
         with:
+          # GitHub's API answers a 5xx now and then: up to three more tries.
+          retries: 3
           script: |
             const fs = require('fs');
             const { mayMerge } = require(`${process.env.GITHUB_WORKSPACE}/scripts/merge-gate.js`);
@@ -286,6 +290,8 @@ jobs:
           # The bot's yes, and the switch again, read by this job itself.
           BOT_YES: ${{ needs.report.outputs.merge == 'true' && vars.AUTO_MERGE_ENABLED == 'true' }}
         with:
+          # GitHub's API answers a 5xx now and then: up to three more tries.
+          retries: 3
           github-token: ${{ steps.app.outputs.token }}
           script: |
             const { tryMerge } = require(`${process.env.GITHUB_WORKSPACE}/scripts/merge-pr.js`);
