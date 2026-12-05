@@ -122,16 +122,10 @@ jobs:
             --site site --entries apps --rollout "$RUNNER_TEMP/rollout.json" \
             --revocations revocations.json \
             --trust "$RUNNER_TEMP/tools/packages/store/src/service/trusted-root.json"
-      # A page for people who open the site's address, with the apps filled in from apps/*.json;
-      # the TV reads only the signed metadata, never this page.
-      - run: bash scripts/render-page.sh site/index.html
-      # The counts on the readme's badges; the TV never reads this file. The store's own entry
-      # is not counted as an app.
-      - name: Count the apps
-        run: >-
-          jq -s '{apps: map(select(.id != "tizenshelf")) | length,
-          reviewed: map(select(.id != "tizenshelf" and .badge != "community")) | length}'
-          apps/*.json > site/counts.json
+      # The page people see at the site's address and the readme badges' counts.json, both from
+      # the signed files just written, so they count the catalog the TV and the TizenShelf site
+      # read; the TV never reads either.
+      - run: bash scripts/render-page.sh site
       - name: Commit
         env:
           SITE: ${{ github.workspace }}/site

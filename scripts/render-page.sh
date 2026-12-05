@@ -1,39 +1,66 @@
 #!/usr/bin/env bash
-# Writes the page that people see at the catalog's address: pages/index.html with the apps and
-# their counts filled in from apps/*.json, between the <!-- apps --> and <!-- counts --> markers.
-# The page carries no script, so the list is written here, at publish time. The TV never reads it.
-# usage: render-page.sh <out.html>   (run from the repository root)
+# Writes the page people see at the catalog's address, and counts.json for the readme's badges,
+# from the signed files the publish step has just written: the version, when it was signed, and
+# how many apps it holds and how many a person reviewed. The TizenShelf site reads the same files,
+# so the two always count the same catalog. The page lists no apps (the site's Apps page does) and
+# carries no script; the TV never reads it.
+# usage: render-page.sh <site>   (run from the repository root; writes <site>/index.html and
+# <site>/counts.json)
 set -euo pipefail
-out=${1:?usage: render-page.sh <out.html>}
+export LC_ALL=C # English month names
+site=${1:?usage: render-page.sh <site>}
 
-# The store's own entry is not one of the apps. Reviewed and verified first, then by name.
-apps=$(jq -rs '
-  def badge: {verified: "Verified", reviewed: "Reviewed"}[.badge] // "Community";
-  map(select(.id != "tizenshelf"))
-  | sort_by([(.badge == "community"), (.name | ascii_downcase)])
-  | "<ul class=\"apps\">",
-    (.[] | "  <li class=\"app\">"
-      + (if (.icon.url // "" | startswith("https://raw.githubusercontent.com/"))
-         then "<img src=\"\(.icon.url | @html)\" width=\"56\" height=\"56\" alt=\"\" loading=\"lazy\" />"
-         else "<span class=\"noicon\"></span>" end)
-      + "<div><p><span class=\"name\">\(.name | @html)</span>"
-      + "<span class=\"version\">\((.source.version // .source.tag // "") | @html)</span></p>"
-      + "<p class=\"summary\">\(.summary // "" | @html)</p></div>"
-      + "<span class=\"badge \(.badge // "community" | @html)\">\(badge)</span></li>"),
-    "</ul>"
-' apps/*.json)
-counts=$(jq -rs '
-  map(select(.id != "tizenshelf")) as $a
-  | ($a | map(select(.badge != "community")) | length) as $r
-  | "<p class=\"counts\">\($a | length) apps, \($r) of them reviewed by a person.</p>"
-' apps/*.json)
+# The files as the TV reaches them: timestamp, then the targets list it names, then each entry,
+# each checked against the hash the file before gives it. A file that differs stops the run.
+meta=$(jq -ec '.signed.meta["targets.json"]' "$site/timestamp.json")
+version=$(jq -er '.version' <<< "$meta")
+[[ $version =~ ^[0-9]+$ ]] || { echo "render-page: odd targets version: $version" >&2; exit 1; }
+targets=$site/$version.targets.json
+echo "$(jq -er '.hashes.sha256' <<< "$meta")  $targets" | sha256sum -c --quiet -
 
-# Replace what sits between each pair of markers, markers included.
-APPS=$apps COUNTS=$counts awk '
-  /<!-- apps -->/ { print ENVIRON["APPS"]; skip = 1; next }
-  /<!-- \/apps -->/ { skip = 0; next }
-  /<!-- counts -->/ { print ENVIRON["COUNTS"]; skip = 1; next }
-  /<!-- \/counts -->/ { skip = 0; next }
+entries=$(
+  jq -r '.signed.targets | to_entries[] | select(.key != "revocations.json")
+    | "\(.value.hashes.sha256) \(.key)"' "$targets" |
+    while read -r hash name; do
+      echo "$hash  $site/targets/$hash.$name" | sha256sum -c --quiet - >&2 || exit 1
+      cat "$site/targets/$hash.$name" || exit 1
+    done
+)
+
+# As the site and the TV count: the store's own entry is not an app; every badge but Community
+# means a person reviewed it.
+counts=$(jq -sc '
+  map(select(.id != "tizenshelf" and (.badge | IN("verified", "reviewed", "community"))))
+  | {apps: length, reviewed: map(select(.badge != "community")) | length}' <<< "$entries")
+apps=$(jq -r '.apps' <<< "$counts")
+reviewed=$(jq -r '.reviewed' <<< "$counts")
+
+# When Rekor logged the targets list's signature.
+logged=$(jq -er '.bundle.verificationMaterial.tlogEntries[0].integratedTime' "$targets")
+signed=$(date -u -d "@$logged" '+%-d %b %Y, %H:%M UTC')
+iso=$(date -u -d "@$logged" '+%Y-%m-%dT%H:%MZ')
+
+[ "$apps" -eq 1 ] && noun=app || noun=apps
+STATUS=$(
+  cat << EOF
+        <dl
+          class="status"
+          data-catalog-version="$version"
+          data-apps="$apps"
+          data-reviewed="$reviewed"
+        >
+          <div><dt>Version</dt><dd>$version</dd></div>
+          <div><dt>Signed</dt><dd><time datetime="$iso">$signed</time></dd></div>
+          <div><dt>Apps</dt><dd>$apps $noun, $reviewed reviewed by a person</dd></div>
+        </dl>
+EOF
+)
+
+# Replace what sits between the markers, markers included.
+STATUS=$STATUS awk '
+  /<!-- status -->/ { print ENVIRON["STATUS"]; skip = 1; next }
+  /<!-- \/status -->/ { skip = 0; next }
   !skip { print }
-' pages/index.html > "$out"
-grep -q 'class="apps"' "$out"
+' pages/index.html > "$site/index.html"
+grep -q 'data-catalog-version=' "$site/index.html"
+jq -n --argjson v "$version" --argjson c "$counts" '$c + {version: $v}' > "$site/counts.json"
