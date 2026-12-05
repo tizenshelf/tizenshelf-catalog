@@ -27,3 +27,5 @@ The Nuvio screenshots are by NuvioMedia, from the store assets in
 The OpenIPTV screenshots are by shayanline, from
 [OpenIPTV](https://github.com/shayanline/OpenIPTV), under MIT.
 The TizenShelf screenshots are from the project's site, under GPL-3.0.
+The FAKE-08 picture is by Giovanni Bauermeister, from
+[fake08_tv](https://github.com/giobauermeister/fake08_tv), under MIT.
