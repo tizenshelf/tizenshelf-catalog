@@ -1,0 +1,53 @@
+name: cert-watch
+
+# Every hour, scripts/cert-watch.js reads Fulcio's Certificate Transparency log from where the last
+# run stopped and checks every certificate issued for the catalog's signing identity (publish.yml,
+# timestamp.yml and recovery.yml on main) against this repository's runs. Any certificate no run of
+# ours explains, a log it cannot read, or a timestamp run the log does not show fails the run; the
+# alarm workflow then keeps an issue open until a run passes. The next log index is kept in the
+# Actions cache, saved after every run, failed or not, with the batches that passed.
+on:
+  schedule:
+    - cron: "41 * * * *"
+  workflow_dispatch:
+    inputs:
+      start:
+        description: Where to begin when the checkpoint is lost, a log index or "now"
+        required: false
+        default: ""
+
+permissions: {}
+
+concurrency:
+  group: cert-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    name: watch
+    if: vars.CATALOG_LIVE == 'true'
+    runs-on: ubuntu-latest
+    # The script stops itself after 25 minutes and saves where it got to.
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      actions: read # cert-watch.js reads the run each certificate names
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: cert-watch-checkpoint.txt
+          key: cert-watch-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: cert-watch-
+      - name: Check every certificate for the identity since the checkpoint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          START: ${{ inputs.start }}
+        run: node scripts/cert-watch.js cert-watch-checkpoint.txt
+      - if: always() && hashFiles('cert-watch-checkpoint.txt') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: cert-watch-checkpoint.txt
+          key: cert-watch-${{ github.run_id }}-${{ github.run_attempt }}
