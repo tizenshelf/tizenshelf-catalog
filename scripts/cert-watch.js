@@ -37,7 +37,7 @@ const SKEW_MS = 5 * 60 * 1000;
 
 /** The identities a TV trusts: the signing workflows and the recovery workflow on main. */
 function subjectPattern(repo) {
-  const escaped = ("https://github.com/" + repo).replace(/[.]/g, "\\.");
+  const escaped = ("https://github.com/" + repo).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return "^" + escaped + "/\\.github/workflows/(publish|timestamp|recovery)\\.yml@refs/heads/main$";
 }
 
