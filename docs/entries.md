@@ -33,9 +33,62 @@ what the app may do:
 - `description`: a few paragraphs in English.
 - `localized`: the summary and the description in other languages, keyed by
   language tag (`"it"`, `"pt-BR"`).
-- `license` (an SPDX expression) and `links` (`homepage`, `source`).
+- `license` (an SPDX expression) and `links`: `homepage`, `source`,
+  `support` (where people get help, such as the issues page) and `privacy`
+  (the app's privacy page). Each is an https address. Leave out `homepage`
+  when it would be the source address. When the GitHub repository names a
+  website, give it as `homepage`.
+- `art`: pictures prepared for the store, pinned like the icon. `hero` is a
+  1920x1080 JPEG with nothing written in its left 45 %; `card` is an 840x472
+  JPEG. Each is at most 400 KiB.
+- `tags`: up to eight lower-case search words, such as `"iptv"` or
+  `"game-streaming"`. Search also matches the author's name.
+- `released`: the day the listed version was released upstream, as
+  `"YYYY-MM-DD"`. For an npm package, the day npm published it.
+- `listed`: the day the entry first merged into this catalog, as
+  `"YYYY-MM-DD"`.
+- `changes`: what the listed version changes, in plain text of at most 600
+  characters, taken from the upstream release notes. Leave it out when the
+  notes say nothing a TV owner can use.
+- `requires`: what a person needs besides the TV, from this list:
+  `own-server`, `gaming-pc`, `account`, `subscription`, `gamepad`,
+  `keyboard`. List only what the app's own documents say it needs, not what
+  they recommend.
+- `languages`: the languages the app itself offers, as language tags
+  (`"en"`, `"pt-BR"`, `"sr-Latn"`).
+- `author.url`: a page the author publishes for the project: the project's
+  own site, or the page of the organization that owns the repository. Never
+  a personal social profile.
+
+Every one of these is optional. A store that does not know a field ignores
+it. A change to them alone approves nothing: the version keeps its rollout.
 
 The scan fetches every picture and checks it against its pin.
+
+When the update bot proposes a new version, it fills `released` and
+`changes` from the new GitHub release and drops the old ones. Edit
+`changes` in review when the notes are long or not about the TV.
+
+## Pictures a badge needs
+
+Prepared art is expected for a reviewed entry, but it is not required yet.
+`tizenshelf check --entry` and the review card list what an entry lacks, as
+hints that block nothing:
+
+- a reviewed or verified entry should have `art.hero` and at least three
+  screenshots;
+- a community entry should have at least one screenshot.
+
+Art that an entry gives must be the exact size and within its byte limit.
+The scan refuses it otherwise.
+
+## Who lists an app
+
+`author.confirmed` is true only after the author has confirmed the listing.
+Until then the store says "Made by NAME. Listed by TizenShelf." instead of
+"By NAME". To confirm, the author comments on the entry's pull request from
+the GitHub account in `author.github`, or for an npm package from one of its
+maintainers' accounts. A reviewer then sets `confirmed` to true.
 
 ## Hosts
 
