@@ -18,7 +18,7 @@ jobs:
   check:
     name: check
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -57,7 +57,7 @@ jobs:
   tools:
     name: tools
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read
     steps:
@@ -79,7 +79,7 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - run: npm ci --ignore-scripts && npm run build
+      - run: bash "$GITHUB_WORKSPACE/.catalog/scripts/retry.sh" npm ci --ignore-scripts && npm run build
         working-directory: tizenshelf
         env:
           npm_config_fetch_retries: "5"

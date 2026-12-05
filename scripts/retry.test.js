@@ -1,0 +1,42 @@
+// retry.sh tries again only what failed as an outside service fails, and says so at the end.
+// Run with: node --test scripts/
+"use strict";
+const assert = require("node:assert/strict");
+const { spawnSync } = require("node:child_process");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const test = require("node:test");
+
+const script = path.join(__dirname, "retry.sh");
+const retry = (shell) =>
+  spawnSync("bash", [script, "bash", "-c", shell], {
+    encoding: "utf8",
+    env: { ...process.env, RETRY_WAITS: "0 0" }
+  });
+
+test("a refusal is tried three times and ends as an outside-service error", () => {
+  const r = retry('echo "Received status code 429 Too Many Requests"; exit 3');
+  assert.equal(r.status, 3);
+  assert.equal(r.stdout.match(/^Received status code 429/gm).length, 3);
+  assert.match(r.stdout, /::error title=outside service::.* failed 3 times/);
+});
+
+test("a failure of another kind is not tried again", () => {
+  const r = retry('echo "sha256sum: WARNING: 1 computed checksum did NOT match"; exit 2');
+  assert.equal(r.status, 2);
+  assert.equal(r.stdout.match(/^sha256sum/gm).length, 1);
+  assert.doesNotMatch(r.stdout, /outside service/);
+});
+
+test("a command that comes through on a later try passes", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "retry-"));
+  try {
+    const mark = path.join(dir, "tried");
+    const r = retry(`[ -e "${mark}" ] && exit 0; touch "${mark}"; echo "npm error code ETIMEDOUT"; exit 1`);
+    assert.equal(r.status, 0);
+    assert.match(r.stdout, /trying again/);
+  } finally {
+    fs.rmSync(dir, { recursive: true });
+  }
+});
