@@ -36,6 +36,8 @@ jobs:
           TIMESTAMP_URL: https://tizenshelf.github.io/tizenshelf-catalog/timestamp.json
           TIMESTAMP_MARGIN_HOURS: "10"
         with:
+          # GitHub's API answers a 5xx now and then: up to three more tries.
+          retries: 3
           script: |
             const steps = await require('./scripts/alarm.js').sweep({ github, context });
             core.info(steps.length ? JSON.stringify(steps, null, 2) : 'Nothing to change.');
