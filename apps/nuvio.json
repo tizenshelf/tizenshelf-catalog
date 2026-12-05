@@ -19,7 +19,8 @@
   "author": {
     "name": "NuvioMedia",
     "confirmed": false,
-    "github": "NuvioMedia"
+    "github": "NuvioMedia",
+    "url": "https://nuvio.tv"
   },
   "badge": "reviewed",
   "privileges": [
@@ -38,6 +39,54 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-02T10:22:25Z"
   },
+  "tags": [
+    "addons",
+    "catalogs",
+    "plugins"
+  ],
+  "released": "2026-12-04",
+  "listed": "2026-12-01",
+  "changes": "Samsung TVs no longer flash when HDR starts or stops. Trailer autoplay and its settings. Landscape posters in Discover. Audio track rows no longer overlap. The chapters panel scrolls inside its list. A TV once measured slow gets its animations back.",
+  "languages": [
+    "en",
+    "ar",
+    "bg",
+    "bn",
+    "bs",
+    "cs",
+    "da",
+    "de",
+    "el",
+    "es",
+    "es-419",
+    "fr",
+    "he",
+    "hi",
+    "hr",
+    "hu",
+    "id",
+    "it",
+    "ja",
+    "lt",
+    "nl",
+    "no",
+    "pl",
+    "pt-BR",
+    "pt-PT",
+    "ro",
+    "ru",
+    "sk",
+    "sl",
+    "sr-Latn",
+    "sq",
+    "sv",
+    "ta",
+    "tr",
+    "uk",
+    "vi",
+    "zh-CN",
+    "zh-TW"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/1.5.3/assets/images/tizenIcon.png",
     "sha256": "cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994",
@@ -58,6 +107,7 @@
   "description": "Nuvio brings catalogs, add-ons and your own sources together in one TV app, with Trakt, Simkl and debrid services as options.\n\nThis is NuvioMedia's own Tizen build, listed as published in their releases. All credit for Nuvio goes to NuvioMedia and its contributors.",
   "license": "GPL-3.0-only",
   "links": {
+    "support": "https://github.com/NuvioMedia/NuvioTVSmart/issues",
     "homepage": "https://github.com/NuvioMedia/NuvioTVSmart",
     "source": "https://github.com/NuvioMedia/NuvioTVSmart"
   }
