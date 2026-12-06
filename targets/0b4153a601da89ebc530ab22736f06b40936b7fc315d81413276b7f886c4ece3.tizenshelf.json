@@ -1,0 +1,235 @@
+{
+  "id": "tizenshelf",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "tizenshelf/tizenshelf",
+    "ownerId": 363950801,
+    "tag": "v0.4.0",
+    "asset": "tizenshelf-store-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.4.0/tizenshelf-store-unsigned.wgt",
+    "sha256": "502449d08008ec722bb47a177e5233577143bf9fdec86e124fb0812c3a67d0a9",
+    "size": 2390943
+  },
+  "author": {
+    "name": "TizenShelf",
+    "confirmed": true,
+    "github": "tizenshelf"
+  },
+  "badge": "reviewed",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "auto",
+    "mergedAt": "2026-12-02T23:04:43Z"
+  },
+  "name": "TizenShelf",
+  "summary": "The TizenShelf store itself, listed so that it can offer its own updates.",
+  "category": "tools",
+  "tags": [
+    "app-store",
+    "updates"
+  ],
+  "released": "2026-12-05",
+  "listed": "2026-12-02",
+  "changes": "Moving around the store's home screen takes the TV about half the drawing work it did, and the website and release pages are easier to read.",
+  "languages": [
+    "en",
+    "ar",
+    "bs",
+    "ca",
+    "cs",
+    "da",
+    "de",
+    "el",
+    "es",
+    "fi",
+    "fr",
+    "hr",
+    "hu",
+    "it",
+    "ja",
+    "lt",
+    "nl",
+    "pl",
+    "pt-BR",
+    "pt-PT",
+    "ru",
+    "sr",
+    "sr-Latn",
+    "th",
+    "tr",
+    "vi",
+    "zh-Hant"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/v0.5.0/packages/runtime/assets/mark.png",
+    "sha256": "583cb208fd63f53c97f6cf08b428696f960dcfccb682349ab32ec9acce7ab324",
+    "size": 16606
+  },
+  "description": "TizenShelf installs and updates the apps of this catalog on the TV. This entry is the store's own package: the store-unsigned.wgt of each TizenShelf release, built reproducibly from its tag and signed on the TV with the TV's own certificate.\n\nIt is how the store learns of its own new versions. The store asks before it updates itself.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "support": "https://github.com/tizenshelf/tizenshelf/blob/main/SUPPORT.md",
+    "homepage": "https://tizenshelf.github.io/tizenshelf/",
+    "source": "https://github.com/tizenshelf/tizenshelf"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/home-1600.jpg",
+      "sha256": "64dc8a0965898544aecaa074ed2e017a04da69032e232193e85aafe916e3647f",
+      "size": 102893
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/app-1600.jpg",
+      "sha256": "74eb792aba218e686cf64bca108bab55dacca472a0e4e37bba1459a09799b693",
+      "size": 115506
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/updates-1600.jpg",
+      "sha256": "b5e86064bfdadc74e0bf2661ace8525dcb6e70e06f798288fc54291a68fc704e",
+      "size": 66310
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/phone-1600.jpg",
+      "sha256": "23fc7a034a36d6299b1e46c04984bbf6d5ce6dbf9058e0985ed477b468d92d75",
+      "size": 94240
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/install-1600.jpg",
+      "sha256": "e2fb71cadb638db0a347f721380bf391af5ebd748dae97301d1b3d4d8dc396b8",
+      "size": 106777
+    }
+  ],
+  "staged": {
+    "id": "tizenshelf",
+    "name": "TizenShelf",
+    "summary": "The TizenShelf store itself, listed so that it can offer its own updates.",
+    "category": "tools",
+    "kind": "wgt",
+    "source": {
+      "type": "github-release",
+      "repo": "tizenshelf/tizenshelf",
+      "ownerId": 363950801,
+      "tag": "v0.5.2",
+      "asset": "tizenshelf-store-unsigned.wgt"
+    },
+    "artifact": {
+      "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.5.2/tizenshelf-store-unsigned.wgt",
+      "sha256": "f107f2ee7aa5261e6258373e91afd84f556d28404b4ab3beab226f9f52c24aa4",
+      "size": 2718757
+    },
+    "author": {
+      "name": "TizenShelf",
+      "confirmed": true,
+      "github": "tizenshelf",
+      "url": "https://tizenshelf.github.io/tizenshelf/"
+    },
+    "badge": "reviewed",
+    "privileges": [
+      "http://developer.samsung.com/privilege/productinfo",
+      "http://tizen.org/privilege/application.launch",
+      "http://tizen.org/privilege/filesystem.read",
+      "http://tizen.org/privilege/filesystem.write",
+      "http://tizen.org/privilege/internet",
+      "http://tizen.org/privilege/tv.inputdevice"
+    ],
+    "hosts": [
+      "*"
+    ],
+    "minTizen": "3.0",
+    "debugStart": false,
+    "rollout": {
+      "approvedBy": "auto",
+      "mergedAt": "2026-12-05T10:10:06Z"
+    },
+    "tags": [
+      "app-store",
+      "updates"
+    ],
+    "released": "2026-12-05",
+    "listed": "2026-12-02",
+    "changes": "Moving around the store's home screen takes the TV about half the drawing work it did, and the website and release pages are easier to read.",
+    "languages": [
+      "en",
+      "ar",
+      "bs",
+      "ca",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "fi",
+      "fr",
+      "hr",
+      "hu",
+      "it",
+      "ja",
+      "lt",
+      "nl",
+      "pl",
+      "pt-BR",
+      "pt-PT",
+      "ru",
+      "sr",
+      "sr-Latn",
+      "th",
+      "tr",
+      "vi",
+      "zh-Hant"
+    ],
+    "icon": {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/v0.5.0/packages/runtime/assets/mark.png",
+      "sha256": "583cb208fd63f53c97f6cf08b428696f960dcfccb682349ab32ec9acce7ab324",
+      "size": 16606
+    },
+    "description": "TizenShelf installs and updates the apps of this catalog on the TV. This entry is the store's own package: the store-unsigned.wgt of each TizenShelf release, built reproducibly from its tag and signed on the TV with the TV's own certificate.\n\nIt is how the store learns of its own new versions. The store asks before it updates itself.",
+    "license": "GPL-3.0-only",
+    "links": {
+      "support": "https://github.com/tizenshelf/tizenshelf/blob/main/SUPPORT.md",
+      "homepage": "https://tizenshelf.github.io/tizenshelf/",
+      "source": "https://github.com/tizenshelf/tizenshelf"
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/home-1600.jpg",
+        "sha256": "64dc8a0965898544aecaa074ed2e017a04da69032e232193e85aafe916e3647f",
+        "size": 102893
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/app-1600.jpg",
+        "sha256": "74eb792aba218e686cf64bca108bab55dacca472a0e4e37bba1459a09799b693",
+        "size": 115506
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/updates-1600.jpg",
+        "sha256": "b5e86064bfdadc74e0bf2661ace8525dcb6e70e06f798288fc54291a68fc704e",
+        "size": 66310
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/phone-1600.jpg",
+        "sha256": "23fc7a034a36d6299b1e46c04984bbf6d5ce6dbf9058e0985ed477b468d92d75",
+        "size": 94240
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/install-1600.jpg",
+        "sha256": "e2fb71cadb638db0a347f721380bf391af5ebd748dae97301d1b3d4d8dc396b8",
+        "size": 106777
+      }
+    ]
+  }
+}
