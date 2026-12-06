@@ -90,29 +90,29 @@
   },
   "screenshots": [
     {
-      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/e95b2b29bf2191b2e69057e3a1d32d252386ac63/site/assets/screens/home-1600.jpg",
-      "sha256": "4d05218c3c67a3a3f197baef47e754dbe49e77a72e723924e1658e29cbda6c15",
-      "size": 79198
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/home-1600.jpg",
+      "sha256": "64dc8a0965898544aecaa074ed2e017a04da69032e232193e85aafe916e3647f",
+      "size": 102893
     },
     {
-      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/e95b2b29bf2191b2e69057e3a1d32d252386ac63/site/assets/screens/app-1600.jpg",
-      "sha256": "0c0b8f212d54e6add2cdfec6a65b1247542fb42968b287ed5c483c1057212442",
-      "size": 87443
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/app-1600.jpg",
+      "sha256": "74eb792aba218e686cf64bca108bab55dacca472a0e4e37bba1459a09799b693",
+      "size": 115506
     },
     {
-      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/e95b2b29bf2191b2e69057e3a1d32d252386ac63/site/assets/screens/updates-1600.jpg",
-      "sha256": "0ae0faf7707d8fddefc39a0f4f707c6e42d661296cb2fe243f3c03a8a7546f7c",
-      "size": 58763
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/updates-1600.jpg",
+      "sha256": "b5e86064bfdadc74e0bf2661ace8525dcb6e70e06f798288fc54291a68fc704e",
+      "size": 66310
     },
     {
-      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/e95b2b29bf2191b2e69057e3a1d32d252386ac63/site/assets/screens/phone-1600.jpg",
-      "sha256": "abe319e42bc0b32a6dfff38c9db617f755b54946350d5972ceb43fa6342284f3",
-      "size": 76804
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/phone-1600.jpg",
+      "sha256": "23fc7a034a36d6299b1e46c04984bbf6d5ce6dbf9058e0985ed477b468d92d75",
+      "size": 94240
     },
     {
-      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/e95b2b29bf2191b2e69057e3a1d32d252386ac63/site/assets/screens/install-1600.jpg",
-      "sha256": "0f7e9429b9f6d4519ba247411568bc50eae0fd2f22501aa98a43e1e2d406d1bc",
-      "size": 96842
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/db5e6c5ac8988c9c79595743242793793286d0fa/site/assets/screens/install-1600.jpg",
+      "sha256": "e2fb71cadb638db0a347f721380bf391af5ebd748dae97301d1b3d4d8dc396b8",
+      "size": 106777
     }
   ]
 }
