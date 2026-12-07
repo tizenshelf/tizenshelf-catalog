@@ -114,5 +114,12 @@
       "sha256": "e2fb71cadb638db0a347f721380bf391af5ebd748dae97301d1b3d4d8dc396b8",
       "size": 106777
     }
-  ]
+  ],
+  "art": {
+    "hero": {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/24e2f4d8b2bf00de582b23da609faa0e00bdca1c/site/assets/screens/store-art.jpg",
+      "sha256": "db3aa9b5ae4568d43ffb178997144def4be4c8e89f526dc7585a870404009884",
+      "size": 37205
+    }
+  }
 }
