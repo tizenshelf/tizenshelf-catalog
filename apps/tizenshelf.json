@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "tizenshelf/tizenshelf",
     "ownerId": 363950801,
-    "tag": "v0.5.2",
+    "tag": "v0.7.0",
     "asset": "tizenshelf-store-unsigned.wgt"
   },
   "artifact": {
-    "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.5.2/tizenshelf-store-unsigned.wgt",
-    "sha256": "f107f2ee7aa5261e6258373e91afd84f556d28404b4ab3beab226f9f52c24aa4",
-    "size": 2718757
+    "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.7.0/tizenshelf-store-unsigned.wgt",
+    "sha256": "32f5d1f94d6ec9e9e551d6fd480d484320782a90c4bbd8b4d7dab430a1ab9fbb",
+    "size": 2785001
   },
   "author": {
     "name": "TizenShelf",
@@ -44,9 +44,9 @@
     "app-store",
     "updates"
   ],
-  "released": "2026-12-05",
+  "released": "2026-12-08",
   "listed": "2026-12-02",
-  "changes": "Moving around the store's home screen takes the TV about half the drawing work it did, and the website and release pages are easier to read.",
+  "changes": "Home leads with one app and lists all apps as a grid, moving through the store is smoother, and an app's page opens faster.",
   "languages": [
     "en",
     "ar",
