@@ -1,0 +1,92 @@
+{
+  "id": "free-my-tv",
+  "name": "Free My TV",
+  "summary": "An ad-free home screen: your apps on one shelf, trending picks and the weather.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "simbasjungles/free-my-tv",
+    "ownerId": 192837953,
+    "tag": "v2.0.0",
+    "asset": "FreeMyTV-tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/simbasjungles/free-my-tv/releases/download/v2.0.0/FreeMyTV-tizen.wgt",
+    "sha256": "d419f925504cd1c374334f2aa2eabc93852c9d7bc7ace5600f1ab759e18830cb",
+    "size": 1592946
+  },
+  "author": {
+    "name": "simbasjungles",
+    "confirmed": false,
+    "github": "simbasjungles"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.channel",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "auto",
+    "mergedAt": "2026-12-04T23:38:03Z"
+  },
+  "tags": [
+    "launcher",
+    "home-screen"
+  ],
+  "released": "2026-12-03",
+  "listed": "2026-12-01",
+  "changes": "A small clock at the top right, a Schedule theme that darkens the home screen between two times you choose, three levels of background blur, and Hungarian. Picks without a key, from TVmaze. Trakt sign-in with your own client id. Posters with IMDb, Metacritic and Rotten Tomatoes scores through RPDB. The Live TV button can open Samsung TV Plus.",
+  "languages": [
+    "ar",
+    "cs",
+    "da",
+    "de",
+    "el",
+    "en",
+    "es",
+    "fi",
+    "fr",
+    "hi",
+    "hu",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nb",
+    "nl",
+    "pl",
+    "pt",
+    "ro",
+    "ru",
+    "sk",
+    "sv",
+    "th",
+    "tr",
+    "uk",
+    "vi",
+    "zh-CN",
+    "zh-TW"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/simbasjungles/free-my-tv/v1.5.0/tizen/icon.png",
+    "sha256": "e2454917cf8043eb8e8247b785da2919002d4a970600f0fc18ac45e62cca1769",
+    "size": 68167
+  },
+  "description": "Free My TV is a fast home screen without ads or sponsored rows. Your streaming apps sit on one shelf, with trending picks from the apps you have, the weather and a look that follows the sunset.\n\nOn Samsung TVs it runs as an app; the TV's own home screen stays as it is.",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/simbasjungles/free-my-tv/issues",
+    "homepage": "https://freemytv.io",
+    "source": "https://github.com/simbasjungles/free-my-tv"
+  }
+}
