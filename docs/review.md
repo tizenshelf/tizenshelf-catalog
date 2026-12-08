@@ -139,10 +139,15 @@ scheduled workflow asks GitHub and npm for the newest version of every
 entry. It opens a pull request with the fields that it resolved itself. So
 nobody types a hash by hand.
 
-The `rollout` of an entry says when it merged, and whether a reviewer or the
-bot merged it. The publish step writes it from the git history, never from
-the entry. So a pull request cannot make its own update reach every TV at
-once.
+The `rollout` of an entry says when it merged, and whether the owner approved
+it. An approved version goes to every TV at once. Any other version goes to
+the early group after 24 hours and to every TV after 72 hours.
+
+The publish step takes the time from the git history and the approval from
+GitHub. A version is approved when the owner merged its pull request, or when
+the owner's last review approves the commit that merged. The author, the
+commit messages and the entry itself do not count. So a pull request cannot
+make its own update reach every TV at once.
 
 ## Badges in full
 

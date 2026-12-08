@@ -73,9 +73,43 @@ jobs:
           path: ${{ runner.temp }}/tools.tar
           retention-days: 1
 
+  # Which versions the owner approved, asked of GitHub (scripts/approvals.js) by a job that can only
+  # read. After the build, so GitHub has had a minute to connect a merge with its pull request.
+  approvals:
+    name: approvals
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read # who merged and approved each pull request
+    outputs:
+      approvals: ${{ steps.ask.outputs.approvals }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - id: ask
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          # The owner's account (CODEOWNERS) by its number, which no one else can take.
+          OWNER_ID: "362398322"
+          # Commits up to this one keep the stamp they were published with.
+          SINCE: 9156b7a79f8a009226ccda38925085a2bd9510d5
+        with:
+          # GitHub's API answers a 5xx now and then: up to three more tries. No answer, no publish.
+          retries: 3
+          script: |
+            const { approvedCommits } = require(`${process.env.GITHUB_WORKSPACE}/scripts/approvals.js`);
+            const commits = await approvedCommits({
+              github, ...context.repo, sha: context.sha, branch: 'main', ownerId: Number(process.env.OWNER_ID),
+            });
+            core.setOutput('approvals', JSON.stringify({ since: process.env.SINCE, commits }));
+
   publish:
     name: publish
-    needs: build
+    needs: [build, approvals]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -112,10 +146,12 @@ jobs:
         env:
           # Without an update bot nothing is "auto": an empty login would match every author.
           UPDATE_BOT: ${{ vars.UPDATE_BOT || 'none' }}
+          APPROVALS: ${{ needs.approvals.outputs.approvals }}
         run: |
           catalog="node $RUNNER_TEMP/tools/packages/catalog-tools/dist/cli.js"
-          # The rollout comes from git history and the bot's login, never from an entry.
-          $catalog stamp-rollout --repo . --entries apps --bot "$UPDATE_BOT" --out "$RUNNER_TEMP/rollout.json"
+          # The rollout comes from git history and the owner's approvals, never from an entry.
+          printf '%s' "$APPROVALS" > "$RUNNER_TEMP/approvals.json"
+          $catalog stamp-rollout --repo . --entries apps --bot "$UPDATE_BOT" --approvals "$RUNNER_TEMP/approvals.json" --out "$RUNNER_TEMP/rollout.json"
           # Each file is signed through cosign and checked as the TV checks it before it is
           # written; the site already there is verified the same way before it is signed over.
           $catalog publish \
