@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tizenshelf/tizenshelf
-          ref: 0b7e6e36c59f2321aa48b6fc920a5c3e876a4a1a
+          ref: 2a742d4ca278f80501dd00c1fc972e45a425133f
           persist-credentials: false
       # This repository's packing script and the tools' expected hash (tools.sha256).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
