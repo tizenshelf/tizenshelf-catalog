@@ -79,8 +79,9 @@ no keys to make or store.
   write access can still push to it. `publish` and `timestamp` verify the
   site as the TV does before they sign over it, and the TV verifies it
   again.
-- `publish` and `timestamp` need nothing more. Without `UPDATE_BOT`, every
-  entry is stamped as approved by a reviewer.
+- `publish` and `timestamp` need nothing more. `publish.yml` holds the
+  owner's numeric account id, `OWNER_ID`: only what that account merges or
+  approves goes to every TV at once.
 - `bump` needs the `catalog-bump` environment, `UPDATE_BOT` and
   `UPDATE_BOT_ID`. The `report` workflow needs `UPDATE_BOT_ID`. The update
   bot's pull requests work only after both are set.
