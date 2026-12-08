@@ -65,6 +65,17 @@ if [ "${#changed[@]}" -eq 0 ]; then
   would_merge=false
 fi
 
+# Only a person calls a version urgent (docs/review.md). A failed scan posts no review card, and
+# without the card nothing merges, whoever approves it.
+if [ "$PR_AUTHOR" = "$UPDATE_BOT" ]; then
+  for entry in "${changed[@]}"; do
+    if jq -e 'has("urgent")' "$entry" > /dev/null; then
+      echo "::error::$entry: the update bot may not call a version urgent"
+      exit 1
+    fi
+  done
+fi
+
 for entry in "${changed[@]}"; do
   id=$(basename "$entry" .json)
   if ! [[ "$id" =~ ^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$ ]]; then

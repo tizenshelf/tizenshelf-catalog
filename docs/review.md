@@ -149,6 +149,27 @@ the owner's last review approves the commit that merged. The author, the
 commit messages and the entry itself do not count. So a pull request cannot
 make its own update reach every TV at once.
 
+## Urgent versions
+
+A reviewer can mark the listed version of an app as urgent, for example
+because it fixes a security problem:
+
+```json
+"urgent": { "version": "v1.5.6", "reason": "Fixes a problem that shows your password." }
+```
+
+- `version` is exactly the version that the entry lists.
+- `reason` is one line in plain English, at most 120 characters. People read
+  it on the TV.
+
+The store then asks about this update each time it opens. It never installs
+the update without an answer.
+
+Only a person can set `urgent`. The scan fails on a pull request of the update
+bot that has it, so that pull request cannot merge. The store ignores it on a
+version that the owner did not approve. The next version that the bot proposes
+drops it. Stores up to 0.7.0 ignore it.
+
 ## Badges in full
 
 - `reviewed`: a reviewer looked at the package and its entry.
