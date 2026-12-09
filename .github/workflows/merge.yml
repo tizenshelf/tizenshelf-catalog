@@ -45,6 +45,9 @@ jobs:
           permission-checks: read
           permission-statuses: read
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          # The owner's account (CODEOWNERS) by its number, as in publish.yml.
+          OWNER_ID: "362398322"
         with:
           # GitHub's API answers a 5xx now and then: up to three more tries.
           retries: 3

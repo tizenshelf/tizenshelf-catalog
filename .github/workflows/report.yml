@@ -289,6 +289,8 @@ jobs:
           BASE: ${{ needs.report.outputs.base }}
           # The bot's yes, and the switch again, read by this job itself.
           BOT_YES: ${{ needs.report.outputs.merge == 'true' && vars.AUTO_MERGE_ENABLED == 'true' }}
+          # The owner's account (CODEOWNERS) by its number, as in publish.yml.
+          OWNER_ID: "362398322"
         with:
           # GitHub's API answers a 5xx now and then: up to three more tries.
           retries: 3
