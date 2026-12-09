@@ -39,6 +39,8 @@ jobs:
         run: bash scripts/test-jail.sh
       - name: A dynamic run that never ends is cut off and leaves nothing running
         run: bash scripts/test-dynamic-limit.sh
+      - name: An entry whose package did not change gets no dynamic run
+        run: bash scripts/test-dynamic-same-package.sh
       # Go checks the module against its checksum database, so the version pins the binary.
       - name: actionlint
         run: |
