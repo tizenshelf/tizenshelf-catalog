@@ -29,6 +29,16 @@ while IFS=$'\t' read -r status file; do
   case "$status" in A | M) ;; *) continue ;; esac
   id=$(basename "$file" .json)
   [[ "$id" =~ ^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$ ]] || continue
+  # The same package as before (only the entry's text or pictures changed): its code already had
+  # its dynamic run when that package was listed, so there is nothing new to watch.
+  if [ "$status" = M ]; then
+    before=$(git show "$BASE_SHA:$file" 2> /dev/null | jq -r '.artifact.sha256 // empty' 2> /dev/null)
+    after=$(jq -r '.artifact.sha256 // empty' "$file" 2> /dev/null)
+    if [ -n "$after" ] && [ "$before" = "$after" ]; then
+      echo "dynamic run of $id skipped: the package did not change"
+      continue
+    fi
+  fi
   if [ $((SECONDS + ENTRY_LIMIT)) -gt "$RUN_BUDGET" ]; then
     echo "dynamic run of $id not started: no time left in this job"
     continue
