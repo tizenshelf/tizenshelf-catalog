@@ -41,9 +41,9 @@ function fake(state) {
   lists.set(github.rest.checks.listForRef, state.checks ?? [{ name: "scan", status: "completed", conclusion: "success" }]);
   lists.set(github.rest.repos.listCommitStatusesForRef, [{ context: "review-card", state: state.card ?? "success" }]);
   lists.set(github.rest.issues.listComments, []);
-  const context = { repo: { owner: "o", repo: "r" }, payload: { repository: { default_branch: "main", owner: { id: OWNER } } } };
+  const context = { repo: { owner: "o", repo: "r" }, payload: { repository: { default_branch: "main", owner: { id: 999 } } } };
   const core = { info() {}, warning() {} };
-  return { calls, run: (extra = {}) => tryMerge({ github, context, core, pullNumber: 4, ...extra }) };
+  return { calls, run: (extra = {}) => tryMerge({ github, context, core, pullNumber: 4, ownerId: OWNER, ...extra }) };
 }
 const approval = { user: { id: OWNER }, state: "APPROVED", commit_id: HEAD };
 const names = (calls) => calls.map(([name]) => name);
@@ -75,4 +75,12 @@ test("an approved change that cannot merge says why on the pull request", async 
   await refused.run();
   assert.deepEqual(names(refused.calls), ["merge", "comment"]);
   assert.match(refused.calls[1][1].body, /GitHub refused the merge \(405\)/);
+});
+
+test("an organization's repository takes the owner's id from the workflow, not the repository", async () => {
+  // The repository's owner (999 above) is the organization; only OWNER's approval counts.
+  const { calls, run } = fake({ reviews: [{ ...approval, user: { id: 999 } }] });
+  await run();
+  assert.equal(names(calls).includes("merge"), false);
+  await assert.rejects(run({ ownerId: NaN }), /numeric id is not set/);
 });

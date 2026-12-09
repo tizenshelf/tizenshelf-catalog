@@ -16,7 +16,10 @@ const MARKER = "<!-- tizenshelf-merge -->";
  * @param {number} args.pullNumber
  * @param {{ scannedHead: string, scannedBase: string } | null} [args.bot] the gate's yes for the update bot
  */
-async function tryMerge({ github, context, core, pullNumber, bot = null }) {
+async function tryMerge({ github, context, core, pullNumber, bot = null, ownerId = Number(process.env.OWNER_ID) }) {
+  // The owner's user id from the workflow (as in publish.yml): the repository's owner is the
+  // organization, which never reviews.
+  if (!Number.isInteger(ownerId) || ownerId <= 0) throw new Error("The owner's numeric id is not set");
   const { owner, repo } = context.repo;
   const repository = context.payload.repository;
   const pr = (await github.rest.pulls.get({ owner, repo, pull_number: pullNumber })).data;
@@ -26,7 +29,7 @@ async function tryMerge({ github, context, core, pullNumber, bot = null }) {
   const reviews = await github.paginate(github.rest.pulls.listReviews, {
     owner, repo, pull_number: pullNumber, per_page: 100,
   });
-  const approved = ownerApproved(reviews, repository.owner.id, head);
+  const approved = ownerApproved(reviews, ownerId, head);
   let botCleared = false;
   if (bot && bot.scannedHead === head) {
     // What lands must be what was scanned: the scan compared against this exact main.
