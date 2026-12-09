@@ -165,10 +165,15 @@ because it fixes a security problem:
 The store then asks about this update each time it opens. It never installs
 the update without an answer.
 
-Only a person can set `urgent`. The scan fails on a pull request of the update
-bot that has it, so that pull request cannot merge. The store ignores it on a
-version that the owner did not approve. The next version that the bot proposes
-drops it. Stores up to 0.7.0 ignore it.
+Only a person can set `urgent`. To mark an update of the update bot urgent,
+the owner adds the label `urgent` to its pull request and comments one line,
+`Urgent: <reason>`. The `urgent` workflow then writes the field for the listed
+version, and the scan runs again; the owner approves the pull request as usual.
+The label and the comment count only from the owner's account. On any other
+pull request of the update bot, the scan fails when the entry has `urgent`, so
+that pull request cannot merge. The store ignores `urgent` on a version that
+the owner did not approve. The next version that the bot proposes drops it.
+Stores up to 0.7.0 ignore it.
 
 ## Badges in full
 

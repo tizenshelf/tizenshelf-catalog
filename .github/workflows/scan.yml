@@ -85,6 +85,8 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
+      issues: read # the urgent label and comment (scan-pr.sh)
+      pull-requests: read # the same, through the pull request
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -115,6 +117,11 @@ jobs:
           PR_AUTHOR: ${{ github.event.pull_request.user.login || 'canary' }}
           UPDATE_BOT: ${{ vars.UPDATE_BOT || 'none' }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Read only, and only for the check of an urgent field (scan-pr.sh).
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          # The owner's account (CODEOWNERS) by its number, as in merge.yml.
+          OWNER_ID: "362398322"
       - if: github.event_name == 'pull_request'
         run: echo "$PR_NUMBER" > out/pr-number
         env:

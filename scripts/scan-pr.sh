@@ -3,7 +3,8 @@
 # and out/decision.json. Runs without secrets and with a read-only token.
 # Environment: TOOLS (a built tizenshelf checkout), PR_AUTHOR and UPDATE_BOT (the
 # pull request's author and the update bot's login), PR_HEAD_SHA (the commit being scanned), DYNAMIC_DIR
-# (the dynamic job's results, optional). The base is the merge
+# (the dynamic job's results, optional); for an urgent field on the update bot's pull request, GH_TOKEN
+# (read-only), PR_NUMBER and OWNER_ID (see below). The base is the merge
 # commit's first parent, which is what the pull request would change on main
 # today, not the possibly older commit the branch started from.
 set -uo pipefail
@@ -65,13 +66,23 @@ if [ "${#changed[@]}" -eq 0 ]; then
   would_merge=false
 fi
 
-# Only a person calls a version urgent (docs/review.md). A failed scan posts no review card, and
-# without the card nothing merges, whoever approves it.
+# Only a person calls a version urgent (docs/review.md). On the update bot's pull request that is the
+# owner, by the label "urgent" and the comment "Urgent: <reason>": scripts/urgent.js reads both through
+# the API and checks that the field says exactly that. Otherwise the scan fails; a failed scan posts no
+# review card, and without the card nothing merges, whoever approves it. The review then names the
+# owner as the one who called it urgent, so the owner still approves the version. The read-only token
+# goes to that check alone, never to the scanners.
+token=${GH_TOKEN:-}
+unset GH_TOKEN
+declare -A urgent_by=()
 if [ "$PR_AUTHOR" = "$UPDATE_BOT" ]; then
   for entry in "${changed[@]}"; do
     if jq -e 'has("urgent")' "$entry" > /dev/null; then
-      echo "::error::$entry: the update bot may not call a version urgent"
-      exit 1
+      if ! by=$(GH_TOKEN="$token" REPO="${GITHUB_REPOSITORY:-}" node scripts/urgent.js check "$entry"); then
+        echo "::error::$entry: only the owner's label and comment make a version of the update bot urgent"
+        exit 1
+      fi
+      urgent_by[$entry]=$by
     fi
   done
 fi
@@ -166,7 +177,7 @@ for entry in "${changed[@]}"; do
   case $code in 0 | 128) osv=clean ;; 1) osv=vulnerable ;; *) osv=error ;; esac
 
   if $catalog review --entry "$entry" --dir "$dir/new" "${previous_args[@]}" \
-    "${yara_args[@]}" "${dynamic_args[@]}" "${rebuild_args[@]}" --scanned-sha "$PR_HEAD_SHA" --revocations revocations.json --artifact "$dir/artifact" --pr-author "$PR_AUTHOR" --bot "$UPDATE_BOT" \
+    "${yara_args[@]}" "${dynamic_args[@]}" "${rebuild_args[@]}" --scanned-sha "$PR_HEAD_SHA" --revocations revocations.json --artifact "$dir/artifact" --pr-author "${urgent_by[$entry]:-$PR_AUTHOR}" --bot "$UPDATE_BOT" \
     --clamav "$clamav" --osv "$osv" --report "$dir/report.md" --decision "$dir/decision.json" >"$dir/review.log" 2>&1; then
     cat "$dir/report.md" >> out/report.md
     grep -q '"wouldMerge":true' "$dir/decision.json" || would_merge=false
