@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2026-12-04-1941",
+    "tag": "2026-12-09-0043",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-04-1941/Jellyfin.wgt",
-    "sha256": "4af325b3edbde9b450dd6682565573dd52298911539c6fccea5c0c1d79f20f8e",
-    "size": 10768528
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-09-0043/Jellyfin.wgt",
+    "sha256": "c9bda42de5ce9cc38229f3d2aeeaef3035a57be76e17348668b444b16e080c7b",
+    "size": 10768537
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
@@ -35,19 +35,6 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-01T00:00:00Z"
   },
-  "tags": [
-    "media-server",
-    "films",
-    "movies",
-    "shows",
-    "music"
-  ],
-  "released": "2026-12-04",
-  "listed": "2026-12-01",
-  "changes": "Built from jellyfin-web 12.4. Fixes the user's language setting not being applied.",
-  "requires": [
-    "own-server"
-  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/jellyfin/jellyfin-tizen/31408c121e34e73c9f50c4e201c05e95140675df/icon.png",
     "sha256": "fe3c2a0bb677b3bd74a79b5667f1bfcbfff88c789955d88bfa32dac5593b1a0b",
@@ -68,8 +55,21 @@
   "description": "The Jellyfin client for Samsung TVs: the Jellyfin web client in the jellyfin-tizen wrapper, connected to a Jellyfin server you run yourself.\n\nThis is the stable build from jeppevinkel's automatic builds of jellyfin/jellyfin-tizen, made with the latest stable release of jellyfin-web. TVs from before 2018 are reported to work poorly.",
   "license": "MPL-2.0 AND GPL-2.0-or-later",
   "links": {
-    "support": "https://github.com/jeppevinkel/jellyfin-tizen-builds/issues",
     "homepage": "https://jellyfin.org",
-    "source": "https://github.com/jeppevinkel/jellyfin-tizen-builds"
-  }
+    "source": "https://github.com/jeppevinkel/jellyfin-tizen-builds",
+    "support": "https://github.com/jeppevinkel/jellyfin-tizen-builds/issues"
+  },
+  "tags": [
+    "media-server",
+    "films",
+    "movies",
+    "shows",
+    "music"
+  ],
+  "released": "2026-12-09",
+  "listed": "2026-12-01",
+  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/dba50d6684119e79ee647dda7170643ea2032f35\nTranslated using Weblate (Catalan)\nTranslation: Jellyfin/Jellyfin Web\nTranslate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/ca/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n10.10.z Version\nJellyfin-web: release-10.10.z\nMaster Version\nJellyfin-web: master",
+  "requires": [
+    "own-server"
+  ]
 }
