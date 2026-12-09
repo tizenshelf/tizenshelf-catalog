@@ -1,0 +1,67 @@
+name: urgent
+
+# The owner marks an update of the update bot urgent (docs/review.md): the label "urgent" on its pull
+# request and one comment "Urgent: <reason>". This writes the entry's urgent field on the bot's branch
+# with the update App, so the scan runs again on it (scripts/urgent.js). It runs from the default
+# branch and never checks out or runs anything from the pull request. The label and the comment count
+# only when the API says the owner's account made them; the comment's text is data, one plain line.
+on:
+  issue_comment:
+    types: [created]
+  # Never checks out or runs pull request code (see above).
+  pull_request_target: # zizmor: ignore[dangerous-triggers]
+    types: [labeled]
+
+permissions: {}
+
+# One run per pull request at a time.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  mark:
+    name: mark
+    # A first filter only; the script asks the API again.
+    if: >-
+      (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
+      github.event.comment.user.id == 362398322 && startsWith(github.event.comment.body, 'Urgent:')) ||
+      (github.event_name == 'pull_request_target' && github.event.label.name == 'urgent' &&
+      github.event.sender.id == 362398322)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The update App's key is a secret of this environment, which only main may use.
+    environment: catalog-bump
+    permissions:
+      contents: read
+      issues: read # the label's events and the comments
+      pull-requests: read # the pull request, its branch and its files
+    steps:
+      # The default branch: the script, never the pull request.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.UPDATE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.UPDATE_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          PR: ${{ github.event.issue.number || github.event.pull_request.number }}
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          # The owner's account (CODEOWNERS) by its number, as in merge.yml.
+          OWNER_ID: "362398322"
+          UPDATE_BOT_ID: ${{ vars.UPDATE_BOT_ID }}
+        with:
+          # GitHub's API answers a 5xx now and then: up to three more tries.
+          retries: 3
+          script: |
+            const { markUrgent } = require(`${process.env.GITHUB_WORKSPACE}/scripts/urgent.js`);
+            const pullNumber = Number(process.env.PR);
+            if (!Number.isInteger(pullNumber) || pullNumber <= 0) throw new Error('No valid pull request number.');
+            // Reads with the workflow's read-only token; the one write with the update App's.
+            const writer = getOctokit(process.env.APP_TOKEN);
+            await markUrgent({ github, writer, context, core, pullNumber });
