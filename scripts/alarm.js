@@ -4,7 +4,8 @@
 // from the outside. A workflow fails when its latest run that counts failed (for a schedule, its
 // latest two) or its schedule has not succeeded within twice its period plus three hours (GitHub
 // starts busy schedules late). One issue per repository, "Automation status" (label ci-failure),
-// lists what fails: opened when something fails, told when the list grows, reminded at most every 12 hours while it lasts, and closed once nothing fails.
+// lists what fails: opened when something fails, told when the list grows, reminded at most every
+// 12 hours while it lasts, and closed once nothing fails.
 // The same file runs in tizenshelf and tizenshelf-catalog; keep the two copies equal.
 "use strict";
 
