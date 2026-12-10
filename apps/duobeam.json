@@ -1,0 +1,55 @@
+{
+  "id": "duobeam",
+  "name": "DuoBeam",
+  "summary": "Shows both screens of an AYN Thor handheld on the TV.",
+  "category": "games",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Dysprohol/duobeam",
+    "ownerId": 147588429,
+    "tag": "v0.8.9",
+    "asset": "DuoBeam-tizen-0.8.9.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Dysprohol/duobeam/releases/download/v0.8.9/DuoBeam-tizen-0.8.9.wgt",
+    "sha256": "2322a629e07277cd7c1fcd57f6396a86361db190484b3a372ea9fa96c95be287",
+    "size": 374723
+  },
+  "author": {
+    "name": "Dysprohol",
+    "confirmed": false,
+    "github": "Dysprohol"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:36:26.131Z"
+  },
+  "description": "DuoBeam receives the two screens of an AYN Thor dual-screen handheld over Wi-Fi and shows them on the TV.",
+  "tags": [
+    "handheld",
+    "screen-mirror"
+  ],
+  "released": "2026-10-23",
+  "requires": [
+    "gamepad"
+  ],
+  "license": "Apache-2.0",
+  "links": {
+    "support": "https://github.com/Dysprohol/duobeam/issues",
+    "source": "https://github.com/Dysprohol/duobeam"
+  }
+}
