@@ -1,0 +1,52 @@
+{
+  "id": "puretv",
+  "name": "PureTV",
+  "summary": "A light home screen for the TV.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Heymez0/PureTV",
+    "ownerId": 99140912,
+    "tag": "v1.4.3",
+    "asset": "PureTV-tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Heymez0/PureTV/releases/download/v1.4.3/PureTV-tizen.wgt",
+    "sha256": "aa24ac2938b7f5edd8daeb3b2692d13391d7e82d3fca5f6441d7b1c0f57e8498",
+    "size": 2515935
+  },
+  "author": {
+    "name": "Heymez0",
+    "confirmed": false,
+    "github": "Heymez0"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:37:12.582Z"
+  },
+  "description": "PureTV is a light home screen. It shows your apps and the inputs.",
+  "tags": [
+    "launcher",
+    "home-screen"
+  ],
+  "released": "2026-12-04",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/Heymez0/PureTV/issues",
+    "source": "https://github.com/Heymez0/PureTV"
+  }
+}
