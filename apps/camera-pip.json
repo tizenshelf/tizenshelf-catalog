@@ -1,0 +1,54 @@
+{
+  "id": "camera-pip",
+  "name": "CameraPip",
+  "summary": "Shows a doorbell or driveway camera over the picture when it starts.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "dzikus/tizen-camera-pip",
+    "ownerId": 3209066,
+    "tag": "v1.3.0",
+    "asset": "CameraPip.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/dzikus/tizen-camera-pip/releases/download/v1.3.0/CameraPip.wgt",
+    "sha256": "3a597bf8a881cd0e53d2ed1f2d017b5a71cde7e6ee191976312f5f513dfab9ee",
+    "size": 42491
+  },
+  "author": {
+    "name": "dzikus",
+    "confirmed": false,
+    "github": "dzikus"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:36:34.943Z"
+  },
+  "description": "Camera PiP shows a doorbell or driveway camera in a corner of the screen when it is triggered. The app behind it keeps running. You can open a gate from the remote.",
+  "tags": [
+    "camera",
+    "doorbell"
+  ],
+  "released": "2026-11-25",
+  "requires": [
+    "own-server"
+  ],
+  "license": "GPL-3.0-only",
+  "links": {
+    "support": "https://github.com/dzikus/tizen-camera-pip/issues",
+    "source": "https://github.com/dzikus/tizen-camera-pip"
+  }
+}
