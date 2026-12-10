@@ -12,7 +12,7 @@
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>TizenShelf catalog</title>
+    <title>TizenShelf catalog: the signed list of apps</title>
     <meta
       name="description"
       content="The signed list of apps that TizenShelf, the open-source app store for Samsung TVs, installs: each pinned to one version, scanned, and signed in public."
@@ -31,6 +31,30 @@
     <link
       rel="canonical"
       href="https://tizenshelf.github.io/tizenshelf-catalog/"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:url"
+      content="https://tizenshelf.github.io/tizenshelf-catalog/"
+    />
+    <meta
+      property="og:title"
+      content="TizenShelf catalog: the signed list of apps"
+    />
+    <meta
+      property="og:description"
+      content="Every app TizenShelf installs on Samsung TVs: pinned to one version, scanned, and signed in public."
+    />
+    <meta
+      property="og:image"
+      content="https://tizenshelf.github.io/tizenshelf/assets/og.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:image"
+      content="https://tizenshelf.github.io/tizenshelf/assets/og.jpg"
     />
     <link
       rel="icon"
@@ -323,6 +347,7 @@
         padding: 0;
         background: none;
         color: inherit;
+        font-size: inherit;
       }
 
       pre b {
@@ -470,17 +495,19 @@
       <div class="head">
         <h1>TizenShelf catalog</h1>
         <p class="lede">
-          The signed list of apps that TizenShelf installs on Samsung TVs. Each
-          app is pinned to one version, scanned, and signed in public.
+          The signed list of apps that
+          <a href="https://tizenshelf.github.io/tizenshelf/">TizenShelf</a>
+          installs on Samsung TVs. Each app is pinned to one version, scanned,
+          and signed in public.
         </p>
         <dl
           class="status"
-          data-catalog-version="31"
+          data-catalog-version="32"
           data-apps="9"
           data-reviewed="2"
         >
-          <div><dt>Version</dt><dd>31</dd></div>
-          <div><dt>Signed</dt><dd><time datetime="2026-12-10T06:31Z">10 Dec 2026, 06:31 UTC</time></dd></div>
+          <div><dt>Version</dt><dd>32</dd></div>
+          <div><dt>Signed</dt><dd><time datetime="2026-12-10T10:52Z">10 Dec 2026, 10:52 UTC</time></dd></div>
           <div><dt>Apps</dt><dd>9 apps, 2 reviewed by a person</dd></div>
         </dl>
         <ul class="links">
@@ -502,10 +529,9 @@
 
       <h2>Check the signature</h2>
       <p class="note">
-        The TV reads only the signed files here, starting at
+        The TV reads only the signed files here, from
         <a href="timestamp.json"><code>timestamp.json</code></a
-        >, and checks each Sigstore signature before it uses a file; it never
-        reads this page. To check the signature yourself with
+        >, and checks each signature. Check it yourself with
         <a href="https://docs.sigstore.dev/cosign/system_config/installation/"
           >cosign</a
         >:
