@@ -1,0 +1,53 @@
+{
+  "id": "go2rtc",
+  "name": "go2rtc",
+  "summary": "Shows the cameras of a go2rtc or Frigate server on the TV.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Edsol/go2rtc-tizen",
+    "ownerId": 19670024,
+    "tag": "v0.1.0",
+    "asset": "go2rtc-tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Edsol/go2rtc-tizen/releases/download/v0.1.0/go2rtc-tizen.wgt",
+    "sha256": "9c1ef0b817fad2141c43f09162b691e942e316141510cab55c3df52649c0fbc5",
+    "size": 55332
+  },
+  "author": {
+    "name": "Edsol",
+    "confirmed": false,
+    "github": "Edsol"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:03:19.717Z"
+  },
+  "description": "This app shows a grid of your security cameras from a go2rtc server, also the one that is part of Frigate. Select a camera to see it live on the full screen.\n\nIt connects again when the server comes back. It works with the user name and password of go2rtc. It is not made by the go2rtc project.",
+  "tags": [
+    "cameras",
+    "go2rtc",
+    "frigate"
+  ],
+  "released": "2026-10-06",
+  "requires": [
+    "own-server"
+  ],
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/Edsol/go2rtc-tizen/issues",
+    "source": "https://github.com/Edsol/go2rtc-tizen"
+  }
+}
