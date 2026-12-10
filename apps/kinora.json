@@ -1,0 +1,60 @@
+{
+  "id": "kinora",
+  "name": "Kinora",
+  "summary": "The TV app for Kinora, a media server for your own films, series and music.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "dvaduva/kinora-mediaplayer",
+    "ownerId": 69144929,
+    "tag": "v0.2.0",
+    "asset": "kinora-tv-0.2.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/dvaduva/kinora-mediaplayer/releases/download/v0.2.0/kinora-tv-0.2.0.wgt",
+    "sha256": "803e5029f423d1f81d857a419d4c51882aa32de4ef5afdb87481a8456721c40c",
+    "size": 95253
+  },
+  "author": {
+    "name": "dvaduva",
+    "confirmed": false,
+    "github": "dvaduva"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:22:09.800Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/dvaduva/kinora-mediaplayer/v0.2.0/apps/tv/tizen/icon.png",
+    "sha256": "8f63c8b197d5bb6b332af85fe05c0b60ab0b05db98bb231da1acb9211125199d",
+    "size": 64300
+  },
+  "description": "Kinora is a media server that you run at home. It reads your folders of films, series and music and adds posters from TMDB. This app shows the library on the TV and plays it, directly or converted by the server.\n\nYou need a Kinora server.",
+  "tags": [
+    "media-server",
+    "films",
+    "series"
+  ],
+  "released": "2026-12-01",
+  "requires": [
+    "own-server"
+  ],
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/dvaduva/kinora-mediaplayer/issues",
+    "source": "https://github.com/dvaduva/kinora-mediaplayer"
+  }
+}
