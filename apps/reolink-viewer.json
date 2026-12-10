@@ -1,0 +1,52 @@
+{
+  "id": "reolink-viewer",
+  "name": "Reolink Viewer",
+  "summary": "Shows a Reolink camera in your home on the TV.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Apps2Samsung/ReolinkViewer",
+    "ownerId": 253723308,
+    "tag": "v1.2.0",
+    "asset": "ReolinkViewer-legacy.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Apps2Samsung/ReolinkViewer/releases/download/v1.2.0/ReolinkViewer-legacy.wgt",
+    "sha256": "9074409660d9e6e0620c586c4c70d1f054ca11c14aa6276e7064f263a611e315",
+    "size": 82186
+  },
+  "author": {
+    "name": "Apps2Samsung",
+    "confirmed": false,
+    "github": "Apps2Samsung"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.4",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:36:06.386Z"
+  },
+  "description": "Reolink Viewer shows the live picture of a Reolink camera on your home network. You type the camera's address and login. It uses no cloud service.",
+  "tags": [
+    "camera",
+    "reolink"
+  ],
+  "released": "2026-11-25",
+  "requires": [
+    "own-server"
+  ],
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/Apps2Samsung/ReolinkViewer/issues",
+    "source": "https://github.com/Apps2Samsung/ReolinkViewer"
+  }
+}
