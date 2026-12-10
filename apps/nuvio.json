@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.5.6",
-    "asset": "NuvioTV-Tizen-1.5.6.wgt"
+    "tag": "1.5.7",
+    "asset": "NuvioTV-Tizen-1.5.7.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.5.6/NuvioTV-Tizen-1.5.6.wgt",
-    "sha256": "225db20e19929902fcad7214b30898d86097276ff51b9a7e561b042d2f21d1c7",
-    "size": 8958907
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.5.7/NuvioTV-Tizen-1.5.7.wgt",
+    "sha256": "793ebdfd6ec8670cad537bf5038b08a6d05292598ecc0d0b2862888839416275",
+    "size": 8977505
   },
   "author": {
     "name": "NuvioMedia",
@@ -73,9 +73,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-08",
+  "released": "2026-12-09",
   "listed": "2026-12-01",
-  "changes": "TV stability\n\n- Fix a cold-start freeze on legacy / 1 GB LG webOS TVs when Nuvio is opened from Recent after the TV powers on. The TV could treat the app as idle during the first Home bootstrap and freeze the renderer; the existing Ambient Mode 1 s tick now starts before the heavy initialization on those sets. Modern TVs keep the previous order.\n\nHome and library\n\n- Blur unwatched episode stills in Continue Watching like Android TV (#2087)\n- Start expanded-card trailers without the extra Tizen wait (#2086)\n- Draw Continue Watching poster titles under the artwork (#2072)\n- Bound cold-start…",
+  "changes": "Improvements & Fixes\n- Play MKV files with FLAC or Opus audio on webOS 6; FLAC tracks can also be converted to AC3 like DTS and TrueHD (@WhiteGiso)\n- DTS and TrueHD conversions no longer stop on smaller source blocks or at the last block of a file (@WhiteGiso)\n- Skip the source list when leaving auto-selected playback (@WhiteGiso)\n- Keep the Collections sync state inside the TV storage quota (@WhiteGiso)\n- Add a Player Interface section to playback settings, matching Android TV (@WhiteGiso)\n- Publish search rows as each catalog returns instead of waiting for all of them (@WhiteGiso)\n-…",
   "languages": [
     "en",
     "ar",
