@@ -1,0 +1,56 @@
+{
+  "id": "vexontv",
+  "name": "VexonTV",
+  "summary": "Live TV from your own M3U playlist, Xtream Codes account or Stalker portal.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "DvzZDev/VexonTV",
+    "ownerId": 16827019,
+    "tag": "v1.0.0",
+    "asset": "VexonTV.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/DvzZDev/VexonTV/releases/download/v1.0.0/VexonTV.wgt",
+    "sha256": "ddc6f09104ae497cfbe0f2d16c9cc08f09b0e96ab98835465b6e94261bbd649a",
+    "size": 322021
+  },
+  "author": {
+    "name": "DvzZDev",
+    "confirmed": false,
+    "github": "DvzZDev"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:21:49.880Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/DvzZDev/VexonTV/v1.0.0/icon.png",
+    "sha256": "6369c7a67ef706a3f0d3e3312a766c3a2e5106b3dc05aa77ee1ea8b62f98881a",
+    "size": 232393
+  },
+  "description": "VexonTV plays live channels from an M3U playlist, an Xtream Codes account or a Stalker portal that you add, and shows the provider's programme guide.\n\nIt includes no channels. It has no account and no ads.",
+  "tags": [
+    "iptv",
+    "m3u",
+    "xtream",
+    "live-tv"
+  ],
+  "released": "2026-09-16",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/DvzZDev/VexonTV/issues",
+    "source": "https://github.com/DvzZDev/VexonTV"
+  }
+}
