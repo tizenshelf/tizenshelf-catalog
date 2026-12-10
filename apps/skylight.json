@@ -1,0 +1,52 @@
+{
+  "id": "skylight",
+  "name": "Skylight",
+  "summary": "A home screen for the TV with no ads. It comes back when an app closes.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "SaudSatopay/skylight-tizen",
+    "ownerId": 124437487,
+    "tag": "v1.18.0",
+    "asset": "Skylight.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/SaudSatopay/skylight-tizen/releases/download/v1.18.0/Skylight.wgt",
+    "sha256": "e24bd5cf90afb4b503155c2755cf1e551ef1b433adc83e66234286780f861a4d",
+    "size": 247495
+  },
+  "author": {
+    "name": "SaudSatopay",
+    "confirmed": false,
+    "github": "SaudSatopay"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:38:04.344Z"
+  },
+  "description": "Skylight is a home screen for Samsung TVs with no ads. It comes back when an app closes, answers the Home button and starts with the TV.",
+  "tags": [
+    "launcher",
+    "home-screen"
+  ],
+  "released": "2026-10-27",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/SaudSatopay/skylight-tizen/issues",
+    "homepage": "https://saudsatopay.github.io/skylight-tizen/",
+    "source": "https://github.com/SaudSatopay/skylight-tizen"
+  }
+}
