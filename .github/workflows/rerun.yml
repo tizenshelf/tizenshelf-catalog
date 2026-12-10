@@ -6,9 +6,12 @@ name: rerun
 # service that is down for longer fails the second attempt and stays failed; a job that failed
 # for any other reason is never re-run. Nothing from the run is checked out or read but its jobs'
 # annotations.
+# timestamp and publish are here too: two failed timestamp runs in a row let the catalog lapse,
+# and every TV then refuses installs. A publish run is re-run only while its commit is still the
+# head of main, so a late attempt never signs an older catalog over a newer one.
 on:
   workflow_run: # zizmor: ignore[dangerous-triggers] no checkout, no artifacts: ids and annotations only
-    workflows: [check, scan]
+    workflows: [check, scan, timestamp, publish]
     types: [completed]
 
 permissions: {}
@@ -27,10 +30,13 @@ jobs:
     permissions:
       actions: write # re-run the failed jobs
       checks: read # the failed jobs' annotations
+      contents: read # the head of main, for a publish run
     steps:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           RUN_ID: ${{ github.event.workflow_run.id }}
+          WORKFLOW: ${{ github.event.workflow_run.name }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         with:
           # GitHub's API answers a 5xx now and then: up to three more tries.
           retries: 3
@@ -57,5 +63,12 @@ jobs:
             }
             // Give the service a few minutes before the next attempt.
             await new Promise((resolve) => setTimeout(resolve, 5 * 60 * 1000));
+            if (process.env.WORKFLOW === "publish") {
+              const { data } = await github.rest.repos.getBranch({ owner, repo, branch: "main" });
+              if (data.commit.sha !== process.env.HEAD_SHA) {
+                core.info(`Not re-run: main has moved past ${process.env.HEAD_SHA}; the next publish signs it.`);
+                return;
+              }
+            }
             await github.rest.actions.reRunWorkflowFailedJobs({ owner, repo, run_id });
             core.notice(`Re-ran the failed jobs of run ${run_id}: an outside service refused [${outside}].`);

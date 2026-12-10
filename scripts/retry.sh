@@ -8,12 +8,14 @@
 # end, the step says so with an "outside service" error, which rerun.yml reads to run the job
 # once more.
 #   bash scripts/retry.sh npm ci
-# RETRY_WAITS replaces the waits (seconds, space-separated), for the tests.
+# RETRY_WAITS replaces the waits (seconds, space-separated), for the tests. Set but empty, the
+# command runs once and a failure as an outside service fails is only marked so: for a step that
+# must not run twice over the same files (signing, pushing), which rerun.yml then runs afresh.
 set -uo pipefail
 TRANSIENT='(status code|HTTP|response code|code:?) ?(429|5[0-9][0-9])|Too Many Requests|Service Unavailable|Bad Gateway|Gateway Time-?out|ETIMEDOUT|ECONNRESET|ECONNREFUSED|EAI_AGAIN|ENOTFOUND|ENETUNREACH|socket hang up|Connection (reset|refused|timed out)|timed out|Could not (GET|HEAD) |Temporary failure in name resolution|TLS handshake|unexpected EOF|Remote end closed|npm error code E(429|5[0-9][0-9])|Failed to fetch|Temporary failure resolving|Could not connect to|i/o timeout|deadline exceeded|no such host'
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
-read -r -a waits <<< "${RETRY_WAITS:-30 60 120 240}"
+read -r -a waits <<< "${RETRY_WAITS-30 60 120 240}"
 tries=$((${#waits[@]} + 1))
 started=$SECONDS
 for ((try = 1; ; try++)); do
