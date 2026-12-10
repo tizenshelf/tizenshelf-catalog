@@ -1,0 +1,58 @@
+{
+  "id": "tizen-home-launcher",
+  "name": "Home",
+  "summary": "A simple home screen: clock, weather, large tiles for your apps and your inputs.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "LuisPuertollano/tizen-home-launcher",
+    "ownerId": 77344100,
+    "tag": "v0.2.3",
+    "asset": "TizenHomeLauncher-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/LuisPuertollano/tizen-home-launcher/releases/download/v0.2.3/TizenHomeLauncher-unsigned.wgt",
+    "sha256": "c3bb27751884b7c68a6b10d51bd42043d160ca410d7c547498e1e0bc1d1c7ba1",
+    "size": 73546
+  },
+  "author": {
+    "name": "LuisPuertollano",
+    "confirmed": false,
+    "github": "LuisPuertollano"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "api.open-meteo.com"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:22:35.217Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/LuisPuertollano/tizen-home-launcher/v0.2.3/src/icon.png",
+    "sha256": "72713bb7edf977111306a7c5edbde864b5331037f1f624b913779cbc3597f934",
+    "size": 6277
+  },
+  "description": "Tizen Home Launcher shows a clock, the weather, large tiles for the apps that you use, a row for the rest and your inputs. It always has a way back to Samsung's home screen.\n\nIt can show backdrops from your own Jellyfin server, also as a screensaver.",
+  "tags": [
+    "launcher",
+    "home-screen",
+    "jellyfin"
+  ],
+  "released": "2026-12-02",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/LuisPuertollano/tizen-home-launcher/issues",
+    "source": "https://github.com/LuisPuertollano/tizen-home-launcher"
+  }
+}
