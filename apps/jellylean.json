@@ -1,0 +1,58 @@
+{
+  "id": "jellylean",
+  "name": "JellyLean",
+  "summary": "A light Jellyfin client for older and newer Samsung TVs.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "MaCHeaMaRoBi/JellyLean",
+    "ownerId": 65917625,
+    "tag": "v1.0.13",
+    "asset": "JellyLean.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/MaCHeaMaRoBi/JellyLean/releases/download/v1.0.13/JellyLean.wgt",
+    "sha256": "82f17290b0685d1cbb1eaaea074a0a2fd1b8a434428f2886f090307bff1ced9e",
+    "size": 600196
+  },
+  "author": {
+    "name": "MaCHeaMaRoBi",
+    "confirmed": false,
+    "github": "MaCHeaMaRoBi"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/avplay",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T16:59:41.923Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/MaCHeaMaRoBi/JellyLean/v1.0.13/icon.png",
+    "sha256": "8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4",
+    "size": 210373
+  },
+  "description": "JellyLean plays the films, series and music of your own Jellyfin server. It is plain ES5 without a framework, so it starts fast on TVs from 2015 and later.\n\nThe author says that AI tools wrote most of its code, and that a person tested it on a 2017 TV. It is not made by the Jellyfin project.",
+  "tags": [
+    "jellyfin",
+    "media-server"
+  ],
+  "released": "2026-11-26",
+  "requires": [
+    "own-server"
+  ],
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/MaCHeaMaRoBi/JellyLean/issues",
+    "source": "https://github.com/MaCHeaMaRoBi/JellyLean"
+  }
+}
