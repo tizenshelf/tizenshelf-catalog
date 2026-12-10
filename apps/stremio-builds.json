@@ -1,0 +1,51 @@
+{
+  "id": "stremio-builds",
+  "name": "Stremio (Legacy)",
+  "summary": "Stremio Web, built by a third party for Samsung TVs.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "camwhite18/stremio-tizen-builds",
+    "ownerId": 58235018,
+    "tag": "2026-03-09-1208",
+    "asset": "Stremio-Legacy.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/camwhite18/stremio-tizen-builds/releases/download/2026-03-09-1208/Stremio-Legacy.wgt",
+    "sha256": "c71a07056d8431d871fd1cfb927bd490148032d12a1dba93f7c0796193230522",
+    "size": 16584
+  },
+  "author": {
+    "name": "camwhite18",
+    "confirmed": false,
+    "github": "camwhite18"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/fullscreen",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:35:29.336Z"
+  },
+  "description": "This is a build of the open-source Stremio Web app, made by a third party for Samsung TVs. You add your own Stremio add-ons to find films and series.\n\nThe catalog also lists StremioK, a different Stremio client.",
+  "tags": [
+    "stremio",
+    "add-ons"
+  ],
+  "released": "2026-03-09",
+  "license": "MPL-2.0",
+  "links": {
+    "support": "https://github.com/camwhite18/stremio-tizen-builds/issues",
+    "source": "https://github.com/camwhite18/stremio-tizen-builds"
+  }
+}
