@@ -1,0 +1,96 @@
+name: propose
+
+# Run by hand by the maintainer: offers a branch of this repository as a pull request opened by the
+# bot (bot/<branch>), so the maintainer can review and approve it and merge.yml merges it.
+# GitHub refuses a review of one's own pull request; a pull request the bot opens and pushes has a
+# reviewer. It runs the default branch's copy, reads the branch only through the API and runs
+# nothing from it; the branch name and title reach code only through the environment.
+on:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch of this repository to offer (not main, not under bot/)
+        required: true
+        type: string
+      title:
+        description: Pull request title (one line, at most 60 characters)
+        required: true
+        type: string
+
+permissions: {}
+
+# One proposal at a time: two would race for the same bot branch.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  propose:
+    name: propose
+    # The App's key is a secret of this environment, which only main may use.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: catalog-merge
+    permissions:
+      contents: read
+    steps:
+      # The default branch: the checks in scripts/propose.js, never the branch offered.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: The branch name and title are safe
+        env:
+          BRANCH: ${{ inputs.branch }}
+          TITLE: ${{ inputs.title }}
+        run: |
+          node -e '
+            const { validBranch, cleanTitle } = require("./scripts/propose.js");
+            if (!validBranch(process.env.BRANCH)) { console.log("::error::Not a branch this workflow offers."); process.exit(1); }
+            if (!cleanTitle(process.env.TITLE)) { console.log("::error::The title is empty."); process.exit(1); }
+          '
+      - id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.TIZENSHELF_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.TIZENSHELF_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          # A branch may change workflows; the bot's push carries them.
+          permission-workflows: write
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          BRANCH: ${{ inputs.branch }}
+          TITLE: ${{ inputs.title }}
+        with:
+          # GitHub's API answers a 5xx now and then: up to three more tries.
+          retries: 3
+          github-token: ${{ steps.app.outputs.token }}
+          script: |
+            const { validBranch, cleanTitle, body } = require(`${process.env.GITHUB_WORKSPACE}/scripts/propose.js`);
+            const { owner, repo } = context.repo;
+            const branch = process.env.BRANCH;
+            if (!validBranch(branch)) throw new Error("Not a branch this workflow offers.");
+            const head = (await github.rest.git.getRef({ owner, repo, ref: `heads/${branch}` })).data.object.sha;
+            const target = `bot/${branch}`;
+            // The bot is the last to push: the maintainer's approval then counts.
+            try {
+              await github.rest.git.updateRef({ owner, repo, ref: `heads/${target}`, sha: head, force: true });
+            } catch (error) {
+              if (error.status !== 422 && error.status !== 404) throw error;
+              await github.rest.git.createRef({ owner, repo, ref: `refs/heads/${target}`, sha: head });
+            }
+            const open = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: "open", head: `${owner}:${target}`, per_page: 100,
+            });
+            let pr = open[0];
+            if (pr) {
+              await github.rest.pulls.update({ owner, repo, pull_number: pr.number, body: body(head) });
+            } else {
+              pr = (await github.rest.pulls.create({
+                owner, repo, head: target, base: context.payload.repository.default_branch,
+                title: cleanTitle(process.env.TITLE), body: body(head),
+              })).data;
+            }
+            core.info(`#${pr.number} offers ${head}.`);
+            await core.summary.addRaw(`Pull request #${pr.number} offers ${head}.`).write();
