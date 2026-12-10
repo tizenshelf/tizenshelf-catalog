@@ -1,0 +1,52 @@
+{
+  "id": "ambiframe",
+  "name": "AmbiFrame",
+  "summary": "Shows a new photograph, the weather and the news when you are not watching.",
+  "category": "photos",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "guconstantino/ambiframe",
+    "ownerId": 9099694,
+    "tag": "v1.0.0",
+    "asset": "ambiframe-v1.0.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/guconstantino/ambiframe/releases/download/v1.0.0/ambiframe-v1.0.0.wgt",
+    "sha256": "754936f673c22d4dba6525409a27282d78688c0b30a298bd3634372297af194b",
+    "size": 1989219
+  },
+  "author": {
+    "name": "guconstantino",
+    "confirmed": false,
+    "github": "guconstantino"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/power",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:37:03.254Z"
+  },
+  "description": "AmbiFrame shows a new 4K photograph from Unsplash every day, with the local weather and the news, when you are not watching the TV.",
+  "tags": [
+    "ambient",
+    "art"
+  ],
+  "released": "2026-10-19",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/guconstantino/ambiframe/issues",
+    "source": "https://github.com/guconstantino/ambiframe"
+  }
+}
