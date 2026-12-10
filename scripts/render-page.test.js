@@ -57,6 +57,11 @@ test("the page shows the signed version and counts, and no app", () => {
   assert.match(page, /<time datetime="2026-12-05T\d\d:\d\dZ">5 Dec 2026, \d\d:\d\d UTC<\/time>/);
   assert.match(page, /3 apps, 2 reviewed by a person/);
   assert.doesNotMatch(page, /class="apps?"|<img src="https:\/\/raw/);
+  assert.match(page, /<title>[^<]{1,60}<\/title>/);
+  assert.match(
+    fs.readFileSync(path.join(dir, "sitemap.xml"), "utf8"),
+    /<url><loc>https:\/\/tizenshelf\.github\.io\/tizenshelf-catalog\/<\/loc><lastmod>2026-12-05<\/lastmod><\/url>/
+  );
   assert.deepEqual(JSON.parse(fs.readFileSync(path.join(dir, "counts.json"), "utf8")), {
     apps: 3,
     reviewed: 2,
