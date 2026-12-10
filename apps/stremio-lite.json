@@ -1,0 +1,51 @@
+{
+  "id": "stremio-lite",
+  "name": "Stremio Lite",
+  "summary": "A light Stremio-compatible player for older Samsung TVs.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Ws3r211/stremio-lite-tizenbrew",
+    "ownerId": 207673112,
+    "tag": "v3.3.0",
+    "asset": "StremioLite-3.3.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Ws3r211/stremio-lite-tizenbrew/releases/download/v3.3.0/StremioLite-3.3.0.wgt",
+    "sha256": "edc272787e78950e41206ed8b6a271495745b7778faba823ba731a7db63a77d5",
+    "size": 64859
+  },
+  "author": {
+    "name": "Ws3r211",
+    "confirmed": false,
+    "github": "Ws3r211"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:37:45.353Z"
+  },
+  "description": "Stremio Lite reads Stremio add-ons and plays what they find. It is made for older TVs with Tizen 3.0. The author says it is not yet tested on a TV.",
+  "tags": [
+    "stremio",
+    "add-ons"
+  ],
+  "released": "2026-11-01",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/Ws3r211/stremio-lite-tizenbrew/issues",
+    "source": "https://github.com/Ws3r211/stremio-lite-tizenbrew"
+  }
+}
