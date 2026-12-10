@@ -1,0 +1,52 @@
+{
+  "id": "frigate",
+  "name": "Frigate TV",
+  "summary": "Shows the cameras of your own Frigate video recorder.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "geffersonFerraz/frigate-tv-tizen",
+    "ownerId": 13826728,
+    "tag": "v1.1.0",
+    "asset": "FrigateTV.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/geffersonFerraz/frigate-tv-tizen/releases/download/v1.1.0/FrigateTV.wgt",
+    "sha256": "e569dd61fa5376856bb72ee661bb5840421218158e7a11c8614427db9b8daa67",
+    "size": 39966
+  },
+  "author": {
+    "name": "geffersonFerraz",
+    "confirmed": false,
+    "github": "geffersonFerraz"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:36:54.191Z"
+  },
+  "description": "Frigate TV shows the cameras of your own Frigate network video recorder on the TV.",
+  "tags": [
+    "frigate",
+    "camera"
+  ],
+  "released": "2026-11-05",
+  "requires": [
+    "own-server"
+  ],
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/geffersonFerraz/frigate-tv-tizen/issues",
+    "source": "https://github.com/geffersonFerraz/frigate-tv-tizen"
+  }
+}
