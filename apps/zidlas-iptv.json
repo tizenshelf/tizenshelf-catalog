@@ -1,0 +1,50 @@
+{
+  "id": "zidlas-iptv",
+  "name": "Zıdlas IPTV",
+  "summary": "Plays the IPTV channels from your own playlist.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "secretgol/ZidlasIPTV",
+    "ownerId": 354505006,
+    "tag": "v1.6.6",
+    "asset": "ZidlasIPTV-Samsung-Tizen-1.6.6.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/secretgol/ZidlasIPTV/releases/download/v1.6.6/ZidlasIPTV-Samsung-Tizen-1.6.6.wgt",
+    "sha256": "a320ef43833c9286bfd55654c2326edc8bcc814fa9370ce1ae2d0dace787fe11",
+    "size": 447774
+  },
+  "author": {
+    "name": "secretgol",
+    "confirmed": false,
+    "github": "secretgol"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [],
+  "minTizen": "1.6",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:38:16.964Z"
+  },
+  "description": "Zidlas IPTV plays the live channels and films from an IPTV playlist that you add. It has no channels of its own.",
+  "tags": [
+    "iptv"
+  ],
+  "released": "2026-12-08",
+  "requires": [
+    "subscription"
+  ],
+  "license": "GPL-3.0-or-later",
+  "links": {
+    "support": "https://github.com/secretgol/ZidlasIPTV/issues",
+    "source": "https://github.com/secretgol/ZidlasIPTV"
+  }
+}
