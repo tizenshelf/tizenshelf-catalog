@@ -1,0 +1,52 @@
+{
+  "id": "beam",
+  "name": "Beam",
+  "summary": "Plays video, music and pictures from a USB drive or a media server in your home.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "TAGISWILD/beam-tv",
+    "ownerId": 46600294,
+    "tag": "v1.0.1",
+    "asset": "Beam-TV-v1.0.1.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/TAGISWILD/beam-tv/releases/download/v1.0.1/Beam-TV-v1.0.1.wgt",
+    "sha256": "b5b32946c894e723bed908734ac47ccd545ed32aa7ff6a224ba76a397aec492f",
+    "size": 275493
+  },
+  "author": {
+    "name": "TAGISWILD",
+    "confirmed": false,
+    "github": "TAGISWILD"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T16:57:14.634Z"
+  },
+  "description": "Beam plays the video, music and pictures on a USB drive or on a DLNA media server in your home. It reads SRT subtitles that sit next to a video, and it remembers where you stopped.\n\nIt has no account, no cloud service and no ads. A companion program for Mac and Windows can share folders from a computer.",
+  "tags": [
+    "usb",
+    "dlna",
+    "media-player"
+  ],
+  "released": "2026-08-11",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/TAGISWILD/beam-tv/issues",
+    "homepage": "https://atharvachauhan.site/beam-tv/",
+    "source": "https://github.com/TAGISWILD/beam-tv"
+  }
+}
