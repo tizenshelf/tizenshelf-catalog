@@ -1,0 +1,55 @@
+{
+  "id": "radio-active",
+  "name": "Radio Active",
+  "summary": "Thousands of internet radio stations, with search, favourites and a visualizer.",
+  "category": "audio",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "zabique/RadioActive2Samsung",
+    "ownerId": 58276510,
+    "tag": "v1.0.0",
+    "asset": "RadioActive2Samsung.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/zabique/RadioActive2Samsung/releases/download/v1.0.0/RadioActive2Samsung.wgt",
+    "sha256": "f8854adf681b7d656b0fbc71e95b2ac04a275f8376a786c3cfb3a78e2f67753f",
+    "size": 88226
+  },
+  "author": {
+    "name": "zabique",
+    "confirmed": false,
+    "github": "zabique"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:19:30.147Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/zabique/RadioActive2Samsung/v1.0.0/src/icon.png",
+    "sha256": "ef73eee6c4a64725832bf5b662545403b65cd10e898216fdc5ed39482dea76ce",
+    "size": 73916
+  },
+  "description": "Radio Active plays internet radio stations from the free radio-browser.info database. Browse by country or genre, search by name and keep favourites. A visualizer can show on the screen while a station plays.\n\nIt needs no account.",
+  "tags": [
+    "radio",
+    "internet-radio"
+  ],
+  "released": "2026-12-04",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/zabique/RadioActive2Samsung/issues",
+    "source": "https://github.com/zabique/RadioActive2Samsung"
+  }
+}
