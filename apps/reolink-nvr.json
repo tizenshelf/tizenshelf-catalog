@@ -1,0 +1,57 @@
+{
+  "id": "reolink-nvr",
+  "name": "Reolink2Samsung",
+  "summary": "Shows all cameras of a Reolink video recorder on the TV.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "zabique/Reolink2Samsung",
+    "ownerId": 58276510,
+    "tag": "v1.1.0",
+    "asset": "Reolink2Samsung.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/zabique/Reolink2Samsung/releases/download/v1.1.0/Reolink2Samsung.wgt",
+    "sha256": "b621b603ea751b0fec9032d27c37b16166cd32cff370eed02a58ca9307eb1578",
+    "size": 174374
+  },
+  "author": {
+    "name": "zabique",
+    "confirmed": false,
+    "github": "zabique"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/avplay",
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.display",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "4.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:37:55.116Z"
+  },
+  "description": "Reolink NVR shows all cameras of a Reolink network video recorder on one screen. You can show one camera full screen and move the PTZ cameras. It is based on Reolink Viewer.",
+  "tags": [
+    "camera",
+    "reolink"
+  ],
+  "released": "2026-11-11",
+  "requires": [
+    "own-server"
+  ],
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/zabique/Reolink2Samsung/issues",
+    "source": "https://github.com/zabique/Reolink2Samsung"
+  }
+}
