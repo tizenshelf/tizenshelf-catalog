@@ -1,0 +1,56 @@
+{
+  "id": "kick-tv-2",
+  "name": "Kick TV 2.0",
+  "summary": "Watch Kick live streams on the TV.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "janrydzewski/kick-tv-2.0",
+    "ownerId": 52713164,
+    "tag": "v2.0.1",
+    "asset": "KickTV20.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/janrydzewski/kick-tv-2.0/releases/download/v2.0.1/KickTV20.wgt",
+    "sha256": "fb4e1c6eecedf0adc5f30aea9f92e7a51c2f7ff50b5e159de9596014ba7dc874",
+    "size": 167828
+  },
+  "author": {
+    "name": "janrydzewski",
+    "confirmed": false,
+    "github": "janrydzewski"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet"
+  ],
+  "hosts": [
+    "*",
+    "7tv.io",
+    "cdn.7tv.app",
+    "files.kick.com",
+    "images.kick.com",
+    "kick.com",
+    "player.kick.com",
+    "stream.kick.com",
+    "www.kickstats.com"
+  ],
+  "minTizen": "4.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:38:25.863Z"
+  },
+  "description": "Kick TV 2.0 is an unofficial client for Kick live streams. It is based on Kick TV. It is not made by Kick.",
+  "tags": [
+    "kick",
+    "live"
+  ],
+  "released": "2026-10-03",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/janrydzewski/kick-tv-2.0/issues",
+    "source": "https://github.com/janrydzewski/kick-tv-2.0"
+  }
+}
