@@ -1,0 +1,52 @@
+{
+  "id": "rtsp-viewer",
+  "name": "RTSP Viewer",
+  "summary": "Shows your RTSP cameras on the TV.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "PardeepChahal7/RTSP-Viewer",
+    "ownerId": 187467972,
+    "tag": "v1.1.0",
+    "asset": "RTSPViewer-legacy.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/PardeepChahal7/RTSP-Viewer/releases/download/v1.1.0/RTSPViewer-legacy.wgt",
+    "sha256": "8ad68a29af1cd8aa7d3e454bbccd14971afb09d3c91c9ded2ae5faa68f75e721",
+    "size": 155968
+  },
+  "author": {
+    "name": "PardeepChahal7",
+    "confirmed": false,
+    "github": "PardeepChahal7"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.4",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:37:32.845Z"
+  },
+  "description": "RTSP Viewer shows the cameras on your home network that send RTSP. You type each camera's details. Nothing leaves your network.",
+  "tags": [
+    "camera",
+    "rtsp"
+  ],
+  "released": "2026-11-29",
+  "requires": [
+    "own-server"
+  ],
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/PardeepChahal7/RTSP-Viewer/issues",
+    "source": "https://github.com/PardeepChahal7/RTSP-Viewer"
+  }
+}
