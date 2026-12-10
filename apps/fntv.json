@@ -1,0 +1,60 @@
+{
+  "id": "fntv",
+  "name": "FnTV",
+  "summary": "Plays the film and TV library of your fnOS NAS.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "JJrexWang/FnTV-for-Tizen",
+    "ownerId": 114320410,
+    "tag": "v1.6.0",
+    "asset": "FnTV.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/JJrexWang/FnTV-for-Tizen/releases/download/v1.6.0/FnTV.wgt",
+    "sha256": "0bf25b5fdf05c946fd9388b6bf2188b7cc0afc5528ada379e68df03439f4aebb",
+    "size": 59955
+  },
+  "author": {
+    "name": "JJrexWang",
+    "confirmed": false,
+    "github": "JJrexWang"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/download",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:21:58.708Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/JJrexWang/FnTV-for-Tizen/v1.6.0/app/icon.png",
+    "sha256": "860a6bd17d7eb40cced095f99ec6655d4cef6bed17f10f5e6914b09cb51a2e4a",
+    "size": 19184
+  },
+  "description": "FnTV shows the films and series on an fnOS (Feiniu) NAS, with posters and Continue watching, and plays them with the TV's own player.\n\nYou need an fnOS NAS; the project's guide also adds a small helper on the NAS. It is not made by fnOS.",
+  "tags": [
+    "fnos",
+    "nas",
+    "media-server"
+  ],
+  "released": "2026-11-22",
+  "requires": [
+    "own-server"
+  ],
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/JJrexWang/FnTV-for-Tizen/issues",
+    "source": "https://github.com/JJrexWang/FnTV-for-Tizen"
+  }
+}
