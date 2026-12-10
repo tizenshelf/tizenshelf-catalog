@@ -1,0 +1,52 @@
+{
+  "id": "elementum",
+  "name": "Elementum",
+  "summary": "Plays films and series from your own Elementum server.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "ElementumOrg/elementum-tv",
+    "ownerId": 38641692,
+    "tag": "v0.3.0",
+    "asset": "Elementum-0.3.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/ElementumOrg/elementum-tv/releases/download/v0.3.0/Elementum-0.3.0.wgt",
+    "sha256": "9109054a7d63525ad235710a9db45218eb34d0b54231b09d4b51cda152a8a183",
+    "size": 173204
+  },
+  "author": {
+    "name": "ElementumOrg",
+    "confirmed": false,
+    "github": "ElementumOrg"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "4.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:35:38.099Z"
+  },
+  "description": "Elementum TV is the TV side of Elementum. It shows the films and series that your own Elementum server finds and streams them to the TV.\n\nElementum streams from torrents. You need an Elementum server on a computer in your home.",
+  "tags": [
+    "torrent",
+    "elementum"
+  ],
+  "released": "2026-11-18",
+  "requires": [
+    "own-server"
+  ],
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/ElementumOrg/elementum-tv/issues",
+    "source": "https://github.com/ElementumOrg/elementum-tv"
+  }
+}
