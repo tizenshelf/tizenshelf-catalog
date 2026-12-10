@@ -1,0 +1,52 @@
+{
+  "id": "rusttv",
+  "name": "rustTV",
+  "summary": "An IPTV player for your own Xtream Codes provider.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Renuzu/rustTV",
+    "ownerId": 313381325,
+    "tag": "v0.1.14",
+    "asset": "rustTV-samsung-tv.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Renuzu/rustTV/releases/download/v0.1.14/rustTV-samsung-tv.wgt",
+    "sha256": "57d8bcb5a0156ab7b7bddcf01cd16032589d2d74d64c4a98835e3ef4508c877e",
+    "size": 39558
+  },
+  "author": {
+    "name": "Renuzu",
+    "confirmed": false,
+    "github": "Renuzu"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:20:00.300Z"
+  },
+  "description": "rustTV plays live TV, films and series from one or more Xtream Codes accounts that you add. Its home screen shows Recently watched and Continue watching.\n\nIt is only a player and includes no channels. You need your own subscription.",
+  "tags": [
+    "iptv",
+    "xtream"
+  ],
+  "released": "2026-11-08",
+  "requires": [
+    "subscription"
+  ],
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/Renuzu/rustTV/issues",
+    "source": "https://github.com/Renuzu/rustTV"
+  }
+}
