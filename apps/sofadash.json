@@ -1,0 +1,52 @@
+{
+  "id": "sofadash",
+  "name": "Sofadash",
+  "summary": "A home screen for the TV with themes and Home Assistant.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "satoel/sofadash",
+    "ownerId": 85085400,
+    "tag": "v0.4.2",
+    "asset": "sofadash.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/satoel/sofadash/releases/download/v0.4.2/sofadash.wgt",
+    "sha256": "65cfeaf748beccaec3e8ba41f3343fc0d7bd5073db48b87aa29f1b2d06055b3e",
+    "size": 239677
+  },
+  "author": {
+    "name": "satoel",
+    "confirmed": false,
+    "github": "satoel"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:39:22.518Z"
+  },
+  "description": "Sofadash is a simple home screen. It shows your apps, live HDMI inputs and Home Assistant, with themes.",
+  "tags": [
+    "launcher",
+    "home-assistant"
+  ],
+  "released": "2026-12-10",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/satoel/sofadash/issues",
+    "source": "https://github.com/satoel/sofadash"
+  }
+}
