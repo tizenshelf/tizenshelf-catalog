@@ -1,0 +1,60 @@
+{
+  "id": "luciole",
+  "name": "Luciole",
+  "summary": "Live TV, films and series from your IPTV subscriptions, through a small server at home.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "EmmaDuch/luciole-tv",
+    "ownerId": 103987254,
+    "tag": "v1.0.1",
+    "asset": "Luciole.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/EmmaDuch/luciole-tv/releases/download/v1.0.1/Luciole.wgt",
+    "sha256": "6b5270575713860556857ec2e014da6bc7bad753108ff2165ffd38393614e74c",
+    "size": 173264
+  },
+  "author": {
+    "name": "EmmaDuch",
+    "confirmed": false,
+    "github": "EmmaDuch"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/avplay",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:01:08.715Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/EmmaDuch/luciole-tv/v1.0.1/tv/icon.png",
+    "sha256": "ae0e0ef854aa0695b89b6b77b9c6bfaed4bd64e6148d6789b4dc963a3cbb3ad1",
+    "size": 95700
+  },
+  "description": "Luciole shows live TV with a programme guide, films and series from one or more Xtream subscriptions. A small Python server in your home talks to the providers and prepares the guide; the TV app shows and plays.\n\nIt includes no channels. You need your own subscription and the Luciole server.",
+  "tags": [
+    "iptv",
+    "xtream",
+    "epg"
+  ],
+  "released": "2026-11-21",
+  "requires": [
+    "own-server",
+    "subscription"
+  ],
+  "license": "GPL-3.0-only",
+  "links": {
+    "support": "https://github.com/EmmaDuch/luciole-tv/issues",
+    "source": "https://github.com/EmmaDuch/luciole-tv"
+  }
+}
