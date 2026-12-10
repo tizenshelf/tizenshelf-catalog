@@ -1,0 +1,54 @@
+{
+  "id": "tizenglow",
+  "name": "TizenGlow",
+  "summary": "Lights the LEDs behind the TV in the colours of the picture.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "DuckieOnQuacks/TizenGlow",
+    "ownerId": 58445029,
+    "tag": "v1.5.1",
+    "asset": "TizenGlow-1.5.1.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/DuckieOnQuacks/TizenGlow/releases/download/v1.5.1/TizenGlow-1.5.1.wgt",
+    "sha256": "f676556e865873b3a7bb33a1c317dd878d921fbd7c6fa68938288540970a29b3",
+    "size": 113423
+  },
+  "author": {
+    "name": "DuckieOnQuacks",
+    "confirmed": false,
+    "github": "DuckieOnQuacks"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:36:17.397Z"
+  },
+  "description": "TizenGlow sends the colours at the edges of the picture to LED strips behind the TV, through WLED or HyperHDR. It is based on HyperTizen.",
+  "tags": [
+    "ambilight",
+    "wled",
+    "hyperhdr"
+  ],
+  "released": "2026-11-16",
+  "requires": [
+    "own-server"
+  ],
+  "license": "GPL-3.0-only",
+  "links": {
+    "support": "https://github.com/DuckieOnQuacks/TizenGlow/issues",
+    "source": "https://github.com/DuckieOnQuacks/TizenGlow"
+  }
+}
