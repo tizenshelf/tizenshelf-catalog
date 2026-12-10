@@ -1,0 +1,51 @@
+{
+  "id": "k-ui",
+  "name": "K-UI",
+  "summary": "An orbit-style app launcher for 2016 Samsung TVs.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Kriicky/K-UI-For-Tizen",
+    "ownerId": 179404494,
+    "tag": "v1.0.2",
+    "asset": "K-UI-1.0.2-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Kriicky/K-UI-For-Tizen/releases/download/v1.0.2/K-UI-1.0.2-unsigned.wgt",
+    "sha256": "99be115678bb568c28bc68babd0050463b0ea7b8aa05def2aa25b08bc0383faf",
+    "size": 377620
+  },
+  "author": {
+    "name": "Kriicky",
+    "confirmed": false,
+    "github": "Kriicky"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.4",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:09:36.256Z"
+  },
+  "description": "K-UI shows your apps on an arc over a sunset sky. Select an app to see its name and icon in large size. It also has tiles for your inputs and a Lite mode for slow TVs.\n\nIt is made for 2016 TVs with Tizen 2.4. It does not replace the TV's own home screen.",
+  "tags": [
+    "launcher",
+    "home-screen"
+  ],
+  "released": "2026-12-02",
+  "license": "GPL-3.0-only",
+  "links": {
+    "support": "https://github.com/Kriicky/K-UI-For-Tizen/issues",
+    "source": "https://github.com/Kriicky/K-UI-For-Tizen"
+  }
+}
