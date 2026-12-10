@@ -1,0 +1,61 @@
+{
+  "id": "subtizen",
+  "name": "SubTizen",
+  "summary": "A music player for Subsonic servers such as Navidrome, with synced lyrics.",
+  "category": "audio",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "therosaer/SubTizen",
+    "ownerId": 51205032,
+    "tag": "v1.2.1",
+    "asset": "SubTizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/therosaer/SubTizen/releases/download/v1.2.1/SubTizen.wgt",
+    "sha256": "d5d015d2b1b9784c284d761ab41d42f30f0c766eb79342ee68478647cca80438",
+    "size": 73613
+  },
+  "author": {
+    "name": "therosaer",
+    "confirmed": false,
+    "github": "therosaer"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/avplay",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/network.get",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.4",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:02:14.995Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/therosaer/SubTizen/v1.2.1/app/res/icon.png",
+    "sha256": "cffb5510602e08a852531eb246234313ab82206c0ddb2a134160d87a64f08a31",
+    "size": 2375
+  },
+  "description": "SubTizen plays the music on your own Subsonic-compatible server, such as Navidrome, Airsonic or Gonic. It shows albums, artists and playlists, and synced lyrics from LRCLIB.\n\nIt is made for 2016 TVs with Tizen 2.4.",
+  "tags": [
+    "subsonic",
+    "navidrome",
+    "music",
+    "lyrics"
+  ],
+  "released": "2026-11-29",
+  "requires": [
+    "own-server"
+  ],
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/therosaer/SubTizen/issues",
+    "source": "https://github.com/therosaer/SubTizen"
+  }
+}
