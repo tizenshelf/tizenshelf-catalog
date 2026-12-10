@@ -1,0 +1,55 @@
+{
+  "id": "arn0-plus",
+  "name": "Arn0+",
+  "summary": "A home screen with live wallpapers from Immich, the weather and music.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "dx616b/arn0-tv",
+    "ownerId": 26165963,
+    "tag": "v0.9.12",
+    "asset": "Arn0Plus-0.9.12.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/dx616b/arn0-tv/releases/download/v0.9.12/Arn0Plus-0.9.12.wgt",
+    "sha256": "0dad6da9e662616fc05339c248828a2edf3b8c74e323b0d74fc127888dd299ee",
+    "size": 4298025
+  },
+  "author": {
+    "name": "dx616b",
+    "confirmed": false,
+    "github": "dx616b"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*",
+    "127.0.0.1"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:39:31.919Z"
+  },
+  "description": "Arn0+ is a home screen for Samsung TVs. It shows live wallpapers from your Immich photos, the weather, and music from Navidrome. It is a fork of arn0-tv.",
+  "tags": [
+    "launcher",
+    "immich",
+    "navidrome"
+  ],
+  "released": "2026-12-06",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/dx616b/arn0-tv/issues",
+    "source": "https://github.com/dx616b/arn0-tv"
+  }
+}
