@@ -1,0 +1,57 @@
+{
+  "id": "sky-iptv",
+  "name": "SKY IPTV",
+  "summary": "An IPTV player for your own M3U or Xtream playlist, with track choice during playback.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "sanwhere/sky-iptv-tizen",
+    "ownerId": 17948399,
+    "tag": "v1.1.1",
+    "asset": "SkyIptv-1.1.1.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/sanwhere/sky-iptv-tizen/releases/download/v1.1.1/SkyIptv-1.1.1.wgt",
+    "sha256": "24301701ab27c4f9e648ddd8e267ce888ee361f79603328206afa985a3809923",
+    "size": 77368
+  },
+  "author": {
+    "name": "sanwhere",
+    "confirmed": false,
+    "github": "sanwhere"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:22:18.364Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/sanwhere/sky-iptv-tizen/v1.1.1/img/icon.png",
+    "sha256": "3f464c0359c933245197bc5f6e353bfc7fe394999d2c7a98e9a3b5e3339f36ee",
+    "size": 27954
+  },
+  "description": "SKY IPTV loads an M3U playlist or an Xtream account that you add. It shows live channels, films and series apart, and you can change the audio and subtitle track while a video plays.\n\nIt includes no channels. The interface is in English or Turkish.",
+  "tags": [
+    "iptv",
+    "m3u",
+    "xtream"
+  ],
+  "released": "2026-08-06",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/sanwhere/sky-iptv-tizen/issues",
+    "source": "https://github.com/sanwhere/sky-iptv-tizen"
+  }
+}
