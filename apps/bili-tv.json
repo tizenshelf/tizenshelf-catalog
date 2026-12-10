@@ -1,0 +1,47 @@
+{
+  "id": "bili-tv",
+  "name": "Bili TV",
+  "summary": "Watch bilibili videos on the TV with the remote.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "LeiYi1196/bili-tv-tizen",
+    "ownerId": 22440454,
+    "tag": "v0.4.8",
+    "asset": "BiliTV-0.4.8-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/LeiYi1196/bili-tv-tizen/releases/download/v0.4.8/BiliTV-0.4.8-unsigned.wgt",
+    "sha256": "0020f0e1b19c27afcaeff206d082b6b12c005b14ddfbc7646339c7d69241e4ec",
+    "size": 63035
+  },
+  "author": {
+    "name": "LeiYi1196",
+    "confirmed": false,
+    "github": "LeiYi1196"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:37:23.742Z"
+  },
+  "description": "Bili TV is an unofficial bilibili client made for the remote. It is not made by bilibili.",
+  "tags": [
+    "bilibili"
+  ],
+  "released": "2026-11-20",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/LeiYi1196/bili-tv-tizen/issues",
+    "source": "https://github.com/LeiYi1196/bili-tv-tizen"
+  }
+}
