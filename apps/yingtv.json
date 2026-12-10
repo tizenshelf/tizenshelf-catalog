@@ -1,0 +1,69 @@
+{
+  "id": "yingtv",
+  "name": "YingTV",
+  "summary": "A calm launcher with a large clock, the weather and your favourite apps.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "coloavs90/YingTV",
+    "ownerId": 248754009,
+    "tag": "v1.2.3",
+    "asset": "YingTV-1.2.3-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/coloavs90/YingTV/releases/download/v1.2.3/YingTV-1.2.3-unsigned.wgt",
+    "sha256": "37124da6c70c067ca98fdac9a3c49ea026efb1e2b36de5ff5a81d3ea1c931d24",
+    "size": 163085
+  },
+  "author": {
+    "name": "coloavs90",
+    "confirmed": false,
+    "github": "coloavs90"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/download",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/internet"
+  ],
+  "hosts": [
+    "a.espncdn.com",
+    "api.open-meteo.com",
+    "api.weather.gov",
+    "calendar.google.com",
+    "geocoding-api.open-meteo.com",
+    "lh3.googleusercontent.com",
+    "photos.app.goo.gl",
+    "photos.google.com",
+    "site.api.espn.com"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:22:26.874Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/coloavs90/YingTV/v1.2.3/app/icon.png",
+    "sha256": "5878a2ed515c8b0b5ead86878073d4567a3ad80e5e67ca3b716f4f8e4db58ec4",
+    "size": 47209
+  },
+  "description": "YingTV shows a large clock, the weather and your favourite apps on one screen, over mountains that it draws itself. It shows no ads and does not track you.\n\nIt does not replace the TV's own home screen.",
+  "tags": [
+    "launcher",
+    "home-screen",
+    "clock",
+    "weather"
+  ],
+  "released": "2026-12-06",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/coloavs90/YingTV/issues",
+    "homepage": "https://coloavs90.github.io/YingTV/app/",
+    "source": "https://github.com/coloavs90/YingTV"
+  }
+}
