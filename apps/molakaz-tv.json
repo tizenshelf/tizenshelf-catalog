@@ -1,0 +1,53 @@
+{
+  "id": "molakaz-tv",
+  "name": "MoLakaz TV",
+  "summary": "A home screen without ads, with nature films behind your apps.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "benosss/molakaz-tv",
+    "ownerId": 150108160,
+    "tag": "v1.1.2",
+    "asset": "MoLakazTV-tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/benosss/molakaz-tv/releases/download/v1.1.2/MoLakazTV-tizen.wgt",
+    "sha256": "1135309d26d77b5b2229d9a9fcedcb64ade88e2539215c5d3dcf0cc15629a472",
+    "size": 59901
+  },
+  "author": {
+    "name": "benosss",
+    "confirmed": false,
+    "github": "benosss"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:20:09.399Z"
+  },
+  "description": "MoLakaz TV shows your apps on one screen with a nature film behind them. It has no sponsored rows and no account, and it is about 1 MB.\n\nOne key press takes you back to the TV's own home screen.",
+  "tags": [
+    "launcher",
+    "home-screen"
+  ],
+  "released": "2026-11-19",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/benosss/molakaz-tv/issues",
+    "homepage": "https://benosss.github.io/molakaz-tv/film.html",
+    "source": "https://github.com/benosss/molakaz-tv"
+  }
+}
