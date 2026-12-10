@@ -18,9 +18,9 @@ catalog=(node "$TOOLS/packages/catalog-tools/dist/cli.js")
 OUT=${OUT:-dynamic-out}
 rm -rf "$OUT" work-dynamic
 mkdir -p "$OUT" work-dynamic
-# The plan: four clock settings of three minutes each, plus starting the browser each time. A run
-# past ENTRY_LIMIT did not finish: it is killed with everything in its jail, and the next entry
-# runs. No run starts that could not end within RUN_BUDGET, so the job ends within its timeout
+# The plan: four clock settings of three minutes each, watched at the same time, plus starting the
+# browsers. A run past ENTRY_LIMIT did not finish: it is killed with everything in its jail, and
+# the next entry runs. No run starts that could not end within RUN_BUDGET, so the job ends within its timeout
 # with the results it has, and the entries left are named.
 ENTRY_LIMIT=${ENTRY_LIMIT:-900}
 RUN_BUDGET=${RUN_BUDGET:-2700}
