@@ -46,6 +46,13 @@ Use Conventional Commits with a scope and a lower-case subject, for example
 workflow tests the merge gate, the YARA rules and the jail of the emulator run on
 each pull request.
 
+## Maintainer's own changes
+
+GitHub does not let you approve your own pull request. Push your branch, then run the `propose`
+workflow from `main` with the branch name and a title. The bot copies the branch to `bot/<branch>`
+and opens the pull request, so you can review and approve it, and `merge` merges it. After a new
+push to your branch, run `propose` again: only the bot's push keeps your approval valid.
+
 ## Report a vulnerability
 
 Never report a vulnerability in a public issue. See
