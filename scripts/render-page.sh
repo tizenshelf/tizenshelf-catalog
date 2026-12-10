@@ -4,8 +4,8 @@
 # how many apps it holds and how many a person reviewed. The TizenShelf site reads the same files,
 # so the two always count the same catalog. The page lists no apps (the site's Apps page does) and
 # carries no script; the TV never reads it.
-# usage: render-page.sh <site>   (run from the repository root; writes <site>/index.html and
-# <site>/counts.json)
+# usage: render-page.sh <site>   (run from the repository root; writes <site>/index.html,
+# <site>/sitemap.xml and <site>/counts.json)
 set -euo pipefail
 export LC_ALL=C # English month names
 site=${1:?usage: render-page.sh <site>}
@@ -39,6 +39,7 @@ reviewed=$(jq -r '.reviewed' <<< "$counts")
 logged=$(jq -er '.bundle.verificationMaterial.tlogEntries[0].integratedTime' "$targets")
 signed=$(date -u -d "@$logged" '+%-d %b %Y, %H:%M UTC')
 iso=$(date -u -d "@$logged" '+%Y-%m-%dT%H:%MZ')
+day=$(date -u -d "@$logged" '+%F')
 
 [ "$apps" -eq 1 ] && noun=app || noun=apps
 STATUS=$(
@@ -64,3 +65,11 @@ STATUS=$STATUS awk '
 ' pages/index.html > "$site/index.html"
 grep -q 'data-catalog-version=' "$site/index.html"
 jq -n --argjson v "$version" --argjson c "$counts" '$c + {version: $v}' > "$site/counts.json"
+
+# The sitemap names the one page, last changed when the catalog was signed.
+cat > "$site/sitemap.xml" << EOF
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://tizenshelf.github.io/tizenshelf-catalog/</loc><lastmod>$day</lastmod></url>
+</urlset>
+EOF
