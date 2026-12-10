@@ -1,0 +1,53 @@
+{
+  "id": "clear-tv",
+  "name": "Clear TV",
+  "summary": "A home screen for the TV with a dock, HDMI shortcuts and a control panel.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Pavel-Karpov-2002/Clear-TV-Samsung",
+    "ownerId": 79276746,
+    "tag": "v0.6.1",
+    "asset": "Clear-TV-Samsung-0.6.1-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Pavel-Karpov-2002/Clear-TV-Samsung/releases/download/v0.6.1/Clear-TV-Samsung-0.6.1-unsigned.wgt",
+    "sha256": "10e436915bf00cf5f47d6461f884616df3740dfd415c135d84a16ec208b2d624",
+    "size": 1713945
+  },
+  "author": {
+    "name": "Pavel-Karpov-2002",
+    "confirmed": false,
+    "github": "Pavel-Karpov-2002"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/bluetooth",
+    "http://tizen.org/privilege/externalstorage",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:35:47.789Z"
+  },
+  "description": "Clear TV is a home screen for Samsung TVs. It has a dock for your apps, shortcuts to the HDMI inputs and a control panel. It is in five languages.",
+  "tags": [
+    "launcher",
+    "home-screen"
+  ],
+  "released": "2026-12-01",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/Pavel-Karpov-2002/Clear-TV-Samsung/issues",
+    "source": "https://github.com/Pavel-Karpov-2002/Clear-TV-Samsung"
+  }
+}
