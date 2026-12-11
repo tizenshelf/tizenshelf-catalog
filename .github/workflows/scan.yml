@@ -44,7 +44,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tizenshelf/tizenshelf
-          ref: 2a742d4ca278f80501dd00c1fc972e45a425133f
+          ref: 8ff2280ada3b27b8786afe78eb8b599667737138
           path: tizenshelf-tools
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -96,7 +96,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tizenshelf/tizenshelf
-          ref: 2a742d4ca278f80501dd00c1fc972e45a425133f
+          ref: 8ff2280ada3b27b8786afe78eb8b599667737138
           path: tizenshelf-tools
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
