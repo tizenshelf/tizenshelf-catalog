@@ -198,7 +198,7 @@ not reported again.
 
 ## Updates
 
-Updates of listed apps normally come from the update bot. Every day, a
+Updates of listed apps normally come from the update bot. Every hour, a
 scheduled workflow asks GitHub and npm for the newest version of every
 entry. It opens a pull request with the fields that it resolved itself. So
 nobody types a hash by hand.
