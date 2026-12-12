@@ -120,5 +120,14 @@
     "home-network",
     "listens",
     "service"
+  ],
+  "observedHosts": [
+    "api.github.com",
+    "api.nuvio.tv",
+    "cinemeta-catalogs.strem.io",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "opensubtitles-v3.strem.io",
+    "v3-cinemeta.strem.io"
   ]
 }
