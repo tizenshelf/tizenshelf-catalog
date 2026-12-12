@@ -5,7 +5,8 @@ name: bump
 # from the tools' own requests and from a download they measure, never from a
 # person's typing. The scan then reports on the pull request as on any other, and
 # a person merges unless every check passes and automatic merging is switched on
-# (see report.yml).
+# (see report.yml). It also keeps its open pull requests current: one that main moved past is
+# made again on main, and a newer version closes the older pull request.
 # The pull requests come from the tizenshelf-update GitHub App (UPDATE_BOT is its bot login,
 # UPDATE_BOT_ID its bot user id): it may only push branches and open pull requests here, and its
 # key lives in the catalog-bump environment, open to main only. A pull request opened with the
@@ -13,6 +14,11 @@ name: bump
 on:
   schedule:
     - cron: "41 4 * * *"
+  # A new tools pin: the open update pull requests are made again on main, so they are scanned
+  # with the new tools without anyone starting a run (scripts/open-bump-prs.sh).
+  push:
+    branches: [main]
+    paths: [tools.sha256]
   workflow_dispatch:
 
 permissions: {}

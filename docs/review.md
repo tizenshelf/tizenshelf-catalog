@@ -203,6 +203,15 @@ scheduled workflow asks GitHub and npm for the newest version of every
 entry. It opens a pull request with the fields that it resolved itself. So
 nobody types a hash by hand.
 
+The bot keeps its pull requests current:
+
+- When `main` moved past an open update, for example with a new tools pin,
+  the bot makes the branch again on `main` with the entry resolved now. The
+  scan then runs again by itself. The bot leaves a branch alone when the
+  owner approved its head, or when it is marked urgent.
+- A newer version of an app closes the older pull request of that app, with
+  a link to the new one.
+
 The `rollout` of an entry says when it merged, and whether the owner approved
 it. An approved version goes to every TV at once. Any other version goes to
 the early group after 24 hours and to every TV after 72 hours.
