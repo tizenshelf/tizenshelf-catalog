@@ -32,7 +32,7 @@ const refused = (change, pattern) => {
 };
 
 test("every condition together merges", () => {
-  assert.deepEqual(mayMerge(good()), { merge: true, reasons: [] });
+  assert.deepEqual(mayMerge(good()), { merge: true, ownRelease: false, reasons: [] });
 });
 
 test("the switch is off unless the variable is exactly true", () => {
@@ -46,6 +46,20 @@ test("a person decides when the scan says so, or said nothing", () => {
 });
 
 const withPr = (change) => ({ pr: { ...good().pr, ...change } });
+
+test("TizenShelf's own release that the owner deployed stands for his approval, and only that", () => {
+  const release = { ownRelease: true, entries: ["tizenshelf"], enabled: false, decision: { label: "needs-review", wouldMerge: false, scannedSha: HEAD } };
+  assert.deepEqual(mayMerge({ ...good(), ...release }), { merge: true, ownRelease: true, reasons: [] });
+  // Another app, or a second entry beside the store, is not the owner's release.
+  refused({ ...release, entries: ["tizentube"] }, /switched off/);
+  refused({ ...release, entries: ["tizenshelf", "tizentube"] }, /person has to decide/);
+  // Every other check still holds.
+  refused({ ...release, pr: { ...good().pr, userId: 78 } }, /not the update bot's/);
+  refused({ ...release, virustotal: { status: "detected" } }, /VirusTotal engines flag/);
+  refused({ ...release, watched: ["tizenshelf"] }, /still open/);
+  refused({ ...release, currentHead: "b".repeat(40) }, /changed after it was scanned/);
+  refused({ ...release, decision: null }, /record of the commit/);
+});
 
 test("only the update bot's pull requests merge alone, by numeric id, with no default", () => {
   refused(withPr({ userId: 78 }), /not the update bot's/);
@@ -70,7 +84,7 @@ test("the pull request must be the bot's own bump branch in this repository", ()
 test("the bot's commits through the API, committed by GitHub's web-flow and verified, merge", () => {
   // Pull request 158: author tizenshelf-update[bot] 363935857, committer web-flow 19864447, signature valid.
   const commits = [{ authorId: 363935857, committerId: 19864447, verified: true }];
-  assert.deepEqual(mayMerge({ ...good(), botId: 363935857, ...withPr({ userId: 363935857, commits }) }), { merge: true, reasons: [] });
+  assert.deepEqual(mayMerge({ ...good(), botId: 363935857, ...withPr({ userId: 363935857, commits }) }), { merge: true, ownRelease: false, reasons: [] });
   refused({ botId: 363935857, ...withPr({ userId: 363935857, commits: [{ ...commits[0], verified: false }] }) }, /signature GitHub verified/);
   refused(withPr({ commits: [{ authorId: 19864447, committerId: 19864447, verified: true }] }), /Not every commit/);
 });

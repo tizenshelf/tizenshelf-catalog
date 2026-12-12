@@ -111,9 +111,80 @@ jobs:
           VT_API_KEY: ${{ secrets.VT_API_KEY }}
         run: node scripts/virustotal.js
 
+  # TizenShelf's own release (scripts/own-release.js): the store package's Sigstore provenance names
+  # tizenshelf/tizenshelf's release.yml at the entry's tag, and the owner approved that run's
+  # `release` environment. Then the owner's approval is already given; every other check still runs.
+  release:
+    name: release
+    needs: hashes
+    if: fromJSON(needs.hashes.outputs.hashes).tizenshelf != null
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      approved: ${{ steps.judge.outputs.approved }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The file at the entry's address, checked against the entry's hash, then its provenance.
+      # The address must be a TizenShelf release (own-release.js); a failed check leaves no file.
+      - id: verify
+        env:
+          HASHES: ${{ needs.hashes.outputs.hashes }}
+          URLS: ${{ needs.hashes.outputs.urls }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(jq -r '.tizenshelf // ""' <<< "$URLS")
+          sha=$(jq -r '.tizenshelf // ""' <<< "$HASHES")
+          release=$(node -e 'const r = require("./scripts/own-release.js").releaseOf(process.argv[1]); if (r) console.log(r.tag + " " + r.asset)' "$url")
+          [ -n "$release" ] || { echo "Not a TizenShelf release address."; exit 0; }
+          read -r tag asset <<< "$release"
+          curl -sSfL --max-filesize 64000000 -o "$RUNNER_TEMP/$asset" "$url"
+          echo "$sha  $RUNNER_TEMP/$asset" | sha256sum -c -
+          gh attestation verify "$RUNNER_TEMP/$asset" --repo tizenshelf/tizenshelf \
+            --signer-workflow tizenshelf/tizenshelf/.github/workflows/release.yml \
+            --source-ref "refs/tags/$tag" --format json > "$RUNNER_TEMP/provenance.json" ||
+            { echo "The provenance did not verify."; rm -f "$RUNNER_TEMP/provenance.json"; }
+          { echo "tag=$tag"; echo "asset=$asset"; echo "sha=$sha"; } >> "$GITHUB_OUTPUT"
+      - id: judge
+        if: steps.verify.outputs.tag != ''
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          TAG: ${{ steps.verify.outputs.tag }}
+          ASSET: ${{ steps.verify.outputs.asset }}
+          SHA: ${{ steps.verify.outputs.sha }}
+          PROVENANCE: ${{ runner.temp }}/provenance.json
+          # The owner's account (CODEOWNERS) by its number, as in merge.yml.
+          OWNER_ID: "362398322"
+        with:
+          retries: 3
+          script: |
+            const fs = require('fs');
+            const { provenanceRun, ownerDeployed } = require(`${process.env.GITHUB_WORKSPACE}/scripts/own-release.js`);
+            const { TAG: tag, ASSET: asset, SHA: sha256 } = process.env;
+            let attestations = null;
+            try {
+              attestations = JSON.parse(fs.readFileSync(process.env.PROVENANCE, 'utf8'));
+            } catch {
+              // no file: the provenance did not verify
+            }
+            const { run, reasons } = provenanceRun(attestations, { tag, asset, sha256 });
+            let deployed = false;
+            if (run && reasons.length === 0) {
+              const approvals = await github.request('GET /repos/{owner}/{repo}/actions/runs/{run_id}/approvals', {
+                owner: 'tizenshelf', repo: 'tizenshelf', run_id: run,
+              });
+              deployed = ownerDeployed(approvals.data, Number(process.env.OWNER_ID));
+              if (!deployed) reasons.push(`The owner did not approve run ${run} in the release environment.`);
+            }
+            for (const reason of reasons) core.notice(reason);
+            core.setOutput('approved', deployed ? 'true' : 'false');
+
   report:
     name: report
-    needs: [hashes, virustotal]
+    needs: [hashes, virustotal, release]
     # It runs when the lookup failed too: the gate then reads "no result" and leaves it to a person.
     if: >-
       !cancelled() &&
@@ -134,6 +205,7 @@ jobs:
       pr: ${{ steps.report.outputs.pr }}
       sha: ${{ steps.report.outputs.sha }}
       base: ${{ steps.report.outputs.base }}
+      release: ${{ steps.report.outputs.release }}
     steps:
       # The default branch: the gate script, never the pull request.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -153,6 +225,7 @@ jobs:
           UPDATE_BOT_ID: ${{ vars.UPDATE_BOT_ID }}
           SCAN_OUT: ${{ runner.temp }}/scan-out
           VT_RESULT: ${{ needs.virustotal.outputs.result }}
+          OWN_RELEASE: ${{ needs.release.outputs.approved }}
         with:
           # GitHub's API answers a 5xx now and then: up to three more tries.
           retries: 3
@@ -219,6 +292,7 @@ jobs:
               entries,
               watched,
               virustotal,
+              ownRelease: process.env.OWN_RELEASE === 'true',
             });
             const marker = '<!-- tizenshelf-scan -->';
             if (onlyEntries) {
@@ -260,6 +334,7 @@ jobs:
               description: onlyEntries ? 'The review card shows this commit.' : 'Not only app entries: no card, read the diff.',
             });
             core.setOutput('merge', gate.merge ? 'true' : 'false');
+            core.setOutput('release', gate.merge && gate.ownRelease ? 'true' : 'false');
             core.setOutput('pr', String(prNumber));
             core.setOutput('sha', run.head_sha);
             core.setOutput('base', /^[0-9a-f]{40}$/.test(decision?.baseSha ?? '') ? decision.baseSha : '');
@@ -294,7 +369,8 @@ jobs:
           SHA: ${{ needs.report.outputs.sha }}
           BASE: ${{ needs.report.outputs.base }}
           # The bot's yes, and the switch again, read by this job itself.
-          BOT_YES: ${{ needs.report.outputs.merge == 'true' && vars.AUTO_MERGE_ENABLED == 'true' }}
+          # TizenShelf's own release the owner deployed counts as his approval (the release job).
+          BOT_YES: ${{ needs.report.outputs.merge == 'true' && (vars.AUTO_MERGE_ENABLED == 'true' || needs.report.outputs.release == 'true') }}
           # The owner's account (CODEOWNERS) by its number, as in publish.yml.
           OWNER_ID: "362398322"
         with:

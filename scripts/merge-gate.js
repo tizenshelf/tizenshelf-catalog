@@ -22,13 +22,16 @@ const WEB_FLOW_ID = 19864447;
  * @param {string[]} facts.entries     the entry ids the change touches
  * @param {string[]} facts.watched     entry ids with an open "upstream-changed" or "rescan-match" issue
  * @param {{ status: string }} facts.virustotal the VirusTotal lookup (scripts/virustotal.js): not-configured, clean, detected or error
- * @returns {{ merge: boolean, reasons: string[] }}
+ * @param {boolean} [facts.ownRelease] TizenShelf's own release that the owner deployed (scripts/own-release.js):
+ *   it stands for his approval, so the switch and the scan's verdict do not stop it; nothing else changes
+ * @returns {{ merge: boolean, ownRelease: boolean, reasons: string[] }}
  */
 function mayMerge(facts) {
   const reasons = [];
   const decision = facts.decision;
-  if (!facts.enabled) reasons.push("Automatic merging is switched off (the repository variable AUTO_MERGE_ENABLED is not true).");
-  if (!decision || decision.label !== "auto-merge" || decision.wouldMerge !== true) {
+  const ownRelease = facts.ownRelease === true && facts.entries.length === 1 && facts.entries[0] === "tizenshelf";
+  if (!facts.enabled && !ownRelease) reasons.push("Automatic merging is switched off (the repository variable AUTO_MERGE_ENABLED is not true).");
+  if (!ownRelease && (!decision || decision.label !== "auto-merge" || decision.wouldMerge !== true)) {
     reasons.push("The scan says a person has to decide (see the report above).");
   }
   const { pr, run, repo } = facts;
@@ -73,7 +76,7 @@ function mayMerge(facts) {
   if (vt === "detected") reasons.push("VirusTotal engines flag a package of this change (see the report above).");
   else if (vt === "unknown") reasons.push("VirusTotal has no analysis of a package of this change (not uploaded, or not finished in time).");
   else if (vt !== "clean" && vt !== "not-configured") reasons.push("The VirusTotal lookup failed or gave no result.");
-  return { merge: reasons.length === 0, reasons };
+  return { merge: reasons.length === 0, ownRelease, reasons };
 }
 
 /**
