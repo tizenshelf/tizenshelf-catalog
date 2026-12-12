@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tizenshelf/tizenshelf
-          ref: 6c41b276b63711c957479daae08aeb32fb780acc
+          ref: a3d798189b09b1ec2e7de297c02acc8e5303ea13
           path: tizenshelf-tools
           persist-credentials: false
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
