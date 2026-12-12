@@ -61,6 +61,11 @@ test("without an approval nothing is written; the bot's yes merges only on the s
   const bot = fake({});
   await bot.run({ bot: { scannedHead: HEAD, scannedBase: BASE } });
   assert.deepEqual(names(bot.calls), ["merge"]);
+  // A cleared update that GitHub refuses (a ruleset that wants a review) says so on the pull request.
+  const refused = fake({ refuse: true });
+  await refused.run({ bot: { scannedHead: HEAD, scannedBase: BASE } });
+  assert.deepEqual(names(refused.calls), ["merge", "unlabel", "label", "comment"]);
+  assert.match(refused.calls[3][1].body, new RegExp(`Every check passed, not merged\\*\\* \\(head ${HEAD}\\)[^]*refused the merge \\(405\\)`));
   // Main moved: the update bot makes it again on main; the label must not ask for a person.
   const moved = fake({ main: "c".repeat(40) });
   await moved.run({ bot: { scannedHead: HEAD, scannedBase: BASE } });
