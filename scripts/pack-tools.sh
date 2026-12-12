@@ -9,4 +9,5 @@ cd "$1"
 tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner --mode=u+rwX,go+rX,go-w --format=gnu -cf "$out" \
   packages/core/package.json packages/core/dist packages/core/ca \
   packages/runtime/package.json packages/runtime/dist packages/store/src/service/trusted-root.json \
-  packages/catalog-tools/package.json packages/catalog-tools/dist node_modules/@tizenshelf
+  packages/catalog-tools/package.json packages/catalog-tools/dist node_modules/@tizenshelf \
+  node_modules/tldts node_modules/tldts-core
