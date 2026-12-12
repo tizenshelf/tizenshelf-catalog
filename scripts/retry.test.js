@@ -10,11 +10,12 @@ const test = require("node:test");
 
 const script = path.join(__dirname, "retry.sh");
 // The shell text is fixed; anything from outside (a path) goes in as an argument: $1, $2...
-const retry = (shell, ...args) =>
+const run = (waits, shell, ...args) =>
   spawnSync("bash", [script, "bash", "-c", shell, "bash", ...args], {
     encoding: "utf8",
-    env: { ...process.env, RETRY_WAITS: "0 0" }
+    env: { ...process.env, RETRY_WAITS: waits }
   });
+const retry = (shell, ...args) => run("0 0", shell, ...args);
 
 test("a refusal is tried three times and ends as an outside-service error", () => {
   const r = retry('echo "Received status code 429 Too Many Requests"; exit 3');
@@ -51,10 +52,7 @@ test("a command that comes through on a later try passes", () => {
 });
 
 test("with no waits, a refusal runs once and is marked for rerun.yml", () => {
-  const r = spawnSync("bash", [script, "bash", "-c", 'echo "HTTP 503 Service Unavailable"; exit 4'], {
-    encoding: "utf8",
-    env: { ...process.env, RETRY_WAITS: "" }
-  });
+  const r = run("", 'echo "HTTP 503 Service Unavailable"; exit 4');
   assert.equal(r.status, 4);
   assert.equal(r.stdout.match(/^HTTP 503/gm).length, 1);
   assert.match(r.stdout, /::error title=outside service::.* failed 1 times/);
