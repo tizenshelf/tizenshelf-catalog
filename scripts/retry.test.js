@@ -49,3 +49,13 @@ test("a command that comes through on a later try passes", () => {
     fs.rmSync(dir, { recursive: true });
   }
 });
+
+test("with no waits, a refusal runs once and is marked for rerun.yml", () => {
+  const r = spawnSync("bash", [script, "bash", "-c", 'echo "HTTP 503 Service Unavailable"; exit 4'], {
+    encoding: "utf8",
+    env: { ...process.env, RETRY_WAITS: "" }
+  });
+  assert.equal(r.status, 4);
+  assert.equal(r.stdout.match(/^HTTP 503/gm).length, 1);
+  assert.match(r.stdout, /::error title=outside service::.* failed 1 times/);
+});
