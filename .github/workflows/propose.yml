@@ -1,7 +1,8 @@
 name: propose
 
 # Run by hand by the maintainer: offers a branch of this repository as a pull request opened by the
-# bot (bot/<branch>), so the maintainer can review and approve it and merge.yml merges it.
+# bot (bot/<branch>), so the maintainer can review and approve it and merge.yml merges it. After a
+# push to a branch that the bot already offers (pushed.yml), it offers the new head by itself.
 # GitHub refuses a review of one's own pull request; a pull request the bot opens and pushes has a
 # reviewer. It runs the default branch's copy, reads the branch only through the API and runs
 # nothing from it; the branch name and title reach code only through the environment.
@@ -16,19 +17,29 @@ on:
         description: Pull request title (one line, at most 60 characters)
         required: true
         type: string
+  # Never checks out or runs branch code (see above); the branch's name is all it takes from it.
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [pushed]
+    types: [completed]
 
 permissions: {}
 
-# One proposal at a time: two would race for the same bot branch.
+# One proposal per branch at a time: two would race for the same bot branch. Per branch, so a push
+# to one branch does not replace the waiting proposal of another.
 concurrency:
-  group: ${{ github.workflow }}
+  group: ${{ github.workflow }}-${{ inputs.branch || github.event.workflow_run.head_branch }}
   cancel-in-progress: false
 
 jobs:
   propose:
     name: propose
     # The App's key is a secret of this environment, which only main may use.
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || (
+        github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.path == '.github/workflows/pushed.yml' &&
+        github.event.workflow_run.head_repository.id == github.repository_id))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     environment: catalog-merge
@@ -41,13 +52,14 @@ jobs:
           persist-credentials: false
       - name: The branch name and title are safe
         env:
-          BRANCH: ${{ inputs.branch }}
+          BRANCH: ${{ inputs.branch || github.event.workflow_run.head_branch }}
           TITLE: ${{ inputs.title }}
+          BY_HAND: ${{ github.event_name == 'workflow_dispatch' }}
         run: |
           node -e '
             const { validBranch, cleanTitle } = require("./scripts/propose.js");
             if (!validBranch(process.env.BRANCH)) { console.log("::error::Not a branch this workflow offers."); process.exit(1); }
-            if (!cleanTitle(process.env.TITLE)) { console.log("::error::The title is empty."); process.exit(1); }
+            if (process.env.BY_HAND === "true" && !cleanTitle(process.env.TITLE)) { console.log("::error::The title is empty."); process.exit(1); }
           '
       - id: app
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
@@ -60,7 +72,7 @@ jobs:
           permission-workflows: write
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          BRANCH: ${{ inputs.branch }}
+          BRANCH: ${{ inputs.branch || github.event.workflow_run.head_branch }}
           TITLE: ${{ inputs.title }}
         with:
           # GitHub's API answers a 5xx now and then: up to three more tries.
@@ -73,6 +85,14 @@ jobs:
             if (!validBranch(branch)) throw new Error("Not a branch this workflow offers.");
             const head = (await github.rest.git.getRef({ owner, repo, ref: `heads/${branch}` })).data.object.sha;
             const target = `bot/${branch}`;
+            const open = await github.paginate(github.rest.pulls.list, {
+              owner, repo, state: "open", head: `${owner}:${target}`, per_page: 100,
+            });
+            // After a push, only a branch the maintainer offered already: a new one needs his title.
+            if (context.eventName !== "workflow_dispatch" && !open.length) {
+              core.info(`${branch} has no open pull request from the bot: run propose by hand to offer it.`);
+              return;
+            }
             // The bot is the last to push: the maintainer's approval then counts.
             try {
               await github.rest.git.updateRef({ owner, repo, ref: `heads/${target}`, sha: head, force: true });
@@ -80,9 +100,6 @@ jobs:
               if (error.status !== 422 && error.status !== 404) throw error;
               await github.rest.git.createRef({ owner, repo, ref: `refs/heads/${target}`, sha: head });
             }
-            const open = await github.paginate(github.rest.pulls.list, {
-              owner, repo, state: "open", head: `${owner}:${target}`, per_page: 100,
-            });
             let pr = open[0];
             if (pr) {
               await github.rest.pulls.update({ owner, repo, pull_number: pr.number, body: body(head) });

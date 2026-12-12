@@ -62,7 +62,9 @@ each pull request.
 GitHub does not let you approve your own pull request. Push your branch, then run the `propose`
 workflow from `main` with the branch name and a title. The bot copies the branch to `bot/<branch>`
 and opens the pull request, so you can review and approve it, and `merge` merges it. After a new
-push to your branch, run `propose` again: only the bot's push keeps your approval valid.
+push to your branch, for example after a rebase, the `pushed` workflow starts `propose` again by
+itself. The bot then offers the new head, and that head needs a new approval. If the pull request
+still shows the old head, run `propose` by hand again.
 
 ## Report a vulnerability
 

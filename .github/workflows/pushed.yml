@@ -1,0 +1,24 @@
+name: pushed
+
+# Only a signal. A push to a branch of this repository runs nothing with a secret here; when this
+# completes, propose.yml runs from the default branch and offers the branch again if the bot already
+# has a pull request open for it (bot/<branch>). If this fails: nothing to fix here, run propose by
+# hand.
+on:
+  push:
+    branches-ignore: [main, gh-pages, "bot/**", "bump/**", "bump-new/**", "dependabot/**"]
+
+permissions: {}
+
+# One signal per branch: a newer push replaces a waiting one, and propose offers the newest head.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pushed:
+    name: pushed
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: echo "A push; propose.yml offers the branch again if it has a pull request."
