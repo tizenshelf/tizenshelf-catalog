@@ -121,5 +121,9 @@
       "sha256": "db3aa9b5ae4568d43ffb178997144def4be4c8e89f526dc7585a870404009884",
       "size": 37205
     }
-  }
+  },
+  "effects": [
+    "listens",
+    "service"
+  ]
 }

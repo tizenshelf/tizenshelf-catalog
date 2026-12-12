@@ -79,5 +79,10 @@
   "license": "GPL-3.0-only",
   "links": {
     "source": "https://github.com/brightcraft/moonlight-tizen"
-  }
+  },
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
+  ]
 }
