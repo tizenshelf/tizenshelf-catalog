@@ -1,0 +1,62 @@
+{
+  "id": "hackertube",
+  "name": "HackerTube",
+  "summary": "Browse the technical talks of HackerTube with the remote and play them on the TV.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "KLamti/hackertube-samsung-tv",
+    "ownerId": 148256086,
+    "tag": "v1.1.0",
+    "asset": "HackerTube-1.1.0-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/KLamti/hackertube-samsung-tv/releases/download/v1.1.0/HackerTube-1.1.0-unsigned.wgt",
+    "sha256": "5ca3965ca12b1fada3066bff23281c37c6b2a6479b54695eb9237d513329a866",
+    "size": 370483
+  },
+  "author": {
+    "name": "KLamti",
+    "confirmed": false,
+    "github": "KLamti"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "googlevideo.com",
+    "hackertube.org",
+    "i.ytimg.com",
+    "klamti.github.io",
+    "www.youtube.com"
+  ],
+  "minTizen": "7.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:21:41.071Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/KLamti/hackertube-samsung-tv/v1.1.0/hackertube/img/icon.png",
+    "sha256": "1489ab15db76b1bcde78fcd28cb64d26c97162896ba84772afd483916633595f",
+    "size": 2677
+  },
+  "description": "This app shows the feed, topics and search of HackerTube, a site that collects technical talks. Play a video in the app, or open it in the TV's YouTube app. It keeps a Watch later list on the TV.\n\nIt needs Tizen 7.0 or later. It is not made by HackerTube.",
+  "tags": [
+    "tech-talks",
+    "videos"
+  ],
+  "released": "2026-11-10",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/KLamti/hackertube-samsung-tv/issues",
+    "source": "https://github.com/KLamti/hackertube-samsung-tv"
+  },
+  "observedHosts": [
+    "hackertube.org"
+  ]
+}
