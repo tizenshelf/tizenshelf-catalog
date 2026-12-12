@@ -55,7 +55,7 @@ async function tryMerge({ github, context, core, pullNumber, bot = null, ownerId
       core.info(`Merged #${pullNumber} at ${head}.`);
       return;
     } catch (error) {
-      reasons.push(`GitHub refused the merge (${error.status}).`);
+      reasons.push(refusal(error));
     }
   }
   core.warning(`#${pullNumber} not merged: ${reasons.join(" ")}`);
@@ -77,6 +77,14 @@ async function tryMerge({ github, context, core, pullNumber, bot = null, ownerId
   const mine = comments.find((comment) => comment.body && comment.body.startsWith(MARKER));
   if (mine) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
   else await github.rest.issues.createComment({ owner, repo, issue_number: pullNumber, body });
+}
+
+// GitHub's own words for a refused merge, as one bounded line: the status alone says nothing.
+function refusal(error) {
+  const message = String(error.response?.data?.message ?? error.message ?? "")
+    .replace(/[`\r\n]+/g, " ")
+    .slice(0, 300);
+  return `GitHub refused the merge (${error.status}): \`${message}\``;
 }
 
 // The update bot's change did not go through after all: the label says a person decides.
