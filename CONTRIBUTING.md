@@ -35,6 +35,17 @@ covers what is special to the catalog.
 
 [The scan](docs/review.md#the-scan) lists each check.
 
+The catalog also finds apps itself and proposes them
+([docs/review.md](docs/review.md#apps-the-catalog-finds-itself)). If you
+made an app, you can help its entry:
+
+- Put screenshots of the app on the TV in your README, as files in your
+  repository, at 1920x1080 or another 16:9 size, PNG or JPEG, at most 1 MiB
+  each. The catalog uses them instead of frames that it takes itself.
+- Name a PNG icon of at least 512 pixels in your `config.xml`.
+- To change an entry, open a pull request on `apps/<id>.json`, or comment on
+  the pull request that proposes your app.
+
 The reviewer checks that the app does what its entry says. The reviewer
 also checks that its hosts and privileges fit what it does. [docs/review.md](docs/review.md) has
 every rule, and the rules for updates.
