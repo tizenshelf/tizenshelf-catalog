@@ -1,0 +1,88 @@
+{
+  "id": "moonlight",
+  "name": "Moonlight",
+  "summary": "Stream games from your PC to the TV with NVIDIA GameStream or Sunshine.",
+  "category": "games",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "brightcraft/moonlight-tizen",
+    "ownerId": 72756158,
+    "tag": "v1.20.0",
+    "asset": "Moonlight.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/brightcraft/moonlight-tizen/releases/download/v1.20.0/Moonlight.wgt",
+    "sha256": "1792975033be111c5f958b06dd659fc3f5a212d821df457a34a67ae2cb4febc4",
+    "size": 2382796
+  },
+  "author": {
+    "name": "brightcraft",
+    "github": "brightcraft",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/fullscreen",
+    "http://tizen.org/privilege/ime",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/mediastorage",
+    "http://tizen.org/privilege/network.get",
+    "http://tizen.org/privilege/system",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/unlimitedstorage"
+  ],
+  "background": [
+    "app-control",
+    "preview",
+    "service-start"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-12T17:47:16Z"
+  },
+  "tags": [
+    "game-streaming",
+    "gamestream",
+    "sunshine"
+  ],
+  "released": "2026-11-04",
+  "listed": "2026-12-01",
+  "changes": "A setting to quit the app on the host when streaming ends. Albanian and Spanish in the language selector. Colour space settings for HDR and standard video. The 144 FPS option is gone, as it stopped streams from starting. Fixes occasional freezes during streaming, gamepads that were not detected, and a stream that kept running while Moonlight was hidden.",
+  "requires": [
+    "gaming-pc"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "pt-BR",
+    "sq"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/brightcraft/moonlight-tizen/v1.20.0/res/icon.png",
+    "sha256": "66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa",
+    "size": 36483
+  },
+  "description": "Moonlight Tizen is a port of Moonlight ChromeOS, an open-source client for NVIDIA GameStream and Sunshine. It streams games from a PC on your network to the TV.\n\nYou need a gaming PC with a GPU that can encode video, a good home network (a wired PC is recommended) and a gamepad the TV supports.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/brightcraft/moonlight-tizen"
+  },
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
+  ]
+}

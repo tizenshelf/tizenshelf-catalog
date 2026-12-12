@@ -1,0 +1,94 @@
+{
+  "id": "stremiok",
+  "name": "StremioK",
+  "summary": "A Stremio add-on client for Tizen 3.0 and newer: catalogs, sources, subtitles and Trakt.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Kepler75/StremioK",
+    "ownerId": 5480393,
+    "tag": "v2.4.23",
+    "asset": "StremioK-2.4.23.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.23/StremioK-2.4.23.wgt",
+    "sha256": "630a45238c3fe2893aae5950661da00f6b4e0da8a29baf2929ff7af79eeb3c73",
+    "size": 3356183
+  },
+  "author": {
+    "name": "Kepler75",
+    "confirmed": false,
+    "github": "Kepler75"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/drmplay",
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-12T17:47:16Z"
+  },
+  "background": [
+    "app-control",
+    "preview"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Kepler75/StremioK/v2.4.17/icon.png",
+    "sha256": "56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc",
+    "size": 85615
+  },
+  "description": "StremioK is a from-scratch client for Stremio add-ons, written in ES5 for the old Chromium of Tizen 3.0 TVs and tested up to Tizen 6.0. Catalogs, sources and subtitles come from the add-ons you add.\n\nIt syncs Continue Watching with Trakt or Stremio, plays through Samsung's AVPlay with resume and skip intro, and also handles IPTV playlists and radio.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/Kepler75/StremioK",
+    "support": "https://github.com/Kepler75/StremioK/issues",
+    "privacy": "https://github.com/Kepler75/StremioK/blob/v2.4.21/docs/PRIVACY.md"
+  },
+  "tags": [
+    "stremio",
+    "addons",
+    "iptv",
+    "jellyfin",
+    "plex",
+    "trakt"
+  ],
+  "released": "2026-12-08",
+  "listed": "2026-12-01",
+  "changes": "New:\n- Delete from a USB drive (#44): hold OK on a video in the Local tab › *Delete from the USB\n  drive, or OK on a finished download › Delete the file from the USB drive*. Subtitle and audio\n  files named after it go too. Disabled for kids' profiles.\n- Logs to a network folder (#42): Settings › Diagnostics › Logs › *Save to a network\n  folder*, an SMB share or a WebDAV folder of yours, into its StremioK folder.\n- From GingerJones' StremioK Fast:\n- After a jump, wait (Settings › Playback › Seeking & buffering): Off, or 250 ms to 2 s\n    more loaded before playing on.\n- Addon links that…",
+  "languages": [
+    "en",
+    "ar",
+    "ca",
+    "de",
+    "es",
+    "fi",
+    "fr",
+    "he",
+    "hi",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "pt-BR",
+    "ru",
+    "tr",
+    "zh-CN"
+  ],
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
+  ]
+}
