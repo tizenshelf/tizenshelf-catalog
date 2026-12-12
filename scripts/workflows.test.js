@@ -50,3 +50,13 @@ test("the reader sees needs and a folded if", () => {
   assert.deepEqual(jobs.a, { needs: [], if: ">- !cancelled() && true" });
   assert.deepEqual(jobs.b.needs, ["a", "c"]);
 });
+
+// GitHub refuses (403) to let an App write a workflow file without the workflows permission. A
+// rebase merge of a pull request that changes one, after main moved, writes new ones: #114 was
+// approved and refused this way.
+test("every job that merges pull requests may write workflow files", () => {
+  for (const file of fs.readdirSync(dir).filter((name) => name.endsWith(".yml"))) {
+    const text = fs.readFileSync(path.join(dir, file), "utf8");
+    if (text.includes("scripts/merge-pr.js")) assert.match(text, /permission-workflows: write/, file);
+  }
+});

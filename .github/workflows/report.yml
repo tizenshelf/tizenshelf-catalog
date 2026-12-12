@@ -367,6 +367,8 @@ jobs:
           private-key: ${{ secrets.TIZENSHELF_BOT_PRIVATE_KEY }}
           permission-contents: write
           permission-pull-requests: write
+          # Merging a change to a workflow file on top of a main that moved writes new workflow files.
+          permission-workflows: write
           permission-checks: read
           permission-statuses: read
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
