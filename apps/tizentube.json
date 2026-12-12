@@ -64,5 +64,10 @@
     "support": "https://github.com/reisxd/TizenTube/issues",
     "homepage": "https://tizentube.app",
     "source": "https://github.com/reisxd/TizenTube"
-  }
+  },
+  "effects": [
+    "comes-forward",
+    "listens",
+    "service"
+  ]
 }

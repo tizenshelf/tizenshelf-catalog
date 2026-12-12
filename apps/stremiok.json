@@ -85,5 +85,10 @@
     "ru",
     "tr",
     "zh-CN"
+  ],
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
   ]
 }
