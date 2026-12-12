@@ -52,5 +52,10 @@
   "links": {
     "support": "https://github.com/janrydzewski/kick-tv-2.0/issues",
     "source": "https://github.com/janrydzewski/kick-tv-2.0"
-  }
+  },
+  "observedHosts": [
+    "files.kick.com",
+    "kick.com",
+    "web.kick.com"
+  ]
 }
