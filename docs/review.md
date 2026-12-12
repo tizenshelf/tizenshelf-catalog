@@ -6,6 +6,43 @@ Open a pull request that adds `apps/<id>.json`. The `<id>` is a lower-case
 slug of 3 to 40 characters. The file's `id` is the same. Pin the package
 exactly: the URL of one version, its size in bytes and its SHA-256 hash.
 
+## Apps the catalog finds itself
+
+Every day, `discover.yml` runs the searches a person would run: GitHub
+repositories with Tizen and Samsung TV topics and words and a `.wgt` in a
+release, the community lists of Samsung TV apps, and TizenBrew modules on
+npm. Each app it finds gets one verdict in the run's summary:
+
+- `listed` or `open`: the catalog lists it, or a pull request adds it.
+- `no`, with the reason: a fork, archived, no open-source licence that
+  GitHub recognises, no release in 24 months, a privilege above the public
+  level, a scan finding that a person must read first, or a refusal in
+  `discovery/refused.json`. A pull request that is closed without a merge
+  is a refusal too.
+- `propose`: the bot opens one pull request for the app, on the branch
+  `discover/add-<id>`. At most five a day; the rest are `later`.
+
+A proposed entry takes the icon from the package's `config.xml`, found in
+the repository at the release tag. Without one of 512 pixels or more, it
+takes the repository's own icon or logo. Screenshots come from the README
+and the release notes, at the commit the search read. Each picture is pinned
+by address, size and hash. When the project shows fewer than three, the
+emulator takes frames of the running app in the jail of the dynamic run.
+These are stored on the branch `screenshots`, not in the pull request, and
+marked `"by": "tizenshelf"`.
+
+The same run fills the display fields that older entries lack: the icon,
+the project's screenshots up to three, the licence and a description. It
+never changes what an entry installs or what a person wrote. An open pull
+request that adds an app gets a new commit on its own branch, so its scan
+runs again. The listed apps get one pull request together, on the branch
+`discover/backfill`; it waits for the owner like any change to an entry.
+
+The summary is the repository's own description and the description states
+only facts that the tools checked. The reviewer rewrites both in our words
+before approving. The category is a guess from the app's words. Nothing in
+this flow approves or merges: the owner approves each app as any other.
+
 ## The scan
 
 The scan runs on every pull request, without any secret. It:
