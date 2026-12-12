@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "shayanline/OpenIPTV",
     "ownerId": 6969424,
-    "tag": "2.1.0",
+    "tag": "2.1.2",
     "asset": "OpenIPTV.wgt"
   },
   "artifact": {
-    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.1.0/OpenIPTV.wgt",
-    "sha256": "86f00490b314a1d437abfdc3bdc3e48770daf35c8e56e7b02be455f6a0609088",
-    "size": 15337362
+    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.1.2/OpenIPTV.wgt",
+    "sha256": "61e1e81eac6ab4a3ebbbc3d6d1a0d673e5da305679bf25fc69a0c18ef124e506",
+    "size": 15340586
   },
   "author": {
     "name": "shayanline",
@@ -29,9 +29,6 @@
     "http://tizen.org/privilege/tv.audio",
     "http://tizen.org/privilege/tv.inputdevice"
   ],
-  "background": [
-    "prelaunch"
-  ],
   "hosts": [
     "*"
   ],
@@ -41,33 +38,8 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-01T00:00:00Z"
   },
-  "tags": [
-    "iptv",
-    "m3u",
-    "xtream",
-    "live-tv"
-  ],
-  "released": "2026-12-02",
-  "listed": "2026-12-01",
-  "changes": "Playback information and track choices follow quality and format changes. Audio and subtitle choices show full language names, and Samsung TVs recover missing subtitle labels from Matroska files. Search opens the keyboard on entry. Auto is the default screen fit. Held seeking waits for release. Pause stays in effect while a video loads.",
-  "languages": [
-    "ar",
-    "bn",
-    "de",
-    "en",
-    "es",
-    "fa",
-    "fr",
-    "hi",
-    "id",
-    "it",
-    "ja",
-    "ko",
-    "nl",
-    "pt",
-    "ru",
-    "tr",
-    "zh-CN"
+  "background": [
+    "prelaunch"
   ],
   "icon": {
     "url": "https://raw.githubusercontent.com/shayanline/OpenIPTV/2.0.0/public/icon.png",
@@ -109,7 +81,35 @@
   "description": "OpenIPTV plays live channels from an extended M3U playlist, or the live TV, films and series of an Xtream account. Browse, search and organise channels with the remote, or pair a phone on the same network to manage playlists.\n\nIt includes no channels or subscriptions: you bring a playlist or provider you have the right to use. Playlists and favourites stay on the TV.",
   "license": "MIT",
   "links": {
-    "support": "https://github.com/shayanline/OpenIPTV/issues",
-    "source": "https://github.com/shayanline/OpenIPTV"
-  }
+    "source": "https://github.com/shayanline/OpenIPTV",
+    "support": "https://github.com/shayanline/OpenIPTV/issues"
+  },
+  "tags": [
+    "iptv",
+    "m3u",
+    "xtream",
+    "live-tv"
+  ],
+  "released": "2026-12-12",
+  "listed": "2026-12-01",
+  "changes": "- Android TV release downloads are signed for direct installation without Android Studio.\n- A separate Google Play build can be installed alongside the direct edition, with independent saved data.\n- Android TV adds an offline privacy policy in Settings  About.\n- Installation guides are shorter, with experimental TV downloads clearly labelled.\n\n---\n\nThe Android TV download is OpenIPTV-android.apk. The Samsung Tizen widget, OpenIPTV.wgt, is unsigned. All other TV builds are experimental.\n\nSee the Android TV installation guide, Samsung installation options or experimental platform guide.\n\nYou…",
+  "languages": [
+    "ar",
+    "bn",
+    "de",
+    "en",
+    "es",
+    "fa",
+    "fr",
+    "hi",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nl",
+    "pt",
+    "ru",
+    "tr",
+    "zh-CN"
+  ]
 }
