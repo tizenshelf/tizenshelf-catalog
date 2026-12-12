@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const { reasonOf, body } = require("./waits.js");
+const { blockers, MAIN_MOVED } = require("./merge-gate.js");
 
 // The end of pull request 108's review card, as report.yml wrote it.
 const card = [
@@ -44,8 +45,16 @@ test("one line per waiting update, its reason taken from the card, the switch le
       "This list changes by itself every hour. Approve a pull request to merge it.\n"
   );
   assert.equal(body([], now), "Nothing waits for you.\n");
-  // A cleared update that is still open: never "merges next", the card is out of date.
+});
+
+// A cleared update whose main moved was listed as "merges next" by the card; the line is now what
+// the merge itself would say (merge-gate.js blockers), not the card's hope.
+test("a cleared or approved update names what the merge says stops it", () => {
   const cleared = card.replace(/\*\*Not merged[^]*$/, "_It merges next._");
-  assert.match(reasonOf(cleared, true), /^Every check passed, but main moved since the scan/);
-  assert.match(reasonOf(cleared, false), /did not merge: read the merge job/);
+  const done = { checkRuns: [{ name: "scan", status: "completed", conclusion: "success" }], card: "success" };
+  assert.equal(reasonOf(cleared, blockers({ approved: false, cleared: true, behind: true, ...done })), MAIN_MOVED);
+  assert.match(reasonOf(cleared, blockers({ approved: false, cleared: true, behind: false, ...done })), /did not merge: read the merge job/);
+  const pending = { checkRuns: [{ name: "gate", status: "queued", conclusion: null }], card: "success" };
+  assert.match(reasonOf(card, blockers({ approved: true, cleared: false, behind: true, ...pending })), /`gate` has not finished/);
+  assert.match(reasonOf(card, blockers({ approved: false, cleared: false, behind: false, ...done })), /new finding/);
 });

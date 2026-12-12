@@ -102,22 +102,45 @@ const MAY_FAIL = ["dynamic"];
 
 /**
  * What still stops a merge of a head commit: a check run that has not finished or did not pass, or
- * no review card posted for that commit (report.yml's commit status "review-card").
+ * no review card posted for that commit (report.yml's commit status "review-card"). Each reason
+ * says what happens next.
  * @param {{ checkRuns: { name: string, status: string, conclusion: string | null }[], card: string | undefined }} facts
  * @returns {string[]} reasons, empty when nothing stops it
  */
 function mergeBlockers({ checkRuns, card }) {
   const reasons = [];
   const name = (run) => "`" + String(run.name).replace(/[`\r\n]+/g, " ").slice(0, 80) + "`";
-  if (!checkRuns.length) reasons.push("No check has run on this commit.");
+  if (!checkRuns.length) reasons.push("No check has run on this commit yet: the merge is tried again when the checks finish.");
   for (const run of checkRuns) {
-    if (run.status !== "completed") reasons.push("The check " + name(run) + " has not finished.");
+    if (run.status !== "completed") reasons.push("The check " + name(run) + " has not finished: the merge is tried again when it finishes.");
     else if (!["success", "neutral", "skipped"].includes(run.conclusion) && !MAY_FAIL.includes(run.name)) {
-      reasons.push("The check " + name(run) + " did not pass.");
+      reasons.push("The check " + name(run) + " did not pass: a fix is a new head, which needs a new approval.");
     }
   }
-  if (card !== "success") reasons.push("No review card was posted for this commit yet.");
+  if (card !== "success") reasons.push("No review card was posted for this commit yet: the merge is tried again when the scan reports.");
   return reasons;
 }
 
-module.exports = { mayMerge, ownerApproved, mergeBlockers };
+const WAITS_FOR_OWNER = "It waits for the owner's approval of its head commit.";
+const MAIN_MOVED =
+  "Main moved since the scan: the update bot makes it again on main after that push, and the scan runs again.";
+
+/**
+ * Everything that stops a pull request from merging now, the one that matters first; empty when
+ * it merges. The merge (merge-pr.js) and the list of waiting updates (waits.js) both read it, so
+ * the list never says that something merges when the merge would not do it.
+ * @param {object} facts
+ * @param {boolean} facts.approved the owner approved the head commit
+ * @param {boolean} facts.cleared  the gate let the update bot's change through at this head
+ * @param {boolean} facts.behind   main moved since the scan
+ * @param {object[]} facts.checkRuns the head's check runs
+ * @param {string|undefined} facts.card the head's review-card status
+ */
+function blockers({ approved, cleared, behind, checkRuns, card }) {
+  if (!approved && !cleared) return [WAITS_FOR_OWNER];
+  // What lands must be what was scanned on this main; the owner's approval is for the change itself.
+  if (!approved && behind) return [MAIN_MOVED];
+  return mergeBlockers({ checkRuns, card });
+}
+
+module.exports = { mayMerge, ownerApproved, mergeBlockers, blockers, WAITS_FOR_OWNER, MAIN_MOVED };

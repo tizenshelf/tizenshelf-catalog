@@ -3,7 +3,8 @@
 ## What waits for you
 
 The issue "Updates that wait" lists every open update of the update bot,
-with the reason it waits in one line. It changes by itself every hour. Open
+with the reason it waits in one line. The reason is the one thing that stops
+the merge, as the merge itself checks it. It changes by itself every hour. Open
 a pull request from the list only to approve it or to read its card. New
 apps are not in the list: each one is its own pull request.
 

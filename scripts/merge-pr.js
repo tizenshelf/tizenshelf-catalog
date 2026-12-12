@@ -4,7 +4,7 @@
 // from the default branch; it reads the pull request only through the API and runs nothing from it.
 "use strict";
 
-const { ownerApproved, mergeBlockers } = require("./merge-gate.js");
+const { ownerApproved, blockers, MAIN_MOVED } = require("./merge-gate.js");
 
 const MARKER = "<!-- tizenshelf-merge -->";
 
@@ -30,24 +30,22 @@ async function tryMerge({ github, context, core, pullNumber, bot = null, ownerId
     owner, repo, pull_number: pullNumber, per_page: 100,
   });
   const approved = ownerApproved(reviews, ownerId, head);
-  let botCleared = false;
-  if (bot && bot.scannedHead === head) {
-    // What lands must be what was scanned: the scan compared against this exact main.
-    const main = (await github.rest.git.getRef({ owner, repo, ref: `heads/${pr.base.ref}` })).data.object.sha;
-    botCleared = main === bot.scannedBase;
-  }
-  if (!approved && !botCleared) {
+  const cleared = Boolean(bot && bot.scannedHead === head);
+  if (!approved && !cleared) {
     core.info(`#${pullNumber}: the owner has not approved ${head}.`);
     if (bot) await needsReview(github, owner, repo, pullNumber);
     return;
   }
+  // What lands must be what was scanned: the scan compared against this exact main.
+  const main = (await github.rest.git.getRef({ owner, repo, ref: `heads/${pr.base.ref}` })).data.object.sha;
+  const behind = Boolean(bot) && main !== bot.scannedBase;
 
   const checkRuns = await github.paginate(github.rest.checks.listForRef, { owner, repo, ref: head, per_page: 100 });
   const statuses = await github.paginate(github.rest.repos.listCommitStatusesForRef, {
     owner, repo, ref: head, per_page: 100,
   });
   const card = statuses.find((status) => status.context === "review-card")?.state;
-  const reasons = mergeBlockers({ checkRuns, card });
+  const reasons = blockers({ approved, cleared, behind, checkRuns, card });
   if (reasons.length === 0) {
     try {
       // Pinned to the head that was approved: if the branch moved, GitHub refuses.
@@ -60,17 +58,11 @@ async function tryMerge({ github, context, core, pullNumber, bot = null, ownerId
   }
   core.warning(`#${pullNumber} not merged: ${reasons.join(" ")}`);
   if (!approved) {
-    await needsReview(github, owner, repo, pullNumber);
+    // Main moved: the update bot makes it again (bump.yml runs on every push), no person needed.
+    if (reasons[0] !== MAIN_MOVED) await needsReview(github, owner, repo, pullNumber);
     return;
   }
-  const body = [
-    MARKER,
-    `**Approved, not merged yet** (head ${head}):`,
-    "",
-    ...reasons.map((reason) => `- ${reason}`),
-    "",
-    "_Approve again once this is solved, or merge by hand._",
-  ].join("\n");
+  const body = [MARKER, `**Approved, not merged yet** (head ${head}):`, "", ...reasons.map((reason) => `- ${reason}`)].join("\n");
   const comments = await github.paginate(github.rest.issues.listComments, {
     owner, repo, issue_number: pullNumber, per_page: 100,
   });
@@ -84,7 +76,7 @@ function refusal(error) {
   const message = String(error.response?.data?.message ?? error.message ?? "")
     .replace(/[`\r\n]+/g, " ")
     .slice(0, 300);
-  return `GitHub refused the merge (${error.status}): \`${message}\``;
+  return `GitHub refused the merge (${error.status}): \`${message}\`. Approve again once this is solved, or merge by hand.`;
 }
 
 // The update bot's change did not go through after all: the label says a person decides.
