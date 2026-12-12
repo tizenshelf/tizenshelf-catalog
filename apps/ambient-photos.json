@@ -51,5 +51,9 @@
   "links": {
     "support": "https://github.com/aldrincb/tizen-ambient-photos/issues",
     "source": "https://github.com/aldrincb/tizen-ambient-photos"
-  }
+  },
+  "observedHosts": [
+    "fonts.googleapis.com",
+    "fonts.gstatic.com"
+  ]
 }
