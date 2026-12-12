@@ -111,7 +111,7 @@ jobs:
     name: publish
     needs: [build, approvals]
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: write # push the signed metadata to gh-pages
       id-token: write # sign with this run's Sigstore identity
@@ -171,4 +171,6 @@ jobs:
       - name: Push
         env:
           GH_TOKEN: ${{ github.token }}
-        run: git -C site push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:gh-pages
+        # GitHub refuses a push now and then with a server error ("fatal error in
+        # commit_refs_rules", 2026-12-12): tried again as any outside service.
+        run: bash scripts/retry.sh git -C site push "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" HEAD:gh-pages
