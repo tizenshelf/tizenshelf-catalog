@@ -26,11 +26,21 @@
   update bot's changes. The ruleset on `main` asks for the code owner's
   approval of the last push.
 - **Repository variable `AUTO_MERGE_ENABLED`.** Unset, or any value but
-  `true`, keeps automatic merging off. Turn it on only after both of these:
-  - the first pull requests of the update bot showed the right report and
-    labels;
-  - the App is on the bypass list of the `main` ruleset for pull requests,
-    because the bot's changes have no approval.
+  `true`, keeps automatic merging off. While it is off, the review card of an
+  update bot's pull request lists what would block an automatic merge. Turn
+  it on only after all of these:
+  - on at least two real updates, the card lists only "Automatic merging is
+    switched off" (they would merge);
+  - on at least one real update with a real risk, for example new hosts, the
+    card names that risk;
+  - the TizenShelf App (the one that merges, not the update bot) is on the
+    bypass list of the `main` ruleset for pull requests, because the bot's
+    changes have no approval.
+
+  Then set the variable to `true` in Settings, Secrets and variables,
+  Actions, Variables. To stop it again, delete the variable. New apps, a
+  change to `rollout` and any change outside app entries still need your
+  approval.
 - **The update bot** is the `tizenshelf-update` GitHub App. It is installed
   on this repository only, with Contents and Pull requests read and write.
   - Its Client ID is the variable `UPDATE_APP_CLIENT_ID`.
