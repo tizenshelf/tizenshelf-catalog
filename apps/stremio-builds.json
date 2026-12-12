@@ -47,5 +47,21 @@
   "links": {
     "support": "https://github.com/camwhite18/stremio-tizen-builds/issues",
     "source": "https://github.com/camwhite18/stremio-tizen-builds"
-  }
+  },
+  "observedHosts": [
+    "api.strem.io",
+    "app.strem.io",
+    "caching.stremio.net",
+    "cinemeta-catalogs.strem.io",
+    "images.metahub.space",
+    "live.metahub.space",
+    "s.ytimg.com",
+    "sentry.io",
+    "v3-channels.strem.io",
+    "v3-cinemeta.strem.io",
+    "www.google-analytics.com",
+    "www.strem.io",
+    "www.stremio.com",
+    "www.stremio.net"
+  ]
 }
