@@ -25,3 +25,16 @@ test("the body names only the commit id", () => {
   assert.match(body("a".repeat(40)), /Head commit: a{40}/);
   assert.throws(() => body("main"));
 });
+
+// After a push the maintainer had to run propose again by hand, or the pull request showed an old
+// head. pushed.yml signals every branch push; propose.yml (from main) offers the new head.
+test("a push to an offered branch reaches propose, a push of the bot's own branches does not", () => {
+  const fs = require("node:fs");
+  const read = (name) => fs.readFileSync(`${__dirname}/../.github/workflows/${name}`, "utf8");
+  const pushed = read("pushed.yml");
+  assert.match(pushed, /^name: pushed$/m);
+  for (const branch of ["main", "gh-pages", '"bot/\\*\\*"', '"bump/\\*\\*"']) {
+    assert.match(pushed, new RegExp(`branches-ignore: \\[.*${branch}`), branch);
+  }
+  assert.match(read("propose.yml"), /workflow_run:.*\n\s+workflows: \[pushed\]/);
+});
