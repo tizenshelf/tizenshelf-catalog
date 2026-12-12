@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2026-12-12-0318",
+    "tag": "2026-12-12-1933",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-12-0318/Jellyfin.wgt",
-    "sha256": "ba1df676c9aa633345ec11fc74302b51db8ca0a0e0f75a5de2381c67241659c8",
-    "size": 10768529
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-12-1933/Jellyfin.wgt",
+    "sha256": "036a9da33911ebb4037a5ba158eb5d42a153719993dd48708a9bc8b5fd914e05",
+    "size": 10768532
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
@@ -68,7 +68,7 @@
   ],
   "released": "2026-12-12",
   "listed": "2026-12-01",
-  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/30886459be7ce90f9fb330244d2f63d918c0b381\nTranslated using Weblate (French)\nTranslation: Jellyfin/Jellyfin Web\nTranslate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/fr/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n10.10.z Version\nJellyfin-web: release-10.10.z\nMaster Version\nJellyfin-web: master",
+  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/4e5fd39e745749b7a31129d7afa792255724f82a\nTranslated using Weblate (French)\nTranslation: Jellyfin/Jellyfin Web\nTranslate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/fr/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n10.10.z Version\nJellyfin-web: release-10.10.z\nMaster Version\nJellyfin-web: master",
   "requires": [
     "own-server"
   ]
