@@ -301,7 +301,7 @@ jobs:
               let footer;
               const approve = `_Head ${run.head_sha}. **Approve this pull request to merge it**: it merges once every check passed._`;
               if (gate.merge) {
-                footer = `_Head ${run.head_sha}. Every check passed and the update bot opened this: it merges next, if the head still is this commit._`;
+                footer = `_Head ${run.head_sha}. Every check passed and the update bot opened this: it merges next if neither this head nor main moved since the scan. If main moved, the update bot makes it again on main within the hour._`;
               } else if (botId > 0 && pr.user.id === botId) {
                 // Reasons are fixed texts of the gate, except the commit ids and entry ids it names.
                 footer = `**Not merged automatically:**\n\n${gate.reasons.map((reason) => `- ${reason}`).join('\n')}\n\n${approve}`;
@@ -342,7 +342,9 @@ jobs:
   merge:
     name: merge
     needs: report
-    if: needs.report.outputs.pr != ''
+    # !cancelled(): without it the job's if means success() too, which is false when the release
+    # job before report was skipped (every app but TizenShelf), so nothing merged.
+    if: ${{ !cancelled() && needs.report.result == 'success' && needs.report.outputs.pr != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # The App's key is a secret of this environment, which only main may use.
