@@ -51,5 +51,12 @@
   "links": {
     "support": "https://github.com/dx616b/arn0-tv/issues",
     "source": "https://github.com/dx616b/arn0-tv"
-  }
+  },
+  "observedHosts": [
+    "api.open-meteo.com",
+    "ipapi.co",
+    "ipwho.is",
+    "somafm.com",
+    "www.bing.com"
+  ]
 }
