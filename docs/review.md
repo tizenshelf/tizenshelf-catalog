@@ -242,9 +242,10 @@ nobody types a hash by hand.
 
 The bot keeps its pull requests current:
 
-- When `main` moved past an open update, for example with a new tools pin,
-  the bot makes the branch again on `main` with the entry resolved now. The
-  scan then runs again by itself. The bot leaves a branch alone when the
+- When `main` moved past an open update, for example with a merge or a new
+  tools pin, the bot makes the branch again on `main` with the entry resolved
+  now. It does this a few minutes after each push to `main`, not only once an
+  hour. The scan then runs again by itself. The bot leaves a branch alone when the
   owner approved its head, or when it is marked urgent.
 - A newer version of an app closes the older pull request of that app, with
   a link to the new one.

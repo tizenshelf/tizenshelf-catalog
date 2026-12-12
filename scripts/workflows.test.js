@@ -60,3 +60,14 @@ test("every job that merges pull requests may write workflow files", () => {
     if (text.includes("scripts/merge-pr.js")) assert.match(text, /permission-workflows: write/, file);
   }
 });
+
+// An update cleared on an older main does not merge (merge-pr.js); only the bump run makes it
+// again on main. With a paths filter on its push trigger, a merge of anything else left the other
+// cleared updates waiting for the next hourly run.
+test("the update bot runs after every push to main", () => {
+  const text = fs.readFileSync(path.join(dir, "bump.yml"), "utf8");
+  const push = /\n {2}push:\n((?: {4}.*\n)+)/.exec(text);
+  assert.ok(push, "bump.yml runs on push");
+  assert.match(push[1], /branches: \[main\]/);
+  assert.doesNotMatch(push[1], /paths/);
+});
