@@ -6,7 +6,8 @@ name: alarm
 # not succeeded within twice its period; closed once nothing fails. It also alarms when the live timestamp.json
 # has 10 hours or less left: timestamp.yml signs one valid for 24 hours every 12, so 12 hours is
 # the least an on-time catalog has, and below 10 a signing was missed. A failed sweep is reported
-# by the next one, as any other workflow.
+# by the next one, as any other workflow. A second issue, "Updates that wait", lists every open
+# update of the bot with the reason it waits, in one line each (scripts/waits.js).
 on:
   schedule:
     - cron: "7 * * * *"
@@ -26,7 +27,8 @@ jobs:
     permissions:
       contents: read # the script and the workflow files' schedules
       actions: read # every workflow's runs
-      issues: write # open, update, remind and close the status issue
+      issues: write # open, update, remind and close the status issue; keep "Updates that wait"
+      pull-requests: read # the update bot's open pull requests and their review cards
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -41,3 +43,12 @@ jobs:
           script: |
             const steps = await require('./scripts/alarm.js').sweep({ github, context });
             core.info(steps.length ? JSON.stringify(steps, null, 2) : 'Nothing to change.');
+      # One list of the updates that wait for a person, with the reason (scripts/waits.js).
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        env:
+          UPDATE_BOT_ID: ${{ vars.UPDATE_BOT_ID }}
+        with:
+          retries: 3
+          script: |
+            const waiting = await require('./scripts/waits.js').sweepWaits({ github, context });
+            core.info(`${waiting} update pull requests are open.`);
