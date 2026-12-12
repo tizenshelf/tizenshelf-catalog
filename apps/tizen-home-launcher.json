@@ -54,5 +54,8 @@
   "links": {
     "support": "https://github.com/LuisPuertollano/tizen-home-launcher/issues",
     "source": "https://github.com/LuisPuertollano/tizen-home-launcher"
-  }
+  },
+  "observedHosts": [
+    "api.open-meteo.com"
+  ]
 }
