@@ -1,0 +1,313 @@
+name: discover
+
+# Every day: run every search for Samsung TV apps that the catalog does not list (GitHub searches
+# and releases, the community lists, npm), give each app found a verdict, and offer each new app
+# that passes the rules as one pull request from the bot, with its icon and screenshots. A project
+# with fewer than three screenshots gets frames of the app running in the emulator, marked as made
+# by TizenShelf. Nothing here approves or merges: the owner approves each app (merge.yml).
+# The verdicts are in the run's summary. An app the owner refuses for good goes into
+# discovery/refused.json with its reason; a closed pull request also counts as a refusal.
+# When it fails: the step's log names the app. To run the search on your machine:
+#   GITHUB_TOKEN=<token> node <tools>/packages/catalog-tools/dist/cli.js roster --entries apps \
+#     --pulls pulls.json --refused discovery/refused.json --out out   (pulls.json: [] is enough)
+on:
+  schedule:
+    - cron: "23 7 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+# One run at a time: two would offer the same app twice.
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+jobs:
+  find:
+    name: find
+    runs-on: ubuntu-latest
+    # The searches (about ten minutes at GitHub's search rate), fifty package checks at most, and
+    # five apps' frames of five minutes at most each.
+    timeout-minutes: 90
+    permissions:
+      contents: read
+      pull-requests: read # the roster skips apps that a pull request already adds
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tizenshelf/tizenshelf
+          ref: e565219de0eb370500adf657b549959ab0dcd2b1
+          path: tizenshelf-tools
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npm ci --ignore-scripts && npm run build
+        working-directory: tizenshelf-tools
+      - name: Pack the tools for the bot's job, checked against the hash this repository holds
+        run: |
+          bash scripts/pack-tools.sh tizenshelf-tools "$RUNNER_TEMP/tools.tar"
+          echo "$(cat tools.sha256)  $RUNNER_TEMP/tools.tar" | sha256sum -c -
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tools
+          path: ${{ runner.temp }}/tools.tar
+          retention-days: 1
+      - name: List the pull requests that add an app
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          retries: 3
+          script: |
+            const fs = require("fs");
+            const { addPulls } = require(`${process.env.GITHUB_WORKSPACE}/scripts/discover.js`);
+            const { owner, repo } = context.repo;
+            const pulls = await github.paginate(github.rest.pulls.list, { owner, repo, state: "all", per_page: 100 });
+            // An open one is matched by the source its entry names, so a new id cannot hide it.
+            const upstreams = {};
+            for (const pr of addPulls(pulls).filter((item) => item.open)) {
+              try {
+                const head = pulls.find((item) => item.number === pr.number).head.sha;
+                const file = await github.rest.repos.getContent({ owner, repo, path: `apps/${pr.id}.json`, ref: head });
+                const text = Buffer.from(file.data.content, "base64").toString();
+                const source = JSON.parse(text).source;
+                upstreams[pr.number] = source.repo ?? source.package;
+                // An open pull request of this repository is refreshed in place, never skipped.
+                const ref = pulls.find((item) => item.number === pr.number).head;
+                if (ref.repo?.full_name === `${owner}/${repo}`) {
+                  fs.mkdirSync(`out/refresh/${pr.number}`, { recursive: true });
+                  fs.writeFileSync(`out/refresh/${pr.number}/entry.json`, text);
+                  fs.writeFileSync(`out/refresh/${pr.number}/pull.json`, JSON.stringify({ number: pr.number, id: pr.id, ref: ref.ref, sha: ref.sha }));
+                }
+              } catch (error) {
+                core.info(`#${pr.number}: ${error.message}`);
+              }
+            }
+            fs.writeFileSync("pulls.json", JSON.stringify(addPulls(pulls, upstreams)));
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/roster.json
+          key: discover-roster-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: discover-roster-
+      - name: Search and judge
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          previous=()
+          if [ -f out/roster.json ]; then mv out/roster.json previous-roster.json && previous=(--previous previous-roster.json); fi
+          node tizenshelf-tools/packages/catalog-tools/dist/cli.js roster --entries apps \
+            --pulls pulls.json --refused discovery/refused.json "${previous[@]}" --out out --max 5
+      - if: always() && hashFiles('out/roster.json') != ''
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: out/roster.json
+          key: discover-roster-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Fill the display fields of open add pull requests and listed apps
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          catalog=(node tizenshelf-tools/packages/catalog-tools/dist/cli.js)
+          for file in apps/*.json; do
+            id=$(basename "$file" .json)
+            mkdir -p "out/backfill/$id" && cp "$file" "out/backfill/$id/entry.json"
+          done
+          for dir in out/refresh/*/ out/backfill/*/; do
+            [ -f "$dir/entry.json" ] || continue
+            result=$("${catalog[@]}" refresh --entry "$dir/entry.json") || result="failed"
+            echo "$dir: $result"
+            # Only what changed goes on to the bot.
+            case "$result" in refreshed*) ;; *) rm -r "$dir" ;; esac
+          done
+      - name: Write the verdicts into the summary
+        run: |
+          jq -r '"Searched: \(.searched.github) GitHub searches, \(.searched.lists) lists, \(.searched.npm) npm searches; \(.searched.hits) hits, \(.rows | length) apps.\n",
+            "| App | Verdict | Why |", "|---|---|---|",
+            (.rows[] | "| \(.upstream | gsub("[|`<>]"; " ")) | \(.verdict) | \(.reason | gsub("[|`<>]"; " ")) |")' \
+            out/roster.json >> "$GITHUB_STEP_SUMMARY"
+      # The browser for the frames (playwright-core is pinned in the tools' lock file).
+      - if: hashFiles('out/*/*/entry.json') != ''
+        run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npx playwright-core install --with-deps chromium
+        working-directory: tizenshelf-tools
+      - if: hashFiles('out/*/*/entry.json') != ''
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Frames of each app with fewer than three screenshots, made in the jail
+        if: hashFiles('out/*/*/entry.json') != ''
+        run: |
+          catalog=(node tizenshelf-tools/packages/catalog-tools/dist/cli.js)
+          mkdir -p work-frames out/screenshots
+          for dir in out/proposals/*/ out/refresh/*/ out/backfill/*/; do
+            [ -f "$dir/entry.json" ] || continue
+            id=$(jq -r .id "$dir/entry.json")
+            [[ "$id" =~ ^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$ ]] || continue
+            [ "$(jq '.screenshots // [] | length' "$dir/entry.json")" -ge 3 ] && continue
+            "${catalog[@]}" fetch-artifact --entry "$dir/entry.json" --out "work-frames/$id" || continue
+            # The package's code runs only in the jail; the frames leave through its stdout.
+            if frames=$(timeout -s KILL 300 bash scripts/jail.sh "${catalog[@]}" frames \
+              --entry "$dir/entry.json" --dir "work-frames/$id" --out -); then
+              printf '%s\n' "$frames" > "work-frames/$id.json"
+              "${catalog[@]}" add-frames --entry "$dir/entry.json" --frames "work-frames/$id.json" \
+                --out out/screenshots \
+                --base-url "https://raw.githubusercontent.com/$GITHUB_REPOSITORY/0000000000000000000000000000000000000000/screenshots" \
+                || echo "frames of $id not used"
+            else
+              echo "frames of $id failed"
+            fi
+          done
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: proposals
+          path: |
+            out/proposals
+            out/refresh
+            out/backfill
+            out/screenshots
+          if-no-files-found: ignore
+          retention-days: 3
+
+  propose:
+    name: propose
+    needs: find
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The App's key is a secret of this environment, which only main may use.
+    environment: catalog-merge
+    permissions:
+      contents: read
+    steps:
+      # The default branch: scripts/discover.js and the tools' hash, never anything the find job made.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: tools
+          path: ${{ runner.temp }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        continue-on-error: true # no proposals today
+        with:
+          name: proposals
+          path: out
+      - name: Unpack the tools, checked against the hash this repository holds
+        run: |
+          echo "$(cat tools.sha256)  $RUNNER_TEMP/tools.tar" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/tools"
+          tar -xf "$RUNNER_TEMP/tools.tar" -C "$RUNNER_TEMP/tools"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+      - id: app
+        if: hashFiles('out/*/*/entry.json') != ''
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.TIZENSHELF_BOT_CLIENT_ID }}
+          private-key: ${{ secrets.TIZENSHELF_BOT_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: One pull request per app
+        if: steps.app.outcome == 'success'
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          retries: 3
+          github-token: ${{ steps.app.outputs.token }}
+          script: |
+            const fs = require("fs");
+            const { execFileSync } = require("child_process");
+            const { pinFrames } = require(`${process.env.GITHUB_WORKSPACE}/scripts/discover.js`);
+            const tools = `${process.env.RUNNER_TEMP}/tools/packages`;
+            const { validateEntry } = require(`${tools}/core`);
+            const { owner, repo } = context.repo;
+            const out = `${process.env.GITHUB_WORKSPACE}/out`;
+            const base = context.payload.repository.default_branch;
+            const ID = /^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/;
+            const dirs = (name) => (fs.existsSync(`${out}/${name}`) ? fs.readdirSync(`${out}/${name}`) : [])
+              .map((item) => `${out}/${name}/${item}`).filter((dir) => fs.existsSync(`${dir}/entry.json`));
+            const commit = async (parent, files, message) => {
+              const baseTree = (await github.rest.git.getCommit({ owner, repo, commit_sha: parent })).data.tree.sha;
+              const tree = [];
+              for (const file of files) {
+                const blob = await github.rest.git.createBlob({ owner, repo, content: file.data.toString("base64"), encoding: "base64" });
+                tree.push({ path: file.path, mode: "100644", type: "blob", sha: blob.data.sha });
+              }
+              const made = await github.rest.git.createTree({ owner, repo, base_tree: baseTree, tree });
+              return (await github.rest.git.createCommit({ owner, repo, message, tree: made.data.sha, parents: [parent] })).data.sha;
+            };
+            const exists = async (branch) => {
+              try {
+                await github.rest.git.getRef({ owner, repo, ref: `heads/${branch}` });
+                return true;
+              } catch (error) {
+                if (error.status !== 404) throw error;
+                return false;
+              }
+            };
+            // Commits the frames of these entries, then the entries pinned to that commit on `parent`; returns the head.
+            const land = async (parent, dirsToLand, message) => {
+              const entries = dirsToLand.map((dir) => ({ dir, id: JSON.parse(fs.readFileSync(`${dir}/entry.json`, "utf8")).id }))
+                .filter((item) => ID.test(item.id));
+              const shots = entries.flatMap(({ id }) => {
+                const folder = `${out}/screenshots/${id}`;
+                return (fs.existsSync(folder) ? fs.readdirSync(folder) : []).filter((name) => /^[1-9]\.jpg$/.test(name))
+                  .map((name) => ({ id, name: `${id}/${name}`, data: fs.readFileSync(`${folder}/${name}`) }));
+              });
+              // The frames live on the branch `screenshots`, never in the pull request: it keeps only
+              // entries, so the review card shows, and the commit stays for the pinned addresses.
+              let framesCommit = "0".repeat(40);
+              if (shots.length) {
+                const kept = await exists("screenshots");
+                const onto = kept
+                  ? (await github.rest.git.getRef({ owner, repo, ref: "heads/screenshots" })).data.object.sha
+                  : parent;
+                framesCommit = await commit(onto, shots.map((shot) => ({ path: `screenshots/${shot.name}`, data: shot.data })),
+                  "build(catalog): screenshots made in the emulator\n\nFrames of the apps running, made by TizenShelf.");
+                if (kept) await github.rest.git.updateRef({ owner, repo, ref: "heads/screenshots", sha: framesCommit, force: false });
+                else await github.rest.git.createRef({ owner, repo, ref: "refs/heads/screenshots", sha: framesCommit });
+              }
+              const files = entries.map(({ dir, id }) => {
+                const text = pinFrames(fs.readFileSync(`${dir}/entry.json`, "utf8"), framesCommit, shots.filter((shot) => shot.id === id));
+                validateEntry(JSON.parse(text)); // the hash-checked tools check the final text
+                fs.writeFileSync(`${dir}/final.json`, text);
+                return { path: `apps/${id}.json`, data: Buffer.from(text) };
+              });
+              return commit(parent, files, message);
+            };
+            const tip = (await github.rest.git.getRef({ owner, repo, ref: `heads/${base}` })).data.object.sha;
+
+            // New apps: one pull request each.
+            for (const dir of dirs("proposals")) {
+              const id = JSON.parse(fs.readFileSync(`${dir}/entry.json`, "utf8")).id;
+              const branch = `discover/add-${id}`;
+              if (!ID.test(id) || (await exists(branch))) continue;
+              const head = await land(tip, [dir], `build(catalog): add ${id}`);
+              const body = execFileSync("node", [`${tools}/catalog-tools/dist/cli.js`, "proposal-body", "--entry", `${dir}/final.json`, "--facts", `${dir}/facts.json`], { encoding: "utf8" });
+              await github.rest.git.createRef({ owner, repo, ref: `refs/heads/${branch}`, sha: head });
+              const pr = await github.rest.pulls.create({ owner, repo, head: branch, base, title: `build(catalog): add ${id}`, body: body.slice(0, 60000) });
+              core.info(`${id}: #${pr.data.number}`);
+            }
+
+            // Open add pull requests: the same pull request gets the fuller entry, on top of its head.
+            for (const dir of dirs("refresh")) {
+              const pull = JSON.parse(fs.readFileSync(`${dir}/pull.json`, "utf8"));
+              const pr = (await github.rest.pulls.get({ owner, repo, pull_number: pull.number })).data;
+              // Only if nobody pushed since the find job read it, and only an add branch of this repository.
+              if (pr.state !== "open" || pr.head.sha !== pull.sha || pr.head.repo?.full_name !== `${owner}/${repo}` ||
+                !/(^|\/)add-[a-z0-9-]+$/.test(pr.head.ref)) continue;
+              const head = await land(pr.head.sha, [dir], `build(catalog): fill the display fields of ${pull.id}`);
+              await github.rest.git.updateRef({ owner, repo, ref: `heads/${pr.head.ref}`, sha: head, force: false });
+              core.info(`#${pull.number}: refreshed`);
+            }
+
+            // Listed apps: one pull request for all, display fields only.
+            const backfill = dirs("backfill");
+            if (backfill.length && !(await exists("discover/backfill"))) {
+              // On the commit the entries were read from, so a change merged since is not undone.
+              const head = await land(context.sha, backfill, "build(catalog): fill the display fields of listed apps");
+              await github.rest.git.createRef({ owner, repo, ref: "refs/heads/discover/backfill", sha: head });
+              const names = backfill.map((dir) => "`" + JSON.parse(fs.readFileSync(`${dir}/final.json`, "utf8")).id + "`").join(", ");
+              const pr = await github.rest.pulls.create({ owner, repo, head: "discover/backfill", base,
+                title: "build(catalog): fill the display fields of listed apps",
+                body: `Adds the icon, screenshots, licence or description that these entries lacked: ${names}.\n\n` +
+                  "Nothing they install changes: the pins, hosts and privileges stay. Screenshots marked `by: tizenshelf` are frames made in the emulator." });
+              core.info(`backfill: #${pr.data.number}`);
+            }
