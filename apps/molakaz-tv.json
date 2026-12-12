@@ -49,5 +49,15 @@
     "support": "https://github.com/benosss/molakaz-tv/issues",
     "homepage": "https://benosss.github.io/molakaz-tv/film.html",
     "source": "https://github.com/benosss/molakaz-tv"
-  }
+  },
+  "observedHosts": [
+    "api.open-meteo.com",
+    "charts.youtube.com",
+    "github.com",
+    "ipwho.is",
+    "open.spotify.com",
+    "raw.githubusercontent.com",
+    "release-assets.githubusercontent.com",
+    "www.netflix.com"
+  ]
 }
