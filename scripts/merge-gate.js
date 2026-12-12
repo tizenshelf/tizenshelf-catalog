@@ -5,6 +5,8 @@
 "use strict";
 
 const SHA = /^[0-9a-f]{40}$/;
+// GitHub's own account "web-flow": it commits for whoever writes through the API or the web, the bot too.
+const WEB_FLOW_ID = 19864447;
 
 /**
  * @param {object} facts
@@ -46,7 +48,9 @@ function mayMerge(facts) {
   if (
     !Array.isArray(pr.commits) ||
     pr.commits.length === 0 ||
-    pr.commits.some((commit) => commit.authorId !== facts.botId || commit.committerId !== facts.botId)
+    pr.commits.some(
+      (commit) => commit.authorId !== facts.botId || ![facts.botId, WEB_FLOW_ID].includes(commit.committerId)
+    )
   ) {
     reasons.push("Not every commit of the pull request was authored and committed by the update bot.");
   } else if (pr.commits.some((commit) => commit.verified !== true)) {

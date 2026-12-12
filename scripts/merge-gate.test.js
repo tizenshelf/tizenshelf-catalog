@@ -67,6 +67,14 @@ test("the pull request must be the bot's own bump branch in this repository", ()
   refused(withPr({ commits: [{ authorId: 77, committerId: 77 }] }), /signature GitHub verified/);
 });
 
+test("the bot's commits through the API, committed by GitHub's web-flow and verified, merge", () => {
+  // Pull request 158: author tizenshelf-update[bot] 363935857, committer web-flow 19864447, signature valid.
+  const commits = [{ authorId: 363935857, committerId: 19864447, verified: true }];
+  assert.deepEqual(mayMerge({ ...good(), botId: 363935857, ...withPr({ userId: 363935857, commits }) }), { merge: true, reasons: [] });
+  refused({ botId: 363935857, ...withPr({ userId: 363935857, commits: [{ ...commits[0], verified: false }] }) }, /signature GitHub verified/);
+  refused(withPr({ commits: [{ authorId: 19864447, committerId: 19864447, verified: true }] }), /Not every commit/);
+});
+
 test("a force-push after the scan stops the merge", () => {
   refused({ currentHead: "b".repeat(40) }, /changed after it was scanned/);
   refused({ decision: { label: "auto-merge", wouldMerge: true, scannedSha: "c".repeat(40) } }, /does not match/);
