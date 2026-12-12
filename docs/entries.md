@@ -114,6 +114,18 @@ store keeps when it repacks the app. Without it, the store removes them all:
 List only what the app's own `config.xml` has and needs. Any change to the
 list needs a reviewer.
 
+`effects` say what the app does to the TV beyond its privileges. The scan
+finds them, and the entry lists exactly what it found:
+
+- `listens`: a service runs a server that other devices can reach (it is
+  not bound to the TV's own address alone);
+- `home-network`: the app names or reaches a device on the home network;
+- `comes-forward`: a service launches an app, for example to bring the app
+  back to the front;
+- `service`: the app has a service, which runs without its page.
+
+The review card shows them. An update that adds one waits for the owner.
+
 `observedHosts` are the hosts that the app reached in the emulator run, at
 all clock settings together. They do not include the website's own
 `siteHosts`. The scan report prints the list to copy. While the list misses
