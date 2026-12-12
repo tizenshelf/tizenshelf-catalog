@@ -1,0 +1,59 @@
+{
+  "id": "pc-stream",
+  "name": "PC Stream",
+  "summary": "Shows the screen and sound of your Windows PC on the TV over your home network.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "vvlyezko/pcstream-tizen",
+    "ownerId": 346560628,
+    "tag": "v1.0.0",
+    "asset": "PCStream-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/vvlyezko/pcstream-tizen/releases/download/v1.0.0/PCStream-unsigned.wgt",
+    "sha256": "89b5aebc08b2dd1ffa2fad5e6c8c8831df0ebfd84f96315b8ce7facb31c3b69c",
+    "size": 27946
+  },
+  "author": {
+    "name": "vvlyezko",
+    "confirmed": false,
+    "github": "vvlyezko"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:20:29.559Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/vvlyezko/pcstream-tizen/v1.0.0/pc/renderer/icon.png",
+    "sha256": "f3470d41257afd490fe21a4e9e08b83b79ca9fd1438772ee61c90479587fb864",
+    "size": 14361
+  },
+  "description": "PC Stream sends the screen of a Windows PC, or one window, with its sound to the TV over your home network, by cable or Wi-Fi.\n\nYou also need the PC Stream program on the PC, and a graphics card that can encode video (NVENC).",
+  "tags": [
+    "screen-sharing",
+    "pc"
+  ],
+  "released": "2026-10-23",
+  "license": "MIT",
+  "links": {
+    "support": "https://github.com/vvlyezko/pcstream-tizen/issues",
+    "source": "https://github.com/vvlyezko/pcstream-tizen"
+  },
+  "requires": [
+    "gaming-pc"
+  ]
+}
