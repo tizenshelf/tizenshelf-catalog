@@ -23,6 +23,11 @@ test("a refusal is tried three times and ends as an outside-service error", () =
   assert.match(r.stdout, /::error title=outside service::.* failed 3 times/);
 });
 
+test("GitHub's server error on a push is tried again", () => {
+  const r = retry('echo "remote: fatal error in commit_refs_rules"; exit 1');
+  assert.equal(r.stdout.match(/^remote: fatal error/gm).length, 3);
+});
+
 test("a failure of another kind is not tried again", () => {
   const r = retry('echo "sha256sum: WARNING: 1 computed checksum did NOT match"; exit 2');
   assert.equal(r.status, 2);
