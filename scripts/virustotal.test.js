@@ -2,7 +2,8 @@
 "use strict";
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { lookup, lookupAll, parse, summarize, main } = require("./virustotal.js");
+const crypto = require("node:crypto");
+const { lookup, submit, lookupAll, parse, summarize, main } = require("./virustotal.js");
 
 const HASH = "a".repeat(64);
 const stats = (malicious, suspicious = 0) => ({ malicious, suspicious, undetected: 60, harmless: 0, timeout: 1 });
@@ -14,7 +15,7 @@ const io = (...replies) => {
     apiKey: "k",
     sleep: async () => calls.push("sleep"),
     fetch: async (url, init) => {
-      calls.push({ url, key: init.headers["x-apikey"] });
+      calls.push({ url, key: init.headers && init.headers["x-apikey"] });
       const next = replies.shift();
       if (next instanceof Error) throw next;
       return next;
@@ -55,6 +56,62 @@ test("a refusal, a server error or a lost connection waits and tries again, thre
   // A broken or unreachable service gets the same tries; a scan's verdict never comes from it.
   assert.equal((await lookup(HASH, io(reply(503), new Error("reset"), reply(404)))).status, "unknown");
   assert.equal((await lookup(HASH, io(reply(502), reply(503), reply(500)))).status, "error");
+});
+
+// A package VirusTotal does not know: its public file, the upload's answer, then the analysis.
+const PACKAGE = Buffer.from("a widget");
+const PACKAGE_HASH = crypto.createHash("sha256").update(PACKAGE).digest("hex");
+const URL = "https://github.com/someone/app/releases/download/1.0/app.wgt";
+const file = (bytes = PACKAGE) => ({ status: 200, arrayBuffer: async () => bytes });
+const queued = reply(200, { data: { id: "an-analysis", type: "analysis" } });
+const analysis = (status, stats = {}) =>
+  reply(200, { data: { attributes: { status, stats } }, meta: { file_info: { sha256: PACKAGE_HASH } } });
+const clean = { malicious: 0, suspicious: 0, undetected: 62, harmless: 0 };
+
+test("an unknown package is uploaded from its public address and its analysis decides", async () => {
+  const fake = io(reply(404), file(), queued, analysis("queued"), analysis("completed", clean));
+  const result = await lookupAll({ app: PACKAGE_HASH }, fake, { app: URL });
+  assert.deepEqual(result, { status: "clean", results: [{ id: "app", hash: PACKAGE_HASH, status: "clean", stats: clean, uploaded: true }] });
+  const urls = fake.calls.filter((c) => c !== "sleep").map((c) => [c.url, c.key]);
+  assert.deepEqual(urls, [
+    ["https://www.virustotal.com/api/v3/files/" + PACKAGE_HASH, "k"],
+    [URL, undefined],
+    ["https://www.virustotal.com/api/v3/files", "k"],
+    ["https://www.virustotal.com/api/v3/analyses/an-analysis", "k"],
+    ["https://www.virustotal.com/api/v3/analyses/an-analysis", "k"]
+  ]);
+  assert.match(summarize(result), /`app`: uploaded for this scan, no detection/);
+});
+
+test("an uploaded package that an engine flags is a detection", async () => {
+  const fake = io(file(), queued, analysis("completed", { ...clean, malicious: 1 }));
+  assert.equal((await submit(PACKAGE_HASH, URL, fake)).status, "detected");
+});
+
+test("an analysis that does not finish in 30 minutes stays not known", async () => {
+  const fake = io(file(), queued, ...Array.from({ length: 30 }, () => analysis("in-progress")));
+  const result = await submit(PACKAGE_HASH, URL, fake);
+  assert.deepEqual(result, { status: "unknown", uploaded: true });
+  assert.equal(fake.calls.filter((c) => c === "sleep").length, 30);
+  assert.match(summarize({ status: "unknown", results: [{ id: "app", hash: PACKAGE_HASH, ...result }] }), /not analysed within 30 minutes/);
+});
+
+test("only the file with the pinned hash goes up, from an https address", async () => {
+  for (const [url, answers] of [
+    [URL, [file(Buffer.from("another file"))]],
+    [URL, [reply(404)]],
+    [URL, [new Error("offline")]],
+    ["http://example.com/app.wgt", []],
+    [undefined, []]
+  ]) {
+    const fake = io(...answers);
+    assert.deepEqual(await submit(PACKAGE_HASH, url, fake), { status: "unknown" });
+    assert.ok(!fake.calls.some((c) => c.url && c.url.startsWith("https://www.virustotal.com/")));
+  }
+  // An analysis of another file, or a refused upload, is an error.
+  assert.equal((await submit(PACKAGE_HASH, URL, io(file(), reply(400)))).status, "error");
+  const other = reply(200, { data: { attributes: { status: "completed", stats: clean } }, meta: { file_info: { sha256: HASH } } });
+  assert.equal((await submit(PACKAGE_HASH, URL, io(file(), queued, other))).status, "error");
 });
 
 test("without a key nothing is asked", async () => {
@@ -113,10 +170,10 @@ test("the summary names every package and links its report", () => {
       { id: "four", hash: "", status: "error" }
     ]
   });
-  assert.match(text, /nothing was uploaded/);
+  assert.match(text, /uploaded from its public address/);
   assert.match(text, /`one`: \*\*detected\*\*: 2 malicious, 1 suspicious, 50 undetected, 0 harmless \(\[report\]\(https:\/\/www\.virustotal\.com\/gui\/file\/a{64}\)\)/);
   assert.match(text, /`two`: no detection/);
-  assert.match(text, /`three`: not known to VirusTotal/);
+  assert.match(text, /`three`: not known to VirusTotal, and not uploaded/);
   assert.match(text, /`four`: the lookup failed/);
   assert.match(summarize({ status: "error", results: [] }), /No package was looked up/);
 });

@@ -35,8 +35,10 @@ The scan also asks GitHub and npm itself about the entry's source:
 The scan never takes these facts from the pull request.
 
 When the `VT_API_KEY` secret is set, the scan also looks up each package on
-VirusTotal by its SHA-256 hash. It never uploads the package. The comment
-shows the verdicts of the engines. A package that VirusTotal has not seen is
+VirusTotal by its SHA-256 hash. When VirusTotal does not know the package,
+the scan downloads it from the entry's public address, checks the pinned
+hash and uploads it. Then it waits up to 30 minutes for the analysis. The
+comment shows the verdicts of the engines. A package without an analysis is
 "not known", not clean.
 
 A bot comment shows the result and sets the label `needs-review`.
@@ -70,8 +72,8 @@ A change merges without a reviewer only when all of these are true:
 - The emulator run is clean at every clock setting.
 - YARA has no new match. ClamAV and OSV are clean.
 - No VirusTotal engine flags the package. When the lookup is set up, it did
-  not fail and VirusTotal knows every package. A package it has never seen
-  waits for a person.
+  not fail and VirusTotal has an analysis of every package. A package without
+  an analysis after the upload and 30 minutes waits for a person.
 - The revoked versions only grew.
 - No `upstream-changed` or `rescan-match` issue is open for the entry (see
   below).

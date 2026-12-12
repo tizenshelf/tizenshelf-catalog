@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # The package hashes of exactly the scanned commit, read through the API from its entries.
+  # The package hashes and addresses of exactly the scanned commit, read through the API from its entries.
   hashes:
     name: hashes
     if: >-
@@ -43,6 +43,7 @@ jobs:
       contents: read
     outputs:
       hashes: ${{ steps.hashes.outputs.hashes }}
+      urls: ${{ steps.hashes.outputs.urls }}
     steps:
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
@@ -68,26 +69,30 @@ jobs:
               owner, repo, basehead: `${pr.base.sha}...${run.head_sha}`, per_page: 100,
             });
             const hashes = {};
+            const urls = {};
             for (const file of (comparison.data.files ?? []).slice(0, 20)) {
               const id = /^apps\/([a-z0-9][a-z0-9-]{1,38}[a-z0-9])\.json$/.exec(file.filename)?.[1];
               if (!id || !['added', 'modified'].includes(file.status)) continue;
               const content = (await github.rest.repos.getContent({ owner, repo, path: file.filename, ref: run.head_sha })).data;
               try {
-                const sha = JSON.parse(Buffer.from(content.content, 'base64').toString('utf8')).artifact.sha256;
+                const { sha256: sha, url } = JSON.parse(Buffer.from(content.content, 'base64').toString('utf8')).artifact;
                 hashes[id] = /^[0-9a-f]{64}$/.test(sha) ? sha : '';
+                if (typeof url === 'string' && url.length <= 500 && /^https:\/\/\S+$/.test(url)) urls[id] = url;
               } catch {
                 hashes[id] = '';
               }
             }
             core.setOutput('hashes', JSON.stringify(hashes));
+            core.setOutput('urls', JSON.stringify(urls));
 
-  # VirusTotal by hash only (scripts/virustotal.js, never an upload). The key goes to this one step;
-  # the job can only read this repository, and the step does not get even that token.
+  # VirusTotal by hash (scripts/virustotal.js); a package it does not know is uploaded from its public
+  # address and its analysis awaited for up to 30 minutes. The key goes to this one step; the job can
+  # only read this repository, and the step does not get even that token.
   virustotal:
     name: virustotal
     needs: hashes
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 45
     # VT_API_KEY is a secret of this environment, which only main may use.
     environment: catalog-virustotal
     permissions:
@@ -102,6 +107,7 @@ jobs:
       - id: lookup
         env:
           HASHES: ${{ needs.hashes.outputs.hashes }}
+          URLS: ${{ needs.hashes.outputs.urls }}
           VT_API_KEY: ${{ secrets.VT_API_KEY }}
         run: node scripts/virustotal.js
 

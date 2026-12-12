@@ -131,7 +131,7 @@ test("a merge waits for every check and the review card; only the dynamic run ma
 test("a VirusTotal detection, a failed lookup or none at all need a person", () => {
   refused({ virustotal: { status: "detected" } }, /VirusTotal engines flag/);
   refused({ virustotal: { status: "error" } }, /VirusTotal lookup failed/);
-  refused({ virustotal: { status: "unknown" } }, /VirusTotal has never seen/);
+  refused({ virustotal: { status: "unknown" } }, /VirusTotal has no analysis/);
   refused({ virustotal: undefined }, /VirusTotal lookup failed/);
   assert.equal(mayMerge({ ...good(), virustotal: { status: "not-configured" } }).merge, true);
 });
