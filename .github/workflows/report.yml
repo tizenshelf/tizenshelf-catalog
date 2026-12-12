@@ -308,7 +308,11 @@ jobs:
               } else {
                 footer = approve;
               }
-              const body = `${marker}\n${report}\n${footer}\n`;
+              // A new app can be tried on a TV before it merges: the store's developer preview opens a pull request.
+              const preview = files.some((file) => file.status === 'added')
+                ? `To see it on a TV with TizenShelf: Settings, For developers, #${prNumber}.\n\n`
+                : '';
+              const body = `${marker}\n${report}\n${preview}${footer}\n`;
               const comments = await github.paginate(github.rest.issues.listComments, {
                 owner, repo, issue_number: prNumber, per_page: 100,
               });
