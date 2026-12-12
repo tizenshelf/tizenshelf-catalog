@@ -47,5 +47,11 @@
   "links": {
     "support": "https://github.com/Ws3r211/stremio-lite-tizenbrew/issues",
     "source": "https://github.com/Ws3r211/stremio-lite-tizenbrew"
-  }
+  },
+  "observedHosts": [
+    "cinemeta-catalogs.strem.io",
+    "images.metahub.space",
+    "live.metahub.space",
+    "v3-cinemeta.strem.io"
+  ]
 }
