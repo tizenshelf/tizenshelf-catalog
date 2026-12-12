@@ -13,8 +13,8 @@ The scan runs on every pull request, without any secret. It:
 1. downloads the package and checks the pinned size and hash;
 2. unpacks the package;
 3. reads every file, whatever its name, for privileges, hosts, `eval`,
-   remote scripts, `child_process`, the shared folder, the port of the debug
-   bridge (sdbd), obfuscated code and native binaries;
+   remote scripts, `child_process`, servers, the shared folder, the port of
+   the debug bridge (sdbd), obfuscated code and native binaries;
 4. runs ClamAV, OSV-Scanner and YARA, with the rules in [`yara/`](../yara);
 5. runs the app in the TV emulator of the TizenShelf repository, with the
    clock at now, +30, +90 and +365 days;
@@ -67,8 +67,9 @@ A change merges without a reviewer only when all of these are true:
 - Only the version pins changed: the `source` tag, version, commit and
   asset, and the `artifact`. Every other field is the same.
 - The facts from GitHub and npm match the entry.
-- Nothing that the app asks for or talks to grew.
-- No scan finding is new. A changed file counts all its findings as new.
+- Nothing that the app asks for or talks to grew (see "How an update is
+  compared" below).
+- No scan finding is new.
 - The emulator run is clean at every clock setting.
 - YARA has no new match. ClamAV and OSV are clean.
 - No VirusTotal engine flags the package. When the lookup is set up, it did
@@ -92,6 +93,53 @@ reviewer decides.
 Automatic merging works only while the repository variable
 `AUTO_MERGE_ENABLED` is `true`. Today it is off. The label then says what
 would have happened, and a reviewer merges.
+
+## How an update is compared
+
+Each rule compares the update with the version that the owner already
+approved. A rule lets a change through only where a stronger check shows
+that the change gives the app no new reach.
+
+- **Hosts in code and hosts in text.** A host in code (a request, a script
+  source, an import) is a host that the app talks to. A host only in a link
+  (`href`) or in a document (readme, licence, text file) is shown as a note.
+  Why this is safe: the store repacks every app so that on the TV it can open
+  only the hosts of its entry. A link does not change that list. A host that
+  moves from a link into code is new and waits.
+- **New domains.** A new host of a domain that the app already used (for
+  example `cdn.example.org` next to `api.example.org`) is a note. A new domain
+  waits. The domain comes from the public suffix list, so on shared domains
+  such as `github.io` every name is its own owner: `b.github.io` is new next
+  to `a.github.io`. To reach a new owner, an attacker needs a new domain, and
+  that waits.
+- **The TV itself.** `localhost` and `127.0.0.1` are the TV, not a host. The
+  scan still shows each new local address as a `loopback` finding.
+- **The home network.** Private addresses (`10.x`, `172.16-31.x`, the `192.168` range,
+  `.local` names) reach devices in the home: a PC, a NAS, a router. An update
+  that starts to reach them waits, unless the entry says that the app needs
+  an own server or a gaming PC (`requires`). The store page shows that need.
+  An app that reached the home network before keeps doing so without a wait.
+- **Servers on the TV.** A server that the app starts lets other devices, or
+  other apps, reach it. The scan quotes each one with the interface that it
+  binds (`0.0.0.0` is every network). A new server waits.
+- **Hosts that the emulator run reached.** The entry's `observedHosts` lists
+  them. An update waits when the run reaches a domain that neither `hosts`
+  nor `observedHosts` has. An entry without the list waits until a person
+  adds it once, from the list that the report prints.
+- **Findings.** A finding is the code that it quotes, wherever it is. A
+  bundle's file names change with every build, and so do the short names
+  that a minifier gives. For findings whose meaning is the address or script
+  that they quote (`loopback`, `remote-script`, `websocket`, obfuscated
+  code), names of up to three letters compare as one. For `eval` and the
+  rules like it, the quote must be the same. Any new quote waits.
+- **Binary files.** A native or WebAssembly file is new when its bytes
+  changed, whatever its name. A changed binary waits, because the scan cannot
+  read it.
+- **YARA.** A match is new when the rule matches bytes that it did not match
+  before. A renamed file with the same bytes is not new.
+
+The report lists the notes under "Seen, and not a reason to wait", so a
+person can still read them.
 
 ## Approval by the owner
 
