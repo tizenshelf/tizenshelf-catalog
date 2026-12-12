@@ -44,5 +44,8 @@ test("one line per waiting update, its reason taken from the card, the switch le
       "This list changes by itself every hour. Approve a pull request to merge it.\n"
   );
   assert.equal(body([], now), "Nothing waits for you.\n");
-  assert.equal(reasonOf(card.replace(/\*\*Not merged[^]*$/, "_It merges next._")), "The card says it merges next.");
+  // A cleared update that is still open: never "merges next", the card is out of date.
+  const cleared = card.replace(/\*\*Not merged[^]*$/, "_It merges next._");
+  assert.match(reasonOf(cleared, true), /^Every check passed, but main moved since the scan/);
+  assert.match(reasonOf(cleared, false), /did not merge: read the merge job/);
 });

@@ -18,12 +18,15 @@ const items = (text) =>
 /**
  * Why a review card's pull request waits, in one line: the scan's own reasons when the gate says
  * the scan wants a person, else the gate's first reason that is not the switch. Reason texts are
- * the tools' fixed sentences; anything from a package in them is a code span.
+ * the tools' fixed sentences; anything from a package in them is a code span. `behind` says that
+ * main moved past the pull request: a cleared update is then not merged (merge-pr.js) until the
+ * update bot makes it again on main.
  */
-function reasonOf(card) {
+function reasonOf(card, behind = false) {
   if (!card) return "No review card yet: the scan has not reported.";
   const gate = card.split("**Not merged automatically:**")[1];
-  if (!gate) return "The card says it merges next.";
+  if (!gate && behind) return "Every check passed, but main moved since the scan: the update bot makes it again on main within the hour.";
+  if (!gate) return "Every check passed, but it did not merge: read the merge job of its last report run.";
   const reasons = items(gate).filter((reason) => !SWITCH.test(reason));
   const scan = items((card.split("## Decision")[1] || "").split("\n## ")[0]);
   const line = reasons.some((reason) => SCAN.test(reason)) && scan.length ? scan.join(" ") : reasons[0];
@@ -31,7 +34,7 @@ function reasonOf(card) {
   return line.length > 300 ? `${line.slice(0, 299)}…` : line;
 }
 
-/** The issue's text for the waiting pull requests: [{ number, title, createdAt, card }]. */
+/** The issue's text for the waiting pull requests: [{ number, title, createdAt, card, behind }]. */
 function body(waiting, now) {
   if (!waiting.length) return "Nothing waits for you.\n";
   const hours = (time) => Math.round((now - Date.parse(time)) / 3600000);
@@ -39,7 +42,7 @@ function body(waiting, now) {
     .sort((a, b) => a.number - b.number)
     .map((pr) => {
       const title = String(pr.title).replace(/[`\r\n]+/g, " ").slice(0, 80);
-      return `- #${pr.number} \`${title}\`, ${hours(pr.createdAt)} h: ${reasonOf(pr.card)}`;
+      return `- #${pr.number} \`${title}\`, ${hours(pr.createdAt)} h: ${reasonOf(pr.card, pr.behind)}`;
     });
   return `${lines.join("\n")}\n\nThis list changes by itself every hour. Approve a pull request to merge it.\n`;
 }
@@ -52,7 +55,8 @@ async function sweepWaits({ github, context, botId = Number(process.env.UPDATE_B
   for (const pr of open.filter((candidate) => candidate.user && candidate.user.id === botId)) {
     const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
     const card = comments.find((comment) => comment.body && comment.body.startsWith(CARD) && comment.user && comment.user.type === "Bot");
-    waiting.push({ number: pr.number, title: pr.title, createdAt: pr.created_at, card: card && card.body });
+    const behind = (await github.rest.repos.compareCommitsWithBasehead({ owner, repo, basehead: `${pr.base.ref}...${pr.head.sha}` })).data.behind_by > 0;
+    waiting.push({ number: pr.number, title: pr.title, createdAt: pr.created_at, card: card && card.body, behind });
   }
   const text = body(waiting, now);
   const issues = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: "open", creator: "github-actions[bot]", per_page: 100 });
