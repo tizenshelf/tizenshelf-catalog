@@ -80,6 +80,19 @@ A change merges without a reviewer only when all of these are true:
   below).
 - The head commit of the pull request is still the scanned commit.
 
+TizenShelf's own store is the exception that needs no switch: its release
+already has the owner's approval. The `release` workflow of
+`tizenshelf/tizenshelf` builds it at a tag, and its signing jobs wait for the
+owner's "Approve and deploy". When the update bot proposes that release, the
+`report` workflow checks that the package's build provenance (Sigstore) names
+that workflow at that tag, with this file and hash, and that the owner
+approved the run that it names. Then the update counts as approved by the
+owner, as if he had approved the pull request. Every other rule above still
+holds: the bot's signed commits, only version pins, VirusTotal, the open
+issues and the scanned head. The scan's findings are shown on the card, and
+do not stop it. To pass this, an attacker needs a release that the owner
+deployed, or the owner's account.
+
 A new app always needs a reviewer. So does a change to `rollout`, and any
 change outside app entries. When an update does not qualify, the comment on
 the pull request lists what blocked it.
