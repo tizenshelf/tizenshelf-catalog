@@ -62,8 +62,8 @@ A change merges without a reviewer only when all of these are true:
   account `web-flow` commits and signs them. The committer is the bot or
   `web-flow`.
 - The pull request changes only app entries.
-- A reviewer approved the app before: it has a `reviewed` or `verified`
-  badge.
+- The app is listed already. The owner approved it when it was added, so
+  an app with any badge (`community`, `reviewed` or `verified`) qualifies.
 - Only the version pins changed: the `source` tag, version, commit and
   asset, and the `artifact`. Every other field is the same.
 - The facts from GitHub and npm match the entry.
@@ -181,7 +181,9 @@ Stores up to 0.7.0 ignore it.
 ## Badges in full
 
 - `reviewed`: a reviewer looked at the package and its entry.
-- `community`: listed and scanned, but not reviewed.
+- `community`: listed and scanned, but not reviewed in depth. The owner
+  approved the listing. Its updates merge alone when they pass every rule
+  under "Automatic merge", like the updates of the other badges.
 - `verified`: all of these are true:
   - The rebuild from the source tag matches the published package in every
     file, apart from signature files and zip timestamps. The rebuild uses the
