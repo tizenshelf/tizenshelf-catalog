@@ -43,5 +43,8 @@
   "links": {
     "support": "https://github.com/LeiYi1196/bili-tv-tizen/issues",
     "source": "https://github.com/LeiYi1196/bili-tv-tizen"
-  }
+  },
+  "observedHosts": [
+    "api.bilibili.com"
+  ]
 }
