@@ -13,7 +13,7 @@ function fake(state) {
   const calls = [];
   const record = (name) => async (args) => {
     calls.push([name, args]);
-    if (name === "merge" && state.refuse) throw Object.assign(new Error("no"), { status: 405 });
+    if (name === "merge" && state.refuse) throw Object.assign(new Error("no"), { status: 405, response: { data: { message: "Base `branch`\nwas modified" } } });
     return { data: {} };
   };
   const lists = new Map();
@@ -74,7 +74,7 @@ test("an approved change that cannot merge says why on the pull request", async 
   const refused = fake({ reviews: [approval], refuse: true });
   await refused.run();
   assert.deepEqual(names(refused.calls), ["merge", "comment"]);
-  assert.match(refused.calls[1][1].body, /GitHub refused the merge \(405\)/);
+  assert.match(refused.calls[1][1].body, /GitHub refused the merge \(405\): `Base  branch was modified`/);
 });
 
 test("an organization's repository takes the owner's id from the workflow, not the repository", async () => {
