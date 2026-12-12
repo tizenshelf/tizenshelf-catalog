@@ -48,5 +48,8 @@
   "links": {
     "support": "https://github.com/Heymez0/PureTV/issues",
     "source": "https://github.com/Heymez0/PureTV"
-  }
+  },
+  "observedHosts": [
+    "api.open-meteo.com"
+  ]
 }
