@@ -28,7 +28,9 @@ jobs:
       contents: read # the script and the workflow files' schedules
       actions: read # every workflow's runs
       issues: write # open, update, remind and close the status issue; keep "Updates that wait"
-      pull-requests: read # the update bot's open pull requests and their review cards
+      pull-requests: read # the update bot's open pull requests, their review cards and approvals
+      checks: read # what still stops each one from merging (merge-gate.js blockers)
+      statuses: read # its review-card status
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

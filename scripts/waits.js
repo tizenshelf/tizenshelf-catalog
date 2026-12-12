@@ -4,10 +4,15 @@
 // holds only the card's fixed reason texts and the pull request's own number and title, bounded.
 "use strict";
 
+const { ownerApproved, blockers, WAITS_FOR_OWNER } = require("./merge-gate.js");
+
 const TITLE = "Updates that wait";
+// The owner's account (CODEOWNERS) by its number, as in merge.yml.
+const OWNER_ID = 362398322;
 const CARD = "<!-- tizenshelf-scan -->";
 const SWITCH = /^Automatic merging is switched off/;
 const SCAN = /^The scan says a person has to decide/;
+const NOT_MERGED = "**Not merged automatically:**";
 
 const items = (text) =>
   text
@@ -16,17 +21,18 @@ const items = (text) =>
     .map((line) => line.slice(2).trim());
 
 /**
- * Why a review card's pull request waits, in one line: the scan's own reasons when the gate says
- * the scan wants a person, else the gate's first reason that is not the switch. Reason texts are
- * the tools' fixed sentences; anything from a package in them is a code span. `behind` says that
- * main moved past the pull request: a cleared update is then not merged (merge-pr.js) until the
- * update bot makes it again on main.
+ * Why a review card's pull request waits, in one line. `stops` is what merge-gate.js's blockers()
+ * says stops the merge, the same function the merge reads. While it waits for the owner: the
+ * scan's own reasons when the gate says the scan wants a person, else the gate's first reason that
+ * is not the switch. Reason texts are the tools' fixed sentences; anything from a package in them
+ * is a code span.
  */
-function reasonOf(card, behind = false) {
+function reasonOf(card, stops = [WAITS_FOR_OWNER]) {
   if (!card) return "No review card yet: the scan has not reported.";
-  const gate = card.split("**Not merged automatically:**")[1];
-  if (!gate && behind) return "Every check passed, but main moved since the scan: the update bot makes it again on main within the hour.";
-  if (!gate) return "Every check passed, but it did not merge: read the merge job of its last report run.";
+  if (stops[0] !== WAITS_FOR_OWNER) {
+    return stops[0] ?? "Nothing stops it, but it did not merge: read the merge job of its last report run.";
+  }
+  const gate = card.split(NOT_MERGED)[1] || "";
   const reasons = items(gate).filter((reason) => !SWITCH.test(reason));
   const scan = items((card.split("## Decision")[1] || "").split("\n## ")[0]);
   const line = reasons.some((reason) => SCAN.test(reason)) && scan.length ? scan.join(" ") : reasons[0];
@@ -34,7 +40,7 @@ function reasonOf(card, behind = false) {
   return line.length > 300 ? `${line.slice(0, 299)}…` : line;
 }
 
-/** The issue's text for the waiting pull requests: [{ number, title, createdAt, card, behind }]. */
+/** The issue's text for the waiting pull requests: [{ number, title, createdAt, card, stops }]. */
 function body(waiting, now) {
   if (!waiting.length) return "Nothing waits for you.\n";
   const hours = (time) => Math.round((now - Date.parse(time)) / 3600000);
@@ -42,21 +48,33 @@ function body(waiting, now) {
     .sort((a, b) => a.number - b.number)
     .map((pr) => {
       const title = String(pr.title).replace(/[`\r\n]+/g, " ").slice(0, 80);
-      return `- #${pr.number} \`${title}\`, ${hours(pr.createdAt)} h: ${reasonOf(pr.card, pr.behind)}`;
+      return `- #${pr.number} \`${title}\`, ${hours(pr.createdAt)} h: ${reasonOf(pr.card, pr.stops)}`;
     });
   return `${lines.join("\n")}\n\nThis list changes by itself every hour. Approve a pull request to merge it.\n`;
 }
 
-async function sweepWaits({ github, context, botId = Number(process.env.UPDATE_BOT_ID), now = Date.now() }) {
+async function sweepWaits({ github, context, botId = Number(process.env.UPDATE_BOT_ID), ownerId = OWNER_ID, now = Date.now() }) {
   if (!Number.isInteger(botId) || botId <= 0) throw new Error("The update bot's numeric id is not set");
   const { owner, repo } = context.repo;
   const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: "open", per_page: 100 });
   const waiting = [];
   for (const pr of open.filter((candidate) => candidate.user && candidate.user.id === botId)) {
+    const head = pr.head.sha;
     const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: pr.number, per_page: 100 });
     const card = comments.find((comment) => comment.body && comment.body.startsWith(CARD) && comment.user && comment.user.type === "Bot");
-    const behind = (await github.rest.repos.compareCommitsWithBasehead({ owner, repo, basehead: `${pr.base.ref}...${pr.head.sha}` })).data.behind_by > 0;
-    waiting.push({ number: pr.number, title: pr.title, createdAt: pr.created_at, card: card && card.body, behind });
+    const reviews = await github.paginate(github.rest.pulls.listReviews, { owner, repo, pull_number: pr.number, per_page: 100 });
+    const statuses = await github.paginate(github.rest.repos.listCommitStatusesForRef, { owner, repo, ref: head, per_page: 100 });
+    const cardStatus = statuses.find((status) => status.context === "review-card")?.state;
+    // The gate's yes for this head: its card has no "not merged" part (report.yml).
+    const cleared = Boolean(card) && cardStatus === "success" && !card.body.includes(NOT_MERGED);
+    const stops = blockers({
+      approved: ownerApproved(reviews, ownerId, head),
+      cleared,
+      behind: (await github.rest.repos.compareCommitsWithBasehead({ owner, repo, basehead: `${pr.base.ref}...${head}` })).data.behind_by > 0,
+      checkRuns: await github.paginate(github.rest.checks.listForRef, { owner, repo, ref: head, per_page: 100 }),
+      card: cardStatus,
+    });
+    waiting.push({ number: pr.number, title: pr.title, createdAt: pr.created_at, card: card && card.body, stops });
   }
   const text = body(waiting, now);
   const issues = await github.paginate(github.rest.issues.listForRepo, { owner, repo, state: "open", creator: "github-actions[bot]", per_page: 100 });

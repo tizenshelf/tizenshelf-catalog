@@ -2,7 +2,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { mayMerge, ownerApproved, mergeBlockers } = require("./merge-gate.js");
+const { mayMerge, ownerApproved, mergeBlockers, blockers, WAITS_FOR_OWNER, MAIN_MOVED } = require("./merge-gate.js");
 
 const HEAD = "a".repeat(40);
 const good = () => ({
@@ -135,11 +135,23 @@ test("a merge waits for every check and the review card; only the dynamic run ma
     card: undefined,
   });
   assert.deepEqual(reasons, [
-    "The check `gate` has not finished.",
-    "The check `y ara ` did not pass.",
-    "No review card was posted for this commit yet.",
+    "The check `gate` has not finished: the merge is tried again when it finishes.",
+    "The check `y ara ` did not pass: a fix is a new head, which needs a new approval.",
+    "No review card was posted for this commit yet: the merge is tried again when the scan reports.",
   ]);
-  assert.deepEqual(mergeBlockers({ checkRuns: [], card: "success" }), ["No check has run on this commit."]);
+  assert.deepEqual(mergeBlockers({ checkRuns: [], card: "success" }), [
+    "No check has run on this commit yet: the merge is tried again when the checks finish.",
+  ]);
+});
+
+// The card and the list of waits said "merges next" for an update the merge would not take.
+test("what stops a merge: the approval, then a main that moved under a cleared update, then checks", () => {
+  const done = { checkRuns: [{ name: "scan", status: "completed", conclusion: "success" }], card: "success" };
+  assert.deepEqual(blockers({ approved: false, cleared: false, behind: false, ...done }), [WAITS_FOR_OWNER]);
+  assert.deepEqual(blockers({ approved: false, cleared: true, behind: true, ...done }), [MAIN_MOVED]);
+  assert.deepEqual(blockers({ approved: true, cleared: false, behind: true, ...done }), []);
+  assert.deepEqual(blockers({ approved: false, cleared: true, behind: false, ...done }), []);
+  assert.match(blockers({ approved: true, cleared: false, behind: false, ...done, card: undefined })[0], /No review card/);
 });
 
 test("a VirusTotal detection, a failed lookup or none at all need a person", () => {

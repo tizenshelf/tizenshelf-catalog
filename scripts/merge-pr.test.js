@@ -61,9 +61,13 @@ test("without an approval nothing is written; the bot's yes merges only on the s
   const bot = fake({});
   await bot.run({ bot: { scannedHead: HEAD, scannedBase: BASE } });
   assert.deepEqual(names(bot.calls), ["merge"]);
+  // Main moved: the update bot makes it again on main; the label must not ask for a person.
   const moved = fake({ main: "c".repeat(40) });
   await moved.run({ bot: { scannedHead: HEAD, scannedBase: BASE } });
-  assert.deepEqual(names(moved.calls), ["unlabel", "label"]);
+  assert.deepEqual(names(moved.calls), []);
+  const rescanned = fake({});
+  await rescanned.run({ bot: { scannedHead: "c".repeat(40), scannedBase: BASE } });
+  assert.deepEqual(names(rescanned.calls), ["unlabel", "label"]);
 });
 
 test("an approved change that cannot merge says why on the pull request", async () => {
