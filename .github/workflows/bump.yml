@@ -1,6 +1,6 @@
 name: bump
 
-# The update bot: every day it asks GitHub and npm for the newest version of each
+# The update bot: every hour it asks GitHub and npm for the newest version of each
 # listed app and opens a pull request per app that moved. The entry fields come
 # from the tools' own requests and from a download they measure, never from a
 # person's typing. The scan then reports on the pull request as on any other, and
@@ -13,7 +13,7 @@ name: bump
 # default token would not start the scan workflow.
 on:
   schedule:
-    - cron: "41 4 * * *"
+    - cron: "41 * * * *"
   # A new tools pin: the open update pull requests are made again on main, so they are scanned
   # with the new tools without anyone starting a run (scripts/open-bump-prs.sh).
   push:
