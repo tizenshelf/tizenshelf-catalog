@@ -65,5 +65,9 @@
     "support": "https://github.com/coloavs90/YingTV/issues",
     "homepage": "https://coloavs90.github.io/YingTV/app/",
     "source": "https://github.com/coloavs90/YingTV"
-  }
+  },
+  "observedHosts": [
+    "api.open-meteo.com",
+    "api.weather.gov"
+  ]
 }
