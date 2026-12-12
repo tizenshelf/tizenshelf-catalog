@@ -44,13 +44,15 @@ function pinFrames(text, commit, files) {
   const used = new Set();
   for (const shot of entry.screenshots ?? []) {
     if (shot.by !== "tizenshelf") continue;
-    const match = new RegExp(`/${PLACEHOLDER}/screenshots/(${entry.id}/[1-9]\\.jpg)$`).exec(shot.url);
-    const data = match && byName.get(match[1]);
+    // The file's name after the placeholder, <entry id>/<1 to 9>.jpg, compared as text.
+    const name = shot.url.split(`/${PLACEHOLDER}/screenshots/`)[1] ?? "";
+    const fits = name.startsWith(`${entry.id}/`) && /^[1-9]\.jpg$/.test(name.slice(entry.id.length + 1));
+    const data = fits && byName.get(name);
     if (!data) throw new Error(`${entry.id}: a screenshot by TizenShelf has no file`);
     const sha256 = crypto.createHash("sha256").update(data).digest("hex");
-    if (data.length !== shot.size || sha256 !== shot.sha256) throw new Error(`${entry.id}: ${match[1]} does not match its pin`);
+    if (data.length !== shot.size || sha256 !== shot.sha256) throw new Error(`${entry.id}: ${name} does not match its pin`);
     shot.url = shot.url.replace(`/${PLACEHOLDER}/`, `/${commit}/`);
-    used.add(match[1]);
+    used.add(name);
   }
   if (used.size !== byName.size) throw new Error(`${entry.id}: a screenshot file is not in the entry`);
   return JSON.stringify(entry, null, 2) + "\n";
