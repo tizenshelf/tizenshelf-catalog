@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.5.6",
-    "asset": "NuvioTV-Tizen-1.5.6.wgt"
+    "tag": "1.5.9",
+    "asset": "NuvioTV-Tizen-1.5.9.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.5.6/NuvioTV-Tizen-1.5.6.wgt",
-    "sha256": "225db20e19929902fcad7214b30898d86097276ff51b9a7e561b042d2f21d1c7",
-    "size": 8958907
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.5.9/NuvioTV-Tizen-1.5.9.wgt",
+    "sha256": "f9b71a34ccc2a110c7978ca77d72ab891df60bbfe8054e4c91ec108616c74500",
+    "size": 10523224
   },
   "author": {
     "name": "NuvioMedia",
@@ -39,6 +39,11 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-02T10:22:25Z"
   },
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/1.5.3/assets/images/tizenIcon.png",
     "sha256": "cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994",
@@ -73,9 +78,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-08",
+  "released": "2026-12-12",
   "listed": "2026-12-01",
-  "changes": "TV stability\n\n- Fix a cold-start freeze on legacy / 1 GB LG webOS TVs when Nuvio is opened from Recent after the TV powers on. The TV could treat the app as idle during the first Home bootstrap and freeze the renderer; the existing Ambient Mode 1 s tick now starts before the heavy initialization on those sets. Modern TVs keep the previous order.\n\nHome and library\n\n- Blur unwatched episode stills in Continue Watching like Android TV (#2087)\n- Start expanded-card trailers without the extra Tizen wait (#2086)\n- Draw Continue Watching poster titles under the artwork (#2072)\n- Bound cold-start…",
+  "changes": "Improvements & Fixes\n- Fixed a black screen on Samsung TVs that prevented Nuvio TV 1.5.8 from starting after a fresh install or an update (#2144, #2145, @WhiteGiso)\n- Restored the startup script order on webOS and in the browser for both modern and legacy builds (@WhiteGiso)\n- Keep the launch screen visible until the first screen is ready, with the Android TV loading indicator and fade transition (#2141, @loykee, @WhiteGiso)\n\nIf your TV shows a black screen on 1.5.8, install 1.5.9 over the existing app. There is no need to clear your data.",
   "languages": [
     "en",
     "ar",
@@ -115,10 +120,5 @@
     "vi",
     "zh-CN",
     "zh-TW"
-  ],
-  "effects": [
-    "home-network",
-    "listens",
-    "service"
   ]
 }
