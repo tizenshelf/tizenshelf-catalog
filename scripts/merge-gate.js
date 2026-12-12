@@ -71,7 +71,7 @@ function mayMerge(facts) {
   }
   const vt = facts.virustotal && facts.virustotal.status;
   if (vt === "detected") reasons.push("VirusTotal engines flag a package of this change (see the report above).");
-  else if (vt === "unknown") reasons.push("VirusTotal has never seen a package of this change.");
+  else if (vt === "unknown") reasons.push("VirusTotal has no analysis of a package of this change (not uploaded, or not finished in time).");
   else if (vt !== "clean" && vt !== "not-configured") reasons.push("The VirusTotal lookup failed or gave no result.");
   return { merge: reasons.length === 0, reasons };
 }

@@ -43,9 +43,11 @@
 
 - **Environment `catalog-virustotal`** (branch `main` only, no reviewers).
   It holds the secret `VT_API_KEY`, a VirusTotal API key. The free public key
-  is enough. Only the lookup step of `report.yml` gets it, and the step only
-  looks up hashes. Without the key, the review card says "VirusTotal: not
-  configured".
+  is enough (4 requests a minute). Only the lookup step of `report.yml` gets
+  it. The step looks up hashes, and uploads a package that VirusTotal does
+  not know. Every package comes from a public release, so the upload makes
+  nothing public that was private. Without the key, the review card says
+  "VirusTotal: not configured".
 - **Repository variables `UPDATE_BOT` and `UPDATE_BOT_ID`.** `UPDATE_BOT` is
   the App's bot login, `<slug>[bot]`. `UPDATE_BOT_ID` is that bot user's
   numeric id. The rollout stamp and the merge rules find the bot's commits
