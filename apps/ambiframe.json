@@ -48,5 +48,16 @@
   "links": {
     "support": "https://github.com/guconstantino/ambiframe/issues",
     "source": "https://github.com/guconstantino/ambiframe"
-  }
+  },
+  "observedHosts": [
+    "air-quality-api.open-meteo.com",
+    "api.open-meteo.com",
+    "api.rss2json.com",
+    "economia.awesomeapi.com.br",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "images.unsplash.com",
+    "static.tvmaze.com",
+    "upload.wikimedia.org"
+  ]
 }
