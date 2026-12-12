@@ -99,10 +99,14 @@ jobs:
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
         with:
           cosign-release: v2.5.3
+      # Signing runs once: when Sigstore fails it as an outside service fails, retry.sh marks it
+      # for rerun.yml, which runs the job again from fresh checkouts.
       # The site is verified as the TV verifies it before anything is signed over it.
       - name: Re-sign
+        env:
+          RETRY_WAITS: ""
         run: |
-          node "$RUNNER_TEMP/tools/packages/catalog-tools/dist/cli.js" resign --site site \
+          bash scripts/retry.sh node "$RUNNER_TEMP/tools/packages/catalog-tools/dist/cli.js" resign --site site \
             --trust "$RUNNER_TEMP/tools/packages/store/src/service/trusted-root.json"
       - name: Commit
         env:
