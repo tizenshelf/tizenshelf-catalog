@@ -1,12 +1,22 @@
 #!/usr/bin/env bash
 # Opens one pull request per app entry the bump command changed in the working
-# tree. Environment: UPDATE_BOT (the bot's login), UPDATE_BOT_ID (its user id),
-# GH_TOKEN (the update App's token), REPO (owner/name), BASE (the default branch).
+# tree, and keeps the update bot's open pull requests current. Environment:
+# UPDATE_BOT (the bot's login), UPDATE_BOT_ID (its user id), GH_TOKEN (the update
+# App's token), REPO (owner/name), BASE (the default branch).
 # Each commit is made through GitHub's contents API, so GitHub signs it as the
 # App: the merge gate takes only verified commits, which a pushed commit with a
 # borrowed name and email is not.
+# - A version that has a pull request already: when the default branch moved
+#   since, the branch is made again on top of it with the entry resolved now,
+#   so the scan runs again with the tools and the catalog of now. Not when the
+#   owner approved its head (his approval is for that commit) or it is marked
+#   urgent (urgent.yml wrote to it).
+# - A newer version of the same app replaces the older pull request: it is
+#   closed with a link to the new one.
 set -euo pipefail
 : "${UPDATE_BOT:?}" "${UPDATE_BOT_ID:?}" "${GH_TOKEN:?}" "${REPO:?}" "${BASE:?}"
+# The owner's account (CODEOWNERS) by its number, as in merge.yml.
+OWNER_ID=362398322
 
 work=$(mktemp -d)
 mapfile -t changed < <(git diff --name-only -- 'apps/*.json')
@@ -20,28 +30,74 @@ done
 git checkout -q -- apps
 
 remote="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+base_sha=$(gh api "repos/$REPO/git/ref/heads/$BASE" --jq .object.sha)
+# The bot's open pull requests: number, branch, head commit and the app id of its title.
+gh api --paginate "repos/$REPO/pulls?state=open&base=$BASE&per_page=100" \
+  --jq ".[] | select(.user.id == $UPDATE_BOT_ID) |
+    \"\(.number) \(.head.ref) \(.head.sha) \(.title | capture(\"^bump\\\\((?<id>[a-z0-9-]+)\\\\): \").id // \"-\")\"" > "$work/open"
+
+# Commits the entry file to the branch, which starts at the default branch's head. A fresh branch
+# is made under another name first and then moved, so the pull request never shows an empty diff.
+commit_entry() {
+  local id=$1 file=$2 branch=$3 version=$4 fresh="bump-new/$1"
+  gh api "repos/$REPO/git/refs/heads/$fresh" -X DELETE > /dev/null 2>&1 || true
+  gh api "repos/$REPO/git/refs" -f "ref=refs/heads/$fresh" -f "sha=$base_sha" > /dev/null
+  gh api -X PUT "repos/$REPO/contents/$file" -f "branch=$fresh" \
+    -f "message=bump($id): $version
+
+Resolved from GitHub and npm by the update bot." -f "content=$(base64 -w0 "$file")" \
+    -f "sha=$(gh api "repos/$REPO/contents/$file?ref=$fresh" --jq .sha)" > /dev/null
+  local head
+  head=$(gh api "repos/$REPO/git/ref/heads/$fresh" --jq .object.sha)
+  if git ls-remote --exit-code --heads "$remote" "$branch" > /dev/null 2>&1; then
+    gh api -X PATCH "repos/$REPO/git/refs/heads/$branch" -f "sha=$head" -F force=true > /dev/null
+  else
+    gh api "repos/$REPO/git/refs" -f "ref=refs/heads/$branch" -f "sha=$head" > /dev/null
+  fi
+  gh api "repos/$REPO/git/refs/heads/$fresh" -X DELETE > /dev/null
+}
+
+# Whether the owner's approval is on the pull request's head commit.
+approved() {
+  gh api --paginate "repos/$REPO/pulls/$1/reviews" \
+    --jq ".[] | select(.user.id == $OWNER_ID and .state == \"APPROVED\" and .commit_id == \"$2\") | .id" | grep -q .
+}
+
 for file in "${changed[@]}"; do
   id=$(basename "$file" .json)
   git apply "$work/$id.json.patch"
   version=$(jq -r '.source.tag // .source.version' "$file")
   branch="bump/${id}-$(printf '%s' "$version" | tr -c 'A-Za-z0-9._-' '-')"
-  if git ls-remote --exit-code --heads "$remote" "$branch" > /dev/null 2>&1; then
-    echo "$branch exists already."
-    git checkout -q -- apps
-    continue
+  read -r number _ head _ < <(awk -v b="$branch" '$2 == b' "$work/open") || true
+  if [ -n "${number:-}" ]; then
+    if [ "$(gh api "repos/$REPO/compare/$base_sha...$head" --jq .behind_by)" = 0 ]; then
+      echo "#$number ($branch) is current."
+    elif gh api "repos/$REPO/issues/$number/labels" --jq '.[].name' | grep -qx urgent; then
+      echo "#$number ($branch) is marked urgent: left as it is."
+    elif approved "$number" "$head"; then
+      echo "#$number ($branch) is approved by the owner: left as it is."
+    else
+      commit_entry "$id" "$file" "$branch" "$version"
+      echo "#$number ($branch) made again on $BASE; the scan runs again."
+    fi
+  elif git ls-remote --exit-code --heads "$remote" "$branch" > /dev/null 2>&1; then
+    echo "$branch exists already, with no open pull request."
+  else
+    commit_entry "$id" "$file" "$branch" "$version"
+    number=$(gh pr create --repo "$REPO" --base "$BASE" --head "$branch" \
+      --title "bump($id): $version" \
+      --body "Opened by the update bot with facts it resolved itself from GitHub and npm. The scan reports on it; it merges on its own only if every check passes and automatic merging is on." |
+      sed 's|.*/||')
   fi
-  base_sha=$(gh api "repos/$REPO/git/ref/heads/$BASE" --jq .object.sha)
-  gh api "repos/$REPO/git/refs" -f "ref=refs/heads/$branch" -f "sha=$base_sha" > /dev/null
-  put=(-X PUT "repos/$REPO/contents/$file" -f "branch=$branch"
-    -f "message=bump($id): $version
-
-Resolved from GitHub and npm by the update bot." -f "content=$(base64 -w0 "$file")")
-  if old=$(gh api "repos/$REPO/contents/$file?ref=$branch" --jq .sha 2> /dev/null); then
-    put+=(-f "sha=$old")
+  # The older versions of this app that the bot proposed: this one replaces them, unless the
+  # owner approved one (it merges, and this one is made again on top).
+  if [ -n "${number:-}" ]; then
+    awk -v id="$id" -v b="$branch" '$4 == id && $2 != b { print $1, $3 }' "$work/open" |
+      while read -r old old_head; do
+        approved "$old" "$old_head" ||
+          gh pr close "$old" --repo "$REPO" --comment "Replaced by #$number, a newer version of the same app."
+      done
   fi
-  gh api "${put[@]}" > /dev/null
-  gh pr create --repo "$REPO" --base "$BASE" --head "$branch" \
-    --title "bump($id): $version" \
-    --body "Opened by the update bot with facts it resolved itself from GitHub and npm. The scan reports on it; it merges on its own only if every check passes and automatic merging is on."
+  number=""
   git checkout -q -- apps
 done
