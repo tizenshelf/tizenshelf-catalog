@@ -55,5 +55,8 @@
   "links": {
     "support": "https://github.com/KLamti/hackertube-samsung-tv/issues",
     "source": "https://github.com/KLamti/hackertube-samsung-tv"
-  }
+  },
+  "observedHosts": [
+    "hackertube.org"
+  ]
 }
