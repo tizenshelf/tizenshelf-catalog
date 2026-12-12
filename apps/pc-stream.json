@@ -52,5 +52,8 @@
   "links": {
     "support": "https://github.com/vvlyezko/pcstream-tizen/issues",
     "source": "https://github.com/vvlyezko/pcstream-tizen"
-  }
+  },
+  "requires": [
+    "gaming-pc"
+  ]
 }
