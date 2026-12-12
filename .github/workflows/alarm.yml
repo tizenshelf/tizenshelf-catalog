@@ -4,8 +4,8 @@ name: alarm
 # issue, "Automation status" (label ci-failure), that lists each workflow whose latest unattended
 # run failed, timed out, was cut off at its time limit or could not start, or whose schedule has
 # not succeeded within twice its period; closed once nothing fails. It also alarms when the live timestamp.json
-# has 10 hours or less left: timestamp.yml signs one valid for 24 hours every 12, so 12 hours is
-# the least an on-time catalog has, and below 10 a signing was missed. A failed sweep is reported
+# has 10 hours or less left: timestamp.yml signs one valid for 24 hours every 6, so 18 hours is
+# the least an on-time catalog has, and below 10 two signings in a row were missed. A failed sweep is reported
 # by the next one, as any other workflow. A second issue, "Updates that wait", lists every open
 # update of the bot with the reason it waits, in one line each (scripts/waits.js).
 on:

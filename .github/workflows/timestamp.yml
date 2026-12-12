@@ -1,14 +1,15 @@
 name: timestamp
 
 # The timestamp expires after a day and the targets after 90 days, so this runs
-# twice a day: it always signs a new timestamp, and re-signs the targets (with
+# every 6 hours (a failed run leaves three more before the timestamp expires; rerun.yml
+# runs one that an outside service failed once more): it always signs a new timestamp, and re-signs the targets (with
 # fewer than 30 days left) over the same entries, so a quiet month never lets the
 # catalog lapse. It signs with Sigstore keyless signing as this workflow on main,
 # like publish.yml; the tools are built without a token (see publish.yml), and the
 # write token exists only in the last step.
 on:
   schedule:
-    - cron: "17 3,15 * * *"
+    - cron: "17 3,9,15,21 * * *"
   workflow_dispatch:
 
 permissions: {}
