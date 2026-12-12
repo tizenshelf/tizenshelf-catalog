@@ -29,7 +29,10 @@ what the app may do:
   downloads it once, checks it and keeps it. An installed app also shows it
   on the TV's home screen.
 - `screenshots`: up to eight PNG or JPEG pictures of at most 1 MiB each,
-  pinned the same way.
+  pinned the same way. `by` says who made each one: `"project"` (the
+  default) for the project's own pictures, `"tizenshelf"` for frames that
+  the catalog took of the app in the emulator when the project showed too
+  few. The store marks the second kind as not the project's.
 - `description`: a few paragraphs in English.
 - `localized`: the summary and the description in other languages, keyed by
   language tag (`"it"`, `"pt-BR"`).
