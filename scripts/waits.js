@@ -10,6 +10,7 @@ const TITLE = "Updates that wait";
 // The owner's account (CODEOWNERS) by its number, as in merge.yml.
 const OWNER_ID = 362398322;
 const CARD = "<!-- tizenshelf-scan -->";
+const MERGE = require("./merge-pr.js").MARKER;
 const SWITCH = /^Automatic merging is switched off/;
 const SCAN = /^The scan says a person has to decide/;
 const NOT_MERGED = "**Not merged automatically:**";
@@ -38,6 +39,17 @@ function reasonOf(card, stops = [WAITS_FOR_OWNER]) {
   const line = reasons.some((reason) => SCAN.test(reason)) && scan.length ? scan.join(" ") : reasons[0];
   if (!line) return "Every check passed: it waits only for the switch (AUTO_MERGE_ENABLED) or your approval.";
   return line.length > 300 ? `${line.slice(0, 299)}…` : line;
+}
+
+/**
+ * What the merge wrote when it did not merge this head (merge-pr.js's comment), as reasons. A
+ * refusal the gate cannot see (a ruleset, a conflict) is only there.
+ */
+function mergeNote(comments, head) {
+  const note = comments.find(
+    (comment) => comment.body && comment.body.startsWith(MERGE) && comment.user && comment.user.type === "Bot"
+  );
+  return note && note.body.includes(`(head ${head})`) ? items(note.body) : [];
 }
 
 /** The issue's text for the waiting pull requests: [{ number, title, createdAt, card, stops }]. */
@@ -74,6 +86,7 @@ async function sweepWaits({ github, context, botId = Number(process.env.UPDATE_B
       checkRuns: await github.paginate(github.rest.checks.listForRef, { owner, repo, ref: head, per_page: 100 }),
       card: cardStatus,
     });
+    if (!stops.length) stops.push(...mergeNote(comments, head));
     waiting.push({ number: pr.number, title: pr.title, createdAt: pr.created_at, card: card && card.body, stops });
   }
   const text = body(waiting, now);
@@ -84,4 +97,4 @@ async function sweepWaits({ github, context, botId = Number(process.env.UPDATE_B
   return waiting.length;
 }
 
-module.exports = { reasonOf, body, sweepWaits };
+module.exports = { reasonOf, body, mergeNote, sweepWaits };

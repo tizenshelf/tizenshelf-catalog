@@ -57,12 +57,12 @@ async function tryMerge({ github, context, core, pullNumber, bot = null, ownerId
     }
   }
   core.warning(`#${pullNumber} not merged: ${reasons.join(" ")}`);
-  if (!approved) {
-    // Main moved: the update bot makes it again (bump.yml runs on every push), no person needed.
-    if (reasons[0] !== MAIN_MOVED) await needsReview(github, owner, repo, pullNumber);
-    return;
-  }
-  const body = [MARKER, `**Approved, not merged yet** (head ${head}):`, "", ...reasons.map((reason) => `- ${reason}`)].join("\n");
+  // Main moved: the update bot makes it again (bump.yml runs on every push), no person needed.
+  if (!approved && reasons[0] === MAIN_MOVED) return;
+  if (!approved) await needsReview(github, owner, repo, pullNumber);
+  // The card said it merges; this says why it did not, where the list of waits (waits.js) reads it.
+  const state = approved ? "Approved, not merged yet" : "Every check passed, not merged";
+  const body = [MARKER, `**${state}** (head ${head}):`, "", ...reasons.map((reason) => `- ${reason}`)].join("\n");
   const comments = await github.paginate(github.rest.issues.listComments, {
     owner, repo, issue_number: pullNumber, per_page: 100,
   });
@@ -85,4 +85,4 @@ async function needsReview(github, owner, repo, pullNumber) {
   await github.rest.issues.addLabels({ owner, repo, issue_number: pullNumber, labels: ["needs-review"] });
 }
 
-module.exports = { tryMerge };
+module.exports = { tryMerge, MARKER };

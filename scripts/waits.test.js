@@ -2,7 +2,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { reasonOf, body } = require("./waits.js");
+const { reasonOf, body, mergeNote } = require("./waits.js");
 const { blockers, MAIN_MOVED } = require("./merge-gate.js");
 
 // The end of pull request 108's review card, as report.yml wrote it.
@@ -57,4 +57,17 @@ test("a cleared or approved update names what the merge says stops it", () => {
   const pending = { checkRuns: [{ name: "gate", status: "queued", conclusion: null }], card: "success" };
   assert.match(reasonOf(card, blockers({ approved: true, cleared: false, behind: true, ...pending })), /`gate` has not finished/);
   assert.match(reasonOf(card, blockers({ approved: false, cleared: false, behind: false, ...done })), /new finding/);
+});
+
+// #158 was cleared and its card said "merges in the next minutes"; GitHub refused the merge (a
+// ruleset wanted a review). The list must say that, not "nothing stops it".
+test("a refusal the merge wrote on this head is the reason", () => {
+  const head = "f".repeat(40);
+  const note = {
+    user: { type: "Bot" },
+    body: `<!-- tizenshelf-merge -->\n**Every check passed, not merged** (head ${head}):\n\n- GitHub refused the merge (405): \`Waiting on code owner review\`.`,
+  };
+  assert.match(reasonOf(card, mergeNote([note], head)), /^GitHub refused the merge \(405\)/);
+  assert.deepEqual(mergeNote([note], "e".repeat(40)), []);
+  assert.deepEqual(mergeNote([{ ...note, user: { type: "User" } }], head), []);
 });
