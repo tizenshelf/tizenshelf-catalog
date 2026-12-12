@@ -49,5 +49,8 @@
   "links": {
     "support": "https://github.com/emanueldonadon1/lumen-launcher/issues",
     "source": "https://github.com/emanueldonadon1/lumen-launcher"
-  }
+  },
+  "observedHosts": [
+    "api.open-meteo.com"
+  ]
 }
