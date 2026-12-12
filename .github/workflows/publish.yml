@@ -144,6 +144,7 @@ jobs:
           cosign-release: v2.5.3
       - name: Publish
         env:
+          RETRY_WAITS: ""
           # Without an update bot nothing is "auto": an empty login would match every author.
           UPDATE_BOT: ${{ vars.UPDATE_BOT || 'none' }}
           APPROVALS: ${{ needs.approvals.outputs.approvals }}
@@ -154,7 +155,9 @@ jobs:
           $catalog stamp-rollout --repo . --entries apps --bot "$UPDATE_BOT" --approvals "$RUNNER_TEMP/approvals.json" --out "$RUNNER_TEMP/rollout.json"
           # Each file is signed through cosign and checked as the TV checks it before it is
           # written; the site already there is verified the same way before it is signed over.
-          $catalog publish \
+          # Signing runs once: when Sigstore fails it as an outside service fails, retry.sh marks it
+          # for rerun.yml, which runs the job again from fresh checkouts.
+          bash scripts/retry.sh node "$RUNNER_TEMP/tools/packages/catalog-tools/dist/cli.js" publish \
             --site site --entries apps --rollout "$RUNNER_TEMP/rollout.json" \
             --revocations revocations.json \
             --trust "$RUNNER_TEMP/tools/packages/store/src/service/trusted-root.json"
