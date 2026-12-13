@@ -40,17 +40,37 @@
     "sha256": "6369c7a67ef706a3f0d3e3312a766c3a2e5106b3dc05aa77ee1ea8b62f98881a",
     "size": 232393
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/DvzZDev/VexonTV/9aa670ed641f8fe5e0980cd04b65a75ffbcd14ed/docs/screens/browser.png",
+      "sha256": "5ae72391d0054a34d2038acc51d9e858333f8d36cabf9d6ada61d9bfac008da1",
+      "size": 539162,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DvzZDev/VexonTV/9aa670ed641f8fe5e0980cd04b65a75ffbcd14ed/docs/screens/sources.png",
+      "sha256": "b5fd2b67081fe28cebe2c6c6f8ae848f40509c0e34d2f0c9c17973b458ecf988",
+      "size": 313789,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/DvzZDev/VexonTV/9aa670ed641f8fe5e0980cd04b65a75ffbcd14ed/docs/screens/channel-list.png",
+      "sha256": "fe32ffea27ae3f04ac76c020e2511ab44c93c5e3aa995b44ba0126ec3cbf1cbd",
+      "size": 677135,
+      "by": "project"
+    }
+  ],
   "description": "VexonTV plays live channels from an M3U playlist, an Xtream Codes account or a Stalker portal that you add, and shows the provider's programme guide.\n\nIt includes no channels. It has no account and no ads.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/DvzZDev/VexonTV",
+    "support": "https://github.com/DvzZDev/VexonTV/issues"
+  },
   "tags": [
     "iptv",
     "m3u",
     "xtream",
     "live-tv"
   ],
-  "released": "2026-09-16",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/DvzZDev/VexonTV/issues",
-    "source": "https://github.com/DvzZDev/VexonTV"
-  }
+  "released": "2026-09-16"
 }
