@@ -35,7 +35,25 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:36:54.191Z"
   },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/geffersonFerraz/frigate-tv-tizen/v1.1.0/app/img/icon.png",
+    "sha256": "b71e0ac7eae497c57ab2ab6028a0e20039c3ce9eb07181de5b0b9c4815c216d2",
+    "size": 3798
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/1fc5bfd95154bd1d76cdee214064809e23e3d2c9/screenshots/frigate/1.jpg",
+      "sha256": "a836bfbb6fc6c4964f9266dbb050c383f3caece3234a342c48d3e8f75385938b",
+      "size": 60412,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "Frigate TV shows the cameras of your own Frigate network video recorder on the TV.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/geffersonFerraz/frigate-tv-tizen",
+    "support": "https://github.com/geffersonFerraz/frigate-tv-tizen/issues"
+  },
   "tags": [
     "frigate",
     "camera"
@@ -43,10 +61,5 @@
   "released": "2026-11-05",
   "requires": [
     "own-server"
-  ],
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/geffersonFerraz/frigate-tv-tizen/issues",
-    "source": "https://github.com/geffersonFerraz/frigate-tv-tizen"
-  }
+  ]
 }
