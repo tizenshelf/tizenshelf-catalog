@@ -43,16 +43,36 @@
     "sha256": "72713bb7edf977111306a7c5edbde864b5331037f1f624b913779cbc3597f934",
     "size": 6277
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/LuisPuertollano/tizen-home-launcher/aafa581e3e5f17f5bfd0d9bbab6ecf240c6c9699/docs/img/home.jpg",
+      "sha256": "881601b80f7efada1541fb835a385238f8927b73cdbaaf6b0ec6f9df5f40fef9",
+      "size": 58375,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/LuisPuertollano/tizen-home-launcher/aafa581e3e5f17f5bfd0d9bbab6ecf240c6c9699/docs/img/welcome.jpg",
+      "sha256": "e58adcb1cec68741fc52422c2a3ac12322ea89a400c9bd0ac62799eb7718f91f",
+      "size": 22924,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ef0b844c39e08fc19568030d42715e91c678abf4/screenshots/tizen-home-launcher/1.jpg",
+      "sha256": "3c9239bc6f366c24891670644e8281af5cce4ca22cf7fcbeda961364691ab6b5",
+      "size": 79223,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "Tizen Home Launcher shows a clock, the weather, large tiles for the apps that you use, a row for the rest and your inputs. It always has a way back to Samsung's home screen.\n\nIt can show backdrops from your own Jellyfin server, also as a screensaver.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/LuisPuertollano/tizen-home-launcher",
+    "support": "https://github.com/LuisPuertollano/tizen-home-launcher/issues"
+  },
   "tags": [
     "launcher",
     "home-screen",
     "jellyfin"
   ],
-  "released": "2026-12-02",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/LuisPuertollano/tizen-home-launcher/issues",
-    "source": "https://github.com/LuisPuertollano/tizen-home-launcher"
-  }
+  "released": "2026-12-02"
 }
