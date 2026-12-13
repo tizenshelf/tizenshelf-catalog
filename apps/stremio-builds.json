@@ -37,15 +37,34 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:35:29.336Z"
   },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/camwhite18/stremio-tizen-builds/2026-03-09-1208/tizen/icons/icon.png",
+    "sha256": "5a1f3e31fd9c2f6eef3deb8e43d6e78de1a6dd2a8c7491f703d193712b83d9d4",
+    "size": 10598
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ee06d2b5447c9483dccc0413623a89726f2f758c/screenshots/stremio-builds/1.jpg",
+      "sha256": "69c69ac8c2ac4fb937cf03b8807a37ed38d5f98df8d7ed31399149242cf22c5e",
+      "size": 257609,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ee06d2b5447c9483dccc0413623a89726f2f758c/screenshots/stremio-builds/2.jpg",
+      "sha256": "c58f34499bd8ac5a495a79fdb402b6c84c79d514850ed5721f0a248d6c2391cb",
+      "size": 257593,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "This is a build of the open-source Stremio Web app, made by a third party for Samsung TVs. You add your own Stremio add-ons to find films and series.\n\nThe catalog also lists StremioK, a different Stremio client.",
+  "license": "MPL-2.0",
+  "links": {
+    "source": "https://github.com/camwhite18/stremio-tizen-builds",
+    "support": "https://github.com/camwhite18/stremio-tizen-builds/issues"
+  },
   "tags": [
     "stremio",
     "add-ons"
   ],
-  "released": "2026-03-09",
-  "license": "MPL-2.0",
-  "links": {
-    "support": "https://github.com/camwhite18/stremio-tizen-builds/issues",
-    "source": "https://github.com/camwhite18/stremio-tizen-builds"
-  }
+  "released": "2026-03-09"
 }
