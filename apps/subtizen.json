@@ -42,7 +42,32 @@
     "sha256": "cffb5510602e08a852531eb246234313ab82206c0ddb2a134160d87a64f08a31",
     "size": 2375
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/therosaer/SubTizen/275cacd2ffcb3bb108806bb83badf0bc022d606d/docs/screenshots/home-dark.png",
+      "sha256": "3301ff04530f4a71c28b068e3b4efada432455717d52145f2df96ef8aca39ad1",
+      "size": 277085,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/therosaer/SubTizen/275cacd2ffcb3bb108806bb83badf0bc022d606d/docs/screenshots/home-light.png",
+      "sha256": "76eda18be95effbee5da5aa367ecdbede283489ea696427dbb93028bc4c73e28",
+      "size": 276241,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/therosaer/SubTizen/275cacd2ffcb3bb108806bb83badf0bc022d606d/docs/screenshots/artists.png",
+      "sha256": "771a5e7fdf8ed8cb9d29958dca50caeb6568eed6f541286a1a7c9fc7f257888d",
+      "size": 138625,
+      "by": "project"
+    }
+  ],
   "description": "SubTizen plays the music on your own Subsonic-compatible server, such as Navidrome, Airsonic or Gonic. It shows albums, artists and playlists, and synced lyrics from LRCLIB.\n\nIt is made for 2016 TVs with Tizen 2.4.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/therosaer/SubTizen",
+    "support": "https://github.com/therosaer/SubTizen/issues"
+  },
   "tags": [
     "subsonic",
     "navidrome",
@@ -52,10 +77,5 @@
   "released": "2026-11-29",
   "requires": [
     "own-server"
-  ],
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/therosaer/SubTizen/issues",
-    "source": "https://github.com/therosaer/SubTizen"
-  }
+  ]
 }
