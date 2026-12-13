@@ -35,7 +35,25 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:36:06.386Z"
   },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Apps2Samsung/ReolinkViewer/v1.2.0/icon.png",
+    "sha256": "5df374d6259c8b1fae5718aaea35ae07c245bcef6931d5a2da54d27f4c91d31c",
+    "size": 3330
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/749ed7345587f1671c0e17b288cdf996761c7b41/screenshots/reolink-viewer/1.jpg",
+      "sha256": "0b5270c5862ac2d795fddad55dbacb5e3f3cc38e7cdc594de2947af28bd6689f",
+      "size": 93222,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "Reolink Viewer shows the live picture of a Reolink camera on your home network. You type the camera's address and login. It uses no cloud service.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/Apps2Samsung/ReolinkViewer",
+    "support": "https://github.com/Apps2Samsung/ReolinkViewer/issues"
+  },
   "tags": [
     "camera",
     "reolink"
@@ -43,10 +61,5 @@
   "released": "2026-11-25",
   "requires": [
     "own-server"
-  ],
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/Apps2Samsung/ReolinkViewer/issues",
-    "source": "https://github.com/Apps2Samsung/ReolinkViewer"
-  }
+  ]
 }
