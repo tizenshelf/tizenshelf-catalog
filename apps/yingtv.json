@@ -52,18 +52,38 @@
     "sha256": "5878a2ed515c8b0b5ead86878073d4567a3ad80e5e67ca3b716f4f8e4db58ec4",
     "size": 47209
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/coloavs90/YingTV/2d198605910cfab14df28af6afadc1fcb9fa288e/docs/screenshots/home.png",
+      "sha256": "3a33611a8c74e0c21aa401811220ef609b2a765ea8da7a1bf7b6fc218953a349",
+      "size": 389476,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coloavs90/YingTV/2d198605910cfab14df28af6afadc1fcb9fa288e/docs/screenshots/sky.png",
+      "sha256": "4c58e0625892fad2ce16484590ed75925cf814413c177816e55c06bcac0ac71e",
+      "size": 577419,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/coloavs90/YingTV/2d198605910cfab14df28af6afadc1fcb9fa288e/docs/screenshots/forecast.png",
+      "sha256": "75a3044dc9638a5f7a2da99791716e2e80aba219902f2c675fe054c595406129",
+      "size": 241135,
+      "by": "project"
+    }
+  ],
   "description": "YingTV shows a large clock, the weather and your favourite apps on one screen, over mountains that it draws itself. It shows no ads and does not track you.\n\nIt does not replace the TV's own home screen.",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://coloavs90.github.io/YingTV/app/",
+    "source": "https://github.com/coloavs90/YingTV",
+    "support": "https://github.com/coloavs90/YingTV/issues"
+  },
   "tags": [
     "launcher",
     "home-screen",
     "clock",
     "weather"
   ],
-  "released": "2026-12-06",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/coloavs90/YingTV/issues",
-    "homepage": "https://coloavs90.github.io/YingTV/app/",
-    "source": "https://github.com/coloavs90/YingTV"
-  }
+  "released": "2026-12-06"
 }
