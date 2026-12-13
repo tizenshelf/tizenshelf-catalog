@@ -38,7 +38,37 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:36:26.131Z"
   },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Dysprohol/duobeam/v0.8.9/tizen-receiver/icon.png",
+    "sha256": "83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d",
+    "size": 224774
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/Dysprohol/duobeam/177f515a634b0a19c235339a7b42f2f1597f0fd1/docs/img/side-bar.jpg",
+      "sha256": "175e0ad379a7bb68e12011fce90b64cd9b2d86344c98d806c5bc345e3fd1d262",
+      "size": 99832,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Dysprohol/duobeam/177f515a634b0a19c235339a7b42f2f1597f0fd1/docs/img/receiver.jpg",
+      "sha256": "5b9fc7ff5eb076c5f20c1f7790e08da275ef2badd071fe3978dd874652a8dee8",
+      "size": 91237,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/24300c8017e840164d2982bc9f974e87d513a909/screenshots/duobeam/1.jpg",
+      "sha256": "8cebbbc1e289be890a89200684da2b2029c781078f86876eec96cc949712d61b",
+      "size": 135898,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "DuoBeam receives the two screens of an AYN Thor dual-screen handheld over Wi-Fi and shows them on the TV.",
+  "license": "Apache-2.0",
+  "links": {
+    "source": "https://github.com/Dysprohol/duobeam",
+    "support": "https://github.com/Dysprohol/duobeam/issues"
+  },
   "tags": [
     "handheld",
     "screen-mirror"
@@ -46,10 +76,5 @@
   "released": "2026-10-23",
   "requires": [
     "gamepad"
-  ],
-  "license": "Apache-2.0",
-  "links": {
-    "support": "https://github.com/Dysprohol/duobeam/issues",
-    "source": "https://github.com/Dysprohol/duobeam"
-  }
+  ]
 }
