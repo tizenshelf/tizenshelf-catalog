@@ -37,16 +37,36 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:38:04.344Z"
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/SaudSatopay/skylight-tizen/f21e8e4db768d85c0d9aa0d2cd35f42db59104ef/docs/images/banner.jpg",
+      "sha256": "f79fc348b51f0cef3a6db931b0724d552c45112bef5bccdeefe1323864e90659",
+      "size": 230439,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SaudSatopay/skylight-tizen/f21e8e4db768d85c0d9aa0d2cd35f42db59104ef/docs/screenshots/dawn.jpg",
+      "sha256": "4f6d277f24922422220c8f4469e7f6f6386254c4b338620b51bcc448de5416e4",
+      "size": 194811,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SaudSatopay/skylight-tizen/f21e8e4db768d85c0d9aa0d2cd35f42db59104ef/docs/screenshots/day.jpg",
+      "sha256": "d3851e540ae1940515a44ed71b43657fd917b3d430cbeb33be1d403650a988a1",
+      "size": 191752,
+      "by": "project"
+    }
+  ],
   "description": "Skylight is a home screen for Samsung TVs with no ads. It comes back when an app closes, answers the Home button and starts with the TV.",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://saudsatopay.github.io/skylight-tizen/",
+    "source": "https://github.com/SaudSatopay/skylight-tizen",
+    "support": "https://github.com/SaudSatopay/skylight-tizen/issues"
+  },
   "tags": [
     "launcher",
     "home-screen"
   ],
-  "released": "2026-10-27",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/SaudSatopay/skylight-tizen/issues",
-    "homepage": "https://saudsatopay.github.io/skylight-tizen/",
-    "source": "https://github.com/SaudSatopay/skylight-tizen"
-  }
+  "released": "2026-10-27"
 }
