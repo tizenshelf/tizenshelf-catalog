@@ -35,7 +35,37 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:37:32.845Z"
   },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/PardeepChahal7/RTSP-Viewer/v1.1.0/icon.png",
+    "sha256": "5675b9ab0fc7eb8f81db736c4ae7b2db9dba95debfabbdd5275da74bbe4918d8",
+    "size": 44044
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/PardeepChahal7/RTSP-Viewer/7030845f163837cfdc9cd19adc8d043893ff30ca/docs/screenshots/view-2.png",
+      "sha256": "a1f19a87dc08bec914332849d5d9eb8b91c77a827839456923d7666e5e115701",
+      "size": 83924,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PardeepChahal7/RTSP-Viewer/7030845f163837cfdc9cd19adc8d043893ff30ca/docs/screenshots/camera-screen.png",
+      "sha256": "6a563a36dbba294ea980c6798ea5f5ae7e7ce9b8efa45e0134410b6989680db0",
+      "size": 98119,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PardeepChahal7/RTSP-Viewer/7030845f163837cfdc9cd19adc8d043893ff30ca/docs/screenshots/view-8.png",
+      "sha256": "3bac02bb01f351dcc949b239140386d366cd4443023d3110b2fbdd7f9f065fec",
+      "size": 116110,
+      "by": "project"
+    }
+  ],
   "description": "RTSP Viewer shows the cameras on your home network that send RTSP. You type each camera's details. Nothing leaves your network.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/PardeepChahal7/RTSP-Viewer",
+    "support": "https://github.com/PardeepChahal7/RTSP-Viewer/issues"
+  },
   "tags": [
     "camera",
     "rtsp"
@@ -43,10 +73,5 @@
   "released": "2026-11-29",
   "requires": [
     "own-server"
-  ],
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/PardeepChahal7/RTSP-Viewer/issues",
-    "source": "https://github.com/PardeepChahal7/RTSP-Viewer"
-  }
+  ]
 }
