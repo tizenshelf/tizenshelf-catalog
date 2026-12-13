@@ -38,15 +38,35 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:37:03.254Z"
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/guconstantino/ambiframe/f5081db2fb29bcc2b575892c368f261ccf49d027/assets/screenshots/settings-modal-preview.png",
+      "sha256": "41c544f89291e8ada908bd3b9fb3bb795c01f8d79ddc1da3f92f6ea5dc19eb47",
+      "size": 964628,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/5264b41f894333234a09c358f07caa4fe80f1a66/screenshots/ambiframe/1.jpg",
+      "sha256": "50ca79d8276197ed3855fdec1fcd449ae6756a7a22a3f01b5d4271534d3b1b31",
+      "size": 341899,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/5264b41f894333234a09c358f07caa4fe80f1a66/screenshots/ambiframe/2.jpg",
+      "sha256": "462d14be068c2c11ca759db8aa80f22c48996cadcd15cc98044be5aecd95d7a2",
+      "size": 328210,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "AmbiFrame shows a new 4K photograph from Unsplash every day, with the local weather and the news, when you are not watching the TV.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/guconstantino/ambiframe",
+    "support": "https://github.com/guconstantino/ambiframe/issues"
+  },
   "tags": [
     "ambient",
     "art"
   ],
-  "released": "2026-10-19",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/guconstantino/ambiframe/issues",
-    "source": "https://github.com/guconstantino/ambiframe"
-  }
+  "released": "2026-10-19"
 }
