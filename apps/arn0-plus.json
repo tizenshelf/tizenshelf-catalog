@@ -40,16 +40,29 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:39:31.919Z"
   },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/dx616b/arn0-tv/v0.9.12/src/icon.png",
+    "sha256": "82b72aae7c1d48d2fdd2948266c5cf84699180fe63bd2f851c588db97ae9b5a0",
+    "size": 103280
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/22a4a12e9550b1a45dfc42ef89d24e1853149cec/screenshots/arn0-plus/1.jpg",
+      "sha256": "cfdb35699e30a804dcff8f957ba8a477cad6c5dda1d955c8579cd5532c99354d",
+      "size": 39820,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "Arn0+ is a home screen for Samsung TVs. It shows live wallpapers from your Immich photos, the weather, and music from Navidrome. It is a fork of arn0-tv.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/dx616b/arn0-tv",
+    "support": "https://github.com/dx616b/arn0-tv/issues"
+  },
   "tags": [
     "launcher",
     "immich",
     "navidrome"
   ],
-  "released": "2026-12-06",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/dx616b/arn0-tv/issues",
-    "source": "https://github.com/dx616b/arn0-tv"
-  }
+  "released": "2026-12-06"
 }
