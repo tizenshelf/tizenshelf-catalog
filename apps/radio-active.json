@@ -41,15 +41,35 @@
     "sha256": "ef73eee6c4a64725832bf5b662545403b65cd10e898216fdc5ed39482dea76ce",
     "size": 73916
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/zabique/RadioActive2Samsung/ec4fe95cb68944eb833a3a12671feb78aef1aa42/docs/screenshots/main.png",
+      "sha256": "bcc02270797c528a7590b0912a4ad9172671769dfd870437a91259e27a573d76",
+      "size": 336905,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zabique/RadioActive2Samsung/ec4fe95cb68944eb833a3a12671feb78aef1aa42/docs/screenshots/country.png",
+      "sha256": "7a844c48102d0d5f464194ac1746038d8c5c236f458d90efaa214192247bfa5b",
+      "size": 338847,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zabique/RadioActive2Samsung/ec4fe95cb68944eb833a3a12671feb78aef1aa42/docs/screenshots/visualizer.png",
+      "sha256": "0ae456bc35dd8d314099243f132869bac8bc27fe5f3f1f8f9c42c30d34609067",
+      "size": 345715,
+      "by": "project"
+    }
+  ],
   "description": "Radio Active plays internet radio stations from the free radio-browser.info database. Browse by country or genre, search by name and keep favourites. A visualizer can show on the screen while a station plays.\n\nIt needs no account.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/zabique/RadioActive2Samsung",
+    "support": "https://github.com/zabique/RadioActive2Samsung/issues"
+  },
   "tags": [
     "radio",
     "internet-radio"
   ],
-  "released": "2026-12-04",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/zabique/RadioActive2Samsung/issues",
-    "source": "https://github.com/zabique/RadioActive2Samsung"
-  }
+  "released": "2026-12-04"
 }
