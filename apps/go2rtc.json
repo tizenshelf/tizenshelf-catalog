@@ -35,7 +35,32 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:03:19.717Z"
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/Edsol/go2rtc-tizen/da17f19ac8de9586ac84b6f198cd9a2224931a75/docs/screenshots/grid.jpg",
+      "sha256": "6b680bca5df1562927298e76dd91e8d20ca28cdea719a56c855b47111f642472",
+      "size": 78871,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Edsol/go2rtc-tizen/da17f19ac8de9586ac84b6f198cd9a2224931a75/docs/screenshots/player.jpg",
+      "sha256": "2f363a35d1b102f14d9dbee1412a6edb84bde4546a713ee55dac5938d33c3933",
+      "size": 52257,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Edsol/go2rtc-tizen/da17f19ac8de9586ac84b6f198cd9a2224931a75/docs/screenshots/settings.jpg",
+      "sha256": "59a74285912ab48a69ce2ded8e00a2ab77488a5cd0baf45ba62be8a9d58903f5",
+      "size": 69341,
+      "by": "project"
+    }
+  ],
   "description": "This app shows a grid of your security cameras from a go2rtc server, also the one that is part of Frigate. Select a camera to see it live on the full screen.\n\nIt connects again when the server comes back. It works with the user name and password of go2rtc. It is not made by the go2rtc project.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/Edsol/go2rtc-tizen",
+    "support": "https://github.com/Edsol/go2rtc-tizen/issues"
+  },
   "tags": [
     "cameras",
     "go2rtc",
@@ -44,10 +69,5 @@
   "released": "2026-10-06",
   "requires": [
     "own-server"
-  ],
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/Edsol/go2rtc-tizen/issues",
-    "source": "https://github.com/Edsol/go2rtc-tizen"
-  }
+  ]
 }
