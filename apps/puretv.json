@@ -38,15 +38,40 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:37:12.582Z"
   },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Heymez0/PureTV/v1.4.3/tizen/icon.png",
+    "sha256": "b71303a401423fb78419012ca95ea636f57bdceb0e47448ded7a1fb245a6bfc7",
+    "size": 57516
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/Heymez0/PureTV/3230bc65f78d672dc40e052a7380d6eb1d9672b6/docs/media/home-en.png",
+      "sha256": "821ddf572cd2fdb2e80a7dd761518ace86e0aa437c9da4e3730346d8495c46d1",
+      "size": 367743,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Heymez0/PureTV/3230bc65f78d672dc40e052a7380d6eb1d9672b6/docs/media/setup-en.png",
+      "sha256": "74b42a75e6636b5300cc856d56862e1b3dd1e2964357dfca6466bc958dca0e0c",
+      "size": 344852,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Heymez0/PureTV/3230bc65f78d672dc40e052a7380d6eb1d9672b6/docs/media/settings-en.png",
+      "sha256": "776e1ce58823dd8c7e093abb9ce90fca8c1676c7e1cef94c3984e08dedb9317e",
+      "size": 274890,
+      "by": "project"
+    }
+  ],
   "description": "PureTV is a light home screen. It shows your apps and the inputs.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/Heymez0/PureTV",
+    "support": "https://github.com/Heymez0/PureTV/issues"
+  },
   "tags": [
     "launcher",
     "home-screen"
   ],
-  "released": "2026-12-04",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/Heymez0/PureTV/issues",
-    "source": "https://github.com/Heymez0/PureTV"
-  }
+  "released": "2026-12-04"
 }
