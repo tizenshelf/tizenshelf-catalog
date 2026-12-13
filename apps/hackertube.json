@@ -45,17 +45,31 @@
     "sha256": "1489ab15db76b1bcde78fcd28cb64d26c97162896ba84772afd483916633595f",
     "size": 2677
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/KLamti/hackertube-samsung-tv/c77aa30d1b439f6645acc84a54c872b5738207d1/docs/home.png",
+      "sha256": "4b3de82f5c4e43679a6bf143eab9523573c6d68782d218a5d5d4eb5fd1998f29",
+      "size": 713354,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/06f49eb01106c1d4b58b4f3a14ff9f9b88afee8f/screenshots/hackertube/1.jpg",
+      "sha256": "6b8a5627dd553310764cb6bb4c7f4fdde5ce368e2ef213e702056ae8c93ba25a",
+      "size": 66557,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "This app shows the feed, topics and search of HackerTube, a site that collects technical talks. Play a video in the app, or open it in the TV's YouTube app. It keeps a Watch later list on the TV.\n\nIt needs Tizen 7.0 or later. It is not made by HackerTube.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/KLamti/hackertube-samsung-tv",
+    "support": "https://github.com/KLamti/hackertube-samsung-tv/issues"
+  },
   "tags": [
     "tech-talks",
     "videos"
   ],
   "released": "2026-11-10",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/KLamti/hackertube-samsung-tv/issues",
-    "source": "https://github.com/KLamti/hackertube-samsung-tv"
-  },
   "observedHosts": [
     "hackertube.org"
   ]
