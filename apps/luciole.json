@@ -41,7 +41,32 @@
     "sha256": "ae0e0ef854aa0695b89b6b77b9c6bfaed4bd64e6148d6789b4dc963a3cbb3ad1",
     "size": 95700
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/EmmaDuch/luciole-tv/cd9297b005efd4db2e82a27b13515ff52359aaed/images/00-presentation.png",
+      "sha256": "9012540948770db411b86d861abd3f620101d5eddd4266c5cadedbebba505c55",
+      "size": 780157,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/EmmaDuch/luciole-tv/cd9297b005efd4db2e82a27b13515ff52359aaed/images/05-page-accueil-web.png",
+      "sha256": "78ce16c4d7bb345348302f8cdc6b86e98557ac2c6c5a288c673dea43385f4f1f",
+      "size": 397450,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/78c18d3902d53a1180297267b67dcc6b7e93bb49/screenshots/luciole/1.jpg",
+      "sha256": "6513bedd2a5426fdccb0830132887218b2732f374a9829de070a606ac5a12ed9",
+      "size": 46800,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "Luciole shows live TV with a programme guide, films and series from one or more Xtream subscriptions. A small Python server in your home talks to the providers and prepares the guide; the TV app shows and plays.\n\nIt includes no channels. You need your own subscription and the Luciole server.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/EmmaDuch/luciole-tv",
+    "support": "https://github.com/EmmaDuch/luciole-tv/issues"
+  },
   "tags": [
     "iptv",
     "xtream",
@@ -51,10 +76,5 @@
   "requires": [
     "own-server",
     "subscription"
-  ],
-  "license": "GPL-3.0-only",
-  "links": {
-    "support": "https://github.com/EmmaDuch/luciole-tv/issues",
-    "source": "https://github.com/EmmaDuch/luciole-tv"
-  }
+  ]
 }
