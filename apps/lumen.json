@@ -39,15 +39,35 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:36:45.588Z"
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/emanueldonadon1/lumen-launcher/a60f37ee51bb3e2ff569547f89b57fdae11db813/docs/screenshots/rows.png",
+      "sha256": "54307f78ed031c1ef631f14f3189479ae68ba00060776aa873fefcb41f27a410",
+      "size": 771060,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/emanueldonadon1/lumen-launcher/a60f37ee51bb3e2ff569547f89b57fdae11db813/docs/screenshots/weather.png",
+      "sha256": "96204259496dd4e8221c0ec0c29192094f97638517cebaf7136d1bfbe3d31141",
+      "size": 590883,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/emanueldonadon1/lumen-launcher/a60f37ee51bb3e2ff569547f89b57fdae11db813/docs/screenshots/apps.png",
+      "sha256": "e12ac7f2c190612e8d961ca793d5fa4fa11a8b7efc9c0af0fd4890a68c7f837c",
+      "size": 408449,
+      "by": "project"
+    }
+  ],
   "description": "Lumen is a simple home screen for Samsung TVs. It shows your apps, the inputs, the weather and a screen saver, with no ads.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/emanueldonadon1/lumen-launcher",
+    "support": "https://github.com/emanueldonadon1/lumen-launcher/issues"
+  },
   "tags": [
     "launcher",
     "home-screen"
   ],
-  "released": "2026-11-20",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/emanueldonadon1/lumen-launcher/issues",
-    "source": "https://github.com/emanueldonadon1/lumen-launcher"
-  }
+  "released": "2026-11-20"
 }
