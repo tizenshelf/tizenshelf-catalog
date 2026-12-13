@@ -1,0 +1,57 @@
+{
+  "id": "orbis",
+  "name": "Orbis",
+  "summary": "Self-hosted cinematic media platform with profiles, discovery, adaptive playback, pluggable providers, Watch Together, and TV launchers.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Contraill/Orbis",
+    "ownerId": 115712491,
+    "tag": "v1.1.0",
+    "asset": "orbis-tizen-1.1.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Contraill/Orbis/releases/download/v1.1.0/orbis-tizen-1.1.0.wgt",
+    "sha256": "21a9557f10488d6c9906d046bb1dce84e3ffeda32581b75a1617eb98dccd857c",
+    "size": 1168402
+  },
+  "author": {
+    "name": "Contraill",
+    "confirmed": false,
+    "github": "Contraill"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.4",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-13T09:27:57.567Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/Contraill/Orbis/e900dff8ec6f86b797284bac757fba3298d1f365/docs/screenshots/profiles.png",
+      "sha256": "38b88b937ffb453200475f4c23cc84c0197873dde13237024136585af2e203d5",
+      "size": 828019,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/3065f1f397977525f8f64b0ca6c9041570b8bf1d/screenshots/orbis/1.jpg",
+      "sha256": "dd5e3f77a52c18d5737ae28b76f1d08f4772d1a8035b2653656b14bb5947cc97",
+      "size": 40780,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Orbis is a Tizen web app by Contraill. TizenShelf lists version v1.1.0 from the GitHub repository Contraill/Orbis, released on 2026-11-21. Its licence is AGPL-3.0-only.",
+  "license": "AGPL-3.0-only",
+  "links": {
+    "source": "https://github.com/Contraill/Orbis"
+  },
+  "released": "2026-11-21"
+}
