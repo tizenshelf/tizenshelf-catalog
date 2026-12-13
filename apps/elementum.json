@@ -35,7 +35,32 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:35:38.099Z"
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/ElementumOrg/elementum-tv/f234d3b1747264eea87a06ded4c1f9216ad43142/docs/screenshots/01-home.jpg",
+      "sha256": "134d87ca9ccbb0b0e26a0c33858fca49acefbfe90f03ae3e69bfe468801b827d",
+      "size": 131389,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ElementumOrg/elementum-tv/f234d3b1747264eea87a06ded4c1f9216ad43142/docs/screenshots/02-movies.jpg",
+      "sha256": "5313c2157519274453eaab2f79567e6dbddc2e014cfded20c4f8bde18258610d",
+      "size": 140839,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/ElementumOrg/elementum-tv/f234d3b1747264eea87a06ded4c1f9216ad43142/docs/screenshots/03-details.jpg",
+      "sha256": "725ced881c309ae8ba71945821921d18dd4d89ae6321db4a7d9a7549b0c2dcd3",
+      "size": 152134,
+      "by": "project"
+    }
+  ],
   "description": "Elementum TV is the TV side of Elementum. It shows the films and series that your own Elementum server finds and streams them to the TV.\n\nElementum streams from torrents. You need an Elementum server on a computer in your home.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/ElementumOrg/elementum-tv",
+    "support": "https://github.com/ElementumOrg/elementum-tv/issues"
+  },
   "tags": [
     "torrent",
     "elementum"
@@ -43,10 +68,5 @@
   "released": "2026-11-18",
   "requires": [
     "own-server"
-  ],
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/ElementumOrg/elementum-tv/issues",
-    "source": "https://github.com/ElementumOrg/elementum-tv"
-  }
+  ]
 }
