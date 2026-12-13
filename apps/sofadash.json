@@ -38,16 +38,41 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:39:22.518Z"
   },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/satoel/sofadash/v0.5.0/reference/sofadash-probe/wgt/icon.png",
+    "sha256": "b271c947575152bfc0faed3909ca899e4bc5a6b433eca8becbaeb1ac24eb55b3",
+    "size": 3173
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/satoel/sofadash/68af79ebfb59810978b50eedecd6b67c21df21df/docs/images/en/home.png",
+      "sha256": "1819db4a90c6980a53a5037a354e1f44bdf10d402c8468cdc67d625960b22e4d",
+      "size": 84525,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/satoel/sofadash/68af79ebfb59810978b50eedecd6b67c21df21df/docs/images/en/grid.png",
+      "sha256": "90d73bbf5f14bc13bf9fe44d54e05b503038afc95bd8b3c4257859b74d07f200",
+      "size": 110930,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/satoel/sofadash/68af79ebfb59810978b50eedecd6b67c21df21df/docs/images/en/waves.png",
+      "sha256": "40b57334df6a1416f7962da4f307baf64b9a4bf6abc4e628fec5975ee3174978",
+      "size": 330866,
+      "by": "project"
+    }
+  ],
   "description": "Sofadash is a simple home screen. It shows your apps, live HDMI inputs and Home Assistant, with themes.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/satoel/sofadash",
+    "support": "https://github.com/satoel/sofadash/issues"
+  },
   "tags": [
     "launcher",
     "home-assistant"
   ],
   "released": "2026-12-10",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/satoel/sofadash/issues",
-    "source": "https://github.com/satoel/sofadash"
-  },
   "changes": "- Notifications: from your Home Assistant automations (sofadashnotify` event), its bell, and your doorbell with its camera. They show over any Sofadash screen, and over HDMI inputs opened with notifications.\n- Settings › Notifications: position, size, transparency, duration and sound.\n- Test mode: with the debug panel on, test notifications in every format, every few seconds. In Settings › Language and system.\n- Factory reset, in Settings › Language and system.\n- Fixed: after linking Home Assistant from the TV, Settings could jump to another section.\n\nSound and transparency over HDMI are…"
 }
