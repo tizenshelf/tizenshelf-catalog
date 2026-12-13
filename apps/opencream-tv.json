@@ -43,18 +43,38 @@
     "sha256": "769904a2328ff4563d2dc5803fb02f015731216129ffd0976fc55402580b664b",
     "size": 13439
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/opencream-ai/opencream-tv/f94a9aaab66002e4ac5de016b1424474a90e3196/docs/media/home.jpg",
+      "sha256": "36323a29b4dbad6c7131542897860e9307a25773774ae174c7d3bb67861532d4",
+      "size": 134882,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/opencream-ai/opencream-tv/f94a9aaab66002e4ac5de016b1424474a90e3196/docs/media/live-guide.jpg",
+      "sha256": "c16dab2aa192f5832a0f3351b6e82998c32cc42f933130f9a20a9e4db32e78c9",
+      "size": 33463,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/opencream-ai/opencream-tv/f94a9aaab66002e4ac5de016b1424474a90e3196/docs/media/films-grid.jpg",
+      "sha256": "331da965db0cbb2a0530595ec820610fb519db807e16282da4a367d0301ab6a9",
+      "size": 81720,
+      "by": "project"
+    }
+  ],
   "description": "opencream TV shows one calm screen with the time, the weather, the apps on your TV in your order and tiles for your HDMI inputs. Live TV, films and series from an Xtream Codes service that you subscribe to sit on the same screen.\n\nIt includes no channels and shows no ads. It does not replace the TV's own home screen.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://opencream.tv",
+    "source": "https://github.com/opencream-ai/opencream-tv",
+    "support": "https://github.com/opencream-ai/opencream-tv/issues"
+  },
   "tags": [
     "launcher",
     "home-screen",
     "iptv",
     "xtream"
   ],
-  "released": "2026-11-14",
-  "license": "GPL-3.0-only",
-  "links": {
-    "support": "https://github.com/opencream-ai/opencream-tv/issues",
-    "homepage": "https://opencream.tv",
-    "source": "https://github.com/opencream-ai/opencream-tv"
-  }
+  "released": "2026-11-14"
 }
