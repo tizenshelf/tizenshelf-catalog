@@ -42,17 +42,37 @@
     "sha256": "f3470d41257afd490fe21a4e9e08b83b79ca9fd1438772ee61c90479587fb864",
     "size": 14361
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/vvlyezko/pcstream-tizen/d9db134141479625548a10e137a3249acbb2316c/docs/screenshots/01-pc-app.png",
+      "sha256": "9cf1325fdc9e3c8a5e7f5babf512c2db7a22323bab93c3b454225b115472b82f",
+      "size": 564477,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vvlyezko/pcstream-tizen/d9db134141479625548a10e137a3249acbb2316c/docs/screenshots/02-tv-home.png",
+      "sha256": "7b4fcb1db9f4c8a5ecabcf52377526c48fef17b51e9ff543947b7e0a84bbb99d",
+      "size": 647010,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/da9af5d19707648847ba31c0ecfcf7516c52fdf6/screenshots/pc-stream/1.jpg",
+      "sha256": "613b94318a8ce12cc8454cdbe7d59b10863db4b1b15475d24923e64dd57b3b49",
+      "size": 59871,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "PC Stream sends the screen of a Windows PC, or one window, with its sound to the TV over your home network, by cable or Wi-Fi.\n\nYou also need the PC Stream program on the PC, and a graphics card that can encode video (NVENC).",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/vvlyezko/pcstream-tizen",
+    "support": "https://github.com/vvlyezko/pcstream-tizen/issues"
+  },
   "tags": [
     "screen-sharing",
     "pc"
   ],
   "released": "2026-10-23",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/vvlyezko/pcstream-tizen/issues",
-    "source": "https://github.com/vvlyezko/pcstream-tizen"
-  },
   "requires": [
     "gaming-pc"
   ]
