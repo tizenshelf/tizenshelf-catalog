@@ -37,15 +37,35 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:09:36.256Z"
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/Kriicky/K-UI-For-Tizen/3cc0c3a311bd6c0cc04d4f2bb2895e2670047980/docs/media/home.jpg",
+      "sha256": "afe6c41acb8f61ce8dc502bed8b066985e28028f14ca49070ce45fd1e3a40c8f",
+      "size": 70891,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kriicky/K-UI-For-Tizen/3cc0c3a311bd6c0cc04d4f2bb2895e2670047980/docs/media/home-youtube.jpg",
+      "sha256": "5cf7d0798f7a49e3a4ad5421b402baf89ef015995abaeeff2812216008bd97cb",
+      "size": 72154,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kriicky/K-UI-For-Tizen/3cc0c3a311bd6c0cc04d4f2bb2895e2670047980/docs/media/apps.jpg",
+      "sha256": "dcf0be08a7a7d6bdd4ab3536c846e1687b290f399828331d08b16cc6c0288f22",
+      "size": 74042,
+      "by": "project"
+    }
+  ],
   "description": "K-UI shows your apps on an arc over a sunset sky. Select an app to see its name and icon in large size. It also has tiles for your inputs and a Lite mode for slow TVs.\n\nIt is made for 2016 TVs with Tizen 2.4. It does not replace the TV's own home screen.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/Kriicky/K-UI-For-Tizen",
+    "support": "https://github.com/Kriicky/K-UI-For-Tizen/issues"
+  },
   "tags": [
     "launcher",
     "home-screen"
   ],
-  "released": "2026-12-02",
-  "license": "GPL-3.0-only",
-  "links": {
-    "support": "https://github.com/Kriicky/K-UI-For-Tizen/issues",
-    "source": "https://github.com/Kriicky/K-UI-For-Tizen"
-  }
+  "released": "2026-12-02"
 }
