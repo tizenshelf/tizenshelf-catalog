@@ -40,7 +40,37 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:37:55.116Z"
   },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/zabique/Reolink2Samsung/v1.1.0/src/icon.png",
+    "sha256": "6ee04130e1ac352717547fc856104986ba738b1d9dfb46edf7828862b4f19e64",
+    "size": 57788
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/zabique/Reolink2Samsung/328fddf6588025b204c08a5ffbe56e5a918ce684/docs/screenshots/live-view.png",
+      "sha256": "3d8d61a8146828ffa9c1dad206dc6c0fb42ca9d03585109bef6140a8d8afeb21",
+      "size": 599820,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/zabique/Reolink2Samsung/328fddf6588025b204c08a5ffbe56e5a918ce684/docs/screenshots/settings.png",
+      "sha256": "5a5e5ef68bff4a3990ee52196e88a5f47076672638bfb284fb431ac6270e8021",
+      "size": 355100,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/d3e14b6495626e96554e739ef6b3bbc424c42e72/screenshots/reolink-nvr/1.jpg",
+      "sha256": "62a3b67184a241fac23b10ab6c7d2fad901076eed165f57abeb42c3a0c594769",
+      "size": 92069,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "Reolink NVR shows all cameras of a Reolink network video recorder on one screen. You can show one camera full screen and move the PTZ cameras. It is based on Reolink Viewer.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/zabique/Reolink2Samsung",
+    "support": "https://github.com/zabique/Reolink2Samsung/issues"
+  },
   "tags": [
     "camera",
     "reolink"
@@ -48,10 +78,5 @@
   "released": "2026-11-11",
   "requires": [
     "own-server"
-  ],
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/zabique/Reolink2Samsung/issues",
-    "source": "https://github.com/zabique/Reolink2Samsung"
-  }
+  ]
 }
