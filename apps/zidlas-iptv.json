@@ -34,17 +34,37 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:38:16.964Z"
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/secretgol/ZidlasIPTV/788d94e88a3d45d056c474d9d20e31bd15fd3b0a/docs/screenshots/tvos_home_v160.jpg",
+      "sha256": "aa3de6ccf132f3734a68d3d5417f740a2eb48f89c304a0565b0b998b4e142335",
+      "size": 654328,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/secretgol/ZidlasIPTV/788d94e88a3d45d056c474d9d20e31bd15fd3b0a/docs/screenshots/tvos_livetv_right_search_v160.jpg",
+      "sha256": "1687ddb172d40705f16e73ebeb1a1e9a7a6e754ec5411eef7c48ac6dcea2ed20",
+      "size": 636337,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/secretgol/ZidlasIPTV/788d94e88a3d45d056c474d9d20e31bd15fd3b0a/docs/screenshots/tvos_livetv_v160.jpg",
+      "sha256": "f6ccacc51971da0fc1349776b0acd5dbb9f5158d37ab31a76b3d0eef2383ab08",
+      "size": 657567,
+      "by": "project"
+    }
+  ],
   "description": "Zidlas IPTV plays the live channels and films from an IPTV playlist that you add. It has no channels of its own.",
+  "license": "GPL-3.0-or-later",
+  "links": {
+    "source": "https://github.com/secretgol/ZidlasIPTV",
+    "support": "https://github.com/secretgol/ZidlasIPTV/issues"
+  },
   "tags": [
     "iptv"
   ],
   "released": "2026-12-08",
   "requires": [
     "subscription"
-  ],
-  "license": "GPL-3.0-or-later",
-  "links": {
-    "support": "https://github.com/secretgol/ZidlasIPTV/issues",
-    "source": "https://github.com/secretgol/ZidlasIPTV"
-  }
+  ]
 }
