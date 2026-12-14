@@ -218,7 +218,6 @@ jobs:
         with:
           node-version: 22
       - id: app
-        if: hashFiles('out/*/*/entry.json') != ''
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
           client-id: ${{ vars.TIZENSHELF_BOT_CLIENT_ID }}
@@ -226,7 +225,6 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
       - name: One pull request per app
-        if: steps.app.outcome == 'success'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           retries: 3
@@ -234,7 +232,7 @@ jobs:
           script: |
             const fs = require("fs");
             const { execFileSync } = require("child_process");
-            const { pinFrames } = require(`${process.env.GITHUB_WORKSPACE}/scripts/discover.js`);
+            const { addPulls, pinFrames } = require(`${process.env.GITHUB_WORKSPACE}/scripts/discover.js`);
             const tools = `${process.env.RUNNER_TEMP}/tools/packages`;
             const { validateEntry } = require(`${tools}/core`);
             const { owner, repo } = context.repo;
@@ -316,6 +314,26 @@ jobs:
               const head = await land(pr.head.sha, [dir], `build(catalog): write the made fields of ${pull.id}`);
               await github.rest.git.updateRef({ owner, repo, ref: `heads/${pr.head.ref}`, sha: head, force: false });
               core.info(`#${pull.number}: refreshed`);
+            }
+
+            // Every open add pull request shows the same text as a new one. One that a person offered
+            // (propose.yml) has no table yet: it gets the table of its entry, without the search's facts.
+            const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: "open", per_page: 100 });
+            fs.mkdirSync(out, { recursive: true });
+            fs.writeFileSync(`${out}/no-facts.json`, "{}");
+            for (const { number, id } of addPulls(open)) {
+              const pr = open.find((item) => item.number === number);
+              if (pr.head.repo?.full_name !== `${owner}/${repo}` || (pr.body ?? "").includes("| Source |")) continue;
+              try {
+                const file = await github.rest.repos.getContent({ owner, repo, path: `apps/${id}.json`, ref: pr.head.ref });
+                // The entry is the branch's text: the hash-checked tools check it and write the words.
+                fs.writeFileSync(`${out}/shown.json`, JSON.stringify(validateEntry(JSON.parse(Buffer.from(file.data.content, "base64").toString()))));
+                const body = execFileSync("node", [`${tools}/catalog-tools/dist/cli.js`, "proposal-body", "--entry", `${out}/shown.json`, "--facts", `${out}/no-facts.json`], { encoding: "utf8" });
+                await github.rest.pulls.update({ owner, repo, pull_number: number, body: body.slice(0, 60000) });
+                core.info(`#${number}: text written`);
+              } catch (error) {
+                core.info(`#${number}: ${error.message}`);
+              }
             }
 
             // Listed apps: one pull request per app. Nothing they install changes.

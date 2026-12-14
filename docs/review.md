@@ -37,11 +37,12 @@ finds, and what the entry lacks of the changes, the icon, the screenshots
 up to three, the licence and a description. An app without three
 screenshots gets frames from the emulator, one time. The run never changes
 what an entry installs or what a person wrote. An open pull request that
-adds an app gets a new commit on its own branch, so its scan runs again. A
-listed app gets its own pull request `refresh(<id>): metadata` on the branch
-`refresh/<id>`; it waits for an approval like any change to an entry. To
-close it without a merge refuses the refresh: delete the branch to permit
-a new one. To refresh all entries now, start `discover.yml` by hand. The
+adds an app gets a new commit on its own branch, so its scan runs again.
+One that a person offered also gets the table of facts that a found app
+has, made from its entry. A listed app gets its own pull request
+`refresh(<id>): metadata` on the branch `refresh/<id>`; it waits for an
+approval like any change to an entry. To close it without a merge refuses
+the refresh: delete the branch to permit a new one. To refresh all entries now, start `discover.yml` by hand. The
 update bot writes the same fields on every new version.
 
 The summary is the repository's own description and the description states
