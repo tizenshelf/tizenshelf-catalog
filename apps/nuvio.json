@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.5.9",
-    "asset": "NuvioTV-Tizen-1.5.9.wgt"
+    "tag": "1.6.0",
+    "asset": "NuvioTV-Tizen-1.6.0.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.5.9/NuvioTV-Tizen-1.5.9.wgt",
-    "sha256": "f9b71a34ccc2a110c7978ca77d72ab891df60bbfe8054e4c91ec108616c74500",
-    "size": 10523224
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.6.0/NuvioTV-Tizen-1.6.0.wgt",
+    "sha256": "8f88cef24dd0d4474d16ac492bb0b9df8f5e518d877c227b98b9aa57c5408e5e",
+    "size": 10650802
   },
   "author": {
     "name": "NuvioMedia",
@@ -78,9 +78,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-12",
+  "released": "2026-12-14",
   "listed": "2026-12-01",
-  "changes": "Improvements & Fixes\n- Fixed a black screen on Samsung TVs that prevented Nuvio TV 1.5.8 from starting after a fresh install or an update (#2144, #2145, @WhiteGiso)\n- Restored the startup script order on webOS and in the browser for both modern and legacy builds (@WhiteGiso)\n- Keep the launch screen visible until the first screen is ready, with the Android TV loading indicator and fade transition (#2141, @loykee, @WhiteGiso)\n\nIf your TV shows a black screen on 1.5.8, install 1.5.9 over the existing app. There is no need to clear your data.",
+  "changes": "New Features\n- Added a Startup Splash option with the Android TV launch animation. Opening a title directly or using reduced motion skips the intro (@WhiteGiso)\n\nImprovements & Fixes\n- Made profile selection and Home startup faster by letting settings and upcoming premieres load in the background (#2146, @WhiteGiso)\n- Updated Settings navigation, Tracking, Calendar, fonts and series actions to match Android TV more closely (#2168, @WhiteGiso)\n- Smoothed the transition from title details to trailer playback (@WhiteGiso)\n- Fixed unwatched episode thumbnails appearing unblurred in Continue…",
   "languages": [
     "en",
     "ar",
