@@ -277,8 +277,8 @@ The store then asks about this update each time it opens. It never installs
 the update without an answer.
 
 Only a person can set `urgent`. To mark an update of the update bot urgent,
-the owner adds the label `urgent` to its pull request and comments one line,
-`Urgent: <reason>`. The `urgent` workflow then writes the field for the listed
+the owner adds the label `urgent` to its pull request, then comments one line,
+`Urgent: <reason>`. The comment starts the `urgent` workflow, which writes the field for the listed
 version, and the scan runs again; the owner approves the pull request as usual.
 The label and the comment count only from the owner's account. On any other
 pull request of the update bot, the scan fails when the entry has `urgent`, so
