@@ -1,22 +1,22 @@
 name: urgent
 
 # The owner marks an update of the update bot urgent (docs/review.md): the label "urgent" on its pull
-# request and one comment "Urgent: <reason>". This writes the entry's urgent field on the bot's branch
-# with the update App, so the scan runs again on it (scripts/urgent.js). It runs from the default
-# branch and never checks out or runs anything from the pull request. The label and the comment count
-# only when the API says the owner's account made them; the comment's text is data, one plain line.
+# request, then one comment "Urgent: <reason>". The comment starts this run. It writes the entry's
+# urgent field on the bot's branch with the update App, so the scan runs again on it
+# (scripts/urgent.js). It runs from the default branch and never checks out or runs anything from the
+# pull request. The label and the comment count only when the API says the owner's account made
+# them; the comment's text is data, one plain line.
 on:
-  issue_comment:
+  # Only the comment: since 2026-12-02 every pull_request_target run in this repository failed to
+  # start, and GitHub gives no reason (the unlabel workflow until 2026-12-05, this one on 2026-12-12).
+  issue_comment: # zizmor: ignore[dangerous-triggers]
     types: [created]
-  # Never checks out or runs pull request code (see above).
-  pull_request_target: # zizmor: ignore[dangerous-triggers]
-    types: [labeled]
 
 permissions: {}
 
 # One run per pull request at a time.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.issue.number || github.event.pull_request.number }}
+  group: ${{ github.workflow }}-${{ github.event.issue.number }}
   cancel-in-progress: false
 
 jobs:
@@ -24,10 +24,8 @@ jobs:
     name: mark
     # A first filter only; the script asks the API again.
     if: >-
-      (github.event_name == 'issue_comment' && github.event.issue.pull_request &&
-      github.event.comment.user.id == 362398322 && startsWith(github.event.comment.body, 'Urgent:')) ||
-      (github.event_name == 'pull_request_target' && github.event.label.name == 'urgent' &&
-      github.event.sender.id == 362398322)
+      github.event.issue.pull_request && github.event.comment.user.id == 362398322 &&
+      startsWith(github.event.comment.body, 'Urgent:')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     # The update App's key is a secret of this environment, which only main may use.
@@ -50,7 +48,7 @@ jobs:
           permission-contents: write
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
-          PR: ${{ github.event.issue.number || github.event.pull_request.number }}
+          PR: ${{ github.event.issue.number }}
           APP_TOKEN: ${{ steps.app.outputs.token }}
           # The owner's account (CODEOWNERS) by its number, as in merge.yml.
           OWNER_ID: "362398322"
