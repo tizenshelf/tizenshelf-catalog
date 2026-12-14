@@ -8,10 +8,11 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 
-const script = path.join(__dirname, "retry.sh");
-// The shell text is fixed; anything from outside (a path) goes in as an argument: $1, $2...
+// The shell gets fixed text only: the script by its name, from its own folder, and anything from
+// outside (a path) as an argument: $1, $2...
 const run = (waits, shell, ...args) =>
-  spawnSync("bash", [script, "bash", "-c", shell, "bash", ...args], {
+  spawnSync("bash", ["retry.sh", "bash", "-c", shell, "bash", ...args], {
+    cwd: __dirname,
     encoding: "utf8",
     env: { ...process.env, RETRY_WAITS: waits }
   });
