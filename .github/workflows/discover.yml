@@ -5,6 +5,9 @@ name: discover
 # that passes the rules as one pull request from the bot, with its icon and screenshots. A project
 # with fewer than three screenshots gets frames of the app running in the emulator, marked as made
 # by TizenShelf. Nothing here approves or merges: the owner approves each app (merge.yml).
+# The same run gives every listed app and every open pull request that adds an app the fields the
+# tools make (effects, changes, icon, screenshots, licence, description): a listed app that lacks
+# one gets a pull request `refresh(<id>): metadata`. To do this now, run the workflow by hand.
 # The verdicts are in the run's summary. An app the owner refuses for good goes into
 # discovery/refused.json with its reason; a closed pull request also counts as a refusal.
 # When it fails: the step's log names the app. To run the search on your machine:
@@ -104,21 +107,29 @@ jobs:
         with:
           path: out/roster.json
           key: discover-roster-${{ github.run_id }}-${{ github.run_attempt }}
-      - name: Fill the display fields of open add pull requests and listed apps
+      - name: Write the fields the tools make, for open add pull requests and listed apps
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           catalog=(node tizenshelf-tools/packages/catalog-tools/dist/cli.js)
           for file in apps/*.json; do
             id=$(basename "$file" .json)
+            # A listed app whose refresh is offered (or was refused) already is left alone.
+            git ls-remote --exit-code --heads origin "refresh/$id" > /dev/null && continue
             mkdir -p "out/backfill/$id" && cp "$file" "out/backfill/$id/entry.json"
           done
           for dir in out/refresh/*/ out/backfill/*/; do
             [ -f "$dir/entry.json" ] || continue
+            # was.json: what the entry said before, so only a changed one goes on to the bot.
+            cp "$dir/entry.json" "$dir/was.json"
             result=$("${catalog[@]}" refresh --entry "$dir/entry.json") || result="failed"
             echo "$dir: $result"
-            # Only what changed goes on to the bot.
-            case "$result" in refreshed*) ;; *) rm -r "$dir" ;; esac
+            # An unchanged entry stays only while the frames step can still add screenshots.
+            case "$result" in
+              refreshed*) ;;
+              unchanged*) [ "$(jq '.screenshots // [] | length' "$dir/entry.json")" -lt 3 ] || rm -r "$dir" ;;
+              *) rm -r "$dir" ;;
+            esac
           done
       - name: Write the verdicts into the summary
         run: |
@@ -142,6 +153,10 @@ jobs:
             id=$(jq -r .id "$dir/entry.json")
             [[ "$id" =~ ^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$ ]] || continue
             [ "$(jq '.screenshots // [] | length' "$dir/entry.json")" -ge 3 ] && continue
+            # Frames were made for this entry before: the emulator has no more to show.
+            [ "$(jq '[.screenshots[]? | select(.by == "tizenshelf")] | length' "$dir/entry.json")" -gt 0 ] && continue
+            # 40 minutes of frames at most in one run; the apps left over wait for the next run.
+            [ "$SECONDS" -gt 2400 ] && break
             "${catalog[@]}" fetch-artifact --entry "$dir/entry.json" --out "work-frames/$id" || continue
             # The package's code runs only in the jail; the frames leave through its stdout.
             if frames=$(timeout -s KILL 300 bash scripts/jail.sh "${catalog[@]}" frames \
@@ -154,6 +169,11 @@ jobs:
             else
               echo "frames of $id failed"
             fi
+          done
+          # An entry that neither the refresh nor the frames changed has nothing to offer.
+          for dir in out/refresh/*/ out/backfill/*/; do
+            [ -f "$dir/was.json" ] || continue
+            if cmp -s "$dir/entry.json" "$dir/was.json"; then rm -r "$dir"; fi
           done
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -293,21 +313,23 @@ jobs:
               // Only if nobody pushed since the find job read it, and only an add branch of this repository.
               if (pr.state !== "open" || pr.head.sha !== pull.sha || pr.head.repo?.full_name !== `${owner}/${repo}` ||
                 !/(^|\/)add-[a-z0-9-]+$/.test(pr.head.ref)) continue;
-              const head = await land(pr.head.sha, [dir], `build(catalog): fill the display fields of ${pull.id}`);
+              const head = await land(pr.head.sha, [dir], `build(catalog): write the made fields of ${pull.id}`);
               await github.rest.git.updateRef({ owner, repo, ref: `heads/${pr.head.ref}`, sha: head, force: false });
               core.info(`#${pull.number}: refreshed`);
             }
 
-            // Listed apps: one pull request for all, display fields only.
-            const backfill = dirs("backfill");
-            if (backfill.length && !(await exists("discover/backfill"))) {
-              // On the commit the entries were read from, so a change merged since is not undone.
-              const head = await land(context.sha, backfill, "build(catalog): fill the display fields of listed apps");
-              await github.rest.git.createRef({ owner, repo, ref: "refs/heads/discover/backfill", sha: head });
-              const names = backfill.map((dir) => "`" + JSON.parse(fs.readFileSync(`${dir}/final.json`, "utf8")).id + "`").join(", ");
-              const pr = await github.rest.pulls.create({ owner, repo, head: "discover/backfill", base,
-                title: "build(catalog): fill the display fields of listed apps",
-                body: `Adds the icon, screenshots, licence or description that these entries lacked: ${names}.\n\n` +
-                  "Nothing they install changes: the pins, hosts and privileges stay. Screenshots marked `by: tizenshelf` are frames made in the emulator." });
-              core.info(`backfill: #${pr.data.number}`);
+            // Listed apps: one pull request per app. Nothing they install changes.
+            for (const dir of dirs("backfill")) {
+              const id = JSON.parse(fs.readFileSync(`${dir}/entry.json`, "utf8")).id;
+              const branch = `refresh/${id}`;
+              if (!ID.test(id) || (await exists(branch))) continue;
+              // On the commit the entry was read from, so a change merged since is not undone.
+              const head = await land(context.sha, [dir], `refresh(${id}): metadata`);
+              await github.rest.git.createRef({ owner, repo, ref: `refs/heads/${branch}`, sha: head });
+              const pr = await github.rest.pulls.create({ owner, repo, head: branch, base,
+                title: `refresh(${id}): metadata`,
+                body: "Writes the fields that the tools make for this entry at the version it lists: the effects that the scan finds, " +
+                  "and what the entry lacked of the changes, icon, screenshots, licence and description.\n\n" +
+                  "Nothing it installs changes: the version, the pins, hosts and privileges stay. Screenshots marked `by: tizenshelf` are frames made in the emulator." });
+              core.info(`${id}: #${pr.data.number}`);
             }

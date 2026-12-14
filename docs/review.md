@@ -31,12 +31,18 @@ emulator takes frames of the running app in the jail of the dynamic run.
 These are stored on the branch `screenshots`, not in the pull request, and
 marked `"by": "tizenshelf"`.
 
-The same run fills the display fields that older entries lack: the icon,
-the project's screenshots up to three, the licence and a description. It
-never changes what an entry installs or what a person wrote. An open pull
-request that adds an app gets a new commit on its own branch, so its scan
-runs again. The listed apps get one pull request together, on the branch
-`discover/backfill`; it waits for the owner like any change to an entry.
+The same run writes the fields that the tools make, for every listed app
+and every open pull request that adds an app: the effects that the scan
+finds, and what the entry lacks of the changes, the icon, the screenshots
+up to three, the licence and a description. An app without three
+screenshots gets frames from the emulator, one time. The run never changes
+what an entry installs or what a person wrote. An open pull request that
+adds an app gets a new commit on its own branch, so its scan runs again. A
+listed app gets its own pull request `refresh(<id>): metadata` on the branch
+`refresh/<id>`; it waits for an approval like any change to an entry. To
+close it without a merge refuses the refresh: delete the branch to permit
+a new one. To refresh all entries now, start `discover.yml` by hand. The
+update bot writes the same fields on every new version.
 
 The summary is the repository's own description and the description states
 only facts that the tools checked. The reviewer rewrites both in our words
