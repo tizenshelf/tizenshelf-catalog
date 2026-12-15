@@ -42,6 +42,8 @@ test("a TizenShelf screenshot is served from the commit that carries its file, a
   assert.equal(out.screenshots[0].url, "https://raw.githubusercontent.com/p/r/abc/a.png");
   assert.throws(() => pinFrames(text, commit, [{ name: "good-tv/1.jpg", data: Buffer.from("other") }]), /does not match/);
   assert.throws(() => pinFrames(text, commit, []), /has no file/);
+  // A frame pinned by an earlier run is kept, not looked for among this run's files.
+  assert.deepEqual(JSON.parse(pinFrames(JSON.stringify(out), "b".repeat(40), [])).screenshots, out.screenshots);
   const extra = [{ name: "good-tv/1.jpg", data }, { name: "good-tv/2.jpg", data }];
   assert.throws(() => pinFrames(text, commit, extra), /not in the entry/);
 });

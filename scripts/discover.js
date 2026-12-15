@@ -43,7 +43,8 @@ function pinFrames(text, commit, files) {
   const byName = new Map(files.map((file) => [file.name, file.data]));
   const used = new Set();
   for (const shot of entry.screenshots ?? []) {
-    if (shot.by !== "tizenshelf") continue;
+    // A frame pinned in an earlier run already names its commit: it stays as it is.
+    if (shot.by !== "tizenshelf" || !shot.url.includes(`/${PLACEHOLDER}/`)) continue;
     // The file's name after the placeholder, <entry id>/<1 to 9>.jpg, compared as text.
     const name = shot.url.split(`/${PLACEHOLDER}/screenshots/`)[1] ?? "";
     const fits = name.startsWith(`${entry.id}/`) && /^[1-9]\.jpg$/.test(name.slice(entry.id.length + 1));
