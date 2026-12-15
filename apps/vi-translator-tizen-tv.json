@@ -1,0 +1,61 @@
+{
+  "id": "vi-translator-tizen-tv",
+  "name": "VI Translator",
+  "summary": "VI Translator",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "vi-translator/vi-translator-tizen-tv",
+    "ownerId": 358097350,
+    "tag": "v1.1.1",
+    "asset": "vi-translator-tizen-tv-1.1.1.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/vi-translator/vi-translator-tizen-tv/releases/download/v1.1.1/vi-translator-tizen-tv-1.1.1.wgt",
+    "sha256": "c921b7df6c66b3d93f50cfb73e60f489bd221ff7ccba9305e41ce0c0c3f20c3d",
+    "size": 204572
+  },
+  "author": {
+    "name": "vi-translator",
+    "confirmed": false,
+    "github": "vi-translator"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/system",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T00:16:13.348Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/vi-translator/vi-translator-tizen-tv/v1.1.1/store/images/icon-512.png",
+    "sha256": "5d7fb422a2180ad00b92dbbb35a2d4a43981d787359616c50cd6e62e322febdb",
+    "size": 74322
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/a8348e99c7ba6f9753f2c2ee82b74c4926034f82/screenshots/vi-translator-tizen-tv/1.jpg",
+      "sha256": "10d91a9dd4af941af388bf7ff43f3d2806c5c402873c53e5a4bb7a8c327b3301",
+      "size": 54736,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "VI Translator is a Tizen web app by vi-translator. TizenShelf lists version v1.1.1 from the GitHub repository vi-translator/vi-translator-tizen-tv, released on 2026-11-29. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/vi-translator/vi-translator-tizen-tv"
+  },
+  "released": "2026-11-29"
+}
