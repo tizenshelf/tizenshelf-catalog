@@ -44,20 +44,41 @@
     "sha256": "b01932f79bb1035fb92b059be1e70dec6d0124824d126307c4eb66d05f39f22e",
     "size": 6595
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/40d17a58d51edc221d8d55251431c802fc654c40/screenshots/padthru/1.jpg",
+      "sha256": "8559744a1ee1c94da0b36da3221818c7cbb7db87badb153b0783f49336d51634",
+      "size": 36727,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/40d17a58d51edc221d8d55251431c802fc654c40/screenshots/padthru/2.jpg",
+      "sha256": "a7287566307b0ed2aaa19967f813faeb9adef98bf58f17b82ec845b2cafb8abf",
+      "size": 36732,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/40d17a58d51edc221d8d55251431c802fc654c40/screenshots/padthru/3.jpg",
+      "sha256": "60fd91e0c1dde2678be2504af44a817977b5673da4479f3b10d4d052011d4db2",
+      "size": 36721,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "Padthru shows the HDMI input of your gaming PC on the full screen. It sends the state of the controller that is paired to the TV to the PC over your home network. The picture stays on the HDMI cable; only the controller data goes over the network.\n\nYou also need the Padthru program on a Windows or Linux PC. On the PC, the controller shows as a DualShock 4 or an Xbox 360 controller.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/labanmne/padthru",
+    "support": "https://github.com/labanmne/padthru/issues"
+  },
   "tags": [
     "pc-gaming",
     "controller",
     "hdmi"
   ],
   "released": "2026-11-08",
+  "changes": "Plug a controller into the PC and Padthru steps aside. Playing at the desk with a controller on the PC's USB cable or Bluetooth used to leave games with two controllers: the real one and Padthru's idle virtual one, and some games listened to the wrong one. Now the PC app notices a controller connected to the PC itself, unplugs its virtual controller and ignores the TV until that controller is gone. Unplug it and the TV's controller works again from its next button press. Nothing to set up.\n\nDownloads\n\n| File | What it is |\n|---|---|\n| Padthru.exe | The Windows tray app. Needs the free…",
   "requires": [
     "gaming-pc",
     "gamepad"
-  ],
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/labanmne/padthru/issues",
-    "source": "https://github.com/labanmne/padthru"
-  }
+  ]
 }
