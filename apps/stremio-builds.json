@@ -66,5 +66,6 @@
     "stremio",
     "add-ons"
   ],
-  "released": "2026-03-09"
+  "released": "2026-03-09",
+  "changes": "Look at the readme for information about the different versions.\n\nStable Version\nStremio-Web:\n\nMain Version\nStremio-Web: main\n\nFiles\n\n| File | Description |\n|---|---|\n| Stremio.wgt | Built with the latest stable release of stremio-web |\n| Stremio-main.wgt | Built from the latest main branch (bleeding edge) |\n| Stremio-secondary.wgt | Stable with a different app ID for dual installs |\n| Stremio-WebWrapper.wgt | Lightweight iframe wrapper (no build, points to hosted app) |\n| Stremio-Legacy.wgt | Web wrapper for older Tizen 2.x-4.x TVs (2015-2018) |\n\nChecksums\n```\n$(cat checksums.txt 2/dev/null…"
 }
