@@ -38,6 +38,10 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:36:26.131Z"
   },
+  "effects": [
+    "listens",
+    "service"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/Dysprohol/duobeam/v0.8.9/tizen-receiver/icon.png",
     "sha256": "83847cad45cd19c98ffdd450ebf360b49400589d488700620167b2fc5f5a091d",
@@ -74,6 +78,7 @@
     "screen-mirror"
   ],
   "released": "2026-10-23",
+  "changes": "The Windows receiver now adapts to the PC it runs on, and layout changes show their \"switching layout\" screen again on every receiver.\n\nChanges\n\nWindows receiver: fits more PCs\n- Real limits instead of a fixed number. The receiver told every handheld it could play 8192x4320. Now it checks at start: a test picture goes through the graphics card's decoder, and the processor's decoding speed is measured (on a test clip, then on the real stream). The handheld gets the largest picture this PC can actually play, like the TVs report theirs. On a PC without hardware HEVC decoding the picture is made…",
   "requires": [
     "gamepad"
   ]
