@@ -1,0 +1,73 @@
+{
+  "id": "ambient-photos",
+  "name": "Ambient Photos",
+  "summary": "Shows your Google Photos albums on the TV when you are not watching.",
+  "category": "photos",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "aldrincb/tizen-ambient-photos",
+    "ownerId": 4471559,
+    "tag": "v1.0.0",
+    "asset": "AmbientPhotos.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/aldrincb/tizen-ambient-photos/releases/download/v1.0.0/AmbientPhotos.wgt",
+    "sha256": "bcea36ca88efcec54af704e8c75977d4f11ad9f8d700f25656a31a0b887ea4ea",
+    "size": 267040
+  },
+  "author": {
+    "name": "aldrincb",
+    "confirmed": false,
+    "github": "aldrincb"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/power",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:35:56.405Z"
+  },
+  "effects": [
+    "service"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/c39e570b4798d3e3dfbd92ad678747eff51171ca/screenshots/ambient-photos/1.jpg",
+      "sha256": "ef1cec2ea6077f796cc6a44effa84c474e09aa36e2edcd48b4f9832c329719ba",
+      "size": 53141,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/c39e570b4798d3e3dfbd92ad678747eff51171ca/screenshots/ambient-photos/2.jpg",
+      "sha256": "3ba20be2ac439dc6ab27ddce9180b509b8f39c74637a45dcf072f0babbbe3b76",
+      "size": 53165,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Ambient Photos shows the pictures from your Google Photos albums on the TV, one after the other. It keeps no pictures on the TV.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/aldrincb/tizen-ambient-photos",
+    "support": "https://github.com/aldrincb/tizen-ambient-photos/issues"
+  },
+  "tags": [
+    "google-photos",
+    "ambient"
+  ],
+  "released": "2026-11-14",
+  "changes": "Standalone Chromecast-style Google Photos Ambient Mode .wgt app for Samsung Tizen Smart TVs.\n\nHighlights\n- Zero local photo storage: Paginates shared Google Photos albums into memory and shuffles live.\n- 100% standalone on the TV: Includes an embedded Tizen Node.js fetch service—no external PC or Raspberry Pi required after installation.\n- Photos only: Automatically filters out videos and play-button overlays.\n- Tizen 7/8/9+ compatible: Ready to sideload via TizenBrew Installer or node tools/signandinstall.js .",
+  "requires": [
+    "account"
+  ]
+}
