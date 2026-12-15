@@ -38,6 +38,10 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:39:22.518Z"
   },
+  "effects": [
+    "listens",
+    "service"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/satoel/sofadash/v0.5.0/reference/sofadash-probe/wgt/icon.png",
     "sha256": "b271c947575152bfc0faed3909ca899e4bc5a6b433eca8becbaeb1ac24eb55b3",
