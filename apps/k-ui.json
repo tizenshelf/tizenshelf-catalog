@@ -67,5 +67,6 @@
     "launcher",
     "home-screen"
   ],
-  "released": "2026-12-02"
+  "released": "2026-12-02",
+  "changes": "The Moonfin tile now also opens Litefin, a lightweight Jellyfin client built for older TVs, so the tile works whichever of the two you have installed.\n\nWhat's new\n\n🌙 Moonfin tile → Moonfin or Litefin\nMoonfin's newer builds can be slow on 2016 TVs. Litefin\nis a plain-JavaScript Jellyfin/Emby client that supports Tizen back to 2.3. It\nplays video through the TV's own player, and it has Seerr requests through\nits server plugin.\n\nThe Moonfin tile keeps its name and icon and opens, in order:\n1. Moonfin, if it's installed.\n2. Otherwise Litefin.\n3. Otherwise any other Jellyfin app.\n\nIt finds…"
 }
