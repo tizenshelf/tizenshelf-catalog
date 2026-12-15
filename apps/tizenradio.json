@@ -61,5 +61,6 @@
     "homepage": "https://korvix.github.io/TizenRadio/",
     "source": "https://github.com/Korvix/TizenRadio"
   },
-  "released": "2026-12-02"
+  "released": "2026-12-02",
+  "changes": "Full Changelog: https://github.com/Korvix/TizenRadio/compare/v1.2.0...v1.2.1"
 }
