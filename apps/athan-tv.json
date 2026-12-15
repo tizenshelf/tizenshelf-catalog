@@ -53,5 +53,6 @@
   "links": {
     "source": "https://github.com/hvmzx/Athan-TV"
   },
-  "released": "2026-11-18"
+  "released": "2026-11-18",
+  "changes": "Changelog\n\n0.1.0\n\nFeatures\n\n- Add Vetro Shard background adhan alarm\n- Add Arabic interface language\n- Build wgt in CI and generate changelogs\n- Show rendering diagnostics in settings\n- Add an OLED theme and donation QR\n- Add live search, themes and support overlay\n- Add standalone prayer-times TV app\n\nFixes\n\n- Default interface language to English\n- Read app version from the widget manifest tag\n- Resolve root ref when generating the first changelog\n- Make OLED theme monochrome and drop mosque logo\n- Harden remote keys and prayer notifications\n- Remove rendering diagnostics from settings\n-…"
 }
