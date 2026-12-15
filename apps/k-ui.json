@@ -1,0 +1,72 @@
+{
+  "id": "k-ui",
+  "name": "K-UI",
+  "summary": "An orbit-style app launcher for 2016 Samsung TVs.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Kriicky/K-UI-For-Tizen",
+    "ownerId": 179404494,
+    "tag": "v1.0.2",
+    "asset": "K-UI-1.0.2-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Kriicky/K-UI-For-Tizen/releases/download/v1.0.2/K-UI-1.0.2-unsigned.wgt",
+    "sha256": "99be115678bb568c28bc68babd0050463b0ea7b8aa05def2aa25b08bc0383faf",
+    "size": 377620
+  },
+  "author": {
+    "name": "Kriicky",
+    "confirmed": false,
+    "github": "Kriicky"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.4",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:09:36.256Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/Kriicky/K-UI-For-Tizen/3cc0c3a311bd6c0cc04d4f2bb2895e2670047980/docs/media/home.jpg",
+      "sha256": "afe6c41acb8f61ce8dc502bed8b066985e28028f14ca49070ce45fd1e3a40c8f",
+      "size": 70891,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kriicky/K-UI-For-Tizen/3cc0c3a311bd6c0cc04d4f2bb2895e2670047980/docs/media/home-youtube.jpg",
+      "sha256": "5cf7d0798f7a49e3a4ad5421b402baf89ef015995abaeeff2812216008bd97cb",
+      "size": 72154,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Kriicky/K-UI-For-Tizen/3cc0c3a311bd6c0cc04d4f2bb2895e2670047980/docs/media/apps.jpg",
+      "sha256": "dcf0be08a7a7d6bdd4ab3536c846e1687b290f399828331d08b16cc6c0288f22",
+      "size": 74042,
+      "by": "project"
+    }
+  ],
+  "description": "K-UI shows your apps on an arc over a sunset sky. Select an app to see its name and icon in large size. It also has tiles for your inputs and a Lite mode for slow TVs.\n\nIt is made for 2016 TVs with Tizen 2.4. It does not replace the TV's own home screen.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/Kriicky/K-UI-For-Tizen",
+    "support": "https://github.com/Kriicky/K-UI-For-Tizen/issues"
+  },
+  "tags": [
+    "launcher",
+    "home-screen"
+  ],
+  "released": "2026-12-02",
+  "changes": "The Moonfin tile now also opens Litefin, a lightweight Jellyfin client built for older TVs, so the tile works whichever of the two you have installed.\n\nWhat's new\n\n🌙 Moonfin tile → Moonfin or Litefin\nMoonfin's newer builds can be slow on 2016 TVs. Litefin\nis a plain-JavaScript Jellyfin/Emby client that supports Tizen back to 2.3. It\nplays video through the TV's own player, and it has Seerr requests through\nits server plugin.\n\nThe Moonfin tile keeps its name and icon and opens, in order:\n1. Moonfin, if it's installed.\n2. Otherwise Litefin.\n3. Otherwise any other Jellyfin app.\n\nIt finds…"
+}
