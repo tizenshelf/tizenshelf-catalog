@@ -1,0 +1,55 @@
+{
+  "id": "tvblock",
+  "name": "TVBlock",
+  "summary": "Ad/popup blocker + remote cursor for Samsung Tizen TVs (TizenBrew module)",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "shotnine/tvblock",
+    "ownerId": 43033125,
+    "tag": "v1.0.3",
+    "asset": "TVBlock.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/shotnine/tvblock/releases/download/v1.0.3/TVBlock.wgt",
+    "sha256": "88b28e43ca53c6eca8e03c0ab4cf21a491b1e33936889f17cea8aeb4a433ef21",
+    "size": 6815
+  },
+  "author": {
+    "name": "shotnine",
+    "confirmed": false,
+    "github": "shotnine"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T00:15:58.416Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/shotnine/tvblock/v1.0.3/launcher/icon.png",
+    "sha256": "46f73481e54232f40e9c9b75d4923091f66958437f55797ffae2ebb6cfeb9d64",
+    "size": 5291
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/7a99b35cb1d2c5a26d68126777c6491fa8e2c838/screenshots/tvblock/1.jpg",
+      "sha256": "eae659696f4fca01a0621fdad836d08f050dbc1df8059077aa74cc2fd8b54025",
+      "size": 30257,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "TVBlock is a Tizen web app by shotnine. TizenShelf lists version v1.0.3 from the GitHub repository shotnine/tvblock, released on 2026-12-08. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/shotnine/tvblock"
+  },
+  "released": "2026-12-08"
+}
