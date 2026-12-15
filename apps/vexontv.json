@@ -72,5 +72,6 @@
     "xtream",
     "live-tv"
   ],
-  "released": "2026-09-16"
+  "released": "2026-09-16",
+  "changes": "In 1.0.0\n- M3U/M3U8, Xtream Codes and Stalker portals. Live channels only: movies and series are filtered out.\n- Provider EPG with now/next and progress, plus the free iptv-org list preloaded.\n- Remote-first UI: arrows, number keys to jump, RED favourites, CH UP/DOWN to zap.\n- AVPlay hardware decoding.\n\nKnown issues\n- Tizen 8.0 only. Tested on a Q64D QLED (TQ55Q64DAUXXC).\n- Stalker handshake unverified: needs a MAC from a provider."
 }
