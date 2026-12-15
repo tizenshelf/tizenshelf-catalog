@@ -42,15 +42,24 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:38:25.863Z"
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/0a0d13a7b5188e18276d78b7f8a8f4d585c8ee20/screenshots/kick-tv-2/1.jpg",
+      "sha256": "f8f67d7cabee4deb9721b87f3c1239f0113d6361cfb748c7cd4982a527b2b298",
+      "size": 162713,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "Kick TV 2.0 is an unofficial client for Kick live streams. It is based on Kick TV. It is not made by Kick.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/janrydzewski/kick-tv-2.0",
+    "support": "https://github.com/janrydzewski/kick-tv-2.0/issues"
+  },
   "tags": [
     "kick",
     "live"
   ],
   "released": "2026-10-03",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/janrydzewski/kick-tv-2.0/issues",
-    "source": "https://github.com/janrydzewski/kick-tv-2.0"
-  }
+  "changes": "Full Changelog: https://github.com/janrydzewski/kick-tv-2.0/compare/v2.0.0...v2.0.1"
 }
