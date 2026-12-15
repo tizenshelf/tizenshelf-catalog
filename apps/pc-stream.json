@@ -1,0 +1,80 @@
+{
+  "id": "pc-stream",
+  "name": "PC Stream",
+  "summary": "Shows the screen and sound of your Windows PC on the TV over your home network.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "vvlyezko/pcstream-tizen",
+    "ownerId": 346560628,
+    "tag": "v1.0.0",
+    "asset": "PCStream-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/vvlyezko/pcstream-tizen/releases/download/v1.0.0/PCStream-unsigned.wgt",
+    "sha256": "89b5aebc08b2dd1ffa2fad5e6c8c8831df0ebfd84f96315b8ce7facb31c3b69c",
+    "size": 27946
+  },
+  "author": {
+    "name": "vvlyezko",
+    "confirmed": false,
+    "github": "vvlyezko"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:20:29.559Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/vvlyezko/pcstream-tizen/v1.0.0/pc/renderer/icon.png",
+    "sha256": "f3470d41257afd490fe21a4e9e08b83b79ca9fd1438772ee61c90479587fb864",
+    "size": 14361
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/vvlyezko/pcstream-tizen/d9db134141479625548a10e137a3249acbb2316c/docs/screenshots/01-pc-app.png",
+      "sha256": "9cf1325fdc9e3c8a5e7f5babf512c2db7a22323bab93c3b454225b115472b82f",
+      "size": 564477,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vvlyezko/pcstream-tizen/d9db134141479625548a10e137a3249acbb2316c/docs/screenshots/02-tv-home.png",
+      "sha256": "7b4fcb1db9f4c8a5ecabcf52377526c48fef17b51e9ff543947b7e0a84bbb99d",
+      "size": 647010,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/da9af5d19707648847ba31c0ecfcf7516c52fdf6/screenshots/pc-stream/1.jpg",
+      "sha256": "613b94318a8ce12cc8454cdbe7d59b10863db4b1b15475d24923e64dd57b3b49",
+      "size": 59871,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "PC Stream sends the screen of a Windows PC, or one window, with its sound to the TV over your home network, by cable or Wi-Fi.\n\nYou also need the PC Stream program on the PC, and a graphics card that can encode video (NVENC).",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/vvlyezko/pcstream-tizen",
+    "support": "https://github.com/vvlyezko/pcstream-tizen/issues"
+  },
+  "tags": [
+    "screen-sharing",
+    "pc"
+  ],
+  "released": "2026-10-23",
+  "changes": "Первая версия PC Stream — трансляция экрана ПК со звуком на Samsung Smart TV (Tizen) по домашней сети.\n\nЧто скачать\n\n| Файл | Для чего |\n|---|---|\n| PC-Stream-Setup-1.0.0.exe | Установщик для Windows: один клик, без прав администратора, ярлыки на рабочем столе и в «Пуске» |\n| PC-Stream-1.0.0-portable.exe | Та же программа без установки: один файл |\n| PCStream-unsigned.wgt | Приложение для телевизора. Его нужно подписать своим сертификатом Samsung и установить, см. README |\n\nВозможности\n\n- Весь экран или отдельное окно, со звуком.\n- Видео кодирует видеокарта NVIDIA в HEVC: 1440p60 и 4K60.…",
+  "requires": [
+    "gaming-pc"
+  ]
+}
