@@ -1,0 +1,43 @@
+{
+  "id": "marten-tizenbrew",
+  "name": "Marten",
+  "summary": "Marten media server for Samsung TVs via TizenBrew",
+  "category": "tools",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "marten-tizenbrew",
+    "version": "1.0.4",
+    "maintainers": [
+      "mallias"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/marten-tizenbrew/-/marten-tizenbrew-1.0.4.tgz",
+    "sha256": "d01f343a6ae02b01a0301fc181564fa6efdb727df523d6d7a45f42762466a7f6",
+    "size": 2498
+  },
+  "author": {
+    "name": "mallias",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T09:41:44.697Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/8f16f7069a486d55160d5f89472139c0d5a0370c/screenshots/marten-tizenbrew/1.jpg",
+      "sha256": "a431b6913e13e7511d035e526acc66837e012eeca044920741a5ccdc3e8a98bd",
+      "size": 21677,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Marten is a TizenBrew app module by mallias. TizenShelf lists version 1.0.4 from the npm package marten-tizenbrew. Its licence is MIT.",
+  "license": "MIT"
+}
