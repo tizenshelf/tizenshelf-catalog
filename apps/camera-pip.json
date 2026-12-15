@@ -37,18 +37,22 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:36:34.943Z"
   },
+  "effects": [
+    "home-network"
+  ],
   "description": "Camera PiP shows a doorbell or driveway camera in a corner of the screen when it is triggered. The app behind it keeps running. You can open a gate from the remote.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/dzikus/tizen-camera-pip",
+    "support": "https://github.com/dzikus/tizen-camera-pip/issues"
+  },
   "tags": [
     "camera",
     "doorbell"
   ],
   "released": "2026-11-25",
+  "changes": "What's Changed\n- Bump the \"deps\" group with 2 updates across multiple ecosystems by @dependabot[bot] in https://github.com/dzikus/tizen-camera-pip/pull/10\n- Bump the \"deps\" group with 2 updates across multiple ecosystems by @dependabot[bot] in https://github.com/dzikus/tizen-camera-pip/pull/12\n- Bump the \"deps\" group with 3 updates across multiple ecosystems by @dependabot[bot] in https://github.com/dzikus/tizen-camera-pip/pull/13\n- Bump the \"deps\" group with 3 updates across multiple ecosystems by @dependabot[bot] in https://github.com/dzikus/tizen-camera-pip/pull/14\n- Bump the \"deps\" group…",
   "requires": [
     "own-server"
-  ],
-  "license": "GPL-3.0-only",
-  "links": {
-    "support": "https://github.com/dzikus/tizen-camera-pip/issues",
-    "source": "https://github.com/dzikus/tizen-camera-pip"
-  }
+  ]
 }
