@@ -18,8 +18,8 @@
   },
   "author": {
     "name": "brightcraft",
-    "github": "brightcraft",
-    "confirmed": false
+    "confirmed": false,
+    "github": "brightcraft"
   },
   "badge": "community",
   "privileges": [
@@ -39,11 +39,6 @@
     "http://tizen.org/privilege/tv.inputdevice",
     "http://tizen.org/privilege/unlimitedstorage"
   ],
-  "background": [
-    "app-control",
-    "preview",
-    "service-start"
-  ],
   "hosts": [
     "*"
   ],
@@ -52,6 +47,46 @@
   "rollout": {
     "approvedBy": "human",
     "mergedAt": "2026-12-01T00:00:00Z"
+  },
+  "background": [
+    "app-control",
+    "preview",
+    "service-start"
+  ],
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/brightcraft/moonlight-tizen/v1.20.0/res/icon.png",
+    "sha256": "66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa",
+    "size": 36483
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/3b639658781ec0eca136f7e58187aed510079c69/screenshots/moonlight/1.jpg",
+      "sha256": "f77ce664bc739bcc575c6823f717d2b28bf94c68acb203a1a761fe448ee0cfc5",
+      "size": 23697,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/3b639658781ec0eca136f7e58187aed510079c69/screenshots/moonlight/2.jpg",
+      "sha256": "e5ab9da3f9f66df683b61d160cdaff2ded43bd09f5a743444734f8f12e6c94c7",
+      "size": 23583,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/3b639658781ec0eca136f7e58187aed510079c69/screenshots/moonlight/3.jpg",
+      "sha256": "f9cd3d4c8844c0919f3a7606948dd6c572c11db77c8e676024d6ee60626a3de2",
+      "size": 23526,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Moonlight Tizen is a port of Moonlight ChromeOS, an open-source client for NVIDIA GameStream and Sunshine. It streams games from a PC on your network to the TV.\n\nYou need a gaming PC with a GPU that can encode video, a good home network (a wired PC is recommended) and a gamepad the TV supports.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/brightcraft/moonlight-tizen"
   },
   "tags": [
     "game-streaming",
@@ -69,20 +104,5 @@
     "es",
     "pt-BR",
     "sq"
-  ],
-  "icon": {
-    "url": "https://raw.githubusercontent.com/brightcraft/moonlight-tizen/v1.20.0/res/icon.png",
-    "sha256": "66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa",
-    "size": 36483
-  },
-  "description": "Moonlight Tizen is a port of Moonlight ChromeOS, an open-source client for NVIDIA GameStream and Sunshine. It streams games from a PC on your network to the TV.\n\nYou need a gaming PC with a GPU that can encode video, a good home network (a wired PC is recommended) and a gamepad the TV supports.",
-  "license": "GPL-3.0-only",
-  "links": {
-    "source": "https://github.com/brightcraft/moonlight-tizen"
-  },
-  "effects": [
-    "home-network",
-    "listens",
-    "service"
   ]
 }
