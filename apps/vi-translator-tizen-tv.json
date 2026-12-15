@@ -57,5 +57,6 @@
   "links": {
     "source": "https://github.com/vi-translator/vi-translator-tizen-tv"
   },
-  "released": "2026-11-29"
+  "released": "2026-11-29",
+  "changes": "What's Changed\n- 1.1.1: Samsung TVs from 2015 to 2017 (Tizen 2.3+) by @Eng-Fouad in https://github.com/vi-translator/vi-translator-tizen-tv/pull/2\n\nFull Changelog: https://github.com/vi-translator/vi-translator-tizen-tv/compare/v1.1.0...v1.1.1"
 }
