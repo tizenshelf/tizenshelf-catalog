@@ -36,6 +36,10 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:36:17.397Z"
   },
+  "effects": [
+    "comes-forward",
+    "service"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/DuckieOnQuacks/TizenGlow/v1.5.1/TizenGlow/shared/res/TizenGlow.png",
     "sha256": "c0904ef5aa297e4054b057d9f5cacbff3950d22d96f56fa7e90720cdb294bbb7",
@@ -61,6 +65,7 @@
     "hyperhdr"
   ],
   "released": "2026-11-16",
+  "changes": "TV service: io.gh.duckieonquacks.TizenGlow-1.5.1.tpk, SHA-256 4f117f1fbbe555ed34b8e8b40e71643ec3095d7cb63159988f69034d6de4b337.\n\nTV app (the settings page): TizenGlow-1.5.1.wgt, SHA-256 f676556e865873b3a7bb33a1c317dd878d921fbd7c6fa68938288540970a29b3. It opens the settings from its own icon and starts the service, without TizenBrew.\n\nSign both for your TV before installing (TizenBrew Installer or Tizen Studio): the TPK carries only the Tizen SDK test certificates, and the app is unsigned.\n\nOr through TizenBrew: instead of the app, add the GitHub module duckieonquacks/tizenglow to always get…",
   "requires": [
     "own-server"
   ]
