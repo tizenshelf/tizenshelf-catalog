@@ -54,6 +54,14 @@
     "sha256": "56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc",
     "size": 85615
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/0b07b15cbfd2739ed6d0775070da48fb480ebe5a/screenshots/stremiok/1.jpg",
+      "sha256": "8f1ecfaa1cffc08b47a13f075eb9a0bef9de66abdbc63ece8e0a435eb918f191",
+      "size": 29303,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "StremioK is a from-scratch client for Stremio add-ons, written in ES5 for the old Chromium of Tizen 3.0 TVs and tested up to Tizen 6.0. Catalogs, sources and subtitles come from the add-ons you add.\n\nIt syncs Continue Watching with Trakt or Stremio, plays through Samsung's AVPlay with resume and skip intro, and also handles IPTV playlists and radio.",
   "license": "MIT",
   "links": {
