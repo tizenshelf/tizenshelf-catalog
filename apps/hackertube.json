@@ -70,6 +70,7 @@
     "videos"
   ],
   "released": "2026-11-10",
+  "changes": "Every video now offers Play here and Open in YouTube.\n\n- Embedded playback uses the official YouTube iframe player through an HTTPS page.\n- OK pauses/resumes; left/right seek 10 seconds; Back stops playback and restores video details.\n- Loading failures offer the YouTube app without switching automatically.\n- Saved lists and the existing selected-video YouTube handoff are preserved.\n\nVerified on Samsung QN90C / Tizen 9.0: picture, sound, OK, Back, and selected-video handoff. All 19 automated tests pass. Other TV models remain untested, and some videos may not allow embedding.\n\nDownload the…",
   "observedHosts": [
     "hackertube.org"
   ]
