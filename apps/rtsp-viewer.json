@@ -1,0 +1,78 @@
+{
+  "id": "rtsp-viewer",
+  "name": "RTSP Viewer",
+  "summary": "Shows your RTSP cameras on the TV.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "PardeepChahal7/RTSP-Viewer",
+    "ownerId": 187467972,
+    "tag": "v1.1.0",
+    "asset": "RTSPViewer-legacy.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/PardeepChahal7/RTSP-Viewer/releases/download/v1.1.0/RTSPViewer-legacy.wgt",
+    "sha256": "8ad68a29af1cd8aa7d3e454bbccd14971afb09d3c91c9ded2ae5faa68f75e721",
+    "size": 155968
+  },
+  "author": {
+    "name": "PardeepChahal7",
+    "confirmed": false,
+    "github": "PardeepChahal7"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.4",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:37:32.845Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/PardeepChahal7/RTSP-Viewer/v1.1.0/icon.png",
+    "sha256": "5675b9ab0fc7eb8f81db736c4ae7b2db9dba95debfabbdd5275da74bbe4918d8",
+    "size": 44044
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/PardeepChahal7/RTSP-Viewer/7030845f163837cfdc9cd19adc8d043893ff30ca/docs/screenshots/view-2.png",
+      "sha256": "a1f19a87dc08bec914332849d5d9eb8b91c77a827839456923d7666e5e115701",
+      "size": 83924,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PardeepChahal7/RTSP-Viewer/7030845f163837cfdc9cd19adc8d043893ff30ca/docs/screenshots/camera-screen.png",
+      "sha256": "6a563a36dbba294ea980c6798ea5f5ae7e7ce9b8efa45e0134410b6989680db0",
+      "size": 98119,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PardeepChahal7/RTSP-Viewer/7030845f163837cfdc9cd19adc8d043893ff30ca/docs/screenshots/view-8.png",
+      "sha256": "3bac02bb01f351dcc949b239140386d366cd4443023d3110b2fbdd7f9f065fec",
+      "size": 116110,
+      "by": "project"
+    }
+  ],
+  "description": "RTSP Viewer shows the cameras on your home network that send RTSP. You type each camera's details. Nothing leaves your network.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/PardeepChahal7/RTSP-Viewer",
+    "support": "https://github.com/PardeepChahal7/RTSP-Viewer/issues"
+  },
+  "tags": [
+    "camera",
+    "rtsp"
+  ],
+  "released": "2026-11-29",
+  "changes": "1.1.0\n\n- Settings button (and Red key): a panel that slides in from the right with on / off switches (Focus grow, Online status, Stream badge), an Open camera on launch dropdown, and Check for updates and About at the bottom. Manage cameras, Live view and View stay on the main toolbar, as in 1.0.0; About moved from the toolbar into Settings.\n- Add an NVR once: address, login and channel count create channels 1 to N.\n- Open camera on launch moved from each camera's add / edit screen into Settings: off, or one camera chosen by name. A 1.0.0 camera that connected on launch is carried over.\n-…",
+  "requires": [
+    "own-server"
+  ]
+}
