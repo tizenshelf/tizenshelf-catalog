@@ -34,14 +34,29 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:37:23.742Z"
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/05942e01fda6868180e6797728607e3bcf488e15/screenshots/bili-tv/1.jpg",
+      "sha256": "620b35f11ffc50255538b26cbc0b911458ac4ca54e42084766ab0618dc93541f",
+      "size": 30834,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/05942e01fda6868180e6797728607e3bcf488e15/screenshots/bili-tv/2.jpg",
+      "sha256": "4bc778c8cdeeaf8f8ad0500dcb28ec8459df8f8eadb5a5023daac2a646ae79fb",
+      "size": 25457,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "Bili TV is an unofficial bilibili client made for the remote. It is not made by bilibili.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/LeiYi1196/bili-tv-tizen",
+    "support": "https://github.com/LeiYi1196/bili-tv-tizen/issues"
+  },
   "tags": [
     "bilibili"
   ],
   "released": "2026-11-20",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/LeiYi1196/bili-tv-tizen/issues",
-    "source": "https://github.com/LeiYi1196/bili-tv-tizen"
-  }
+  "changes": "Unsigned wgt. Install with Apps2Samsung (signs with your own Samsung certificate)."
 }
