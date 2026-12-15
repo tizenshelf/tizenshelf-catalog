@@ -37,15 +37,24 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:37:45.353Z"
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/69dcbd7fcd942269d8c8ee197bd6f83e78c46b39/screenshots/stremio-lite/1.jpg",
+      "sha256": "3999a3b306eb841febb48277843f3ca5c9546c482b8065d35e09846920242e43",
+      "size": 231035,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "Stremio Lite reads Stremio add-ons and plays what they find. It is made for older TVs with Tizen 3.0. The author says it is not yet tested on a TV.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/Ws3r211/stremio-lite-tizenbrew",
+    "support": "https://github.com/Ws3r211/stremio-lite-tizenbrew/issues"
+  },
   "tags": [
     "stremio",
     "add-ons"
   ],
   "released": "2026-11-01",
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/Ws3r211/stremio-lite-tizenbrew/issues",
-    "source": "https://github.com/Ws3r211/stremio-lite-tizenbrew"
-  }
+  "changes": "New\n- Redesigned movie and series page: full-screen backdrop, title logo, rating, runtime and genre chips, cast and crew. Series get season tabs and episode cards with thumbnails and watch progress.\n- Start from beginning next to Resume.\n- Trailer button: opens the TV's YouTube app with the trailer requested (never the browser).\n- Source limits (Settings → Source limits): hide sources above a maximum file size (2–40 GB) or quality (1080p / 720p) for slow connections. Sources without size information stay visible, and hidden ones can still be shown.\n\nFixed\n- Timeline: picking a time with Left…"
 }
