@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "shayanline/OpenIPTV",
     "ownerId": 6969424,
-    "tag": "2.1.2",
+    "tag": "2.1.4",
     "asset": "OpenIPTV.wgt"
   },
   "artifact": {
-    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.1.2/OpenIPTV.wgt",
-    "sha256": "61e1e81eac6ab4a3ebbbc3d6d1a0d673e5da305679bf25fc69a0c18ef124e506",
-    "size": 15340586
+    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.1.4/OpenIPTV.wgt",
+    "sha256": "14d258d534aa11e8787e23d2e24c26719c5aa3184bb23952e43c2b7b798eb278",
+    "size": 15342374
   },
   "author": {
     "name": "shayanline",
@@ -90,9 +90,9 @@
     "xtream",
     "live-tv"
   ],
-  "released": "2026-12-12",
+  "released": "2026-12-15",
   "listed": "2026-12-01",
-  "changes": "- Android TV release downloads are signed for direct installation without Android Studio.\n- A separate Google Play build can be installed alongside the direct edition, with independent saved data.\n- Android TV adds an offline privacy policy in Settings  About.\n- Installation guides are shorter, with experimental TV downloads clearly labelled.\n\n---\n\nThe Android TV download is OpenIPTV-android.apk. The Samsung Tizen widget, OpenIPTV.wgt, is unsigned. All other TV builds are experimental.\n\nSee the Android TV installation guide, Samsung installation options or experimental platform guide.\n\nYou…",
+  "changes": "- Large Xtream providers with tens of thousands of Live channels load instead of reporting that the provider response exceeded its limit.\n- Large Xtream and M3U playlists start from the saved copy instead of downloading again at every launch, and switching playlists stays responsive while they load.\n\n---\n\nThe Android TV download is OpenIPTV-android.apk. The Samsung Tizen widget, OpenIPTV.wgt, is unsigned. All other TV builds are experimental.\n\nSee the Android TV installation guide, Samsung installation options or experimental platform guide.\n\nYou can also try the browser demo, built from…",
   "languages": [
     "ar",
     "bn",
