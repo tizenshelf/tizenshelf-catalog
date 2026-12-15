@@ -69,5 +69,6 @@
     "launcher",
     "home-screen"
   ],
-  "released": "2026-11-19"
+  "released": "2026-11-19",
+  "changes": "- Spotify songs play when you select them. In Continue watching or Fresh picks, OK on a Spotify song opens Spotify and plays it. The song Spotify still has loaded carries on where it was; any other starts playing, and a Continue watching song jumps to where you left it.\n- Continue watching remembers where a song really got to. Spotify only reports its position now and then, so songs you'd finished could show \"3 min left\" and resume near the start.\n- The TV button opens any live TV app the box has (Android's Live Channels, or an app called Live TV or IPTV).\n\nOne thing to know: a song that…"
 }
