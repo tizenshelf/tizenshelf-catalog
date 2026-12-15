@@ -19,8 +19,8 @@
   },
   "author": {
     "name": "reisxd",
-    "github": "reisxd",
-    "confirmed": false
+    "confirmed": false,
+    "github": "reisxd"
   },
   "badge": "reviewed",
   "privileges": [],
@@ -31,6 +31,17 @@
     "sponsor.ajay.app",
     "www.gstatic.com"
   ],
+  "minTizen": "5.5",
+  "debugStart": true,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-02T10:22:25Z"
+  },
+  "effects": [
+    "comes-forward",
+    "listens",
+    "service"
+  ],
   "siteHosts": [
     "doubleclick.net",
     "google.com",
@@ -40,11 +51,25 @@
     "youtube.com",
     "ytimg.com"
   ],
-  "minTizen": "5.5",
-  "debugStart": true,
-  "rollout": {
-    "approvedBy": "human",
-    "mergedAt": "2026-12-02T10:22:25Z"
+  "icon": {
+    "url": "https://raw.githubusercontent.com/reisxd/TizenTube/f99945a84ff767bf14ad8c1146e8e3fd49a3d628/standalone/icon.png",
+    "sha256": "12a9ddcd5436d737917710a62417a613dc401a358c80875f0168ff5b0d6c814c",
+    "size": 62346
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/cea7c097297b7b486ed5909921bb625e7e548071/screenshots/tizentube/1.jpg",
+      "sha256": "207e70e9705b254e645c9f7bd876f665b5937fc0cdc9ea601372e9196fb946fc",
+      "size": 164821,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "TizenTube removes the ads from YouTube's TV site and adds SponsorBlock, to skip sponsored segments, and DeArrow, for better titles and thumbnails.\n\nIt is a site modification: the TV opens YouTube and TizenTube's script runs inside the page. It needs the DevTools relaunch, so it starts with the debugger open on your network.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://tizentube.app",
+    "source": "https://github.com/reisxd/TizenTube",
+    "support": "https://github.com/reisxd/TizenTube/issues"
   },
   "tags": [
     "youtube",
@@ -52,22 +77,5 @@
     "sponsorblock"
   ],
   "released": "2026-10-16",
-  "listed": "2026-12-01",
-  "icon": {
-    "url": "https://raw.githubusercontent.com/reisxd/TizenTube/f99945a84ff767bf14ad8c1146e8e3fd49a3d628/standalone/icon.png",
-    "sha256": "12a9ddcd5436d737917710a62417a613dc401a358c80875f0168ff5b0d6c814c",
-    "size": 62346
-  },
-  "description": "TizenTube removes the ads from YouTube's TV site and adds SponsorBlock, to skip sponsored segments, and DeArrow, for better titles and thumbnails.\n\nIt is a site modification: the TV opens YouTube and TizenTube's script runs inside the page. It needs the DevTools relaunch, so it starts with the debugger open on your network.",
-  "license": "GPL-3.0-only",
-  "links": {
-    "support": "https://github.com/reisxd/TizenTube/issues",
-    "homepage": "https://tizentube.app",
-    "source": "https://github.com/reisxd/TizenTube"
-  },
-  "effects": [
-    "comes-forward",
-    "listens",
-    "service"
-  ]
+  "listed": "2026-12-01"
 }
