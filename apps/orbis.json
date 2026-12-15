@@ -53,5 +53,6 @@
   "links": {
     "source": "https://github.com/Contraill/Orbis"
   },
-  "released": "2026-11-21"
+  "released": "2026-11-21",
+  "changes": "Orbis 1.1.0\n\nA quieter, simpler look that keeps Orbis' identity: ink surfaces with one teal accent from the orbit mark, self-hosted Archivo type, the typeset name beside the orbit mark, drawn icons, and a calmer silk background shown fully only on entry screens.\n\nThe server now ships as published images. Every push to main that passes CI publishes ghcr.io/contraill/orbis-backend and ghcr.io/contraill/orbis-frontend for arm64 and amd64. deploy/casaos/ is a one-app CasaOS store: add https://github.com/Contraill/Orbis/archive/refs/heads/main.zip as an App Store source, install Orbis from it,…"
 }
