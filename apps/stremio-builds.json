@@ -1,0 +1,71 @@
+{
+  "id": "stremio-builds",
+  "name": "Stremio (Legacy)",
+  "summary": "Stremio Web, built by a third party for Samsung TVs.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "camwhite18/stremio-tizen-builds",
+    "ownerId": 58235018,
+    "tag": "2026-03-09-1208",
+    "asset": "Stremio-Legacy.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/camwhite18/stremio-tizen-builds/releases/download/2026-03-09-1208/Stremio-Legacy.wgt",
+    "sha256": "c71a07056d8431d871fd1cfb927bd490148032d12a1dba93f7c0796193230522",
+    "size": 16584
+  },
+  "author": {
+    "name": "camwhite18",
+    "confirmed": false,
+    "github": "camwhite18"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/fullscreen",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:35:29.336Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/camwhite18/stremio-tizen-builds/2026-03-09-1208/tizen/icons/icon.png",
+    "sha256": "5a1f3e31fd9c2f6eef3deb8e43d6e78de1a6dd2a8c7491f703d193712b83d9d4",
+    "size": 10598
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ee06d2b5447c9483dccc0413623a89726f2f758c/screenshots/stremio-builds/1.jpg",
+      "sha256": "69c69ac8c2ac4fb937cf03b8807a37ed38d5f98df8d7ed31399149242cf22c5e",
+      "size": 257609,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ee06d2b5447c9483dccc0413623a89726f2f758c/screenshots/stremio-builds/2.jpg",
+      "sha256": "c58f34499bd8ac5a495a79fdb402b6c84c79d514850ed5721f0a248d6c2391cb",
+      "size": 257593,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "This is a build of the open-source Stremio Web app, made by a third party for Samsung TVs. You add your own Stremio add-ons to find films and series.\n\nThe catalog also lists StremioK, a different Stremio client.",
+  "license": "MPL-2.0",
+  "links": {
+    "source": "https://github.com/camwhite18/stremio-tizen-builds",
+    "support": "https://github.com/camwhite18/stremio-tizen-builds/issues"
+  },
+  "tags": [
+    "stremio",
+    "add-ons"
+  ],
+  "released": "2026-03-09",
+  "changes": "Look at the readme for information about the different versions.\n\nStable Version\nStremio-Web:\n\nMain Version\nStremio-Web: main\n\nFiles\n\n| File | Description |\n|---|---|\n| Stremio.wgt | Built with the latest stable release of stremio-web |\n| Stremio-main.wgt | Built from the latest main branch (bleeding edge) |\n| Stremio-secondary.wgt | Stable with a different app ID for dual installs |\n| Stremio-WebWrapper.wgt | Lightweight iframe wrapper (no build, points to hosted app) |\n| Stremio-Legacy.wgt | Web wrapper for older Tizen 2.x-4.x TVs (2015-2018) |\n\nChecksums\n```\n$(cat checksums.txt 2/dev/null…"
+}
