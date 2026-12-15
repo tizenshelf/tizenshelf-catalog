@@ -1,0 +1,74 @@
+{
+  "id": "molakaz-tv",
+  "name": "MoLakaz TV",
+  "summary": "A home screen without ads, with nature films behind your apps.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "benosss/molakaz-tv",
+    "ownerId": 150108160,
+    "tag": "v1.1.2",
+    "asset": "MoLakazTV-tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/benosss/molakaz-tv/releases/download/v1.1.2/MoLakazTV-tizen.wgt",
+    "sha256": "1135309d26d77b5b2229d9a9fcedcb64ade88e2539215c5d3dcf0cc15629a472",
+    "size": 59901
+  },
+  "author": {
+    "name": "benosss",
+    "confirmed": false,
+    "github": "benosss"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:20:09.399Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/benosss/molakaz-tv/2d95d4f97370dfa853d42a2b8540b8a6943066be/docs/assets/home.jpg",
+      "sha256": "a1ebbc247095b14605f17609b138eb6991ad3abcc9a98763867dc903c365a6b5",
+      "size": 299745,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benosss/molakaz-tv/2d95d4f97370dfa853d42a2b8540b8a6943066be/docs/assets/music.jpg",
+      "sha256": "fd7c2c4a0dd0a6df5eaf285f3dfe6569f6fae221f6e1b9adf34ad3751d41acfa",
+      "size": 268164,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/benosss/molakaz-tv/2d95d4f97370dfa853d42a2b8540b8a6943066be/docs/assets/preview-youtube.jpg",
+      "sha256": "31c48bc045bd5c072f0d497fab819631334a7fe178fabb2f62ccfc2c6e7e5687",
+      "size": 196353,
+      "by": "project"
+    }
+  ],
+  "description": "MoLakaz TV shows your apps on one screen with a nature film behind them. It has no sponsored rows and no account, and it is about 1 MB.\n\nOne key press takes you back to the TV's own home screen.",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://benosss.github.io/molakaz-tv/film.html",
+    "source": "https://github.com/benosss/molakaz-tv",
+    "support": "https://github.com/benosss/molakaz-tv/issues"
+  },
+  "tags": [
+    "launcher",
+    "home-screen"
+  ],
+  "released": "2026-11-19",
+  "changes": "- Spotify songs play when you select them. In Continue watching or Fresh picks, OK on a Spotify song opens Spotify and plays it. The song Spotify still has loaded carries on where it was; any other starts playing, and a Continue watching song jumps to where you left it.\n- Continue watching remembers where a song really got to. Spotify only reports its position now and then, so songs you'd finished could show \"3 min left\" and resume near the start.\n- The TV button opens any live TV app the box has (Android's Live Channels, or an app called Live TV or IPTV).\n\nOne thing to know: a song that…"
+}
