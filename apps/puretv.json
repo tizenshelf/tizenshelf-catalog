@@ -73,5 +73,6 @@
     "launcher",
     "home-screen"
   ],
-  "released": "2026-12-04"
+  "released": "2026-12-04",
+  "changes": "The clock now sits behind the landscape, and the photo that changes by itself is a slideshow.\n\nInstall or update\n\nAndroid TV and Google TV (Android 9+): download PureTV.apk, open it on the TV and follow the setup guide.\nAlready using PureTV? Install it over your version, or use System and about → Updates. Your settings stay.\n\nLG webOS and Samsung Tizen: PureTV-webos.ipk and PureTV-tizen.wgt — experimental, not yet tried on a TV.\nSee the install guide.\n\nWhat's new\n\n- The clock behind the landscape. On four photos the rocks, the castle or the peak now stand in front of the clock and cover the…"
 }
