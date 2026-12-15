@@ -66,6 +66,7 @@
     "elementum"
   ],
   "released": "2026-11-18",
+  "changes": "Full Changelog: https://github.com/ElementumOrg/elementum-tizen/compare/v0.2.2...v0.3.0",
   "requires": [
     "own-server"
   ]
