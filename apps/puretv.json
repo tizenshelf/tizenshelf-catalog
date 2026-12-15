@@ -1,0 +1,78 @@
+{
+  "id": "puretv",
+  "name": "PureTV",
+  "summary": "A light home screen for the TV.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Heymez0/PureTV",
+    "ownerId": 99140912,
+    "tag": "v1.4.3",
+    "asset": "PureTV-tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Heymez0/PureTV/releases/download/v1.4.3/PureTV-tizen.wgt",
+    "sha256": "aa24ac2938b7f5edd8daeb3b2692d13391d7e82d3fca5f6441d7b1c0f57e8498",
+    "size": 2515935
+  },
+  "author": {
+    "name": "Heymez0",
+    "confirmed": false,
+    "github": "Heymez0"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:37:12.582Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Heymez0/PureTV/v1.4.3/tizen/icon.png",
+    "sha256": "b71303a401423fb78419012ca95ea636f57bdceb0e47448ded7a1fb245a6bfc7",
+    "size": 57516
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/Heymez0/PureTV/3230bc65f78d672dc40e052a7380d6eb1d9672b6/docs/media/home-en.png",
+      "sha256": "821ddf572cd2fdb2e80a7dd761518ace86e0aa437c9da4e3730346d8495c46d1",
+      "size": 367743,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Heymez0/PureTV/3230bc65f78d672dc40e052a7380d6eb1d9672b6/docs/media/setup-en.png",
+      "sha256": "74b42a75e6636b5300cc856d56862e1b3dd1e2964357dfca6466bc958dca0e0c",
+      "size": 344852,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Heymez0/PureTV/3230bc65f78d672dc40e052a7380d6eb1d9672b6/docs/media/settings-en.png",
+      "sha256": "776e1ce58823dd8c7e093abb9ce90fca8c1676c7e1cef94c3984e08dedb9317e",
+      "size": 274890,
+      "by": "project"
+    }
+  ],
+  "description": "PureTV is a light home screen. It shows your apps and the inputs.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/Heymez0/PureTV",
+    "support": "https://github.com/Heymez0/PureTV/issues"
+  },
+  "tags": [
+    "launcher",
+    "home-screen"
+  ],
+  "released": "2026-12-04",
+  "changes": "The clock now sits behind the landscape, and the photo that changes by itself is a slideshow.\n\nInstall or update\n\nAndroid TV and Google TV (Android 9+): download PureTV.apk, open it on the TV and follow the setup guide.\nAlready using PureTV? Install it over your version, or use System and about → Updates. Your settings stay.\n\nLG webOS and Samsung Tizen: PureTV-webos.ipk and PureTV-tizen.wgt — experimental, not yet tried on a TV.\nSee the install guide.\n\nWhat's new\n\n- The clock behind the landscape. On four photos the rocks, the castle or the peak now stand in front of the clock and cover the…"
+}
