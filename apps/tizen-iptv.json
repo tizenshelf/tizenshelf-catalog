@@ -1,0 +1,38 @@
+{
+  "id": "tizen-iptv",
+  "name": "TizenTube",
+  "summary": "M3U/M3U8 IPTV player module for TizenBrew",
+  "category": "video",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "tizen-iptv",
+    "version": "0.1.1",
+    "maintainers": [
+      "hugeau"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/tizen-iptv/-/tizen-iptv-0.1.1.tgz",
+    "sha256": "36b8fa5250147ebc851ceee0a3d4b422c16cdec9a1ca8d8b979169c1a22fb911",
+    "size": 2922
+  },
+  "author": {
+    "name": "hugeau",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T00:59:39.543Z"
+  },
+  "effects": [
+    "service"
+  ],
+  "description": "TizenTube is a TizenBrew app module by hugeau. TizenShelf lists version 0.1.1 from the npm package tizen-iptv. Its licence is MIT.",
+  "license": "MIT"
+}
