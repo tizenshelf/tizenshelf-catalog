@@ -59,6 +59,7 @@
     "reolink"
   ],
   "released": "2026-11-25",
+  "changes": "What's Changed\n- Add a camera grid: up to four cameras on screen at once by @PatrickSt1991 in https://github.com/Apps2Samsung/ReolinkViewer/pull/3\n\nFull Changelog: https://github.com/Apps2Samsung/ReolinkViewer/compare/v1.1.0...v1.2.0",
   "requires": [
     "own-server"
   ]
