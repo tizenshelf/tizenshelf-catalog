@@ -72,5 +72,6 @@
     "homepage": "https://tessel.madebypatrick.nl/",
     "source": "https://github.com/PatrickSt1991/tessel-tizen-tv"
   },
-  "released": "2026-12-13"
+  "released": "2026-12-13",
+  "changes": "Tessel Tizen Web App\n\nBuilt 2026-12-13 07:03 UTC by GitHub Actions.\n\nInstall\n\n1. Enable Developer Mode on your TV (Apps → 1 2 3 4 5 → Developer Mode = ON,\n   set Host PC IP to your machine).\n\n2. Choose your installation method:\n✅ Easy via Apps2Samsung (recommended)\n  Download and install automatically through Apps2Samsung:\n- Open the app, select Tizen Community as the release channel\n- Pick Tessel and follow the on-screen steps\n\n   Apps2Samsung handles signing and sideloading for you.\n\n  ---\n\n🔧 Manual download & sideload yourself\n   ⚠️ The .wgt in this release is signed with a generic CI…"
 }
