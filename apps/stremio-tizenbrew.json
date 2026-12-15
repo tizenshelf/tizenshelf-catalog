@@ -1,0 +1,43 @@
+{
+  "id": "stremio-tizenbrew",
+  "name": "Stremio",
+  "summary": "Stremio Web launcher module for TizenBrew",
+  "category": "video",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "stremio-tizenbrew",
+    "version": "1.0.0",
+    "maintainers": [
+      "monsterxiii"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/stremio-tizenbrew/-/stremio-tizenbrew-1.0.0.tgz",
+    "sha256": "efaeba27b24ddd5ff3458aa65f785b9bec558404258237d957e147824d205fea",
+    "size": 3642
+  },
+  "author": {
+    "name": "monsterxiii",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T09:41:44.725Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/a1991971ced21cf366003025f03f84be95e046f9/screenshots/stremio-tizenbrew/1.jpg",
+      "sha256": "704c807f743d324873b2d5c9ae12b10657ef7c7092053a0810da27efa18d0952",
+      "size": 35914,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Stremio is a TizenBrew app module by monsterxiii. TizenShelf lists version 1.0.0 from the npm package stremio-tizenbrew. Its licence is MIT.",
+  "license": "MIT"
+}
