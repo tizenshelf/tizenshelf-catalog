@@ -69,5 +69,6 @@
     "launcher",
     "home-screen"
   ],
-  "released": "2026-11-20"
+  "released": "2026-11-20",
+  "changes": "Full Changelog: https://github.com/emanueldonadon1/lumen-launcher/compare/v0.3.0...v0.3.1"
 }
