@@ -65,6 +65,7 @@
     "xtream"
   ],
   "released": "2026-11-08",
+  "changes": "Full Changelog: https://github.com/Renuzu/rustTV/compare/v0.1.13...v0.1.14",
   "requires": [
     "subscription"
   ]
