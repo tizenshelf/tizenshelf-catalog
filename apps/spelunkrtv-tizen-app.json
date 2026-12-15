@@ -1,0 +1,52 @@
+{
+  "id": "spelunkrtv-tizen-app",
+  "name": "Spelunkr",
+  "summary": "An unofficial wrapper to spelunkr.tv for Samsung Smart TVs",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "pedr/spelunkrtv-tizen-app",
+    "ownerId": 5051088,
+    "tag": "v1.1.0",
+    "asset": "Spelunkr.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/pedr/spelunkrtv-tizen-app/releases/download/v1.1.0/Spelunkr.wgt",
+    "sha256": "9bc399106f4aff99aa6ba4f769669496eed3e0924ed3beabd5d4283ff9650862",
+    "size": 4809
+  },
+  "author": {
+    "name": "pedr",
+    "confirmed": false,
+    "github": "pedr"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T00:15:50.833Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/59844dd3eaa8df833121f663f7198a4eef640e14/screenshots/spelunkrtv-tizen-app/1.jpg",
+      "sha256": "341e3bb2cb58e665f84ccee906a76497688d0a8f6b87868114050a57e38a6edb",
+      "size": 20885,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Spelunkr is a Tizen web app by pedr. TizenShelf lists version v1.1.0 from the GitHub repository pedr/spelunkrtv-tizen-app, released on 2026-11-03. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/pedr/spelunkrtv-tizen-app"
+  },
+  "released": "2026-11-03"
+}
