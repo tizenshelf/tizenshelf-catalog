@@ -36,23 +36,35 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T16:59:41.923Z"
   },
+  "effects": [
+    "home-network"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/MaCHeaMaRoBi/JellyLean/v1.0.13/icon.png",
     "sha256": "8067140152b2fbc4a33888dd7f36d2e88f49eef273d393fea8c46309e0e3a9b4",
     "size": 210373
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/671449cc755c1796b250c9abd9cf4cc78d69aab5/screenshots/jellylean/1.jpg",
+      "sha256": "66b976a0654c3366cecc90d7c54072bd90b24186d61ca022cb14b75c5e83b392",
+      "size": 77946,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "JellyLean plays the films, series and music of your own Jellyfin server. It is plain ES5 without a framework, so it starts fast on TVs from 2015 and later.\n\nThe author says that AI tools wrote most of its code, and that a person tested it on a 2017 TV. It is not made by the Jellyfin project.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/MaCHeaMaRoBi/JellyLean",
+    "support": "https://github.com/MaCHeaMaRoBi/JellyLean/issues"
+  },
   "tags": [
     "jellyfin",
     "media-server"
   ],
   "released": "2026-11-26",
+  "changes": "Filter any library\n\nEvery library now has a Filter button beside Sort. It opens a list with two\nchoices: Show (All, Unwatched, Watched, Favorites) and Genre. Each is\nremembered per library, like Sort, and the button reads \"Filter · 2\" when two\nthings are active. The count line tells you what is on — \"12 titles · Unwatched ·\nComedy\" — and an empty result offers Clear Filters.\n\nA list rather than cycling buttons, so a library with thirty genres takes three\npresses instead of thirty.\n\nFavorites tab\n\nA star in the top bar lists everything you have favorited across all libraries,\nwith the same…",
   "requires": [
     "own-server"
-  ],
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/MaCHeaMaRoBi/JellyLean/issues",
-    "source": "https://github.com/MaCHeaMaRoBi/JellyLean"
-  }
+  ]
 }
