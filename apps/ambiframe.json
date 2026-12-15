@@ -38,6 +38,9 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:37:03.254Z"
   },
+  "effects": [
+    "home-network"
+  ],
   "screenshots": [
     {
       "url": "https://raw.githubusercontent.com/guconstantino/ambiframe/f5081db2fb29bcc2b575892c368f261ccf49d027/assets/screenshots/settings-modal-preview.png",
@@ -68,5 +71,6 @@
     "ambient",
     "art"
   ],
-  "released": "2026-10-19"
+  "released": "2026-10-19",
+  "changes": "🖼️ AmbiFrame v1.0.0 - Initial Public Release\n\nTransform any Samsung Smart TV into a gallery-grade ambient art piece.\n\n✨ Features:\n- Daily 4K Wallpapers: 5 fresh Unsplash photographs rotating daily by date seed + 5 offline bundled fallbacks.\n- Hyper-Local Weather: Real-time temperature, rain probability, AQI, UV index, and moon phases via Open-Meteo.\n- Interactive Regional News: Google News (Top stories, Tech, Business) & G1 with 16:9 thumbnails and QR transfer to mobile.\n- Streaming Radar: Trending movies & series with TMDB ratings and synopsis.\n- Financial Ticker: Live USD, EUR, and…"
 }
