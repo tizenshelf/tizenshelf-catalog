@@ -43,7 +43,7 @@ jobs:
             tools.sha256
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       # The tools' dependencies: npm tries each download five times before the step fails.
@@ -91,7 +91,7 @@ jobs:
           echo "$(cat tools.sha256)  $RUNNER_TEMP/tools.tar" | sha256sum -c -
           mkdir "$RUNNER_TEMP/tools"
           tar -xf "$RUNNER_TEMP/tools.tar" -C "$RUNNER_TEMP/tools"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       # cosign stays on 2.5.3: cosign 3 signs through a signing config that can log to Rekor v2,
