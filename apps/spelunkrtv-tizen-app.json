@@ -48,5 +48,6 @@
   "links": {
     "source": "https://github.com/pedr/spelunkrtv-tizen-app"
   },
-  "released": "2026-11-03"
+  "released": "2026-11-03",
+  "changes": "Full Changelog: https://github.com/pedr/spelunkrtv-tizen-app/commits/v1.1.0"
 }
