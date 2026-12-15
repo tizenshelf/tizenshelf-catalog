@@ -49,5 +49,6 @@
   "links": {
     "source": "https://github.com/SuperSurferNow/invidious-tizen-tv"
   },
-  "released": "2026-12-11"
+  "released": "2026-12-11",
+  "changes": "Full Changelog: https://github.com/SuperSurferNow/invidious-tizen-tv/commits/1.0.0"
 }
