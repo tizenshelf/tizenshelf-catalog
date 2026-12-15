@@ -51,5 +51,6 @@
   "links": {
     "source": "https://github.com/shotnine/tvblock"
   },
-  "released": "2026-12-08"
+  "released": "2026-12-08",
+  "changes": "- Typing now works with the Samsung on-screen keyboard: press OK on the address bar to open the keyboard, type, then press Done. Done also submits search boxes on websites.\n- The keyboard no longer pops up just from moving onto the address bar.\n- The start page has a Search the web tile.\n\nTVBlock.wgt is the optional home-screen launcher (install with Apps2Samsung). TVBlock itself runs inside TizenBrew: add the GitHub module shotnine/tvblock there first."
 }
