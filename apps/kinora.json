@@ -42,19 +42,28 @@
     "sha256": "8f63c8b197d5bb6b332af85fe05c0b60ab0b05db98bb231da1acb9211125199d",
     "size": 64300
   },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/f5c3b1db3b18654c5e5797f69ddc1942a180cda3/screenshots/kinora/1.jpg",
+      "sha256": "1c0f185fca5b4597027b4cd546fcfe908bc271e97feacd69b55cfd2d2db7179e",
+      "size": 55535,
+      "by": "tizenshelf"
+    }
+  ],
   "description": "Kinora is a media server that you run at home. It reads your folders of films, series and music and adds posters from TMDB. This app shows the library on the TV and plays it, directly or converted by the server.\n\nYou need a Kinora server.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/dvaduva/kinora-mediaplayer",
+    "support": "https://github.com/dvaduva/kinora-mediaplayer/issues"
+  },
   "tags": [
     "media-server",
     "films",
     "series"
   ],
   "released": "2026-12-01",
+  "changes": "Full Changelog: https://github.com/dvaduva/kinora-mediaplayer/compare/v0.1.0...v0.2.0",
   "requires": [
     "own-server"
-  ],
-  "license": "MIT",
-  "links": {
-    "support": "https://github.com/dvaduva/kinora-mediaplayer/issues",
-    "source": "https://github.com/dvaduva/kinora-mediaplayer"
-  }
+  ]
 }
