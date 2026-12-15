@@ -36,6 +36,9 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T16:57:14.634Z"
   },
+  "effects": [
+    "home-network"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/TAGISWILD/beam-tv/v1.0.1/icons/icon_big.png",
     "sha256": "45e3d1b07c5c75c98d4cc145953cbd8103fd5b6b67f30dd2210f21c3ba72d607",
@@ -61,5 +64,6 @@
     "dlna",
     "media-player"
   ],
-  "released": "2026-08-11"
+  "released": "2026-08-11",
+  "changes": "Patch release on top of v1.0.0.\n\nChanges\n- Optimized bundled app icons for smaller package size (#1, via ImgBot) — ~5% reduction across icons/ and beam-server/icons/.\n- Added the public Beam landing page as the project homepage.\n- Documented developer mode setup on the TV and apps2samsung.com as an alternative sideload method.\n- Normalized community files and made the repo ready for open-source contributors.\n- Bumped app (config.xml) and companion-server (beam-server/package.json) versions to 1.0.1.\n\nFull diff: https://github.com/TAGISWILD/beam-tv/compare/v1.0.0...v1.0.1"
 }
