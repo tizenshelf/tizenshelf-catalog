@@ -37,6 +37,9 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:02:14.995Z"
   },
+  "effects": [
+    "home-network"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/therosaer/SubTizen/v1.2.1/app/res/icon.png",
     "sha256": "cffb5510602e08a852531eb246234313ab82206c0ddb2a134160d87a64f08a31",
@@ -75,6 +78,7 @@
     "lyrics"
   ],
   "released": "2026-11-29",
+  "changes": "Added\n- A contents list at the top of the README.\n\nChanged\n- tools/package.sh builds the .wgt (and lists it) with Python's zipfile when zip or unzip is not installed, instead of failing. (Thanks to PirateTokenThemeSong for finding the issue)\n\nFixed\n- Cards in the Favorites row on Home did nothing on click or Enter. Every home row is now bound from the DOM, so a new row cannot be missed the same way.",
   "requires": [
     "own-server"
   ]
