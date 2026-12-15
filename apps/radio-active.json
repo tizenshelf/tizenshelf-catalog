@@ -71,5 +71,6 @@
     "radio",
     "internet-radio"
   ],
-  "released": "2026-12-04"
+  "released": "2026-12-04",
+  "changes": "First release of RadioActive2Samsung, internet radio for Samsung Tizen TVs.\n\n- Browse Top Charts, Countries, Genres, Recent and Shuffle, or search by name (radio-browser.info)\n- Favorites: hold OK to add or remove, Edit in the Favorites title bar to reorder\n- Sort any station list by Most voted, Name or Most played today\n- Visualizer, opens by itself after 30 s idle while playing (can be turned off)\n- Startup station picked from your favorites\n- Exit confirmation, five languages (English, Polski, Español, Français, Italiano)\n\nInstall RadioActive2Samsung.wgt on a TV in Developer Mode (signed…"
 }
