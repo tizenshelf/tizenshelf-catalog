@@ -1,0 +1,72 @@
+{
+  "id": "rusttv",
+  "name": "rustTV",
+  "summary": "An IPTV player for your own Xtream Codes provider.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Renuzu/rustTV",
+    "ownerId": 313381325,
+    "tag": "v0.1.14",
+    "asset": "rustTV-samsung-tv.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Renuzu/rustTV/releases/download/v0.1.14/rustTV-samsung-tv.wgt",
+    "sha256": "57d8bcb5a0156ab7b7bddcf01cd16032589d2d74d64c4a98835e3ef4508c877e",
+    "size": 39558
+  },
+  "author": {
+    "name": "Renuzu",
+    "confirmed": false,
+    "github": "Renuzu"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:20:00.300Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Renuzu/rustTV/v0.1.14/web/static/icons/icon-512.png",
+    "sha256": "69c639ffa13f8cad1bc4f15d186cf902d5a45d7c620694bd0c44ff61f71966aa",
+    "size": 246797
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/Renuzu/rustTV/32ad440ca06c9c28c3ec95d61545292bd28b0bad/docs/screenshots/desktop-player-2.png",
+      "sha256": "256699568c2b51612de0a720ee85715ad56000bf15b2b525b4f6622fdd9b7200",
+      "size": 151211,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/2f73698901b2a272298975da58d24cd152a2e14a/screenshots/rusttv/1.jpg",
+      "sha256": "26361a2367e69669d22f4de9f541588301bc56d13d4e4b9d11ff162d3042cf30",
+      "size": 65255,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "rustTV plays live TV, films and series from one or more Xtream Codes accounts that you add. Its home screen shows Recently watched and Continue watching.\n\nIt is only a player and includes no channels. You need your own subscription.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/Renuzu/rustTV",
+    "support": "https://github.com/Renuzu/rustTV/issues"
+  },
+  "tags": [
+    "iptv",
+    "xtream"
+  ],
+  "released": "2026-11-08",
+  "changes": "Full Changelog: https://github.com/Renuzu/rustTV/compare/v0.1.13...v0.1.14",
+  "requires": [
+    "subscription"
+  ]
+}
