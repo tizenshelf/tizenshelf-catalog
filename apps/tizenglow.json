@@ -1,0 +1,72 @@
+{
+  "id": "tizenglow",
+  "name": "TizenGlow",
+  "summary": "Lights the LEDs behind the TV in the colours of the picture.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "DuckieOnQuacks/TizenGlow",
+    "ownerId": 58445029,
+    "tag": "v1.5.1",
+    "asset": "TizenGlow-1.5.1.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/DuckieOnQuacks/TizenGlow/releases/download/v1.5.1/TizenGlow-1.5.1.wgt",
+    "sha256": "f676556e865873b3a7bb33a1c317dd878d921fbd7c6fa68938288540970a29b3",
+    "size": 113423
+  },
+  "author": {
+    "name": "DuckieOnQuacks",
+    "confirmed": false,
+    "github": "DuckieOnQuacks"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:36:17.397Z"
+  },
+  "effects": [
+    "comes-forward",
+    "service"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/DuckieOnQuacks/TizenGlow/v1.5.1/TizenGlow/shared/res/TizenGlow.png",
+    "sha256": "c0904ef5aa297e4054b057d9f5cacbff3950d22d96f56fa7e90720cdb294bbb7",
+    "size": 90484
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/1d8a67dc4e0a5c9d94ecc3f8c8f9e1001bda2e6e/screenshots/tizenglow/1.jpg",
+      "sha256": "25449d5217d9f34a90b79c0b2d3b2bd124ff84712be85ad134751c0400b6a346",
+      "size": 119725,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "TizenGlow sends the colours at the edges of the picture to LED strips behind the TV, through WLED or HyperHDR. It is based on HyperTizen.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/DuckieOnQuacks/TizenGlow",
+    "support": "https://github.com/DuckieOnQuacks/TizenGlow/issues"
+  },
+  "tags": [
+    "ambilight",
+    "wled",
+    "hyperhdr"
+  ],
+  "released": "2026-11-16",
+  "changes": "TV service: io.gh.duckieonquacks.TizenGlow-1.5.1.tpk, SHA-256 4f117f1fbbe555ed34b8e8b40e71643ec3095d7cb63159988f69034d6de4b337.\n\nTV app (the settings page): TizenGlow-1.5.1.wgt, SHA-256 f676556e865873b3a7bb33a1c317dd878d921fbd7c6fa68938288540970a29b3. It opens the settings from its own icon and starts the service, without TizenBrew.\n\nSign both for your TV before installing (TizenBrew Installer or Tizen Studio): the TPK carries only the Tizen SDK test certificates, and the app is unsigned.\n\nOr through TizenBrew: instead of the app, add the GitHub module duckieonquacks/tizenglow to always get…",
+  "requires": [
+    "own-server"
+  ]
+}
