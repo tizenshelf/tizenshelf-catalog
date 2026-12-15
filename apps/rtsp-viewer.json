@@ -71,6 +71,7 @@
     "rtsp"
   ],
   "released": "2026-11-29",
+  "changes": "1.1.0\n\n- Settings button (and Red key): a panel that slides in from the right with on / off switches (Focus grow, Online status, Stream badge), an Open camera on launch dropdown, and Check for updates and About at the bottom. Manage cameras, Live view and View stay on the main toolbar, as in 1.0.0; About moved from the toolbar into Settings.\n- Add an NVR once: address, login and channel count create channels 1 to N.\n- Open camera on launch moved from each camera's add / edit screen into Settings: off, or one camera chosen by name. A 1.0.0 camera that connected on launch is carried over.\n-…",
   "requires": [
     "own-server"
   ]
