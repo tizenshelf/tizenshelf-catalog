@@ -64,6 +64,7 @@
     "iptv"
   ],
   "released": "2026-12-08",
+  "changes": "Bu Sürümdeki Değişiklikler (v1.6.6)\nGlobal English Default, 100% 10-Language UI Localization & Google TV Xtream Add Fix\n- English Default Launch Language: New installations now start cleanly in English (en) by default (instead of Turkish), with 'Main' default profile and without auto-seeding Turkish-only channels on non-Turkish launches; Turkish national free channels remain auto-seeded for Turkish (tr) or available one-tap in Settings.\n- 100% Full-App Multi-Language Localization (589 Keys × 10 Languages + Arabic RTL): Completed native translations across English, Turkish, German, Spanish,…",
   "requires": [
     "subscription"
   ]
