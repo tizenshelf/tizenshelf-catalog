@@ -64,5 +64,6 @@
   "links": {
     "source": "https://github.com/aesw0x/arctv"
   },
-  "released": "2026-11-08"
+  "released": "2026-11-08",
+  "changes": "One release, three panels: tizen.wgt for Samsung (signed, installs in place over any earlier build), webos.ipk for LG (unsigned - Dev Mode), androidtv.apk for Android TV 12+ (signed release). SHA256SUMS.txt contains download checksums.\n\nFull Changelog: https://github.com/aesw0x/arctv/compare/v0.4.0...v0.4.1"
 }
