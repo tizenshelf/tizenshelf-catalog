@@ -67,6 +67,7 @@
     "frigate"
   ],
   "released": "2026-10-06",
+  "changes": "Full Changelog: https://github.com/Edsol/go2rtc-tizen/commits/v0.1.0",
   "requires": [
     "own-server"
   ]
