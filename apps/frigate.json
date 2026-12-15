@@ -35,6 +35,9 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:36:54.191Z"
   },
+  "effects": [
+    "home-network"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/geffersonFerraz/frigate-tv-tizen/v1.1.0/app/img/icon.png",
     "sha256": "b71e0ac7eae497c57ab2ab6028a0e20039c3ce9eb07181de5b0b9c4815c216d2",
