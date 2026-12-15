@@ -40,6 +40,10 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-10T17:37:55.116Z"
   },
+  "effects": [
+    "listens",
+    "service"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/zabique/Reolink2Samsung/v1.1.0/src/icon.png",
     "sha256": "6ee04130e1ac352717547fc856104986ba738b1d9dfb46edf7828862b4f19e64",
@@ -76,6 +80,7 @@
     "reolink"
   ],
   "released": "2026-11-11",
+  "changes": "Initial release with some last minute tweaks.",
   "requires": [
     "own-server"
   ]
