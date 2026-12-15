@@ -18,8 +18,8 @@
   },
   "author": {
     "name": "nkatchik",
-    "github": "nkatchik",
-    "confirmed": false
+    "confirmed": false,
+    "github": "nkatchik"
   },
   "badge": "community",
   "privileges": [
@@ -37,6 +37,26 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-01T00:00:00Z"
   },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/nkatchik/smarttv-twitch/4.0.3/src/assets/icon/icon.png",
+    "sha256": "193fb5a6b1dd80dd5b49991814f66b347d621d4f896d0fd172bbc81bd1c0a2b6",
+    "size": 201215
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/4a20776b6e87c3776e1b3f0be77950c7e83abccb/screenshots/twellie/1.jpg",
+      "sha256": "0c8edca4efeec48800c1d95e723ae423256244cf2d0085e33486ba2b94ce85e2",
+      "size": 276970,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Twellie is an independent TV client for watching Twitch, built for remote-friendly browsing on older and newer Samsung TVs. It plays live streams, VODs and clips with quality selection and chat, without a Twellie server in between.\n\nIt is not affiliated with Twitch, Amazon or Samsung.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://nkatchik.github.io/smarttv-twitch/",
+    "source": "https://github.com/nkatchik/smarttv-twitch",
+    "support": "https://github.com/nkatchik/smarttv-twitch/issues"
+  },
   "tags": [
     "twitch",
     "chat",
@@ -45,6 +65,7 @@
   ],
   "released": "2026-06-24",
   "listed": "2026-12-01",
+  "changes": "Install on Your TV\n\nPick the one guide that matches your TV and computer. Each guide is written\nend-to-end with one Twellie package.\n\n| TV Model | Platform | Installation |\n| - | - | - |\n| 2013 F-series | Orsay | 📦 macOS · 📦 Windows |\n| 2014 H-series | Orsay | 📦 macOS · 📦 Windows |\n| 2015+ J-series and newer | Tizen | 📦 Apps2Samsung |\n| 2017+ M-series and newer | Tizen | 📦 TizenBrew GitHub module |\n\nOlder 2011-2012 D/E Orsay sets are not supported.",
   "languages": [
     "de",
     "en",
@@ -58,17 +79,5 @@
     "sv",
     "tr",
     "uk"
-  ],
-  "icon": {
-    "url": "https://raw.githubusercontent.com/nkatchik/smarttv-twitch/4.0.3/src/assets/icon/icon.png",
-    "sha256": "193fb5a6b1dd80dd5b49991814f66b347d621d4f896d0fd172bbc81bd1c0a2b6",
-    "size": 201215
-  },
-  "description": "Twellie is an independent TV client for watching Twitch, built for remote-friendly browsing on older and newer Samsung TVs. It plays live streams, VODs and clips with quality selection and chat, without a Twellie server in between.\n\nIt is not affiliated with Twitch, Amazon or Samsung.",
-  "license": "GPL-3.0-only",
-  "links": {
-    "support": "https://github.com/nkatchik/smarttv-twitch/issues",
-    "homepage": "https://nkatchik.github.io/smarttv-twitch/",
-    "source": "https://github.com/nkatchik/smarttv-twitch"
-  }
+  ]
 }
