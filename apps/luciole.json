@@ -73,6 +73,7 @@
     "epg"
   ],
   "released": "2026-11-21",
+  "changes": "- Lecteur : un titre ou une ligne d'infos trop longs défilent lentement au lieu d'être coupés.\n- Fiches : réalisation et distribution aussi sur les séries (« Création : … · Avec : … ») ; quand le fournisseur\n  ne donne aucun nom, TMDB complète (films et séries).\n- Direct : la barre du lecteur montre le numéro de la chaîne à gauche et son logo en grand à droite, sans répéter le nom\n  (le nom reste quand la chaîne n'a pas de logo).\n- Logo du titre sur les fiches des films et des séries (abonnements et médiathèque) : celui choisi à la main,\n  sinon le clearlogo.png posé à côté, sinon celui de…",
   "requires": [
     "own-server",
     "subscription"
