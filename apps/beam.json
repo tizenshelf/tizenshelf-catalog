@@ -1,0 +1,69 @@
+{
+  "id": "beam",
+  "name": "Beam",
+  "summary": "Plays video, music and pictures from a USB drive or a media server in your home.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "TAGISWILD/beam-tv",
+    "ownerId": 46600294,
+    "tag": "v1.0.1",
+    "asset": "Beam-TV-v1.0.1.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/TAGISWILD/beam-tv/releases/download/v1.0.1/Beam-TV-v1.0.1.wgt",
+    "sha256": "b5b32946c894e723bed908734ac47ccd545ed32aa7ff6a224ba76a397aec492f",
+    "size": 275493
+  },
+  "author": {
+    "name": "TAGISWILD",
+    "confirmed": false,
+    "github": "TAGISWILD"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T16:57:14.634Z"
+  },
+  "effects": [
+    "home-network"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/TAGISWILD/beam-tv/v1.0.1/icons/icon_big.png",
+    "sha256": "45e3d1b07c5c75c98d4cc145953cbd8103fd5b6b67f30dd2210f21c3ba72d607",
+    "size": 214489
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/035e31e9600c5258af97b00f90b12d97c4096682/screenshots/beam/1.jpg",
+      "sha256": "c200cfc74c8896f14f8418ba87b70e1311f25c249a75225265bae50e5f65670b",
+      "size": 43453,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Beam plays the video, music and pictures on a USB drive or on a DLNA media server in your home. It reads SRT subtitles that sit next to a video, and it remembers where you stopped.\n\nIt has no account, no cloud service and no ads. A companion program for Mac and Windows can share folders from a computer.",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://atharvachauhan.site/beam-tv/",
+    "source": "https://github.com/TAGISWILD/beam-tv",
+    "support": "https://github.com/TAGISWILD/beam-tv/issues"
+  },
+  "tags": [
+    "usb",
+    "dlna",
+    "media-player"
+  ],
+  "released": "2026-08-11",
+  "changes": "Patch release on top of v1.0.0.\n\nChanges\n- Optimized bundled app icons for smaller package size (#1, via ImgBot) — ~5% reduction across icons/ and beam-server/icons/.\n- Added the public Beam landing page as the project homepage.\n- Documented developer mode setup on the TV and apps2samsung.com as an alternative sideload method.\n- Normalized community files and made the repo ready for open-source contributors.\n- Bumped app (config.xml) and companion-server (beam-server/package.json) versions to 1.0.1.\n\nFull diff: https://github.com/TAGISWILD/beam-tv/compare/v1.0.0...v1.0.1"
+}
