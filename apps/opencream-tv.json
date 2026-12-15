@@ -76,5 +76,6 @@
     "iptv",
     "xtream"
   ],
-  "released": "2026-11-14"
+  "released": "2026-11-14",
+  "changes": "- Lists no longer skip ahead when you tap quickly. Pressing down three or four times in a row in the channel list, films, series or search now moves exactly that many rows. Only holding the button down speeds up, as before.\n- Install guide: how to turn on Developer Mode on Samsung Smart Monitors (no number keys on the remote), a note on The Frame's Art Mode, and what the Smart Hub start settings really do.\n\nThanks to everyone on Reddit for the reports.\n\nUpdate the same way you installed. Apps2Samsung picks up this version on its next catalog sync. The package is unsigned on purpose:…"
 }
