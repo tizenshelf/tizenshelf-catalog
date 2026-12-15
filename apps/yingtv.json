@@ -85,5 +85,6 @@
     "clock",
     "weather"
   ],
-  "released": "2026-12-06"
+  "released": "2026-12-06",
+  "changes": "What's Changed\n- Scroll and page cues; forecast panel stays put between cities by @coloavs90 in https://github.com/coloavs90/YingTV/pull/26\n\nFull Changelog: https://github.com/coloavs90/YingTV/compare/v1.2.2...v1.2.3"
 }
