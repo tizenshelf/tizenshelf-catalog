@@ -20,10 +20,6 @@ OWNER_ID=362398322
 
 work=$(mktemp -d)
 mapfile -t changed < <(git diff --name-only -- 'apps/*.json')
-if [ "${#changed[@]}" -eq 0 ]; then
-  echo "Every listed app is already on its newest version."
-  exit 0
-fi
 for file in "${changed[@]}"; do
   git diff -- "$file" > "$work/$(basename "$file").patch"
 done
@@ -35,6 +31,32 @@ base_sha=$(gh api "repos/$REPO/git/ref/heads/$BASE" --jq .object.sha)
 gh api --paginate "repos/$REPO/pulls?state=open&base=$BASE&per_page=100" \
   --jq ".[] | select(.user.id == $UPDATE_BOT_ID) |
     \"\(.number) \(.head.ref) \(.head.sha) \(.title | capture(\"^bump\\\\((?<id>[a-z0-9-]+)\\\\): \").id // \"-\")\"" > "$work/open"
+
+# Prints the entry file $1 as it is at commit $2.
+entry_at() {
+  gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$1?ref=$2"
+}
+
+# This run checks out the commit that started it, which can be older than the default branch:
+# the version it found can already be there (merged from an earlier pull request a moment ago).
+# A pull request of the bot whose entry is the same as on the default branch changes nothing.
+while read -r number branch head id; do
+  if [ "$id" != - ]; then
+    proposed=$(entry_at "apps/$id.json" "$head")
+    on_base=$(entry_at "apps/$id.json" "$base_sha")
+    if [ "$proposed" = "$on_base" ]; then
+      gh pr close "$number" --repo "$REPO" --delete-branch --comment "$BASE has this version already." >&2
+      continue
+    fi
+  fi
+  echo "$number $branch $head $id"
+done < "$work/open" > "$work/open-left"
+mv "$work/open-left" "$work/open"
+
+if [ "${#changed[@]}" -eq 0 ]; then
+  echo "Every listed app is already on its newest version."
+  exit 0
+fi
 
 # Commits the entry file to the branch, which starts at the default branch's head. A fresh branch
 # is made under another name first and then moved, so the pull request never shows an empty diff.
@@ -67,6 +89,12 @@ for file in "${changed[@]}"; do
   id=$(basename "$file" .json)
   git apply "$work/$id.json.patch"
   version=$(jq -r '.source.tag // .source.version' "$file")
+  on_base=$(entry_at "$file" "$base_sha")
+  if [ "$on_base" = "$(cat "$file")" ]; then
+    echo "$BASE has $id $version already."
+    git checkout -q -- apps
+    continue
+  fi
   branch="bump/${id}-$(printf '%s' "$version" | tr -c 'A-Za-z0-9._-' '-')"
   read -r number _ head _ < <(awk -v b="$branch" '$2 == b' "$work/open") || true
   if [ -n "${number:-}" ]; then
