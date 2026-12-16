@@ -45,7 +45,7 @@ jobs:
           ref: 2b42ad76e10c44b6e5dc80fc71a91c500a734f1c
           path: tizenshelf-tools
           persist-credentials: false
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npm ci --ignore-scripts && npm run build
@@ -214,7 +214,7 @@ jobs:
           echo "$(cat tools.sha256)  $RUNNER_TEMP/tools.tar" | sha256sum -c -
           mkdir "$RUNNER_TEMP/tools"
           tar -xf "$RUNNER_TEMP/tools.tar" -C "$RUNNER_TEMP/tools"
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       - id: app
