@@ -19,6 +19,10 @@ on:
   # cleared update does not wait for the next hour.
   push:
     branches: [main]
+  # A TizenShelf release was published (tizenshelf/tizenshelf's release.yml): look at once rather
+  # than at the next hour. Nothing of the event is read.
+  repository_dispatch:
+    types: [tizenshelf-release]
   workflow_dispatch:
 
 permissions: {}
