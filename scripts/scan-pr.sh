@@ -175,6 +175,8 @@ for entry in "${changed[@]}"; do
     [ "$wait" -eq 0 ] || sleep "$wait"
   done
   case $code in 0 | 128) osv=clean ;; 1) osv=vulnerable ;; *) osv=error ;; esac
+  # The scanners' own words go into the scan-out artifact, so an error says why.
+  for log in clamav osv yara; do cp "$dir/$log.log" "out/$id.$log.log"; done
 
   # The review asks GitHub about the source; the read-only token only raises the rate limit (without
   # it, a shared runner address ran out and the facts were "unconfirmed"). It goes to this command
