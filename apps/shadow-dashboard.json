@@ -1,0 +1,55 @@
+{
+  "id": "shadow-dashboard",
+  "name": "Home Dashboard",
+  "summary": "A full-screen home dashboard for Samsung Tizen TVs (TizenBrew app module): clock, weather and reminders.",
+  "category": "tools",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "@fonrizer/shadow-dashboard",
+    "version": "1.0.0",
+    "maintainers": [
+      "fonrizer"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/@fonrizer/shadow-dashboard/-/shadow-dashboard-1.0.0.tgz",
+    "sha256": "014e0a1d7d9483d664f67f6eaf26e27b83eaff82ceb2cca8d10412a2e0bb692a",
+    "size": 12213
+  },
+  "author": {
+    "name": "fonrizer",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-16T08:32:40.007Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/34c0466261e378ea8010e7547b3dce5f435f4d48/screenshots/shadow-dashboard/1.jpg",
+      "sha256": "a598780d9cfc94902014e148cb1593bf4ec5754cc2a6d5695f2dde2ca72f0697",
+      "size": 123585,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/34c0466261e378ea8010e7547b3dce5f435f4d48/screenshots/shadow-dashboard/2.jpg",
+      "sha256": "fddedcb41eda96ab6ab2361abe9e9e4f9bc419833f6a92314ad2c6fc2172b646",
+      "size": 123589,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/34c0466261e378ea8010e7547b3dce5f435f4d48/screenshots/shadow-dashboard/3.jpg",
+      "sha256": "d2dab8d22cdb1cc2f9a51bd4c2370369dcbf8d8df785ee200657a5eea6dd1e56",
+      "size": 123528,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Home Dashboard is a TizenBrew app module by fonrizer. TizenShelf lists version 1.0.0 from the npm package @fonrizer/shadow-dashboard. Its licence is MIT.",
+  "license": "MIT"
+}
