@@ -117,7 +117,7 @@ jobs:
           PR_AUTHOR: ${{ github.event.pull_request.user.login || 'canary' }}
           UPDATE_BOT: ${{ vars.UPDATE_BOT || 'none' }}
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
-          # Read only, and only for the check of an urgent field (scan-pr.sh).
+          # Read only: the check of an urgent field and the review's questions to GitHub (scan-pr.sh).
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           # The owner's account (CODEOWNERS) by its number, as in merge.yml.
