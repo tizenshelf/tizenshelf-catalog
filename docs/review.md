@@ -287,9 +287,12 @@ the early group after 24 hours and to every TV after 72 hours.
 
 The publish step takes the time from the git history and the approval from
 GitHub. A version is approved when the owner merged its pull request, or when
-the owner's last review approves the commit that merged. The author, the
-commit messages and the entry itself do not count. So a pull request cannot
-make its own update reach every TV at once.
+the owner's last review approves the commit that merged. A new version of
+TizenShelf itself is also approved when the build provenance of its package
+names `release.yml` at its tag, in a run that the owner deployed with "Approve
+and deploy". The publish step checks this again with GitHub and Sigstore. The
+author, the commit messages and the other fields of the entry do not count. So
+a pull request cannot make its own update reach every TV at once.
 
 ## Urgent versions
 
