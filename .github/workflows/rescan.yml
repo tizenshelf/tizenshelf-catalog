@@ -41,6 +41,13 @@ jobs:
       - run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npm ci --ignore-scripts && npm run build
         working-directory: tizenshelf-tools
       - run: bash scripts/install-yara-x.sh
+      # ClamAV's signatures as main's runs keep them (check.yml, clamav-signatures); clamscan-dir.sh
+      # brings them up to date and uses them alone only if under 48 hours old.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/clamav-db
+          key: clamav-db-${{ github.run_id }}
+          restore-keys: clamav-db-
       - run: bash scripts/rescan.sh
         env:
           TOOLS: ${{ github.workspace }}/tizenshelf-tools

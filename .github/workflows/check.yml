@@ -57,6 +57,29 @@ jobs:
           advanced-security: false
           annotations: true
 
+  # ClamAV's signatures for the scans (scripts/clamscan-dir.sh, scan.yml, rescan.yml), kept in the
+  # Actions cache by each push to main (several a day: every merged update): ClamAV's servers
+  # refuse a runner now and then, and a scan then uses these if they are under 48 hours old. Not
+  # for a pull request. When it is red: its log has freshclam's own lines;
+  # `CLAMAV_DB=/tmp/db bash scripts/clamscan-dir.sh --update`.
+  clamav-signatures:
+    name: clamav signatures
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/clamav-db
+          key: clamav-db-${{ github.run_id }}
+          restore-keys: clamav-db-
+      - run: bash scripts/clamscan-dir.sh --update
+
   # The pinned tools still build to tools.sha256, so a pin or hash change that does not
   # reproduce fails here and not in the signing workflows.
   tools:

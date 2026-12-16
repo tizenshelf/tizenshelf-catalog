@@ -20,7 +20,6 @@ fi
 : "${TOOLS:?}" "${PR_AUTHOR:?}" "${UPDATE_BOT:?}" "${PR_HEAD_SHA:?}"
 [[ "$PR_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "PR_HEAD_SHA is not a commit" >&2; exit 2; }
 catalog="node $TOOLS/packages/catalog-tools/dist/cli.js"
-CLAMAV_IMAGE="clamav/clamav:1.4@sha256:55e069d518bf0306ed598f1b8a3c686ec48dfa58361af2515ecc95df1ae0e9a8"
 OSV_IMAGE="ghcr.io/google/osv-scanner:v2.0.0@sha256:ceea4d7c57dcb4ab65453445f7a3155d0cc9ccef66a098a516ac264677d4b61f"
 
 # Prints one line per YARA match in directory $1: rule, file, first 16 hex digits of the file's hash,
@@ -41,10 +40,13 @@ yara_scan() {
 
 rm -rf out work
 mkdir -p out work
-# The scanner images, pulled once with retries; a pull that still fails shows up as a scanner error.
-for image in "$CLAMAV_IMAGE" "$OSV_IMAGE"; do
-  bash scripts/retry.sh docker pull -q "$image" > /dev/null || true
-done
+# An empty Docker login for every image here (OSV, the rebuild's, ClamAV's): a runner's stored Docker
+# Hub login went bad on 16 Dec 2026 ("authentication required - incorrect username or password")
+# and refused even public images, which showed only as "ClamAV error".
+DOCKER_CONFIG=$(mktemp -d)
+export DOCKER_CONFIG
+# The OSV image, pulled once with retries; a pull that still fails shows up as a scanner error.
+bash scripts/retry.sh docker pull -q "$OSV_IMAGE" || true
 # wouldMerge records whether every entry passed the merge rule; report.yml decides
 # whether that is then acted on.
 would_merge=true
@@ -156,15 +158,9 @@ for entry in "${changed[@]}"; do
     fi
   fi
 
-  # The signature update is a download that often has a bad minute: three tries before it is an error.
+  # ClamAV with the signatures the cache keeps, brought up to date first (scripts/clamscan-dir.sh).
   clamav=clean
-  # shellcheck disable=SC2016 # for the shell in the container
-  docker run --rm -v "$PWD/$dir/new:/scan:ro" "$CLAMAV_IMAGE" sh -c '
-    for wait in 20 60 0; do
-      freshclam --quiet && exec clamscan --recursive --infected --no-summary /scan
-      [ "$wait" -eq 0 ] || sleep "$wait"
-    done
-    exit 2' >"$dir/clamav.log" 2>&1
+  bash scripts/clamscan-dir.sh "$dir/new" > "$dir/clamav.log" 2>&1
   case $? in 0) ;; 1) clamav=infected ;; *) clamav=error ;; esac
 
   # OSV asks osv.dev: an exit other than clean (0), vulnerable (1) or nothing to scan (128) is tried again.

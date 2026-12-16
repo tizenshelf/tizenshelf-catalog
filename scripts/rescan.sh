@@ -7,8 +7,6 @@
 set -uo pipefail
 : "${TOOLS:?}"
 catalog="node $TOOLS/packages/catalog-tools/dist/cli.js"
-# The image scan-pr.sh pins.
-CLAMAV_IMAGE="clamav/clamav:1.4@sha256:55e069d518bf0306ed598f1b8a3c686ec48dfa58361af2515ecc95df1ae0e9a8"
 
 rm -rf out work
 mkdir -p out work/pkgs
@@ -24,15 +22,8 @@ for entry in apps/*.json; do
   fi
 done
 
-# ClamAV over every package at once: one signature download. Lines read /scan/ID/PATH: SIGNATURE FOUND.
-bash scripts/retry.sh docker pull -q "$CLAMAV_IMAGE" > /dev/null || exit 2
-# shellcheck disable=SC2016 # for the shell in the container
-docker run --rm -v "$PWD/work/pkgs:/scan:ro" "$CLAMAV_IMAGE" sh -c '
-  for wait in 20 60 0; do
-    freshclam --quiet && exec clamscan --recursive --infected --no-summary --max-filesize=1000M --max-scansize=1000M --alert-exceeds-max=yes /scan
-    [ "$wait" -eq 0 ] || sleep "$wait"
-  done
-  exit 2' > work/clamav.log 2>&1
+# ClamAV over every package at once (scripts/clamscan-dir.sh). Lines read /scan/ID/PATH: SIGNATURE FOUND.
+bash scripts/clamscan-dir.sh work/pkgs > work/clamav.log 2>&1
 case $? in 0 | 1) ;; *) cat work/clamav.log >&2; echo "ClamAV could not scan" >&2; exit 2 ;; esac
 sed -n 's|^/scan/\([^/]*\)/\(.*\): \(.*\) FOUND$|\1\tClamAV: \3 in \2|p' work/clamav.log >> work/findings.tsv
 

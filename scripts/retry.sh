@@ -12,7 +12,7 @@
 # command runs once and a failure as an outside service fails is only marked so: for a step that
 # must not run twice over the same files (signing, pushing), which rerun.yml then runs afresh.
 set -uo pipefail
-TRANSIENT='(status code|HTTP|response code|code:?) ?(429|5[0-9][0-9])|Too Many Requests|Service Unavailable|Bad Gateway|Gateway Time-?out|ETIMEDOUT|ECONNRESET|ECONNREFUSED|EAI_AGAIN|ENOTFOUND|ENETUNREACH|socket hang up|Connection (reset|refused|timed out)|timed out|Could not (GET|HEAD) |Temporary failure in name resolution|TLS handshake|unexpected EOF|Remote end closed|npm error code E(429|5[0-9][0-9])|Failed to fetch|Temporary failure resolving|Could not connect to|i/o timeout|deadline exceeded|no such host|fatal error in commit_refs_rules|Internal Server Error'
+TRANSIENT='(status code|HTTP|response code|code:?) ?(429|5[0-9][0-9])|Too Many Requests|toomanyrequests|Service Unavailable|Bad Gateway|Gateway Time-?out|ETIMEDOUT|ECONNRESET|ECONNREFUSED|EAI_AGAIN|ENOTFOUND|ENETUNREACH|socket hang up|Connection (reset|refused|timed out)|timed out|Could not (GET|HEAD) |Temporary failure in name resolution|TLS handshake|unexpected EOF|Remote end closed|npm error code E(429|5[0-9][0-9])|Failed to fetch|Temporary failure resolving|Could not connect to|i/o timeout|deadline exceeded|no such host|fatal error in commit_refs_rules|Internal Server Error'
 log=$(mktemp)
 trap 'rm -f "$log"' EXIT
 read -r -a waits <<< "${RETRY_WAITS-30 60 120 240}"
