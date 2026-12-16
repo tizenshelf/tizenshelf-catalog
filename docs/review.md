@@ -113,9 +113,15 @@ A change merges without a reviewer only when all of these are true:
 - The facts from GitHub and npm match the entry.
 - Nothing that the app asks for or talks to grew (see "How an update is
   compared" below).
-- No scan finding is new.
+- No new scan finding is of a rule that the approved version did not have. A
+  new finding of a rule that it had is a note on the card: a rebuilt bundle
+  quotes its code again in every release.
 - The emulator run is clean at every clock setting.
 - YARA has no new match. ClamAV and OSV are clean.
+- For the store's own entry (`tizenshelf`), when the release's `SHA256SUMS`
+  carries the signature of the store's release workflow for that tag and
+  lists the file, YARA matches, scan findings and new hosts are notes. The
+  store talks to the TV's installer by design. New privileges still wait.
 - No VirusTotal engine flags the package. When the lookup is set up, it did
   not fail and VirusTotal has an analysis of every package. A package without
   an analysis after the upload and 30 minutes waits for a person.
