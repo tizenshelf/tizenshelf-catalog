@@ -1,0 +1,43 @@
+{
+  "id": "tv-arcade-portal",
+  "name": "TV Arcade",
+  "summary": "A retro games portal for TizenBrew.",
+  "category": "games",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "tv-arcade-portal",
+    "version": "1.0.0",
+    "maintainers": [
+      "jarnails1559"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/tv-arcade-portal/-/tv-arcade-portal-1.0.0.tgz",
+    "sha256": "3601d73f407dcdb4e30766131fe4ceaee496450ebb3f0eb06d8e3b5cd287455c",
+    "size": 2865
+  },
+  "author": {
+    "name": "jarnails1559",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-16T08:32:40.757Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/72d5312a75c0affeca52e11076bdefb293c92b14/screenshots/tv-arcade-portal/1.jpg",
+      "sha256": "41fe6898716bf9566557ece8dbb9cb61037c704bc089232c9ea01893fd80902c",
+      "size": 34888,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "TV Arcade is a TizenBrew app module by jarnails1559. TizenShelf lists version 1.0.0 from the npm package tv-arcade-portal. Its licence is ISC.",
+  "license": "ISC"
+}
