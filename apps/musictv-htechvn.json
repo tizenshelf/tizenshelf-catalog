@@ -1,0 +1,43 @@
+{
+  "id": "musictv-htechvn",
+  "name": "Music TV",
+  "summary": "Music TV - trình phát nhạc cho TizenBrew, kết nối server nhạc riêng",
+  "category": "audio",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "musictv-htechvn",
+    "version": "1.0.3",
+    "maintainers": [
+      "hoang2k15"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/musictv-htechvn/-/musictv-htechvn-1.0.3.tgz",
+    "sha256": "a67efe193f7ffcfee6aadf926daef4b6fc5e9f3b33763b76171d95aedab12a56",
+    "size": 11384
+  },
+  "author": {
+    "name": "hoang2k15",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-16T08:32:39.755Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/d09d6b5e2251d036a11721171ee93357be9671c7/screenshots/musictv-htechvn/1.jpg",
+      "sha256": "f0037a917e4f13a5cdef8697b6b977b171fba376af1801bbb2d109628aa818a2",
+      "size": 32820,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Music TV is a TizenBrew app module by hoang2k15. TizenShelf lists version 1.0.3 from the npm package musictv-htechvn. Its licence is MIT.",
+  "license": "MIT"
+}
