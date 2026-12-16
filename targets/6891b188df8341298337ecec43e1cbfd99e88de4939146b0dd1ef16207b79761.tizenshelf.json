@@ -1,0 +1,258 @@
+{
+  "id": "tizenshelf",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "tizenshelf/tizenshelf",
+    "ownerId": 363950801,
+    "tag": "v0.7.0",
+    "asset": "tizenshelf-store-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.7.0/tizenshelf-store-unsigned.wgt",
+    "sha256": "32f5d1f94d6ec9e9e551d6fd480d484320782a90c4bbd8b4d7dab430a1ab9fbb",
+    "size": 2785001
+  },
+  "author": {
+    "name": "TizenShelf",
+    "confirmed": true,
+    "github": "tizenshelf",
+    "url": "https://tizenshelf.github.io/tizenshelf/"
+  },
+  "badge": "reviewed",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-12T17:47:16Z"
+  },
+  "effects": [
+    "listens",
+    "service"
+  ],
+  "name": "TizenShelf",
+  "summary": "The TizenShelf store itself, listed so that it can offer its own updates.",
+  "category": "tools",
+  "icon": {
+    "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/v0.5.0/packages/runtime/assets/mark.png",
+    "sha256": "583cb208fd63f53c97f6cf08b428696f960dcfccb682349ab32ec9acce7ab324",
+    "size": 16606
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/home-1600.jpg",
+      "sha256": "2737cc304ec4f6c7cba2046500b7eb2e6205c1191353ef96582976b9421a65be",
+      "size": 108889
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/app-1600.jpg",
+      "sha256": "770e0eb4bd14b29b9d9fb441c498aa0a223e3e2b72796cf704c0dc9cd87da25c",
+      "size": 103823
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/updates-1600.jpg",
+      "sha256": "b31e4c593710879452f13fbaa0da66a03e0d3ae844db7f1987965c692adfebff",
+      "size": 64581
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/phone-1600.jpg",
+      "sha256": "d79aae39ebbe4f51030242cd953bd1216054e2b6880247b963c8b9bebc2d2b5b",
+      "size": 93612
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/install-1600.jpg",
+      "sha256": "048a5439e6a83bab5f86f0c78b2a416c60f790cbe239a6b3d8a73a270ab9d284",
+      "size": 107018
+    }
+  ],
+  "description": "TizenShelf installs and updates the apps of this catalog on the TV. This entry is the store's own package: the store-unsigned.wgt of each TizenShelf release, built reproducibly from its tag and signed on the TV with the TV's own certificate.\n\nIt is how the store learns of its own new versions. The store asks before it updates itself.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://tizenshelf.github.io/tizenshelf/",
+    "source": "https://github.com/tizenshelf/tizenshelf",
+    "support": "https://github.com/tizenshelf/tizenshelf/blob/main/SUPPORT.md"
+  },
+  "art": {
+    "hero": {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/store-art.jpg",
+      "sha256": "b0cf7ecc7740eec96330d8416747f6f55c3ee1e0036fb66a6f45d7dea52282ce",
+      "size": 36731
+    }
+  },
+  "tags": [
+    "app-store",
+    "updates"
+  ],
+  "released": "2026-12-16",
+  "listed": "2026-12-02",
+  "changes": "- The Install button shows how much of the download is done.\n- A download that the network drops goes on from where it stopped.\n- Apps that nobody has reviewed are shown unless you turn them off in Settings. When they are off, Home and Search do not list them.\n- The Home button of an app shows the progress of its install, and an app that is being removed says \"Removing\".\n- The installer for a computer is a real app: install it from the package for your system (.msi, .dmg, .deb, .rpm or Flatpak) and it opens in its own window. Close the window to stop it. The single-file installers are in…",
+  "languages": [
+    "en",
+    "ar",
+    "bs",
+    "ca",
+    "cs",
+    "da",
+    "de",
+    "el",
+    "es",
+    "fi",
+    "fr",
+    "hr",
+    "hu",
+    "it",
+    "ja",
+    "lt",
+    "nl",
+    "pl",
+    "pt-BR",
+    "pt-PT",
+    "ru",
+    "sr",
+    "sr-Latn",
+    "th",
+    "tr",
+    "vi",
+    "zh-Hant"
+  ],
+  "staged": {
+    "id": "tizenshelf",
+    "name": "TizenShelf",
+    "summary": "The TizenShelf store itself, listed so that it can offer its own updates.",
+    "category": "tools",
+    "kind": "wgt",
+    "source": {
+      "type": "github-release",
+      "repo": "tizenshelf/tizenshelf",
+      "ownerId": 363950801,
+      "tag": "v0.9.0",
+      "asset": "tizenshelf-store-unsigned.wgt"
+    },
+    "artifact": {
+      "url": "https://github.com/tizenshelf/tizenshelf/releases/download/v0.9.0/tizenshelf-store-unsigned.wgt",
+      "sha256": "92f9907f1ef3fc39542bd27916249154e8bc94bd8a06bc59ddf4db8d9d0499a7",
+      "size": 3895313
+    },
+    "author": {
+      "name": "TizenShelf",
+      "confirmed": true,
+      "github": "tizenshelf",
+      "url": "https://tizenshelf.github.io/tizenshelf/"
+    },
+    "badge": "reviewed",
+    "privileges": [
+      "http://developer.samsung.com/privilege/productinfo",
+      "http://tizen.org/privilege/application.launch",
+      "http://tizen.org/privilege/filesystem.read",
+      "http://tizen.org/privilege/filesystem.write",
+      "http://tizen.org/privilege/internet",
+      "http://tizen.org/privilege/tv.inputdevice"
+    ],
+    "hosts": [
+      "*"
+    ],
+    "minTizen": "3.0",
+    "debugStart": false,
+    "rollout": {
+      "approvedBy": "auto",
+      "mergedAt": "2026-12-16T16:02:10Z"
+    },
+    "effects": [
+      "listens",
+      "service"
+    ],
+    "icon": {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/v0.5.0/packages/runtime/assets/mark.png",
+      "sha256": "583cb208fd63f53c97f6cf08b428696f960dcfccb682349ab32ec9acce7ab324",
+      "size": 16606
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/home-1600.jpg",
+        "sha256": "2737cc304ec4f6c7cba2046500b7eb2e6205c1191353ef96582976b9421a65be",
+        "size": 108889
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/app-1600.jpg",
+        "sha256": "770e0eb4bd14b29b9d9fb441c498aa0a223e3e2b72796cf704c0dc9cd87da25c",
+        "size": 103823
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/updates-1600.jpg",
+        "sha256": "b31e4c593710879452f13fbaa0da66a03e0d3ae844db7f1987965c692adfebff",
+        "size": 64581
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/phone-1600.jpg",
+        "sha256": "d79aae39ebbe4f51030242cd953bd1216054e2b6880247b963c8b9bebc2d2b5b",
+        "size": 93612
+      },
+      {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/install-1600.jpg",
+        "sha256": "048a5439e6a83bab5f86f0c78b2a416c60f790cbe239a6b3d8a73a270ab9d284",
+        "size": 107018
+      }
+    ],
+    "description": "TizenShelf installs and updates the apps of this catalog on the TV. This entry is the store's own package: the store-unsigned.wgt of each TizenShelf release, built reproducibly from its tag and signed on the TV with the TV's own certificate.\n\nIt is how the store learns of its own new versions. The store asks before it updates itself.",
+    "license": "GPL-3.0-only",
+    "links": {
+      "homepage": "https://tizenshelf.github.io/tizenshelf/",
+      "source": "https://github.com/tizenshelf/tizenshelf",
+      "support": "https://github.com/tizenshelf/tizenshelf/blob/main/SUPPORT.md"
+    },
+    "art": {
+      "hero": {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf/8f2f49b3c2393c3dd6e9c933390a932da8b55601/site/assets/screens/store-art.jpg",
+        "sha256": "b0cf7ecc7740eec96330d8416747f6f55c3ee1e0036fb66a6f45d7dea52282ce",
+        "size": 36731
+      }
+    },
+    "tags": [
+      "app-store",
+      "updates"
+    ],
+    "released": "2026-12-16",
+    "listed": "2026-12-02",
+    "changes": "- The Install button shows how much of the download is done.\n- A download that the network drops goes on from where it stopped.\n- Apps that nobody has reviewed are shown unless you turn them off in Settings. When they are off, Home and Search do not list them.\n- The Home button of an app shows the progress of its install, and an app that is being removed says \"Removing\".\n- The installer for a computer is a real app: install it from the package for your system (.msi, .dmg, .deb, .rpm or Flatpak) and it opens in its own window. Close the window to stop it. The single-file installers are in…",
+    "languages": [
+      "en",
+      "ar",
+      "bs",
+      "ca",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "fi",
+      "fr",
+      "hr",
+      "hu",
+      "it",
+      "ja",
+      "lt",
+      "nl",
+      "pl",
+      "pt-BR",
+      "pt-PT",
+      "ru",
+      "sr",
+      "sr-Latn",
+      "th",
+      "tr",
+      "vi",
+      "zh-Hant"
+    ]
+  }
+}
