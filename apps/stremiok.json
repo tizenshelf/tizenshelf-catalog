@@ -98,5 +98,11 @@
     "ru",
     "tr",
     "zh-CN"
+  ],
+  "observedHosts": [
+    "cinemeta-catalogs.strem.io",
+    "opensubtitles-v3.strem.io",
+    "registry.npmjs.org",
+    "v3-cinemeta.strem.io"
   ]
 }
