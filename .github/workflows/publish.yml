@@ -74,7 +74,8 @@ jobs:
           retention-days: 1
 
   # Which versions the owner approved, asked of GitHub (scripts/approvals.js) by a job that can only
-  # read. After the build, so GitHub has had a minute to connect a merge with its pull request.
+  # read. TizenShelf's own release that he deployed counts too, checked again with GitHub and
+  # Sigstore. After the build, so GitHub has had a minute to connect a merge with its pull request.
   approvals:
     name: approvals
     needs: build
@@ -97,13 +98,16 @@ jobs:
           OWNER_ID: "362398322"
           # Commits up to this one keep the stamp they were published with.
           SINCE: 9156b7a79f8a009226ccda38925085a2bd9510d5
+          # For `gh attestation verify` of TizenShelf's own releases.
+          GH_TOKEN: ${{ github.token }}
         with:
           # GitHub's API answers a 5xx now and then: up to three more tries. No answer, no publish.
           retries: 3
           script: |
-            const { approvedCommits } = require(`${process.env.GITHUB_WORKSPACE}/scripts/approvals.js`);
+            const { approvedCommits, attestWith } = require(`${process.env.GITHUB_WORKSPACE}/scripts/approvals.js`);
             const commits = await approvedCommits({
               github, ...context.repo, sha: context.sha, branch: 'main', ownerId: Number(process.env.OWNER_ID),
+              since: process.env.SINCE, attest: attestWith(exec),
             });
             core.setOutput('approvals', JSON.stringify({ since: process.env.SINCE, commits }));
 

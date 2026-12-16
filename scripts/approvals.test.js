@@ -2,7 +2,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { approvedByOwner, approvedCommits } = require("./approvals.js");
+const { approvedByOwner, approvedCommits, ownReleaseDeployed } = require("./approvals.js");
 
 const OWNER = 9;
 const HEAD = "a".repeat(40);
@@ -62,8 +62,90 @@ test("every page of the history is read, and the query names nothing a pull requ
       for (const field of ["message", "email", "committer", "title", "body", "login"]) assert.ok(!query.includes(field));
       return { repository: { databaseId: 5, object: { history: pages[after ?? "first"] } } };
     },
+    rest: { repos: { getCommit: async () => ({ data: { files: [{ filename: "apps/jellyfin.json" }] } }) } },
   };
-  const ask = { github, owner: "o", repo: "r", sha: HEAD, branch: "main" };
+  const ask = { github, owner: "o", repo: "r", sha: HEAD, branch: "main", attest: async () => null };
   assert.deepEqual(await approvedCommits({ ...ask, ownerId: OWNER }), ["c1", "c3"]);
   for (const ownerId of [undefined, NaN, 0]) await assert.rejects(approvedCommits({ ...ask, ownerId }));
+});
+
+// TizenShelf's own release, as the bot merged v0.10.1: no review, one entry changed.
+const TAG = "v0.10.1";
+const ASSET = "tizenshelf-store-unsigned.wgt";
+const SHA = "f".repeat(64);
+const URL = `https://github.com/tizenshelf/tizenshelf/releases/download/${TAG}/${ASSET}`;
+const RUN = 48200000000;
+const provenance = (cert = {}) => [
+  {
+    verificationResult: {
+      signature: {
+        certificate: {
+          runInvocationURI: `https://github.com/tizenshelf/tizenshelf/actions/runs/${RUN}/attempts/1`,
+          sourceRepositoryRef: `refs/tags/${TAG}`,
+          buildSignerURI: `https://github.com/tizenshelf/tizenshelf/.github/workflows/release.yml@refs/tags/${TAG}`,
+          buildTrigger: "push",
+          sourceRepositoryURI: "https://github.com/tizenshelf/tizenshelf",
+          ...cert,
+        },
+      },
+      statement: { subject: [{ name: ASSET, digest: { sha256: SHA } }] },
+    },
+  },
+];
+const deployed = (id = OWNER) => [{ state: "approved", user: { id }, environments: [{ name: "release" }] }];
+const release = ({ files = ["apps/tizenshelf.json"], url = URL, sha256 = SHA, attestation = provenance(), approvals = deployed() } = {}) => {
+  const seen = [];
+  const entry = Buffer.from(JSON.stringify({ id: "tizenshelf", artifact: { url, sha256 } })).toString("base64");
+  const github = {
+    rest: {
+      repos: {
+        getCommit: async () => ({ data: { files: files.map((filename) => ({ filename })) } }),
+        getContent: async ({ path, ref }) => {
+          assert.equal(path, "apps/tizenshelf.json");
+          assert.equal(ref, "c1");
+          return { data: { content: entry } };
+        },
+      },
+    },
+    request: async (route, { owner, repo, run_id }) => {
+      assert.deepEqual([owner, repo, run_id], ["tizenshelf", "tizenshelf", RUN]);
+      return { data: approvals };
+    },
+  };
+  const attest = async (asked) => {
+    seen.push(asked);
+    return attestation;
+  };
+  return { github, attest, owner: "o", repo: "r", oid: "c1", ownerId: OWNER, seen };
+};
+
+test("an own release the owner deployed counts as approved, re-checked from the entry", async () => {
+  const facts = release();
+  assert.equal(await ownReleaseDeployed(facts), true);
+  assert.deepEqual(facts.seen, [{ url: URL, tag: TAG, asset: ASSET, sha256: SHA }]);
+  // In the history: the bot merged it with no review, after `since`.
+  const node = (oid) => ({ oid, associatedPullRequests: { nodes: [pull()] } });
+  const github = {
+    ...facts.github,
+    graphql: async () => ({
+      repository: { databaseId: 5, object: { history: { nodes: [node("c1"), node("s"), node("c0")], pageInfo: { hasNextPage: false } } } },
+    }),
+  };
+  const ask = { github, attest: facts.attest, owner: "o", repo: "r", sha: HEAD, branch: "main", ownerId: OWNER, since: "s" };
+  assert.deepEqual(await approvedCommits(ask), ["c1"]);
+});
+
+test("an own release without every proof does not", async () => {
+  for (const [why, change] of [
+    ["another file changed too", { files: ["apps/tizenshelf.json", "apps/jellyfin.json"] }],
+    ["another entry", { files: ["apps/jellyfin.json"] }],
+    ["not a TizenShelf release", { url: `https://github.com/someone/tizenshelf/releases/download/${TAG}/${ASSET}` }],
+    ["no hash", { sha256: null }],
+    ["no provenance", { attestation: null }],
+    ["signed by another workflow", { attestation: provenance({ buildSignerURI: "https://github.com/tizenshelf/tizenshelf/.github/workflows/ci.yml@refs/tags/v0.10.1" }) }],
+    ["not deployed by the owner", { approvals: deployed(8) }],
+    ["not deployed", { approvals: [] }],
+  ]) {
+    assert.equal(await ownReleaseDeployed(release(change)), false, why);
+  }
 });
