@@ -110,7 +110,6 @@ function dependabot(state = {}) {
   });
   github.rest.pulls.listCommits = {};
   github.rest.pulls.listFiles = {};
-  github.rest.repos.compareCommitsWithBasehead = async () => ({ data: { behind_by: state.behind ?? 0 } });
   const lists = new Map([
     [github.rest.checks.listForRef, state.checks ?? [{ name: "required", status: "completed", conclusion: "success" }]],
     [github.rest.pulls.listCommits, state.commits ?? [commit]],
@@ -125,15 +124,6 @@ test("a clean Dependabot update merges by rebase at its head, with no review", a
   const { calls, run } = dependabot();
   await run();
   assert.deepEqual(calls, [["merge", { owner: "o", repo: "r", pull_number: 4, sha: HEAD, merge_method: "rebase" }]]);
-});
-
-test("a clean update behind main asks Dependabot to rebase, once per head", async () => {
-  const behind = dependabot({ behind: 3 });
-  await behind.run();
-  assert.deepEqual(behind.calls, [["comment", { owner: "o", repo: "r", issue_number: 4, body: "@dependabot rebase" }]]);
-  const asked = dependabot({ behind: 3, comments: [{ body: "@dependabot rebase", created_at: "2026-12-16T11:00:00Z" }] });
-  await asked.run();
-  assert.deepEqual(asked.calls, []);
 });
 
 test("an update with a commit by someone else waits for a person and says why", async () => {

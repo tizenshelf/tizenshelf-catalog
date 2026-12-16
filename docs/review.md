@@ -245,9 +245,7 @@ without a review when all of these are true:
 - it changes only files in `.github/workflows/` and `.github/actions/`;
 - every check of its head commit passed, `required` included.
 
-While a check runs, it waits. When `main` moved past it, the workflow asks
-Dependabot to rebase it, once for each head commit, and merges it after the
-checks pass again. Otherwise it gets the label `needs-review` and a comment
+While a check runs, it waits. Otherwise it gets the label `needs-review` and a comment
 that says why, and the owner decides. To try at once, run `merge` by hand.
 
 ## Watching upstream

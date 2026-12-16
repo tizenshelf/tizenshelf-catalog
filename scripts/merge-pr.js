@@ -66,13 +66,11 @@ async function tryMerge({ github, context, core, pullNumber, bot = null, ownerId
   await explain(github, owner, repo, pullNumber, state, head, reasons);
 }
 
-const REBASE = "@dependabot rebase";
-
 /**
  * Merges a Dependabot update without a review when it is clean (merge-gate.js dependabotBlockers).
  * merge.yml runs it every hour: a run that Dependabot starts gets no secrets, so no run after its
- * checks can merge. While a check runs it waits. A clean update behind main asks Dependabot to
- * rebase it, once per head commit, so what merges is what was checked on this main. Anything else
+ * checks can merge. While a check runs it waits. Behind main it merges as a person's approved
+ * change does (the ruleset does not ask for an up-to-date branch). Anything else
  * gets the label needs-review and a comment that says why.
  */
 async function tryDependabot({ github, context, core, pullNumber }) {
@@ -100,20 +98,6 @@ async function tryDependabot({ github, context, core, pullNumber }) {
     checkRuns,
   });
   if (reasons.length === 0) {
-    const compare = await github.rest.repos.compareCommitsWithBasehead({
-      owner, repo, basehead: `${pr.base.ref}...${head}`, per_page: 1,
-    });
-    if (compare.data.behind_by > 0) {
-      const since = commits.at(-1).commit.committer.date;
-      const comments = await github.paginate(github.rest.issues.listComments, {
-        owner, repo, issue_number: pullNumber, since, per_page: 100,
-      });
-      if (!comments.some((comment) => comment.body === REBASE && comment.created_at > since)) {
-        await github.rest.issues.createComment({ owner, repo, issue_number: pullNumber, body: REBASE });
-      }
-      core.info(`#${pullNumber}: ${head} is behind main; Dependabot rebases it.`);
-      return;
-    }
     try {
       await github.rest.pulls.merge({ owner, repo, pull_number: pullNumber, sha: head, merge_method: "rebase" });
       core.info(`Merged #${pullNumber} at ${head}.`);
