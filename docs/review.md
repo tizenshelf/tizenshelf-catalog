@@ -206,13 +206,16 @@ person can still read them.
 
 ## Approval by the owner
 
-The bot comment is a review card. It shows:
+The bot comment is a review card. On top it shows the app, the version change
+and the decision. When a person must decide, each reason is one sentence below
+it, at most three lines. Under "Details" it shows:
 
-- the app's icon, name, kind and badge, and the version change;
+- the app's icon, kind and badge;
 - one line with every check: privileges and hosts added and removed,
   findings, ClamAV, OSV, YARA, the emulator run and the rebuild;
 - links to the release, the upstream diff and the app's pages;
-- the details, below.
+- the full lists: privileges, hosts, the findings by rule with a count (new
+  ones first), the scanners and the identity checks.
 
 The workflow also marks the scanned commit with the status `review-card`.
 
