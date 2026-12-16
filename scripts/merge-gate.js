@@ -143,4 +143,58 @@ function blockers({ approved, cleared, behind, checkRuns, card }) {
   return mergeBlockers({ checkRuns, card });
 }
 
-module.exports = { mayMerge, ownerApproved, mergeBlockers, blockers, WAITS_FOR_OWNER, MAIN_MOVED };
+// Dependabot's account. It updates only the actions that the workflows use (.github/dependabot.yml).
+const DEPENDABOT_ID = 49699333;
+// The checks that the main ruleset requires.
+const REQUIRED_CHECKS = ["required"];
+
+/**
+ * What stops a Dependabot pull request from merging without a review; empty when nothing does.
+ * Its change is clean when it is Dependabot's own, nothing else was pushed to it, it touches only
+ * workflow and action files, and every check of its head passed.
+ * @param {object} facts
+ * @param {object} facts.pr        { userId, headRepo, headRef, baseRef }
+ * @param {object} facts.repo      { fullName, defaultBranch }
+ * @param {{ authorId: number, committerId: number, verified: boolean }[]} facts.commits
+ * @param {string[]} facts.files   the paths the pull request changes
+ * @param {{ name: string, status: string, conclusion: string | null }[]} facts.checkRuns the head's check runs
+ * @returns {string[]}
+ */
+function dependabotBlockers({ pr, repo, commits, files, checkRuns }) {
+  const reasons = [];
+  if (pr.userId !== DEPENDABOT_ID) reasons.push("The pull request is not Dependabot's.");
+  if (pr.headRepo !== repo.fullName || !/^dependabot\/github_actions\//.test(pr.headRef || "")) {
+    reasons.push("The pull request's branch is not one of Dependabot's action update branches in this repository.");
+  }
+  if (pr.baseRef !== repo.defaultBranch) reasons.push("The pull request does not target the default branch.");
+  if (
+    commits.length === 0 ||
+    commits.some((commit) => commit.authorId !== DEPENDABOT_ID || ![DEPENDABOT_ID, WEB_FLOW_ID].includes(commit.committerId))
+  ) {
+    reasons.push("Not every commit of the pull request was authored and committed by Dependabot.");
+  } else if (commits.some((commit) => commit.verified !== true)) {
+    reasons.push("Not every commit of the pull request has a signature GitHub verified.");
+  }
+  if (files.length === 0 || files.some((file) => !/^\.github\/(?:workflows|actions)\//.test(file))) {
+    reasons.push("The change touches more than workflow and action files.");
+  }
+  if (checksPending(checkRuns)) reasons.push("Not every check of this commit has finished: the merge is tried again within the hour.");
+  for (const run of checkRuns) {
+    if (run.status === "completed" && !["success", "neutral", "skipped"].includes(run.conclusion)) {
+      reasons.push("The check `" + String(run.name).replace(/[`\r\n]+/g, " ").slice(0, 80) + "` did not pass.");
+    }
+  }
+  return reasons;
+}
+
+// A check of the head has not finished, or a required one has not started yet.
+function checksPending(checkRuns) {
+  return (
+    checkRuns.some((run) => run.status !== "completed") ||
+    REQUIRED_CHECKS.some((required) => !checkRuns.some((run) => run.name === required))
+  );
+}
+
+module.exports = {
+  mayMerge, ownerApproved, mergeBlockers, blockers, dependabotBlockers, checksPending, DEPENDABOT_ID, WAITS_FOR_OWNER, MAIN_MOVED,
+};
