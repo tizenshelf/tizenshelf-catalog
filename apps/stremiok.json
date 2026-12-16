@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "Kepler75/StremioK",
     "ownerId": 5480393,
-    "tag": "v2.4.25",
-    "asset": "StremioK-2.4.25.wgt"
+    "tag": "v2.4.26",
+    "asset": "StremioK-2.4.26.wgt"
   },
   "artifact": {
-    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.25/StremioK-2.4.25.wgt",
-    "sha256": "fe2ea21ff86ddcdf72b192616f90030ca4e36e8917e7f74e18ff0451f02bd63c",
-    "size": 3380846
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.26/StremioK-2.4.26.wgt",
+    "sha256": "19066e17b722ab09bcd833c88f6b527793a690ee2d0f160607d5b389ef2d124c",
+    "size": 3622383
   },
   "author": {
     "name": "Kepler75",
@@ -77,9 +77,9 @@
     "plex",
     "trakt"
   ],
-  "released": "2026-12-14",
+  "released": "2026-12-15",
   "listed": "2026-12-01",
-  "changes": "New:\n- Reload playlists from the IPTV tab (#50): hold OK on a playlist's channel › *↻ Reload\n  playlists, or the channel browser's ↻ Reload playlists* under its groups. Every playlist\n  that's on is downloaded again with its TV guide, and you're told how many channels came.\n- People pages without a TMDB key: OK on a name in Cast & more opens their page, with\n  portrait and biography from Wikipedia and their films and series from Wikidata, best known\n  first. A card at the end still searches for the name.\n- See all for your Library: Watching's Library row ends with See all ›: every title in…",
+  "changes": "Fixed:\n- QR pages and YouTube with Vetro installed: Vetro and StremioK's service both used port\n  8099, so the phone pages, YouTube and network folders failed when Vetro ran. StremioK's\n  service now uses port 28099 (28098 under TizenBrew) (#52).\n\nNew:\n- DTS sound on TVs from 2018 on (Settings › Playback › Audio › Convert DTS on the TV):\n  MKVs whose sound is DTS no longer play silent. StremioK's service converts it on the TV, to\n  stereo PCM (the default), AC-3 or AC-3 5.1, and Audio track lists the DTS tracks the TV\n  leaves out (by TheHangMan97 in #51, thanks!).\n- Zipped subtitles: a…",
   "languages": [
     "en",
     "ar",
