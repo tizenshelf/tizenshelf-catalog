@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "brightcraft/moonlight-tizen",
     "ownerId": 72756158,
-    "tag": "v1.20.0",
+    "tag": "v2.0.0",
     "asset": "Moonlight.wgt"
   },
   "artifact": {
-    "url": "https://github.com/brightcraft/moonlight-tizen/releases/download/v1.20.0/Moonlight.wgt",
-    "sha256": "1792975033be111c5f958b06dd659fc3f5a212d821df457a34a67ae2cb4febc4",
-    "size": 2382796
+    "url": "https://github.com/brightcraft/moonlight-tizen/releases/download/v2.0.0/Moonlight.wgt",
+    "sha256": "530ac2cc51fef988e3d1a30ed6a918e5785d18ad3cb751ace04fd09d4728739e",
+    "size": 2442273
   },
   "author": {
     "name": "brightcraft",
@@ -93,9 +93,9 @@
     "gamestream",
     "sunshine"
   ],
-  "released": "2026-11-04",
+  "released": "2026-12-16",
   "listed": "2026-12-01",
-  "changes": "A setting to quit the app on the host when streaming ends. Albanian and Spanish in the language selector. Colour space settings for HDR and standard video. The 144 FPS option is gone, as it stopped streams from starting. Fixes occasional freezes during streaming, gamepads that were not detected, and a stream that kept running while Moonlight was hidden.",
+  "changes": "Moonlight Tizen v2.0.0 (Final Update)\n\n- Ensure your setup meets the necessary requirements for the best possible streaming experience.\n- Choose one of the available installation methods and follow the instructions to install the application on your TV.\n\nWhat's Changed:\n\n- Added French, German, and Italian language support to the language selector by @brightcraft in https://github.com/brightcraft/moonlight-tizen/pull/193\n- Introduced a new 'Swap mouse buttons' setting that swaps the left and right mouse buttons while streaming by @brightcraft in…",
   "requires": [
     "gaming-pc"
   ],
