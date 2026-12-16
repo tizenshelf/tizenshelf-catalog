@@ -30,6 +30,11 @@ test("GitHub's server error on a push is tried again", () => {
   assert.equal(r.stdout.match(/^remote: fatal error/gm).length, 3);
 });
 
+test("Docker Hub's refusal of a pull is tried again", () => {
+  const r = retry('echo "Error response from daemon: toomanyrequests: You have reached your pull rate limit."; exit 1');
+  assert.equal(r.stdout.match(/^Error response from daemon/gm).length, 3);
+});
+
 test("a failure of another kind is not tried again", () => {
   const r = retry('echo "sha256sum: WARNING: 1 computed checksum did NOT match"; exit 2');
   assert.equal(r.status, 2);
