@@ -6,11 +6,17 @@ name: merge
 # default branch and never checks out or runs anything from the pull request; the approval itself is
 # read through the API, not taken from the run that signalled it. A pull request that is approved
 # and not merged has a comment that names what stops it, in GitHub's own words for a refusal.
+# Every hour it also merges each clean Dependabot update (tryDependabot in scripts/merge-pr.js): a run
+# that Dependabot starts gets no secrets, so the run after its checks cannot merge it. If an update
+# waits, its comment says why; run this workflow by hand to try again at once.
 on:
   # Never checks out or runs pull request code (see above).
   workflow_run: # zizmor: ignore[dangerous-triggers]
     workflows: [approval, check, codeql]
     types: [completed]
+  schedule:
+    - cron: "11 * * * *"
+  workflow_dispatch:
 
 permissions: {}
 
@@ -23,9 +29,10 @@ jobs:
   merge:
     name: merge
     if: >-
-      github.event.workflow_run.conclusion == 'success' &&
-      contains(fromJSON('[".github/workflows/approval.yml", ".github/workflows/check.yml", ".github/workflows/codeql.yml"]'), github.event.workflow_run.path) &&
-      github.event.workflow_run.repository.id == github.repository_id
+      github.event_name != 'workflow_run' || (
+        github.event.workflow_run.conclusion == 'success' &&
+        contains(fromJSON('[".github/workflows/approval.yml", ".github/workflows/check.yml", ".github/workflows/codeql.yml"]'), github.event.workflow_run.path) &&
+        github.event.workflow_run.repository.id == github.repository_id)
     runs-on: ubuntu-latest
     timeout-minutes: 10
     # The App's key is a secret of this environment, which only main may use.
@@ -57,8 +64,16 @@ jobs:
           retries: 3
           github-token: ${{ steps.app.outputs.token }}
           script: |
-            const { tryMerge } = require(`${process.env.GITHUB_WORKSPACE}/scripts/merge-pr.js`);
+            const { tryMerge, tryDependabot } = require(`${process.env.GITHUB_WORKSPACE}/scripts/merge-pr.js`);
+            const { DEPENDABOT_ID } = require(`${process.env.GITHUB_WORKSPACE}/scripts/merge-gate.js`);
             const { owner, repo } = context.repo;
+            if (context.eventName !== 'workflow_run') {
+              const open = await github.paginate(github.rest.pulls.list, { owner, repo, state: 'open', per_page: 100 });
+              for (const pr of open.filter((candidate) => candidate.user?.id === DEPENDABOT_ID)) {
+                await tryDependabot({ github, context, core, pullNumber: pr.number });
+              }
+              return;
+            }
             const run = context.payload.workflow_run;
             // A fork's run lists no pull request: find it by its branch, and only while the approved
             // commit is still its head.

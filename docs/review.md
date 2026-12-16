@@ -233,6 +233,23 @@ A new commit needs a new approval. When an approved change cannot merge, a
 comment says why. An approval does not relax the rules above. It is the
 reviewer's decision, where the rules leave the decision to a reviewer.
 
+## Updates of the actions
+
+Dependabot updates the actions that the workflows use, once a week, in one
+pull request. Every hour, the `merge` workflow merges such a pull request
+without a review when all of these are true:
+
+- Dependabot opened it from its `dependabot/github_actions/` branch in this
+  repository, into `main`;
+- Dependabot wrote every commit, and GitHub verified each signature;
+- it changes only files in `.github/workflows/` and `.github/actions/`;
+- every check of its head commit passed, `required` included.
+
+While a check runs, it waits. When `main` moved past it, the workflow asks
+Dependabot to rebase it, once for each head commit, and merges it after the
+checks pass again. Otherwise it gets the label `needs-review` and a comment
+that says why, and the owner decides. To try at once, run `merge` by hand.
+
 ## Watching upstream
 
 Every day, `watch.yml` asks GitHub and npm again about every listed app. An

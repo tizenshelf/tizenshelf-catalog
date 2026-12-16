@@ -2,7 +2,9 @@
 "use strict";
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { mayMerge, ownerApproved, mergeBlockers, blockers, WAITS_FOR_OWNER, MAIN_MOVED } = require("./merge-gate.js");
+const {
+  mayMerge, ownerApproved, mergeBlockers, blockers, dependabotBlockers, checksPending, DEPENDABOT_ID, WAITS_FOR_OWNER, MAIN_MOVED,
+} = require("./merge-gate.js");
 
 const HEAD = "a".repeat(40);
 const good = () => ({
@@ -160,4 +162,54 @@ test("a VirusTotal detection, a failed lookup or none at all need a person", () 
   refused({ virustotal: { status: "unknown" } }, /VirusTotal has no analysis/);
   refused({ virustotal: undefined }, /VirusTotal lookup failed/);
   assert.equal(mayMerge({ ...good(), virustotal: { status: "not-configured" } }).merge, true);
+});
+
+const update = () => ({
+  pr: { userId: DEPENDABOT_ID, headRepo: "owner/catalog", headRef: "dependabot/github_actions/actions-1a2b", baseRef: "main" },
+  repo: { fullName: "owner/catalog", defaultBranch: "main" },
+  commits: [{ authorId: DEPENDABOT_ID, committerId: 19864447, verified: true }],
+  files: [".github/workflows/check.yml", ".github/actions/setup/action.yml"],
+  checkRuns: [
+    { name: "required", status: "completed", conclusion: "success" },
+    { name: "dynamic", status: "completed", conclusion: "skipped" },
+  ],
+});
+const unclean = (change, pattern) => {
+  const reasons = dependabotBlockers({ ...update(), ...change });
+  assert.ok(reasons.some((reason) => pattern.test(reason)), reasons.join(" | "));
+};
+
+test("a clean Dependabot update of the actions merges without a review", () => {
+  assert.deepEqual(dependabotBlockers(update()), []);
+});
+
+test("a commit by anyone else on a Dependabot branch needs a review", () => {
+  const pushed = { commits: [...update().commits, { authorId: 9, committerId: 9, verified: true }] };
+  unclean(pushed, /authored and committed by Dependabot/);
+  unclean({ commits: [{ authorId: DEPENDABOT_ID, committerId: 9, verified: true }] }, /authored and committed by Dependabot/);
+  unclean({ commits: [{ ...update().commits[0], verified: false }] }, /signature GitHub verified/);
+  unclean({ commits: [] }, /authored and committed by Dependabot/);
+});
+
+test("only Dependabot's action branches of this repository, into the default branch", () => {
+  unclean({ pr: { ...update().pr, userId: 77 } }, /not Dependabot's/);
+  unclean({ pr: { ...update().pr, headRef: "dependabot/npm_and_yarn/x" } }, /action update branches/);
+  unclean({ pr: { ...update().pr, headRepo: "fork/catalog" } }, /action update branches/);
+  unclean({ pr: { ...update().pr, baseRef: "gh-pages" } }, /default branch/);
+});
+
+test("a change outside workflow and action files needs a review", () => {
+  unclean({ files: [".github/workflows/check.yml", "scripts/merge-pr.js"] }, /more than workflow and action files/);
+  unclean({ files: [".github/dependabot.yml"] }, /more than workflow and action files/);
+  unclean({ files: [] }, /more than workflow and action files/);
+});
+
+test("every check must have passed, the dynamic run too, and the required one must be there", () => {
+  const failed = { name: "dynamic", status: "completed", conclusion: "failure" };
+  unclean({ checkRuns: [update().checkRuns[0], failed] }, /`dynamic` did not pass/);
+  const running = { name: "scan", status: "in_progress", conclusion: null };
+  assert.equal(checksPending([update().checkRuns[0], running]), true);
+  assert.equal(checksPending([update().checkRuns[1]]), true);
+  assert.equal(checksPending(update().checkRuns), false);
+  unclean({ checkRuns: [] }, /has finished/);
 });

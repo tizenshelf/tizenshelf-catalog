@@ -2,7 +2,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { tryMerge } = require("./merge-pr.js");
+const { tryMerge, tryDependabot } = require("./merge-pr.js");
 
 const HEAD = "a".repeat(40);
 const BASE = "b".repeat(40);
@@ -43,7 +43,11 @@ function fake(state) {
   lists.set(github.rest.issues.listComments, []);
   const context = { repo: { owner: "o", repo: "r" }, payload: { repository: { default_branch: "main", owner: { id: 999 } } } };
   const core = { info() {}, warning() {} };
-  return { calls, run: (extra = {}) => tryMerge({ github, context, core, pullNumber: 4, ownerId: OWNER, ...extra }) };
+  return {
+    calls,
+    parts: { calls, github, context, core },
+    run: (extra = {}) => tryMerge({ github, context, core, pullNumber: 4, ownerId: OWNER, ...extra }),
+  };
 }
 const approval = { user: { id: OWNER }, state: "APPROVED", commit_id: HEAD };
 const names = (calls) => calls.map(([name]) => name);
@@ -92,4 +96,56 @@ test("an organization's repository takes the owner's id from the workflow, not t
   await run();
   assert.equal(names(calls).includes("merge"), false);
   await assert.rejects(run({ ownerId: NaN }), /numeric id is not set/);
+});
+
+// A stand-in for a Dependabot update: clean unless `state` says otherwise.
+function dependabot(state = {}) {
+  const { calls, github, context, core } = fake(state).parts;
+  const commit = { author: { id: 49699333 }, committer: { id: 19864447 }, commit: { verification: { verified: true }, committer: { date: "2026-12-16T10:00:00Z" } } };
+  github.rest.pulls.get = async () => ({
+    data: {
+      state: "open", user: { id: 49699333 }, head: { sha: HEAD, ref: "dependabot/github_actions/actions-1", repo: { full_name: "o/r" } },
+      base: { ref: "main", repo: { default_branch: "main" } },
+    },
+  });
+  github.rest.pulls.listCommits = {};
+  github.rest.pulls.listFiles = {};
+  github.rest.repos.compareCommitsWithBasehead = async () => ({ data: { behind_by: state.behind ?? 0 } });
+  const lists = new Map([
+    [github.rest.checks.listForRef, state.checks ?? [{ name: "required", status: "completed", conclusion: "success" }]],
+    [github.rest.pulls.listCommits, state.commits ?? [commit]],
+    [github.rest.pulls.listFiles, [{ filename: state.file ?? ".github/workflows/check.yml" }]],
+    [github.rest.issues.listComments, state.comments ?? []],
+  ]);
+  github.paginate = async (method) => lists.get(method);
+  return { calls, run: () => tryDependabot({ github, context, core, pullNumber: 4 }) };
+}
+
+test("a clean Dependabot update merges by rebase at its head, with no review", async () => {
+  const { calls, run } = dependabot();
+  await run();
+  assert.deepEqual(calls, [["merge", { owner: "o", repo: "r", pull_number: 4, sha: HEAD, merge_method: "rebase" }]]);
+});
+
+test("a clean update behind main asks Dependabot to rebase, once per head", async () => {
+  const behind = dependabot({ behind: 3 });
+  await behind.run();
+  assert.deepEqual(behind.calls, [["comment", { owner: "o", repo: "r", issue_number: 4, body: "@dependabot rebase" }]]);
+  const asked = dependabot({ behind: 3, comments: [{ body: "@dependabot rebase", created_at: "2026-12-16T11:00:00Z" }] });
+  await asked.run();
+  assert.deepEqual(asked.calls, []);
+});
+
+test("an update with a commit by someone else waits for a person and says why", async () => {
+  const other = { author: { id: 9 }, committer: { id: 9 }, commit: { verification: { verified: true }, committer: { date: "2026-12-16T10:00:00Z" } } };
+  const { calls, run } = dependabot({ commits: [other] });
+  await run();
+  assert.deepEqual(names(calls), ["unlabel", "label", "comment"]);
+  assert.match(calls[2][1].body, /Not merged without a review[^]*authored and committed by Dependabot/);
+});
+
+test("an update whose checks still run is left alone", async () => {
+  const { calls, run } = dependabot({ checks: [{ name: "required", status: "queued", conclusion: null }] });
+  await run();
+  assert.deepEqual(calls, []);
 });
