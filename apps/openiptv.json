@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "shayanline/OpenIPTV",
     "ownerId": 6969424,
-    "tag": "2.1.2",
+    "tag": "2.2.0",
     "asset": "OpenIPTV.wgt"
   },
   "artifact": {
-    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.1.2/OpenIPTV.wgt",
-    "sha256": "61e1e81eac6ab4a3ebbbc3d6d1a0d673e5da305679bf25fc69a0c18ef124e506",
-    "size": 15340586
+    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.2.0/OpenIPTV.wgt",
+    "sha256": "38ed3183aef766db771e4ebadca9fa36bae84a9f37a40780971d13b31feaf747",
+    "size": 15358003
   },
   "author": {
     "name": "shayanline",
@@ -90,9 +90,9 @@
     "xtream",
     "live-tv"
   ],
-  "released": "2026-12-12",
+  "released": "2026-12-15",
   "listed": "2026-12-01",
-  "changes": "- Android TV release downloads are signed for direct installation without Android Studio.\n- A separate Google Play build can be installed alongside the direct edition, with independent saved data.\n- Android TV adds an offline privacy policy in Settings  About.\n- Installation guides are shorter, with experimental TV downloads clearly labelled.\n\n---\n\nThe Android TV download is OpenIPTV-android.apk. The Samsung Tizen widget, OpenIPTV.wgt, is unsigned. All other TV builds are experimental.\n\nSee the Android TV installation guide, Samsung installation options or experimental platform guide.\n\nYou…",
+  "changes": "- Samsung and Android TV check for a newer version once a day at startup and tell you when one is available, with a message or a dot on Settings.\n- Settings  Updates shows the installed and latest versions, lets you check manually or turn the daily check off, and links to where your edition is updated.\n\n---\n\nThe Android TV download is OpenIPTV-android.apk. The Samsung Tizen widget, OpenIPTV.wgt, is unsigned. All other TV builds are experimental.\n\nSee the Android TV installation guide, Samsung installation options or experimental platform guide.\n\nYou can also try the browser demo, built from…",
   "languages": [
     "ar",
     "bn",
