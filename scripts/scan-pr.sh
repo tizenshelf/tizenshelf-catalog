@@ -3,8 +3,8 @@
 # and out/decision.json. Runs without secrets and with a read-only token.
 # Environment: TOOLS (a built tizenshelf checkout), PR_AUTHOR and UPDATE_BOT (the
 # pull request's author and the update bot's login), PR_HEAD_SHA (the commit being scanned), DYNAMIC_DIR
-# (the dynamic job's results, optional); for an urgent field on the update bot's pull request, GH_TOKEN
-# (read-only), PR_NUMBER and OWNER_ID (see below). The base is the merge
+# (the dynamic job's results, optional); GH_TOKEN (read-only: the urgent field of the update bot's
+# pull request, and the review's questions to GitHub), PR_NUMBER and OWNER_ID (see below). The base is the merge
 # commit's first parent, which is what the pull request would change on main
 # today, not the possibly older commit the branch started from.
 set -uo pipefail
@@ -176,7 +176,10 @@ for entry in "${changed[@]}"; do
   done
   case $code in 0 | 128) osv=clean ;; 1) osv=vulnerable ;; *) osv=error ;; esac
 
-  if $catalog review --entry "$entry" --dir "$dir/new" "${previous_args[@]}" \
+  # The review asks GitHub about the source; the read-only token only raises the rate limit (without
+  # it, a shared runner address ran out and the facts were "unconfirmed"). It goes to this command
+  # alone: never exported, so no scanner, rebuild or container gets it.
+  if GITHUB_TOKEN="$token" $catalog review --entry "$entry" --dir "$dir/new" "${previous_args[@]}" \
     "${yara_args[@]}" "${dynamic_args[@]}" "${rebuild_args[@]}" --scanned-sha "$PR_HEAD_SHA" --revocations revocations.json --artifact "$dir/artifact" --pr-author "${urgent_by[$entry]:-$PR_AUTHOR}" --bot "$UPDATE_BOT" \
     --clamav "$clamav" --osv "$osv" --report "$dir/report.md" --decision "$dir/decision.json" >"$dir/review.log" 2>&1; then
     cat "$dir/report.md" >> out/report.md
