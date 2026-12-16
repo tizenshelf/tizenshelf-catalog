@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "shayanline/OpenIPTV",
     "ownerId": 6969424,
-    "tag": "2.2.0",
+    "tag": "2.3.0",
     "asset": "OpenIPTV.wgt"
   },
   "artifact": {
-    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.2.0/OpenIPTV.wgt",
-    "sha256": "38ed3183aef766db771e4ebadca9fa36bae84a9f37a40780971d13b31feaf747",
-    "size": 15358003
+    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.3.0/OpenIPTV.wgt",
+    "sha256": "9042cec04565c4f5a2d259544b3569eabd6910bc076a85d422f36675878ad526",
+    "size": 15362007
   },
   "author": {
     "name": "shayanline",
@@ -90,9 +90,9 @@
     "xtream",
     "live-tv"
   ],
-  "released": "2026-12-15",
+  "released": "2026-12-16",
   "listed": "2026-12-01",
-  "changes": "- Samsung and Android TV check for a newer version once a day at startup and tell you when one is available, with a message or a dot on Settings.\n- Settings  Updates shows the installed and latest versions, lets you check manually or turn the daily check off, and links to where your edition is updated.\n\n---\n\nThe Android TV download is OpenIPTV-android.apk. The Samsung Tizen widget, OpenIPTV.wgt, is unsigned. All other TV builds are experimental.\n\nSee the Android TV installation guide, Samsung installation options or experimental platform guide.\n\nYou can also try the browser demo, built from…",
+  "changes": "- Movie and Series sorting is saved per category and shared between the TV and paired devices, including rating and release date order. Continue watching remains ordered by most recent viewing.\n- Movies, Series episodes and seekable Live TV pause for a seek preview that OK confirms and Return cancels. Held seeking accelerates smoothly, while mouse and touch scrubbing confirm on release.\n- Held remote navigation accelerates through lists and reaches the first or last item after five seconds, while artwork loading waits until movement settles.\n- OK retries failed playback, while continuous…",
   "languages": [
     "ar",
     "bn",
