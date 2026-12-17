@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.6.1",
-    "asset": "NuvioTV-Tizen-1.6.1.wgt"
+    "tag": "1.6.2",
+    "asset": "NuvioTV-Tizen-1.6.2.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.6.1/NuvioTV-Tizen-1.6.1.wgt",
-    "sha256": "e3ca464873c50be934ee1724a605bab8c53e4d7301bad21c08bc6db06f95e7b5",
-    "size": 10826366
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.6.2/NuvioTV-Tizen-1.6.2.wgt",
+    "sha256": "6fe6f2cfef18b6b2ab3945e650af71dbdfcd998a3dfaaa1870f799bd8598c030",
+    "size": 17933878
   },
   "author": {
     "name": "NuvioMedia",
@@ -26,6 +26,8 @@
   "privileges": [
     "http://developer.samsung.com/privilege/network.public",
     "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
     "http://tizen.org/privilege/internet",
     "http://tizen.org/privilege/tv.inputdevice",
     "http://tizen.org/privilege/unlimitedstorage"
@@ -78,9 +80,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-16",
+  "released": "2026-12-17",
   "listed": "2026-12-01",
-  "changes": "New Features\n- Added automatic updates on Samsung TVs. New releases download in the background and apply the next time the app is closed or restarted, followed by a short \"what's new\" notice. If an update also needs a reinstall, the notice says to finish it with the Nuvio TV Installer. TVs that cannot update themselves keep using the installer (#2215, @WhiteGiso)\n- Updated the launch animation to the animated version used by the mobile app (#2219, @WhiteGiso)\n\nImprovements & Fixes\n- Fixed torrent add-on results not showing and added the P2P consent prompt (#2190, @WhiteGiso)\n- Fixed Samsung…",
+  "changes": "One-time manual update required: this release includes the complete self-update flow for both Samsung Tizen and LG webOS. TVs on 1.6.1 or older must install 1.6.2 once manually with Nuvio TV Installer (or the manual WGT/IPK). After that, future releases can be updated directly from the TV; the installer is needed again only for structural updates or downgrades.\n\nNew Features\n- Added automatic updates and self-update on Samsung Tizen and LG webOS. Tizen verifies and stages changed files from the release WGT, applies them on the next start with service verification and recovery; webOS 5+…",
   "languages": [
     "en",
     "ar",
