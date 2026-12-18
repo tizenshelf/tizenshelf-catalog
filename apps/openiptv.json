@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "shayanline/OpenIPTV",
     "ownerId": 6969424,
-    "tag": "2.3.0",
+    "tag": "2.3.1",
     "asset": "OpenIPTV.wgt"
   },
   "artifact": {
-    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.3.0/OpenIPTV.wgt",
-    "sha256": "9042cec04565c4f5a2d259544b3569eabd6910bc076a85d422f36675878ad526",
-    "size": 15362007
+    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.3.1/OpenIPTV.wgt",
+    "sha256": "32719a52c6659b0be00ee2763e8061d544d0a516b1eca5841af560a5aeac842c",
+    "size": 15391580
   },
   "author": {
     "name": "shayanline",
@@ -90,9 +90,9 @@
     "xtream",
     "live-tv"
   ],
-  "released": "2026-12-16",
+  "released": "2026-12-17",
   "listed": "2026-12-01",
-  "changes": "- Movie and Series sorting is saved per category and shared between the TV and paired devices, including rating and release date order. Continue watching remains ordered by most recent viewing.\n- Movies, Series episodes and seekable Live TV pause for a seek preview that OK confirms and Return cancels. Held seeking accelerates smoothly, while mouse and touch scrubbing confirm on release.\n- Held remote navigation accelerates through lists and reaches the first or last item after five seconds, while artwork loading waits until movement settles.\n- OK retries failed playback, while continuous…",
+  "changes": "- Playback controls remember quality choices for each channel, movie or episode, while supported players keep playback running during quality changes. Settings adds Adaptive, Highest and Lowest defaults.\n- Adaptive playback uses a less conservative starting estimate while continuing to adjust to connection speed.\n- Editing a saved playlist through remote management preserves credential query parameters.\n- Playback information follows adaptive resolution changes, while Auto screen fit handles an initial 4:3 Live picture and later format changes.\n- Play, Pause and Return remain available while…",
   "languages": [
     "ar",
     "bn",
