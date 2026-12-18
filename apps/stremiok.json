@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "Kepler75/StremioK",
     "ownerId": 5480393,
-    "tag": "v2.4.26",
-    "asset": "StremioK-2.4.26.wgt"
+    "tag": "v2.4.27",
+    "asset": "StremioK-2.4.27.wgt"
   },
   "artifact": {
-    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.26/StremioK-2.4.26.wgt",
-    "sha256": "19066e17b722ab09bcd833c88f6b527793a690ee2d0f160607d5b389ef2d124c",
-    "size": 3622383
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.27/StremioK-2.4.27.wgt",
+    "sha256": "3237092a6be387312be587f75cf4508d95c8036de6b009e1938a39d9d61ed75b",
+    "size": 3642298
   },
   "author": {
     "name": "Kepler75",
@@ -77,9 +77,9 @@
     "plex",
     "trakt"
   ],
-  "released": "2026-12-15",
+  "released": "2026-12-18",
   "listed": "2026-12-01",
-  "changes": "Fixed:\n- QR pages and YouTube with Vetro installed: Vetro and StremioK's service both used port\n  8099, so the phone pages, YouTube and network folders failed when Vetro ran. StremioK's\n  service now uses port 28099 (28098 under TizenBrew) (#52).\n\nNew:\n- DTS sound on TVs from 2018 on (Settings › Playback › Audio › Convert DTS on the TV):\n  MKVs whose sound is DTS no longer play silent. StremioK's service converts it on the TV, to\n  stereo PCM (the default), AC-3 or AC-3 5.1, and Audio track lists the DTS tracks the TV\n  leaves out (by TheHangMan97 in #51, thanks!).\n- Zipped subtitles: a…",
+  "changes": "New:\n- A second channel in a small picture (#49), Menu › Second channel: one of your playlists'\n  channels, silent, over a channel, a film or an episode; swap, move or close it. Only on TVs\n  where the Multiview test played 2 videos at once.\n- Over a film, Watch it full screen pauses it and shows the channel big with its sound\n  (CH+ / CH− change it; OK or BACK: back to the film).\n- Multiview test: a picture in picture too, once 2 have played at once.\n\nFixed:\n- DTS conversion with 4K files (#53): it looked for the sound only in the first 1 MB, which\n  a 4K video's first frame can fill, and…",
   "languages": [
     "en",
     "ar",
