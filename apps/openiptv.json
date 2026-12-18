@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "shayanline/OpenIPTV",
     "ownerId": 6969424,
-    "tag": "2.3.1",
+    "tag": "2.3.2",
     "asset": "OpenIPTV.wgt"
   },
   "artifact": {
-    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.3.1/OpenIPTV.wgt",
-    "sha256": "32719a52c6659b0be00ee2763e8061d544d0a516b1eca5841af560a5aeac842c",
-    "size": 15391580
+    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.3.2/OpenIPTV.wgt",
+    "sha256": "4f46b3012fe3bd1ecf70ee22470bb3c05cc56a2409577eba211d98dd04f5b484",
+    "size": 15392423
   },
   "author": {
     "name": "shayanline",
@@ -90,9 +90,9 @@
     "xtream",
     "live-tv"
   ],
-  "released": "2026-12-17",
+  "released": "2026-12-18",
   "listed": "2026-12-01",
-  "changes": "- Playback controls remember quality choices for each channel, movie or episode, while supported players keep playback running during quality changes. Settings adds Adaptive, Highest and Lowest defaults.\n- Adaptive playback uses a less conservative starting estimate while continuing to adjust to connection speed.\n- Editing a saved playlist through remote management preserves credential query parameters.\n- Playback information follows adaptive resolution changes, while Auto screen fit handles an initial 4:3 Live picture and later format changes.\n- Play, Pause and Return remain available while…",
+  "changes": "- Samsung quality switches preserve playback while preparing the replacement stream and show buffering immediately.\n- Playback information stays current when adaptive streams change resolution.\n- Auto screen fit uses the correct picture dimensions for lower resolution Live channels.\n- Audio and Quality controls are disabled when no alternative tracks or renditions are available.\n\n---\n\nThe Android TV download is OpenIPTV-android.apk. The Samsung Tizen widget, OpenIPTV.wgt, is unsigned. All other TV builds are experimental.\n\nEach experimental TV package is a separate download, and every…",
   "languages": [
     "ar",
     "bn",
