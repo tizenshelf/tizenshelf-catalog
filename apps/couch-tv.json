@@ -102,5 +102,6 @@
     "homepage": "https://couchtv.joshuaseage.com",
     "source": "https://github.com/Seagey/couch-tv"
   },
-  "released": "2026-12-09"
+  "released": "2026-12-09",
+  "changes": "Couch TV 0.13.38: a simpler Couch TV Studio editor\n\nCouch TV Studio\n- One Clock: the Tall, Digital and Glass clocks are now one Clock with a Look choice. It has AM/PM on or off and the date off, short or long. The font you pick now changes the numbers too. A new Clock starts with the Tall clock's font.\n- Clock and date: a small widget with the time and the date together.\n- Widgets fit what is inside: Snug, Normal and Airy are gone. Every widget is as small as its words or icons let it be.\n- Free sizing and layers: drag any edge or corner of a widget to size it. Widgets can sit over each…"
 }
