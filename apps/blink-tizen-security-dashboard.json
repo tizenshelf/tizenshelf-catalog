@@ -70,5 +70,6 @@
     "homepage": "https://reffix.dk/BlinkLive",
     "source": "https://github.com/REFFIXX/blink-tizen-security-dashboard"
   },
-  "released": "2026-12-17"
+  "released": "2026-12-17",
+  "changes": "Fixed\n\n/api/health is public, and it was publishing the HLS and MPEG-TS session ids. Those ids are the stream URLs, and those URLs do not use the bridge token. Anyone who could open the bridge could read an id and watch the camera.\n\nHealth now lists stream-1, stream-2, and so on. The TV only counts those entries, so the app on the TV does not change. /api/doctor still shows the real ids. With BRIDGETOKEN` set, doctor requires that token.\n\nUpdate\n\nPull the new image and recreate the container. The blink-live-data volume keeps the Blink login. Leave the widget that is already on the TV. The…"
 }
