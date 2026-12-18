@@ -57,5 +57,6 @@
   "links": {
     "source": "https://github.com/aleksilassila/reiverr"
   },
-  "released": "2026-11-07"
+  "released": "2026-11-07",
+  "changes": "Features\n\nv3 introduces an integrated torrent-client, requests system, automatic media library management and more. It is now a standalone replacement for Sonarr, Radarr, Jellyfin, Seerr/Jellyseerr and a torrent client. It currently only needs an indexer (Jackett). New features include:\n\n- Built-in torrent client (Webtorrent)\n- Configuring automatic episode downloads and library cleanup\n- A requests system, that manages what is needed and what can be cleaned up\n- Quota system for limiting how much storage space users can use\n- Bug fixes and more\n\nThere's a new user guide documenting the new…"
 }
