@@ -1,0 +1,71 @@
+{
+  "id": "pelagica",
+  "name": "Pelagica",
+  "summary": "A modern web, desktop and TV client for Jellyfin",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "PelagicaApp/pelagica",
+    "ownerId": 287707969,
+    "tag": "4.18.0",
+    "asset": "pelagica-tizen-4.18.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/PelagicaApp/pelagica/releases/download/4.18.0/pelagica-tizen-4.18.0.wgt",
+    "sha256": "8cb1b0bdba91f52c32feb3369bc199f3e1160bb346327bcb8a46c96dbcaac092",
+    "size": 2851575
+  },
+  "author": {
+    "name": "PelagicaApp",
+    "confirmed": false,
+    "github": "PelagicaApp"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/avplay",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-18T08:34:16.754Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/PelagicaApp/pelagica/4.18.0/tizen/public/icon.png",
+    "sha256": "2578b866cf8283f6e5c4e8c4065846e04886d840943ec4d9ad8019ef64198e35",
+    "size": 154517
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/cc1b825eaeaaae51d9b39ca3dca6cf7277be7241/screenshots/pelagica/1.jpg",
+      "sha256": "708b67e499d3a41b6d86921d495340300a6142a6c777c0a70542db7701c2da84",
+      "size": 53382,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/cc1b825eaeaaae51d9b39ca3dca6cf7277be7241/screenshots/pelagica/2.jpg",
+      "sha256": "f240aab690c6be9de0e06607416d9523d7b001f455d8b8a9644695cd457fc374",
+      "size": 53377,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/cc1b825eaeaaae51d9b39ca3dca6cf7277be7241/screenshots/pelagica/3.jpg",
+      "sha256": "0207a7a70075928a6dcfee73f3cb54ab17fc53c6696ce3f396a7c0010ff2181f",
+      "size": 53392,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Pelagica is a Tizen web app by PelagicaApp. TizenShelf lists version 4.18.0 from the GitHub repository PelagicaApp/pelagica, released on 2026-12-14. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://pelagica.app",
+    "source": "https://github.com/PelagicaApp/pelagica"
+  },
+  "released": "2026-12-14"
+}
