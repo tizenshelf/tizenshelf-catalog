@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "shayanline/OpenIPTV",
     "ownerId": 6969424,
-    "tag": "2.3.2",
+    "tag": "2.3.3",
     "asset": "OpenIPTV.wgt"
   },
   "artifact": {
-    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.3.2/OpenIPTV.wgt",
-    "sha256": "4f46b3012fe3bd1ecf70ee22470bb3c05cc56a2409577eba211d98dd04f5b484",
-    "size": 15392423
+    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.3.3/OpenIPTV.wgt",
+    "sha256": "8bdc86db6c7212c73a0dc7f496c04b6dcad0749e46e6d16165cb6a1df07f0057",
+    "size": 15394060
   },
   "author": {
     "name": "shayanline",
@@ -92,7 +92,7 @@
   ],
   "released": "2026-12-18",
   "listed": "2026-12-01",
-  "changes": "- Samsung quality switches preserve playback while preparing the replacement stream and show buffering immediately.\n- Playback information stays current when adaptive streams change resolution.\n- Auto screen fit uses the correct picture dimensions for lower resolution Live channels.\n- Audio and Quality controls are disabled when no alternative tracks or renditions are available.\n\n---\n\nThe Android TV download is OpenIPTV-android.apk. The Samsung Tizen widget, OpenIPTV.wgt, is unsigned. All other TV builds are experimental.\n\nEach experimental TV package is a separate download, and every…",
+  "changes": "- Samsung Movie and Series seeking preserves the selected position during loading and recovery. Seeking resumes playback unless Pause is pressed afterward.\n- Samsung Live TV playback resumes when returning from the Home screen.\n- Remote directions preview a seek for OK to confirm. OK toggles Play and Pause at the current position without pausing a seek that is still loading.\n- Playback controls remain available during loading and after errors. Seek targets stay visible while another position is previewed, and timeline boundaries keep seek focus.\n- Playback settings explain how Adaptive,…",
   "languages": [
     "ar",
     "bn",
