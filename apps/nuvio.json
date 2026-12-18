@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.6.1",
-    "asset": "NuvioTV-Tizen-1.6.1.wgt"
+    "tag": "1.6.3",
+    "asset": "NuvioTV-Tizen-1.6.3.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.6.1/NuvioTV-Tizen-1.6.1.wgt",
-    "sha256": "e3ca464873c50be934ee1724a605bab8c53e4d7301bad21c08bc6db06f95e7b5",
-    "size": 10826366
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.6.3/NuvioTV-Tizen-1.6.3.wgt",
+    "sha256": "e19307f7fcfba19c21786016216d8304e235886ec74e5fe7955707d83e767bee",
+    "size": 17959814
   },
   "author": {
     "name": "NuvioMedia",
@@ -26,6 +26,8 @@
   "privileges": [
     "http://developer.samsung.com/privilege/network.public",
     "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
     "http://tizen.org/privilege/internet",
     "http://tizen.org/privilege/tv.inputdevice",
     "http://tizen.org/privilege/unlimitedstorage"
@@ -78,9 +80,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-16",
+  "released": "2026-12-17",
   "listed": "2026-12-01",
-  "changes": "New Features\n- Added automatic updates on Samsung TVs. New releases download in the background and apply the next time the app is closed or restarted, followed by a short \"what's new\" notice. If an update also needs a reinstall, the notice says to finish it with the Nuvio TV Installer. TVs that cannot update themselves keep using the installer (#2215, @WhiteGiso)\n- Updated the launch animation to the animated version used by the mobile app (#2219, @WhiteGiso)\n\nImprovements & Fixes\n- Fixed torrent add-on results not showing and added the P2P consent prompt (#2190, @WhiteGiso)\n- Fixed Samsung…",
+  "changes": "Updating: TVs on 1.6.2 or newer can update directly from the TV. TVs on 1.6.1 or older need Nuvio TV Installer (or the manual WGT/IPK) once.\n\nNew Features\n- Added Android TV's Playback stats overlay: enable it in Advanced → Diagnostics, then toggle it from the stream info panel to see stream type, memory, buffer, stalls, seeks, file bitrate, dropped frames and live Usenet provider/runtime stats (@WhiteGiso)\n- Added MDBList's per-profile watched threshold (80–100%, default 80%) in Tracking; scrobbles send the completion threshold, the server decides completion, paused playback stays in…",
   "languages": [
     "en",
     "ar",
