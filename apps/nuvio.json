@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.6.1",
-    "asset": "NuvioTV-Tizen-1.6.1.wgt"
+    "tag": "1.6.5",
+    "asset": "NuvioTV-Tizen-1.6.5.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.6.1/NuvioTV-Tizen-1.6.1.wgt",
-    "sha256": "e3ca464873c50be934ee1724a605bab8c53e4d7301bad21c08bc6db06f95e7b5",
-    "size": 10826366
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.6.5/NuvioTV-Tizen-1.6.5.wgt",
+    "sha256": "a6a523ab3e66330df479466349618b5696e3e8cf260bb0fabdf5e4f41890b0da",
+    "size": 17993932
   },
   "author": {
     "name": "NuvioMedia",
@@ -26,6 +26,8 @@
   "privileges": [
     "http://developer.samsung.com/privilege/network.public",
     "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
     "http://tizen.org/privilege/internet",
     "http://tizen.org/privilege/tv.inputdevice",
     "http://tizen.org/privilege/unlimitedstorage"
@@ -78,9 +80,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-16",
+  "released": "2026-12-18",
   "listed": "2026-12-01",
-  "changes": "New Features\n- Added automatic updates on Samsung TVs. New releases download in the background and apply the next time the app is closed or restarted, followed by a short \"what's new\" notice. If an update also needs a reinstall, the notice says to finish it with the Nuvio TV Installer. TVs that cannot update themselves keep using the installer (#2215, @WhiteGiso)\n- Updated the launch animation to the animated version used by the mobile app (#2219, @WhiteGiso)\n\nImprovements & Fixes\n- Fixed torrent add-on results not showing and added the P2P consent prompt (#2190, @WhiteGiso)\n- Fixed Samsung…",
+  "changes": "Improvements & Fixes\n- Reuse keep-alive connections for audio conversion playback (@WhiteGiso)\n- Feed DTS worker when a seek reads past its prepared window (@TheFozl)\n- Measure poster rows after sidebar layout classes (#2302) (@WhiteGiso)\n- Fit the app to 1280x720 TV graphics planes (@WhiteGiso)\n- Recover direct AVPlay rebuffer loops through the local proxy (@WhiteGiso)\n\nLocalization\n- Updated Italian translations (@mountaa)\n- Updated French translations (@mountaa)",
   "languages": [
     "en",
     "ar",
