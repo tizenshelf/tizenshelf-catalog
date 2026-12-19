@@ -1,0 +1,62 @@
+{
+  "id": "tizen-youtube",
+  "name": "YouTube",
+  "summary": "YouTube",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "SushyDev/tizen-youtube",
+    "ownerId": 43114803,
+    "tag": "v1.6.0",
+    "asset": "tizen-youtube-1.6.0-tizen-5.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/SushyDev/tizen-youtube/releases/download/v1.6.0/tizen-youtube-1.6.0-tizen-5.0.wgt",
+    "sha256": "fd54d2fa908919f2a03dcbf805d7d95027124f369851dc22b3080d89e216f45a",
+    "size": 795032
+  },
+  "author": {
+    "name": "SushyDev",
+    "confirmed": false,
+    "github": "SushyDev"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/unlimitedstorage"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-18T08:34:20.120Z"
+  },
+  "effects": [
+    "comes-forward",
+    "listens",
+    "service"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/5635e128db44a2bd194d5d358749cc345c832962/screenshots/tizen-youtube/1.jpg",
+      "sha256": "ae9786922b068ed54c1a96e3ac1ab96bb2c4e104a9e2394a8c507324860a2cf5",
+      "size": 36754,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "YouTube is a Tizen web app by SushyDev. TizenShelf lists version v1.6.0 from the GitHub repository SushyDev/tizen-youtube, released on 2026-11-07. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/SushyDev/tizen-youtube"
+  },
+  "released": "2026-11-07",
+  "changes": "What's Changed\n- Harden the service: port first, IPv4 first, follow address changes, deadlines, proxy only for this TV by @SushyDev in https://github.com/SushyDev/tizen-youtube/pull/107\n- Boot screen: status card with steps, honest QR, report codes for the support bot by @SushyDev in https://github.com/SushyDev/tizen-youtube/pull/108\n- Service trail: each start leaves a record the boot screen reads when nothing answers by @SushyDev in https://github.com/SushyDev/tizen-youtube/pull/110\n- Fix the 'off' support URL and a stale container slot survey by @SushyDev in…"
+}
