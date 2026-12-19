@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "shayanline/OpenIPTV",
     "ownerId": 6969424,
-    "tag": "2.3.3",
+    "tag": "2.3.4",
     "asset": "OpenIPTV.wgt"
   },
   "artifact": {
-    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.3.3/OpenIPTV.wgt",
-    "sha256": "8bdc86db6c7212c73a0dc7f496c04b6dcad0749e46e6d16165cb6a1df07f0057",
-    "size": 15394060
+    "url": "https://github.com/shayanline/OpenIPTV/releases/download/2.3.4/OpenIPTV.wgt",
+    "sha256": "7c50e05b292d3890242475a730b237c8b8b337d792bcb54d94e2b767080b406a",
+    "size": 15497027
   },
   "author": {
     "name": "shayanline",
@@ -92,7 +92,7 @@
   ],
   "released": "2026-12-18",
   "listed": "2026-12-01",
-  "changes": "- Samsung Movie and Series seeking preserves the selected position during loading and recovery. Seeking resumes playback unless Pause is pressed afterward.\n- Samsung Live TV playback resumes when returning from the Home screen.\n- Remote directions preview a seek for OK to confirm. OK toggles Play and Pause at the current position without pausing a seek that is still loading.\n- Playback controls remain available during loading and after errors. Seek targets stay visible while another position is previewed, and timeline boundaries keep seek focus.\n- Playback settings explain how Adaptive,…",
+  "changes": "- The clock can stay visible during playback, appear with menus or remain hidden.\n- Subtitle size, colour, background and position can be customised from the TV or a paired phone. The image preview in TV Settings does not interrupt playback.\n- Audio, subtitle and quality menus remain available during seeking. Selecting the current audio or subtitle choice leaves playback undisturbed.\n- Movie and episode playback from cached catalogues no longer waits for provider login, while Stop cancels pending playback. Catalogue errors hide sorting until loading succeeds.\n- TV Search opens the keyboard…",
   "languages": [
     "ar",
     "bn",
