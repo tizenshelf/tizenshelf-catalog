@@ -1,0 +1,43 @@
+{
+  "id": "watchfloor-tizenbrew",
+  "name": "Watchfloor",
+  "summary": "CRT-style live status wall for Samsung TVs via TizenBrew: weather, NWS alerts, air quality, service status, earthquakes, geomagnetic activity, Hacker News.",
+  "category": "tools",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "watchfloor-tizenbrew",
+    "version": "1.1.0",
+    "maintainers": [
+      "nilocortex"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/watchfloor-tizenbrew/-/watchfloor-tizenbrew-1.1.0.tgz",
+    "sha256": "ac9e94cb7115ca5ba4948fe92e093c0c858fd109623ae3f8f39010bcebaf8895",
+    "size": 10211
+  },
+  "author": {
+    "name": "nilocortex",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T00:59:38.868Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/8a8ca59c1ccc3a39cef9954a708a92c49589feca/screenshots/watchfloor-tizenbrew/1.jpg",
+      "sha256": "a18e16102c9339efe751a1404b4e3f563c00d881eca5b77f100e7a6e1f3fda3b",
+      "size": 37997,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Watchfloor is a TizenBrew app module by nilocortex. TizenShelf lists version 1.1.0 from the npm package watchfloor-tizenbrew. Its licence is MIT.",
+  "license": "MIT"
+}
