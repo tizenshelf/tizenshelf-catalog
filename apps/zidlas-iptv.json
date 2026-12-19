@@ -1,0 +1,71 @@
+{
+  "id": "zidlas-iptv",
+  "name": "Zıdlas IPTV",
+  "summary": "Plays the IPTV channels from your own playlist.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "secretgol/ZidlasIPTV",
+    "ownerId": 354505006,
+    "tag": "v1.6.6",
+    "asset": "ZidlasIPTV-Samsung-Tizen-1.6.6.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/secretgol/ZidlasIPTV/releases/download/v1.6.6/ZidlasIPTV-Samsung-Tizen-1.6.6.wgt",
+    "sha256": "a320ef43833c9286bfd55654c2326edc8bcc814fa9370ce1ae2d0dace787fe11",
+    "size": 447774
+  },
+  "author": {
+    "name": "secretgol",
+    "confirmed": false,
+    "github": "secretgol"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [],
+  "minTizen": "1.6",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:38:16.964Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/secretgol/ZidlasIPTV/788d94e88a3d45d056c474d9d20e31bd15fd3b0a/docs/screenshots/tvos_home_v160.jpg",
+      "sha256": "aa3de6ccf132f3734a68d3d5417f740a2eb48f89c304a0565b0b998b4e142335",
+      "size": 654328,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/secretgol/ZidlasIPTV/788d94e88a3d45d056c474d9d20e31bd15fd3b0a/docs/screenshots/tvos_livetv_right_search_v160.jpg",
+      "sha256": "1687ddb172d40705f16e73ebeb1a1e9a7a6e754ec5411eef7c48ac6dcea2ed20",
+      "size": 636337,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/secretgol/ZidlasIPTV/788d94e88a3d45d056c474d9d20e31bd15fd3b0a/docs/screenshots/tvos_livetv_v160.jpg",
+      "sha256": "f6ccacc51971da0fc1349776b0acd5dbb9f5158d37ab31a76b3d0eef2383ab08",
+      "size": 657567,
+      "by": "project"
+    }
+  ],
+  "description": "Zidlas IPTV plays the live channels and films from an IPTV playlist that you add. It has no channels of its own.",
+  "license": "GPL-3.0-or-later",
+  "links": {
+    "source": "https://github.com/secretgol/ZidlasIPTV",
+    "support": "https://github.com/secretgol/ZidlasIPTV/issues"
+  },
+  "tags": [
+    "iptv"
+  ],
+  "released": "2026-12-08",
+  "changes": "Bu Sürümdeki Değişiklikler (v1.6.6)\nGlobal English Default, 100% 10-Language UI Localization & Google TV Xtream Add Fix\n- English Default Launch Language: New installations now start cleanly in English (en) by default (instead of Turkish), with 'Main' default profile and without auto-seeding Turkish-only channels on non-Turkish launches; Turkish national free channels remain auto-seeded for Turkish (tr) or available one-tap in Settings.\n- 100% Full-App Multi-Language Localization (589 Keys × 10 Languages + Arabic RTL): Completed native translations across English, Turkish, German, Spanish,…",
+  "requires": [
+    "subscription"
+  ]
+}
