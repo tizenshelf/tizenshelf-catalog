@@ -1,0 +1,54 @@
+{
+  "id": "invidious-tizen-tv",
+  "name": "Invidious TV",
+  "summary": "Minimal, anonymous YouTube search-and-watch app for Samsung Tizen TVs, powered by Invidious. No recommendations, no accounts.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "SuperSurferNow/invidious-tizen-tv",
+    "ownerId": 104776566,
+    "tag": "1.0.0",
+    "asset": "InvidiousTV.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/SuperSurferNow/invidious-tizen-tv/releases/download/1.0.0/InvidiousTV.wgt",
+    "sha256": "8e85d0f3cbdfc8216e2a9f68fc6d338c4c2efecee37d644b70b977f55302993c",
+    "size": 20548
+  },
+  "author": {
+    "name": "SuperSurferNow",
+    "confirmed": false,
+    "github": "SuperSurferNow"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/avplay",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-13T09:28:31.334Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/61ba0e061fd1fd3619ac0f43e0e513bdb50dee4a/screenshots/invidious-tizen-tv/1.jpg",
+      "sha256": "71f9e18657ccb67abaaf26ab9317dc68c54b861d2174e11b8800b363db8b3cac",
+      "size": 30253,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Invidious TV is a Tizen web app by SuperSurferNow. TizenShelf lists version 1.0.0 from the GitHub repository SuperSurferNow/invidious-tizen-tv, released on 2026-12-11. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/SuperSurferNow/invidious-tizen-tv"
+  },
+  "released": "2026-12-11",
+  "changes": "Full Changelog: https://github.com/SuperSurferNow/invidious-tizen-tv/commits/1.0.0"
+}
