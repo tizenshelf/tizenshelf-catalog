@@ -1,0 +1,66 @@
+{
+  "id": "tizenradio",
+  "name": "Tizen Radio",
+  "summary": "Szybkie, lekkie radio internetowe na telewizory Samsung (Tizen)",
+  "category": "audio",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Korvix/TizenRadio",
+    "ownerId": 22888643,
+    "tag": "v1.2.1",
+    "asset": "TizenRadio-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Korvix/TizenRadio/releases/download/v1.2.1/TizenRadio-unsigned.wgt",
+    "sha256": "d7baa83f32a9a2da99a8f2b474795f859a2141d57bcaff519a086c8990893d09",
+    "size": 168652
+  },
+  "author": {
+    "name": "Korvix",
+    "confirmed": false,
+    "github": "Korvix"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "9.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-13T09:28:05.758Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/Korvix/TizenRadio/2652efb46c3f6de6b588078da672bfcf7e805667/docs/screen.png",
+      "sha256": "b4541bc71b3379678c442644d699b22c7cd526bba02e0792ab7b0c1d4df3c757",
+      "size": 264461,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/1cc92bfba72ab889f875c6b3ecf93fdcb20462e2/screenshots/tizenradio/1.jpg",
+      "sha256": "411341e113bda026dc2b9bf777ae6ee5652bb2f1da5c509d829c43f4e40ba38a",
+      "size": 129292,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/1cc92bfba72ab889f875c6b3ecf93fdcb20462e2/screenshots/tizenradio/2.jpg",
+      "sha256": "d882a4589fea1bad5bc41d1014b8c3125e0f2b43226edc3384d6ca20927217d8",
+      "size": 129360,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Tizen Radio is a Tizen web app by Korvix. TizenShelf lists version v1.2.1 from the GitHub repository Korvix/TizenRadio, released on 2026-12-02. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://korvix.github.io/TizenRadio/",
+    "source": "https://github.com/Korvix/TizenRadio"
+  },
+  "released": "2026-12-02",
+  "changes": "Full Changelog: https://github.com/Korvix/TizenRadio/compare/v1.2.0...v1.2.1"
+}
