@@ -1,0 +1,54 @@
+{
+  "id": "iptv-for-tizen-2-4",
+  "name": "PlayerAVPlay",
+  "summary": "Simple and Free APP to watch IPTV on Tizen2.4",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "kasimkiller/IPTV-for-Tizen-2.4",
+    "ownerId": 32757747,
+    "tag": "1.0.0",
+    "asset": "IPTV.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/kasimkiller/IPTV-for-Tizen-2.4/releases/download/1.0.0/IPTV.wgt",
+    "sha256": "c772ca1f765a8ad473dcbff89750e202ef2141646ae3cac53ac4a48a26b41cd6",
+    "size": 322599
+  },
+  "author": {
+    "name": "kasimkiller",
+    "confirmed": false,
+    "github": "kasimkiller"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/avplay",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-14T10:08:44.101Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/a12fd918ac23bc1d84f0f67fbcc67b2d751f285e/screenshots/iptv-for-tizen-2-4/1.jpg",
+      "sha256": "5e11c96fe245242dc6f541b0510661094cfbb87ef3d1dfc1d5acc7027c2971e4",
+      "size": 90481,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "PlayerAVPlay is a Tizen web app by kasimkiller. TizenShelf lists version 1.0.0 from the GitHub repository kasimkiller/IPTV-for-Tizen-2.4, released on 2025-09-02. Its licence is Apache-2.0.",
+  "license": "Apache-2.0",
+  "links": {
+    "source": "https://github.com/kasimkiller/IPTV-for-Tizen-2.4"
+  },
+  "released": "2025-09-02"
+}
