@@ -67,6 +67,12 @@ cosign verify-blob --bundle bundle.sigstore.json \
 [Catalog and trust](https://tizenshelf.github.io/tizenshelf/docs/trust.html#the-catalogs-signature)
 explains what else the TV checks, and what these checks cannot stop.
 
+## How it is made
+
+Parts of this project are written with AI tools. A maintainer decides what
+merges; tests and real TVs check it. To work on it with an agent of your own,
+see [AGENTS.md](AGENTS.md).
+
 ## Licence
 
 The entry data is under [CC0 1.0](LICENSE). The listed apps keep their own
