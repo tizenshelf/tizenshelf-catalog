@@ -57,5 +57,6 @@
   "links": {
     "source": "https://github.com/SushyDev/tizen-youtube"
   },
-  "released": "2026-11-07"
+  "released": "2026-11-07",
+  "changes": "What's Changed\n- Harden the service: port first, IPv4 first, follow address changes, deadlines, proxy only for this TV by @SushyDev in https://github.com/SushyDev/tizen-youtube/pull/107\n- Boot screen: status card with steps, honest QR, report codes for the support bot by @SushyDev in https://github.com/SushyDev/tizen-youtube/pull/108\n- Service trail: each start leaves a record the boot screen reads when nothing answers by @SushyDev in https://github.com/SushyDev/tizen-youtube/pull/110\n- Fix the 'off' support URL and a stale container slot survey by @SushyDev in…"
 }
