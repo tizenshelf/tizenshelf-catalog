@@ -1,0 +1,62 @@
+{
+  "id": "reiverr",
+  "name": "Reiverr",
+  "summary": "Selfhosted Netflix",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "aleksilassila/reiverr",
+    "ownerId": 25369243,
+    "tag": "v3.0.0-beta.1",
+    "asset": "Reiverr.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/aleksilassila/reiverr/releases/download/v3.0.0-beta.1/Reiverr.wgt",
+    "sha256": "52138977093952a0a0fbf57ac35fba0f887338687264eff810a126366b1408e1",
+    "size": 3853876
+  },
+  "author": {
+    "name": "aleksilassila",
+    "confirmed": false,
+    "github": "aleksilassila"
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [
+    "youtube.com"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-17T08:30:28.651Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/aleksilassila/reiverr/5923207efa3a537f1c9b6eec6364ad884ce1d06e/assets/screenshot-3.png",
+      "sha256": "b6cc4aa2c9c47f7fcadb4eaee6b5c5b657a60a8bdc9d49adf5eb3d02a333ecc9",
+      "size": 594144,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aleksilassila/reiverr/5923207efa3a537f1c9b6eec6364ad884ce1d06e/assets/screenshot-4.png",
+      "sha256": "f175c8e98a77072fb04543700b90aa3fda5d7676cb6ea8e8c05d23deeca61397",
+      "size": 362503,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aleksilassila/reiverr/5923207efa3a537f1c9b6eec6364ad884ce1d06e/assets/screenshot-5.png",
+      "sha256": "5b421b3305a13d2212d34d19fae3165ce2643434a3cb4570b2551feac453853d",
+      "size": 303438,
+      "by": "project"
+    }
+  ],
+  "description": "Reiverr is a Tizen web app by aleksilassila. TizenShelf lists version v3.0.0-beta.1 from the GitHub repository aleksilassila/reiverr, released on 2026-11-07. Its licence is AGPL-3.0-only.",
+  "license": "AGPL-3.0-only",
+  "links": {
+    "source": "https://github.com/aleksilassila/reiverr"
+  },
+  "released": "2026-11-07",
+  "changes": "Features\n\nv3 introduces an integrated torrent-client, requests system, automatic media library management and more. It is now a standalone replacement for Sonarr, Radarr, Jellyfin, Seerr/Jellyseerr and a torrent client. It currently only needs an indexer (Jackett). New features include:\n\n- Built-in torrent client (Webtorrent)\n- Configuring automatic episode downloads and library cleanup\n- A requests system, that manages what is needed and what can be cleaned up\n- Quota system for limiting how much storage space users can use\n- Bug fixes and more\n\nThere's a new user guide documenting the new…"
+}
