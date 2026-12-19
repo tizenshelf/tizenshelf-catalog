@@ -3,10 +3,10 @@ name: pushed
 # Only a signal. A push to a branch of this repository runs nothing with a secret here; when this
 # completes, propose.yml runs from the default branch and offers the branch again if the bot already
 # has a pull request open for it (bot/<branch>). If this fails: nothing to fix here, run propose by
-# hand.
+# hand. The branch screenshots only holds pictures that discover.yml commits, several in a burst.
 on:
   push:
-    branches-ignore: [main, gh-pages, "bot/**", "bump/**", "bump-new/**", "dependabot/**"]
+    branches-ignore: [main, gh-pages, screenshots, "bot/**", "bump/**", "bump-new/**", "dependabot/**"]
 
 permissions: {}
 
