@@ -1,0 +1,35 @@
+{
+  "id": "tizendebug",
+  "name": "TizenDebug",
+  "summary": "TizenBrew app that shows Tizen TV system info, version, and device details for development and debugging.",
+  "category": "developers",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "tizendebug",
+    "version": "1.0.2",
+    "maintainers": [
+      "hatfiller"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/tizendebug/-/tizendebug-1.0.2.tgz",
+    "sha256": "59589c0d40a726a21e0b1bde20f42eb2a099cbb4fd555f6131ca0733b4c936b7",
+    "size": 1441
+  },
+  "author": {
+    "name": "hatfiller",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T00:59:39.852Z"
+  },
+  "description": "TizenDebug is a TizenBrew app module by hatfiller. TizenShelf lists version 1.0.2 from the npm package tizendebug. Its licence is MIT.",
+  "license": "MIT"
+}
