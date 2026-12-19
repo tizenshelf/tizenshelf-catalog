@@ -67,5 +67,6 @@
     "homepage": "https://pelagica.app",
     "source": "https://github.com/PelagicaApp/pelagica"
   },
-  "released": "2026-12-14"
+  "released": "2026-12-14",
+  "changes": "Changes\n\n- Added the admin dashboard to Pelagica\n- Moved the Pelagica settings to the admin dashboard\n- Updated all dependencies"
 }
