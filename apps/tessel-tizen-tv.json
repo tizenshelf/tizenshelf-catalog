@@ -1,0 +1,77 @@
+{
+  "id": "tessel-tizen-tv",
+  "name": "Tessel Lite",
+  "summary": "Tessel: media player for Samsung Tizen TVs. SMB shares, USB drives, network streams and subtitles, with an optional transcode server.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "PatrickSt1991/tessel-tizen-tv",
+    "ownerId": 18744743,
+    "tag": "v1.51.0-20261213-0703",
+    "asset": "tessel-lite.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/PatrickSt1991/tessel-tizen-tv/releases/download/v1.51.0-20261213-0703/tessel-lite.wgt",
+    "sha256": "cb97af71dc7846593f9ff900ec2774cf6a76f7214b761fca963b52baee48cee1",
+    "size": 95733
+  },
+  "author": {
+    "name": "PatrickSt1991",
+    "confirmed": false,
+    "github": "PatrickSt1991"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-13T09:28:16.219Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/PatrickSt1991/tessel-tizen-tv/v1.51.0-20261213-0703/res/tessel.png",
+    "sha256": "9d11836f50428b8a903959b42188eaba039e69481fb0d2ca57c038bab1fb6b20",
+    "size": 110677
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/PatrickSt1991/tessel-tizen-tv/07330c924b300d3afa56336f24f7d5e4c9a2612d/docs/screenshots/home.png",
+      "sha256": "373fb25788521ac5b0574d23ee7c9d83c13884c0fe008258cfa152c4d5f6efa7",
+      "size": 244212,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PatrickSt1991/tessel-tizen-tv/07330c924b300d3afa56336f24f7d5e4c9a2612d/docs/screenshots/share.png",
+      "sha256": "51385c560192685cd3bef20b074071a46b7885fbd22fad301db230206b094f43",
+      "size": 63402,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PatrickSt1991/tessel-tizen-tv/07330c924b300d3afa56336f24f7d5e4c9a2612d/docs/screenshots/film-info.png",
+      "sha256": "cede1a69860b0fe008243922cb8ceead517fd88837e6f83172f61d4fa72324ec",
+      "size": 251880,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/PatrickSt1991/tessel-tizen-tv/07330c924b300d3afa56336f24f7d5e4c9a2612d/docs/screenshots/settings.png",
+      "sha256": "46e7e30d7c44ce7f5b5204b6c3bd64ea03c4d0beab443210fd18f1239b507824",
+      "size": 137649,
+      "by": "project"
+    }
+  ],
+  "description": "Tessel Lite is a Tizen web app by PatrickSt1991. TizenShelf lists version v1.51.0-20261213-0703 from the GitHub repository PatrickSt1991/tessel-tizen-tv, released on 2026-12-13. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://tessel.madebypatrick.nl/",
+    "source": "https://github.com/PatrickSt1991/tessel-tizen-tv"
+  },
+  "released": "2026-12-13",
+  "changes": "Tessel Tizen Web App\n\nBuilt 2026-12-13 07:03 UTC by GitHub Actions.\n\nInstall\n\n1. Enable Developer Mode on your TV (Apps → 1 2 3 4 5 → Developer Mode = ON,\n   set Host PC IP to your machine).\n\n2. Choose your installation method:\n✅ Easy via Apps2Samsung (recommended)\n  Download and install automatically through Apps2Samsung:\n- Open the app, select Tizen Community as the release channel\n- Pick Tessel and follow the on-screen steps\n\n   Apps2Samsung handles signing and sideloading for you.\n\n  ---\n\n🔧 Manual download & sideload yourself\n   ⚠️ The .wgt in this release is signed with a generic CI…"
+}
