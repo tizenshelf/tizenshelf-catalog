@@ -1,0 +1,38 @@
+{
+  "id": "tizen-linux",
+  "name": "Tizen Linux",
+  "summary": "TizenBrew module: Buildroot Linux via v86 + xterm",
+  "category": "tools",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "tizen-linux",
+    "version": "1.0.5",
+    "maintainers": [
+      "tizenerbruh229"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/tizen-linux/-/tizen-linux-1.0.5.tgz",
+    "sha256": "9a8b06d5cdd653ecae213e285a566ad3caa0c6f0bc5462b608b441d762c45859",
+    "size": 4558
+  },
+  "author": {
+    "name": "tizenerbruh229",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T09:41:44.755Z"
+  },
+  "effects": [
+    "service"
+  ],
+  "description": "Tizen Linux is a TizenBrew app module by tizenerbruh229. TizenShelf lists version 1.0.5 from the npm package tizen-linux. Its licence is MIT.",
+  "license": "MIT"
+}
