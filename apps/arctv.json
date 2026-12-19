@@ -1,0 +1,69 @@
+{
+  "id": "arctv",
+  "name": "ArcTV",
+  "summary": "Watch your Arc Player library on a Samsung TV. A Tizen web app that streams over the LAN straight off the phone — no cloud, no relay, no transcode.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "aesw0x/arctv",
+    "ownerId": 149423257,
+    "tag": "v0.4.1",
+    "asset": "ArcTV-0.4.1-tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/aesw0x/arctv/releases/download/v0.4.1/ArcTV-0.4.1-tizen.wgt",
+    "sha256": "dd85157c0d75bb4c7b2b3a373078801b218873cdd00a173c1efc3b24a6745bee",
+    "size": 69805
+  },
+  "author": {
+    "name": "aesw0x",
+    "confirmed": false,
+    "github": "aesw0x"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-14T10:07:50.819Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/aesw0x/arctv/v0.4.1/android-tv/app/src/main/res/drawable-nodpi/ic_launcher.png",
+    "sha256": "23a988b1697ad75227489f681e58990187ae5f714825aaf02a28e94e2c0f147f",
+    "size": 12015
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/aesw0x/arctv/0a95fd595322b0f9f86ab8ee59d1e105b926796d/docs/ui/library.png",
+      "sha256": "083eb6b20954f9cd33d0dd018f1113ced5a10a1dd825836b8ed71a01e7e66f87",
+      "size": 387645,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aesw0x/arctv/0a95fd595322b0f9f86ab8ee59d1e105b926796d/docs/ui/detail.png",
+      "sha256": "d51a09cfaa96d7dc4993cb23e30a509bb944a6771e0db3b3852923b5e0df6185",
+      "size": 241671,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/aesw0x/arctv/0a95fd595322b0f9f86ab8ee59d1e105b926796d/docs/ui/player.png",
+      "sha256": "ee45646b8336b919e4ff5c42cd8a99c010bcf37318e1182d6d081d7b840ef927",
+      "size": 173892,
+      "by": "project"
+    }
+  ],
+  "description": "ArcTV is a Tizen web app by aesw0x. TizenShelf lists version v0.4.1 from the GitHub repository aesw0x/arctv, released on 2026-11-08. Its licence is Apache-2.0.",
+  "license": "Apache-2.0",
+  "links": {
+    "source": "https://github.com/aesw0x/arctv"
+  },
+  "released": "2026-11-08",
+  "changes": "One release, three panels: tizen.wgt for Samsung (signed, installs in place over any earlier build), webos.ipk for LG (unsigned - Dev Mode), androidtv.apk for Android TV 12+ (signed release). SHA256SUMS.txt contains download checksums.\n\nFull Changelog: https://github.com/aesw0x/arctv/compare/v0.4.0...v0.4.1"
+}
