@@ -242,21 +242,23 @@ if (require.main === module) {
   const file = process.argv[2];
   const repo = process.env.GITHUB_REPOSITORY;
   // The CT log and GitHub's API refuse or break now and then: a 429, a 5xx or a network error is
-  // tried again twice, after 10 and 30 s or the Retry-After asked (up to 2 minutes). Anything
-  // else, or the third failure, fails the run as before.
+  // tried again after each of these waits (seconds, up to half again at random so that the parallel
+  // requests do not come back together) or the Retry-After asked (up to 2 minutes). The log still
+  // refused after 40 s on 18 and 19 December. Anything else, or the last failure, fails the run.
+  const WAITS = [10, 30, 60, 120, 240];
   const json = async (url, headers, attempt = 1) => {
     let res;
     try {
       res = await fetch(url, { headers, signal: AbortSignal.timeout(60000) });
     } catch (error) {
-      if (attempt >= 3) throw error;
+      if (attempt > WAITS.length) throw error;
     }
     if (res && res.status === 404) return null;
     if (res && res.ok) return res.json();
     const transient = !res || res.status === 429 || res.status >= 500;
-    if (!transient || attempt >= 3) throw new Error(url + " answered " + res.status);
+    if (!transient || attempt > WAITS.length) throw new Error(url + " answered " + res.status);
     const asked = Number(res && res.headers.get("retry-after"));
-    const wait = Number.isFinite(asked) && asked > 0 ? Math.min(asked, 120) : attempt === 1 ? 10 : 30;
+    const wait = Number.isFinite(asked) && asked > 0 ? Math.min(asked, 120) : WAITS[attempt - 1] * (1 + Math.random() / 2);
     await new Promise((resolve) => setTimeout(resolve, wait * 1000));
     return json(url, headers, attempt + 1);
   };
