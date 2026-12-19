@@ -1,0 +1,71 @@
+{
+  "id": "nino-game-translator",
+  "name": "Nino Game Translator",
+  "summary": "Nino Game Translator: PS5 ve Xbox oyunlarındaki İngilizce altyazı, telefon mesajı ve harita kartlarını anında Türkçeye ve Arapçaya çevirip TV'de oyunun üstünde",
+  "category": "games",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "yunusdemirbag/nino-game-translator",
+    "ownerId": 45199564,
+    "tag": "v4.7.2",
+    "asset": "Nino-TV.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/yunusdemirbag/nino-game-translator/releases/download/v4.7.2/Nino-TV.wgt",
+    "sha256": "fdd9028153c5680a66cc2c83a00238cd52a16f5ad2bade32e581df990db8fb99",
+    "size": 723616
+  },
+  "author": {
+    "name": "yunusdemirbag",
+    "confirmed": false,
+    "github": "yunusdemirbag"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/network.get",
+    "http://tizen.org/privilege/power",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.4",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-19T08:13:19.505Z"
+  },
+  "effects": [
+    "home-network"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/yunusdemirbag/nino-game-translator/v4.7.2/apps/tv-web/packaging/tizen/icon.png",
+    "sha256": "7542572fa6e9bf5325467fad14656beb64372b7e0d0d66543fc8f079abacfca0",
+    "size": 45506
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/1c982f990c1ee1cf4999472edb4d35dcea101b12/screenshots/nino-game-translator/1.jpg",
+      "sha256": "a94839bfb122c64c2939ff2d1ae84dfcd0fd95af858f1210ba296aeb2074311b",
+      "size": 106370,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/1c982f990c1ee1cf4999472edb4d35dcea101b12/screenshots/nino-game-translator/2.jpg",
+      "sha256": "c9d261bb7f7007d1636394e4cf8557a8af5c83d79247e2ff93204e908acc0af3",
+      "size": 107180,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Nino Game Translator is a Tizen web app by yunusdemirbag. TizenShelf lists version v4.7.2 from the GitHub repository yunusdemirbag/nino-game-translator, released on 2026-12-13. Its licence is AGPL-3.0-only.",
+  "license": "AGPL-3.0-only",
+  "links": {
+    "homepage": "https://ninogametranslator.com",
+    "source": "https://github.com/yunusdemirbag/nino-game-translator"
+  },
+  "released": "2026-12-13"
+}
