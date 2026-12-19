@@ -10,9 +10,10 @@ on:
 
 permissions: {}
 
+# Per commit: one group for all cancelled the run of the commit before, which then showed as failed.
 concurrency:
-  group: ${{ github.workflow }}
-  cancel-in-progress: true
+  group: ${{ github.workflow }}-${{ github.sha }}
+  cancel-in-progress: false
 
 jobs:
   analysis:
