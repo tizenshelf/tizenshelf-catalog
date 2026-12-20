@@ -67,5 +67,6 @@
     "homepage": "https://ninogametranslator.com",
     "source": "https://github.com/yunusdemirbag/nino-game-translator"
   },
-  "released": "2026-12-13"
+  "released": "2026-12-13",
+  "changes": "Nino 4.7.2\n\niPhone ve iPad: PS5'in ağ adresi değiştiğinde (modem yeniden başlayınca olabilir) Nino \"bu adreste PS5 yok\" deyip kalıyordu. Artık PS5'i ağda kendisi arar ve yeni adresini kaydeder. Yeniden eşlemeniz gerekmez. Bu sürüm TestFlight'tan gelir.\n\nTV uygulamaları (Android TV, Samsung, LG): Kumandayla açılan \"Çeviriye hazır\" kutusu ekranda kalıyordu. Artık kendiliğinden kapanır. Almak için TV uygulamasını Nino'dan yeniden kurunuz.\n\nMac, Windows ve Android telefon: İçlerindeki TV uygulaması 4.7.2 oldu.\n\nNino'ya Sor: Uygulamada bulunmayan ayarları anlatan yanlış cevaplar düzeltildi."
 }
