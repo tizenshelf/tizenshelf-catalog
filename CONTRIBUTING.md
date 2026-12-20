@@ -31,7 +31,8 @@ covers what is special to the catalog.
    does steps 1 and 2 for you. `tizenshelf check` runs the same scan on your
    computer first.
 3. The scan runs. A bot posts a review card with the result.
-4. A reviewer reads the review card and the package, and approves the app.
+4. The owner reads the card and approves the listing. Your app is marked
+   Community until a reviewer has read its package in depth.
 
 [The scan](docs/review.md#the-scan) lists each check.
 
@@ -47,8 +48,10 @@ made an app, you can help its entry:
   the pull request that proposes your app.
 
 The reviewer checks that the app does what its entry says. The reviewer
-also checks that its hosts and privileges fit what it does. [docs/review.md](docs/review.md) has
-every rule, and the rules for updates.
+also checks that its hosts and privileges fit what it does.
+[docs/review.md](docs/review.md) tells how updates arrive, and
+[docs/merging.md](docs/merging.md) has the rules for a merge without a
+reviewer.
 
 ## Pull requests that change the rules
 
@@ -56,15 +59,6 @@ Use Conventional Commits with a scope and a lower-case subject, for example
 `ci(catalog): pin the scanner image`. One concern per commit. The `check`
 workflow tests the merge gate, the YARA rules and the jail of the emulator run on
 each pull request.
-
-## Maintainer's own changes
-
-GitHub does not let you approve your own pull request. Push your branch, then run the `propose`
-workflow from `main` with the branch name and a title. The bot copies the branch to `bot/<branch>`
-and opens the pull request, so you can review and approve it, and `merge` merges it. After a new
-push to your branch, for example after a rebase, the `pushed` workflow starts `propose` again by
-itself. The bot then offers the new head, and that head needs a new approval. If the pull request
-still shows the old head, run `propose` by hand again.
 
 ## Report a vulnerability
 

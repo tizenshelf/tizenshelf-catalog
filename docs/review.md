@@ -1,10 +1,17 @@
 # How an app gets in, and how it is taken out
 
+For the author of an app: what happens to your pull request, what the scan
+checks, how updates arrive and what each badge means. The rules for a merge
+without a reviewer are in [What merges alone](merging.md).
+
 ## Propose an app
 
 Open a pull request that adds `apps/<id>.json`. The `<id>` is a lower-case
 slug of 3 to 40 characters. The file's `id` is the same. Pin the package
 exactly: the URL of one version, its size in bytes and its SHA-256 hash.
+
+[CONTRIBUTING.md](../CONTRIBUTING.md#propose-an-app-to-the-catalog) has the
+steps, and [Catalog entries](entries.md) lists every field.
 
 ## Apps the catalog finds itself
 
@@ -94,115 +101,12 @@ clocks. The review, the decision and the merge never run in that job.
 
 ## Automatic merge
 
-A change merges without a reviewer only when all of these are true:
-
-- The update bot opened the pull request. The bot is matched by its numeric
-  user id, `UPDATE_BOT_ID`. There is no default: when it is unset, nothing
-  merges.
-- The pull request comes from one of the bot's `bump/...` branches in this
-  repository.
-- The bot authored every commit, and GitHub verified each commit's
-  signature. The bot makes its commits through GitHub's API, so GitHub's
-  account `web-flow` commits and signs them. The committer is the bot or
-  `web-flow`.
-- The pull request changes only app entries.
-- The app is listed already. The owner approved it when it was added, so
-  an app with any badge (`community`, `reviewed` or `verified`) qualifies.
-- Only the version pins changed: the `source` tag, version, commit and
-  asset, and the `artifact`. Every other field is the same.
-- The facts from GitHub and npm match the entry.
-- Nothing that the app asks for or talks to grew (see "How an update is
-  compared" below).
-- No new scan finding is of a rule that the approved version did not have. A
-  new finding of a rule that it had is a note on the card: a rebuilt bundle
-  quotes its code again in every release.
-- The emulator run is clean at every clock setting.
-- YARA has no new match. ClamAV and OSV are clean.
-- For the store's own entry (`tizenshelf`), when the release's `SHA256SUMS`
-  carries the signature of the store's release workflow for that tag and
-  lists the file, YARA matches, scan findings and new hosts are notes. The
-  store talks to the TV's installer by design. New privileges still wait.
-- No VirusTotal engine flags the package. When the lookup is set up, it did
-  not fail and VirusTotal has an analysis of every package. A package without
-  an analysis after the upload and 30 minutes waits for a person.
-- The revoked versions only grew.
-- No `upstream-changed` or `rescan-match` issue is open for the entry (see
-  below).
-- The head commit of the pull request is still the scanned commit.
-
-TizenShelf's own store is the exception that needs no switch: its release
-already has the owner's approval. The `release` workflow of
-`tizenshelf/tizenshelf` builds it at a tag, and its signing jobs wait for the
-owner's "Approve and deploy". When the update bot proposes that release, the
-`report` workflow checks that the package's build provenance (Sigstore) names
-that workflow at that tag, with this file and hash, and that the owner
-approved the run that it names. Then the update counts as approved by the
-owner, as if he had approved the pull request. Every other rule above still
-holds: the bot's signed commits, only version pins, VirusTotal, the open
-issues and the scanned head. The scan's findings are shown on the card, and
-do not stop it. To pass this, an attacker needs a release that the owner
-deployed, or the owner's account.
-
-A new app always needs a reviewer. So does a change to `rollout`, and any
-change outside app entries. When an update does not qualify, the comment on
-the pull request lists what blocked it.
-
-The `report` workflow does the merge, with the TizenShelf GitHub App's token.
-It checks out no pull request code. It merges exactly the scanned head
-commit. It merges only while the default branch is still the branch that the
-scan compared against. After a force-push, or when the branch moved on, a
-reviewer decides.
-
-Automatic merging works only while the repository variable
-`AUTO_MERGE_ENABLED` is `true`. Today it is off. The label then says what
-would have happened, and a reviewer merges.
+Moved: [What merges alone](merging.md#automatic-merge). A new app always
+needs a reviewer.
 
 ## How an update is compared
 
-Each rule compares the update with the version that the owner already
-approved. A rule lets a change through only where a stronger check shows
-that the change gives the app no new reach.
-
-- **Hosts in code and hosts in text.** A host in code (a request, a script
-  source, an import) is a host that the app talks to. A host only in a link
-  (`href`) or in a document (readme, licence, text file) is shown as a note.
-  Why this is safe: the store repacks every app so that on the TV it can open
-  only the hosts of its entry. A link does not change that list. A host that
-  moves from a link into code is new and waits.
-- **New domains.** A new host of a domain that the app already used (for
-  example `cdn.example.org` next to `api.example.org`) is a note. A new domain
-  waits. The domain comes from the public suffix list, so on shared domains
-  such as `github.io` every name is its own owner: `b.github.io` is new next
-  to `a.github.io`. To reach a new owner, an attacker needs a new domain, and
-  that waits.
-- **The TV itself.** `localhost` and `127.0.0.1` are the TV, not a host. The
-  scan still shows each new local address as a `loopback` finding.
-- **The home network.** Private addresses (`10.x`, `172.16-31.x`, the `192.168` range,
-  `.local` names) reach devices in the home: a PC, a NAS, a router. An update
-  that starts to reach them waits, unless the entry says that the app needs
-  an own server or a gaming PC (`requires`). The store page shows that need.
-  An app that reached the home network before keeps doing so without a wait.
-- **Servers on the TV.** A server that the app starts lets other devices, or
-  other apps, reach it. The scan quotes each one with the interface that it
-  binds (`0.0.0.0` is every network). A new server waits.
-- **Hosts that the emulator run reached.** The entry's `observedHosts` lists
-  them. An update waits when the run reaches a domain that neither `hosts`
-  nor `observedHosts` has. An entry without the list waits until a person
-  adds it once, from the list that the report prints.
-- **Findings.** A finding is the code that it quotes, wherever it is. A
-  bundle's file names change with every build, and so do the short names
-  that a minifier gives. For findings whose meaning is the address or script
-  that they quote (`loopback`, `remote-script`, `websocket`, obfuscated
-  code), names of up to three letters compare as one. For `eval` and the
-  rules like it, the quote must be the same. Any new quote waits.
-- **Binary files.** A native or WebAssembly file is new when its bytes
-  changed, whatever its name. A changed binary waits, because the scan cannot
-  read it.
-- **YARA.** A match is new when the rule matches bytes that it did not match
-  before. A renamed file with the same bytes is not new.
-
-The report lists the notes under "Seen, and not a reason to wait", so a
-person can still read them.
+Moved: [What merges alone](merging.md#how-an-update-is-compared).
 
 ## Approval by the owner
 
@@ -219,50 +123,16 @@ it, at most three lines. Under "Details" it shows:
 
 The workflow also marks the scanned commit with the status `review-card`.
 
-The owner approves the pull request with a review, which is one tap in the
-GitHub app. The `merge` workflow then merges it through the API, when all of
-these are true:
-
-- that approval is the owner's latest review;
-- it is for the current head commit;
-- the review card was posted for that commit;
-- every check passed. The emulator run may have failed, and the card then
-  says so.
-
-A new commit needs a new approval. When an approved change cannot merge, a
-comment says why. An approval does not relax the rules above. It is the
-reviewer's decision, where the rules leave the decision to a reviewer.
+The owner approves the pull request with a review.
+[For the owner](owner.md#approval-by-the-owner) lists what the merge needs.
 
 ## Updates of the actions
 
-Dependabot updates the actions that the workflows use, once a week, in one
-pull request. Every hour, the `merge` workflow merges such a pull request
-without a review when all of these are true:
-
-- Dependabot opened it from its `dependabot/github_actions/` branch in this
-  repository, into `main`;
-- Dependabot wrote every commit, and GitHub verified each signature;
-- it changes only files in `.github/workflows/` and `.github/actions/`;
-- every check of its head commit passed, `required` included.
-
-While a check runs, it waits. Otherwise it gets the label `needs-review` and a comment
-that says why, and the owner decides. To try at once, run `merge` by hand.
+Moved: [For the owner](owner.md#updates-of-the-actions).
 
 ## Watching upstream
 
-Every day, `watch.yml` asks GitHub and npm again about every listed app. An
-owner, a tag's commit, a release file or an npm maintainer can stop matching
-the entry. Then `watch.yml` opens one issue per app, labelled
-`upstream-changed`. It writes nothing to `main`. While that issue is open,
-update pull requests of that app need a reviewer. A reviewer closes the issue
-after a look.
-
-Every week, `rescan.yml` fetches every listed package again. It scans each
-one with ClamAV, with signatures fetched that day, and with the YARA rules.
-So it can catch a version that was clean when it merged. A match opens one
-issue per package and version, labelled `rescan-match`. The issue has the
-same effect as `upstream-changed`. A finding that someone already closed is
-not reported again.
+Moved: [What merges alone](merging.md#watching-upstream).
 
 ## Updates
 
@@ -296,36 +166,14 @@ a pull request cannot make its own update reach every TV at once.
 
 ## Urgent versions
 
-A reviewer can mark the listed version of an app as urgent, for example
-because it fixes a security problem:
-
-```json
-"urgent": { "version": "v1.5.6", "reason": "Fixes a problem that shows your password." }
-```
-
-- `version` is exactly the version that the entry lists.
-- `reason` is one line in plain English, at most 120 characters. People read
-  it on the TV.
-
-The store then asks about this update each time it opens. It never installs
-the update without an answer.
-
-Only a person can set `urgent`. To mark an update of the update bot urgent,
-the owner adds the label `urgent` to its pull request, then comments one line,
-`Urgent: <reason>`. The comment starts the `urgent` workflow, which writes the field for the listed
-version, and the scan runs again; the owner approves the pull request as usual.
-The label and the comment count only from the owner's account. On any other
-pull request of the update bot, the scan fails when the entry has `urgent`, so
-that pull request cannot merge. The store ignores `urgent` on a version that
-the owner did not approve. The next version that the bot proposes drops it.
-Stores up to 0.7.0 ignore it.
+Moved: [What merges alone](merging.md#urgent-versions).
 
 ## Badges in full
 
 - `reviewed`: a reviewer looked at the package and its entry.
 - `community`: listed and scanned, but not reviewed in depth. The owner
   approved the listing. Its updates merge alone when they pass every rule
-  under "Automatic merge", like the updates of the other badges.
+  under [Automatic merge](merging.md#automatic-merge), like the updates of the other badges.
 - `verified`: all of these are true:
   - The rebuild from the source tag matches the published package in every
     file, apart from signature files and zip timestamps. The rebuild uses the
