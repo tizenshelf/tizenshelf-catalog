@@ -1,0 +1,104 @@
+{
+  "id": "prj-tv-samsung",
+  "name": "Nhà Mình",
+  "summary": "Màn hình chính kiểu Apple TV cho TV Samsung Tizen: hình nền đổi theo giờ, thời tiết, lịch vạn niên, tin tức, YouTube, game; thoát app là về.",
+  "category": "games",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "meocong/prj-tv-samsung",
+    "ownerId": 25702620,
+    "tag": "v1.4.0",
+    "asset": "NhaMinh-1.4.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/meocong/prj-tv-samsung/releases/download/v1.4.0/NhaMinh-1.4.0.wgt",
+    "sha256": "90fcfec546f843b3c2bab51d79124f6a64fced82a1ac480eb227127e132ba7ee",
+    "size": 12981250
+  },
+  "author": {
+    "name": "meocong",
+    "confirmed": false,
+    "github": "meocong"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-20T08:15:25.489Z"
+  },
+  "effects": [
+    "comes-forward",
+    "listens",
+    "service"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/meocong/prj-tv-samsung/b6164181ba38873ddf25457245b3adfaeb6a65dc/docs/screenshots/home.jpg",
+      "sha256": "f519f4073933eb0c2325e28fd68315e1fd07ca4b73a5538a9ee9cfb430f127af",
+      "size": 432120,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/meocong/prj-tv-samsung/b6164181ba38873ddf25457245b3adfaeb6a65dc/docs/screenshots/apps-games.jpg",
+      "sha256": "0203a3d8a38383c82032aaeae5f3b9ae458e7e70ff3d26dae06116d7a36683e6",
+      "size": 268324,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/meocong/prj-tv-samsung/b6164181ba38873ddf25457245b3adfaeb6a65dc/docs/screenshots/youtube.jpg",
+      "sha256": "3c37ee0d8b768f7a1681bd2008195ea5875f96ee0c1b16b88248b5e1e87ff1dd",
+      "size": 377282,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/meocong/prj-tv-samsung/b6164181ba38873ddf25457245b3adfaeb6a65dc/docs/screenshots/words.jpg",
+      "sha256": "b2471f5b09b00679fb2e3564f2dd29f3c63ee5ce43c5adf4a51a1f4694f01ec6",
+      "size": 172326,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/meocong/prj-tv-samsung/b6164181ba38873ddf25457245b3adfaeb6a65dc/docs/screenshots/gold.jpg",
+      "sha256": "4c908a575429f602f4925ca28e4b305714e4988ce19b4bbb8156e771ba8bdba1",
+      "size": 130930,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/meocong/prj-tv-samsung/b6164181ba38873ddf25457245b3adfaeb6a65dc/docs/screenshots/calendar.jpg",
+      "sha256": "16acca95b8636fa6c5f671d1367be4bb745e90a393aa5e24cee4292868cd2083",
+      "size": 99829,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/meocong/prj-tv-samsung/b6164181ba38873ddf25457245b3adfaeb6a65dc/docs/screenshots/xem-ngay.jpg",
+      "sha256": "236af01d77da6aaea7ab8a612e443274b508efba19970a2093d24f3693b39163",
+      "size": 119624,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/meocong/prj-tv-samsung/b6164181ba38873ddf25457245b3adfaeb6a65dc/docs/screenshots/news.jpg",
+      "sha256": "7613163bac4f02ef23960a69aa0264f287708c32a35ff384353a272eb7048466",
+      "size": 157214,
+      "by": "project"
+    }
+  ],
+  "description": "Nhà Mình is a Tizen web app by meocong. TizenShelf lists version v1.4.0 from the GitHub repository meocong/prj-tv-samsung, released on 2026-10-26. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/meocong/prj-tv-samsung"
+  },
+  "released": "2026-10-26"
+}
