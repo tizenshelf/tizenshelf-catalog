@@ -1,5 +1,8 @@
 # For the owner
 
+For the one person who maintains the catalog: what waits for an approval,
+the settings that the workflows need, and the duties that come back.
+
 ## What waits for you
 
 The issue "Updates that wait" lists every open update of the update bot,
@@ -7,6 +10,50 @@ with the reason it waits in one line. The reason is the one thing that stops
 the merge, as the merge itself checks it. It changes by itself every hour. Open
 a pull request from the list only to approve it or to read its card. New
 apps are not in the list: each one is its own pull request.
+
+## Approval by the owner
+
+The bot comment on a pull request is the review card.
+[How an app gets in](review.md#approval-by-the-owner) tells what it shows.
+
+The owner approves the pull request with a review, which is one tap in the
+GitHub app. The `merge` workflow then merges it through the API, when all of
+these are true:
+
+- that approval is the owner's latest review;
+- it is for the current head commit;
+- the review card was posted for that commit;
+- every check passed. The emulator run may have failed, and the card then
+  says so.
+
+A new commit needs a new approval. When an approved change cannot merge, a
+comment says why. An approval does not relax the rules in
+[What merges alone](merging.md). It is the reviewer's decision, where the
+rules leave the decision to a reviewer.
+
+## Updates of the actions
+
+Dependabot updates the actions that the workflows use, once a week, in one
+pull request. Every hour, the `merge` workflow merges such a pull request
+without a review when all of these are true:
+
+- Dependabot opened it from its `dependabot/github_actions/` branch in this
+  repository, into `main`;
+- Dependabot wrote every commit, and GitHub verified each signature;
+- it changes only files in `.github/workflows/` and `.github/actions/`;
+- every check of its head commit passed, `required` included.
+
+While a check runs, it waits. Otherwise it gets the label `needs-review` and a comment
+that says why, and the owner decides. To try at once, run `merge` by hand.
+
+## Your own changes
+
+GitHub does not let you approve your own pull request. Push your branch, then run the `propose`
+workflow from `main` with the branch name and a title. The bot copies the branch to `bot/<branch>`
+and opens the pull request, so you can review and approve it, and `merge` merges it. After a new
+push to your branch, for example after a rebase, the `pushed` workflow starts `propose` again by
+itself. The bot then offers the new head, and that head needs a new approval. If the pull request
+still shows the old head, run `propose` by hand again.
 
 ## Settings the workflows rely on
 

@@ -15,7 +15,7 @@ The card is the bot's comment. It belongs to one commit: after a push, wait for 
    - `listens`, `home-network`, `comes-forward`: what can the app do to the TV or to the network?
    - an undeclared host in the emulator run: the app talks to it, so add it to `hosts` or remove the call.
 3. "Not known" at VirusTotal means that nobody sent the file there. It does not mean clean.
-4. "Blocked" lists why the change does not merge alone. [docs/review.md](../../../docs/review.md) has the
+4. "Blocked" lists why the change does not merge alone. [docs/merging.md](../../../docs/merging.md) has the
    full list. A new app and a new privilege always wait for a person.
 5. Fix the cause in the app or in the entry, then push. Do not remove a finding by hiding the code.
 
