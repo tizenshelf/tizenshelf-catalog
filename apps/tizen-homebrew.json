@@ -66,5 +66,6 @@
   "links": {
     "source": "https://github.com/SushyDev/tizen-homebrew"
   },
-  "released": "2026-11-07"
+  "released": "2026-11-07",
+  "changes": "What's Changed\n- Read packages written with zip data descriptors by @SushyDev in https://github.com/SushyDev/tizen-homebrew/pull/28\n- Keep the service alive and explainable: crash mode, last run, diag page by @SushyDev in https://github.com/SushyDev/tizen-homebrew/pull/29\n- TV screen: version, plain status, help view with QR, start services on Tizen 9/10 by @SushyDev in https://github.com/SushyDev/tizen-homebrew/pull/30\n\nFull Changelog: https://github.com/SushyDev/tizen-homebrew/compare/v0.2.2...v0.3.1"
 }
