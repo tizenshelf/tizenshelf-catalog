@@ -1,0 +1,59 @@
+{
+  "id": "en-tvplayer",
+  "name": "EN-IPTV Player v3.2.0",
+  "summary": "Samsung Tizen IPTV player (M3U/M3U8) — plays DRM-protected ClearKey/PlayReady channels, sideload via .wgt, no server needed",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Nur-allhi/en-tvplayer",
+    "ownerId": 76878434,
+    "tag": "v3.2.0",
+    "asset": "EN-IPTV_Player_v3.2.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Nur-allhi/en-tvplayer/releases/download/v3.2.0/EN-IPTV_Player_v3.2.0.wgt",
+    "sha256": "caa1579fb5fc6ba94528e3381eaccea5c64c9f8d5b64a733b9e3c1af024150f3",
+    "size": 479660
+  },
+  "author": {
+    "name": "Nur-allhi",
+    "confirmed": false,
+    "github": "Nur-allhi"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-21T08:50:04.172Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/5bce837802eeae2ba0f2642c1ff36ac79c58f59e/screenshots/en-tvplayer/1.jpg",
+      "sha256": "2232ae1e41661f85b658f2f3307da0a984c6ff35992f5f9fcd8b52028d12a776",
+      "size": 37813,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/5bce837802eeae2ba0f2642c1ff36ac79c58f59e/screenshots/en-tvplayer/2.jpg",
+      "sha256": "cf730d66d8c730670305184600209968c1b7e27e905cae2d066883c53e3471ad",
+      "size": 37823,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "EN-IPTV Player v3.2.0 is a Tizen web app by Nur-allhi. TizenShelf lists version v3.2.0 from the GitHub repository Nur-allhi/en-tvplayer, released on 2026-10-14. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://github.com/Nur-allhi/en-tvplayer/releases/latest",
+    "source": "https://github.com/Nur-allhi/en-tvplayer"
+  },
+  "released": "2026-10-14"
+}
