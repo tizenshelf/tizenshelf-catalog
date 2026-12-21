@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.6.5",
-    "asset": "NuvioTV-Tizen-1.6.5.wgt"
+    "tag": "1.7.0",
+    "asset": "NuvioTV-Tizen-1.7.0.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.6.5/NuvioTV-Tizen-1.6.5.wgt",
-    "sha256": "a6a523ab3e66330df479466349618b5696e3e8cf260bb0fabdf5e4f41890b0da",
-    "size": 17993932
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.7.0/NuvioTV-Tizen-1.7.0.wgt",
+    "sha256": "8a97e1f1f20f36f92e1e16095a77cd9d3493f9262b486ad70ad0377fbf3fba9c",
+    "size": 18010110
   },
   "author": {
     "name": "NuvioMedia",
@@ -80,9 +80,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-18",
+  "released": "2026-12-21",
   "listed": "2026-12-01",
-  "changes": "Improvements & Fixes\n- Reuse keep-alive connections for audio conversion playback (@WhiteGiso)\n- Feed DTS worker when a seek reads past its prepared window (@TheFozl)\n- Measure poster rows after sidebar layout classes (#2302) (@WhiteGiso)\n- Fit the app to 1280x720 TV graphics planes (@WhiteGiso)\n- Recover direct AVPlay rebuffer loops through the local proxy (@WhiteGiso)\n\nLocalization\n- Updated Italian translations (@mountaa)\n- Updated French translations (@mountaa)",
+  "changes": "Amazon Fire TV Stick with Vega OS 2.0\n\nNuvio TV now supports Vega OS alongside Samsung Tizen and LG webOS. Check Settings → My Fire TV → About before installing. Sticks running Fire OS use Nuvio for Android TV.\n\n1. Follow the Vega setup guide to enable Developer Mode and TCP/IP on the Stick.\n2. Open Nuvio TV Installer 2.1.0 on desktop or mobile. Choose Vega OS, select your device or enter its IP, then install 1.7.0. For a local installation, choose NuvioTV-Vega-armv7-1.7.0.vpkg.\n3. Launch Nuvio TV. In Settings → About, turn on Install updates automatically to apply compatible interface…",
   "languages": [
     "en",
     "ar",
