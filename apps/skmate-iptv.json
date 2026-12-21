@@ -86,5 +86,6 @@
     "homepage": "https://github.com/swensi17/skmate-iptv/releases/latest",
     "source": "https://github.com/swensi17/skmate-iptv"
   },
-  "released": "2026-12-14"
+  "released": "2026-12-14",
+  "changes": "skmate iptv 2.9.15 · stable\n\nчто нового\n- строки каналов не сжимаются при крупном шрифте: название, передача и полоса помещаются\n- после запуска канал открывается в том списке, откуда его смотрели: избранное, недавние, свои категории\n\nфайлы\n- SkMate-IPTV-v2.9.15-arm.apk: android tv, google tv, fire tv, любые arm-приставки\n- SkMate-IPTV-v2.9.15-arm64.apk: приставки на 64-битной системе, приложение обновляется на неё само\n- SkMate-IPTV-v2.9.15-x86_64.apk: эмуляторы и приставки на intel\n- SkMate-IPTV.apk: та же arm-сборка, постоянная ссылка\n- SHA256SUMS.txt: контрольные суммы\n\nsamsung и lg…"
 }
