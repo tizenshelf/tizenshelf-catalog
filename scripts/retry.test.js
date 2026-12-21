@@ -30,6 +30,13 @@ test("GitHub's server error on a push is tried again", () => {
   assert.equal(r.stdout.match(/^remote: fatal error/gm).length, 3);
 });
 
+test("a server error as curl and git word it is tried again, a missing page is not", () => {
+  const r = retry('echo "fatal: unable to access: The requested URL returned error: 503"; exit 128');
+  assert.equal(r.stdout.match(/^fatal: unable to access/gm).length, 3);
+  const wrong = retry('echo "fatal: unable to access: The requested URL returned error: 404"; exit 128');
+  assert.equal(wrong.stdout.match(/^fatal: unable to access/gm).length, 1);
+});
+
 test("Docker Hub's refusal of a pull is tried again", () => {
   const r = retry('echo "Error response from daemon: toomanyrequests: You have reached your pull rate limit."; exit 1');
   assert.equal(r.stdout.match(/^Error response from daemon/gm).length, 3);
