@@ -12,11 +12,12 @@ requests: the catalog also finds apps itself.
    [TizenShelf repository](https://github.com/tizenshelf/tizenshelf/blob/main/docs/developers.md#build-from-source)
    and run `node packages/cli/dist/cli.js`.
 2. `tizenshelf check gh/<owner>/<repo>` or `npm/<package>` runs the scan. Read each finding in the
-   package's code. ClamAV, OSV and the emulator run show an error here: only the catalog runs them.
+   package's code. ClamAV, OSV, YARA and the emulator run show an error here: only the catalog runs them.
 3. `tizenshelf submit <target> --category <name> --summary "<one sentence>" --dry-run` prints the entry.
    It changes nothing.
 4. Complete it from what the app's own documents say, with [docs/entries.md](../../../docs/entries.md):
-   - `hosts`: only what the app's own code talks to. Say where in the code you saw each one.
+   - `hosts`: only what the app's own code talks to. Say where in the code you saw each one. The report's
+     list "Hosts" has every address in the files, also of licences and documents: do not copy it.
    - `requires` and `languages`: only what the documents say.
    - `icon`, `screenshots`: the app's own files. Never draw one and never take them from another app.
    - The summary says what the app does, without praise.

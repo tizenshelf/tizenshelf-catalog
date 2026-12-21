@@ -67,8 +67,8 @@ scan compared against. After a force-push, or when the branch moved on, a
 reviewer decides.
 
 Automatic merging works only while the repository variable
-`AUTO_MERGE_ENABLED` is `true`. Today it is off. The label then says what
-would have happened, and a reviewer merges.
+`AUTO_MERGE_ENABLED` is `true`, as it is today. When it is off, the label
+says what would have happened, and a reviewer merges.
 
 ## How an update is compared
 
