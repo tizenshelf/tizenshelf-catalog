@@ -37,6 +37,11 @@ test("a server error as curl and git word it is tried again, a missing page is n
   assert.equal(wrong.stdout.match(/^fatal: unable to access/gm).length, 1);
 });
 
+test("GitHub's token service answering text instead of a token is marked for rerun.yml", () => {
+  const r = run("", "echo \"getting key from Fulcio: fetching ambient OIDC credentials: invalid character 'u' looking for beginning of value\"; exit 1");
+  assert.match(r.stdout, /::error title=outside service::/);
+});
+
 test("Docker Hub's refusal of a pull is tried again", () => {
   const r = retry('echo "Error response from daemon: toomanyrequests: You have reached your pull rate limit."; exit 1');
   assert.equal(r.stdout.match(/^Error response from daemon/gm).length, 3);
