@@ -100,5 +100,6 @@
   "links": {
     "source": "https://github.com/meocong/prj-tv-samsung"
   },
-  "released": "2026-10-26"
+  "released": "2026-10-26",
+  "changes": "Nhà Mình 1.4.0\n\nBật TV là vào màn hình chính, kể cả sau khi rút điện\n- Dịch vụ nền giờ chạy ngay khi TV khởi động (rút điện, mất điện, TV tự tắt hẳn), rồi đưa màn hình chính lên. Trước\n  đây phải mở ô màn hình chính một lần thì nó mới chạy.\n- Sau khi TV thức dậy từ chế độ ngủ, dịch vụ giữ màn hình chính ở trước trong 20 giây đầu, phòng Smart Hub hay app\n  cuối cùng của TV lên muộn. Mở một app từ màn hình chính là dịch vụ để yên ngay.\n- Từng lần kiểm tra sau khi TV bật được ghi ở http://:8701/status.\n- Việc chạy lúc khởi động cần app được ký cấp Partner. Apps2Samsung tự làm khi cài, chỉ cần…"
 }
