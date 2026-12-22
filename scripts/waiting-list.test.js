@@ -25,6 +25,12 @@ const card = [
   "",
   "- It reaches the home network: `camera.local`.",
   "",
+  "## Findings",
+  "",
+  "- `loopback`: 3, **3 new**",
+  "  - **new** `js/app.js:1`: `- `eval`: 9`",
+  "- `a-new-rule`: 2, **2 new**",
+  "",
   "## VirusTotal",
   "",
   "- `camera-pip`: uploaded for this scan, no detection: 0 malicious, 1 suspicious, 61 undetected, 0 harmless ([report](https://www.virustotal.com/)).",
@@ -62,6 +68,8 @@ test("a scanned app has its card in short and nothing that blocks it", () => {
     change: "new",
     card: {
       findings: 6,
+      // the card names five of the six, one rule is unknown: no finding is lost
+      kinds: { loopback: 3, other: 3 },
       clamav: "clean",
       osv: "clean",
       yara: "no new match",
@@ -71,6 +79,12 @@ test("a scanned app has its card in short and nothing that blocks it", () => {
     }
   });
   assert.equal(rowOf(pull({ files: [file("apps/camera-pip.json", "MODIFIED")] })).change, "update");
+});
+
+test("a card with a line for each finding gives the same kinds", () => {
+  const lines = "- **new** `eval` in `a.js:1`: `eval(`\n- `eval` in `b.js:2`: `eval(`\n- `__proto__` in `c.js:3`: `x`";
+  const old = card.replace(/- `loopback`[^]*?\n\n/, `${lines}\n\n`).replace("findings 6 (**6 new**)", "findings 3");
+  assert.deepEqual(rowOf(pull({ comments: [comment(old)] })).card.kinds, { eval: 2, other: 1 });
 });
 
 test("a pull request that offers no app to try is left out", () => {
