@@ -124,6 +124,13 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      # Also when an old run is started again by hand: it never signs old entries over newer ones.
+      - name: Stop when main has newer entries, which their own publish run signs
+        run: |
+          git fetch -q origin main
+          git diff --quiet HEAD FETCH_HEAD -- apps revocations.json pages scripts/render-page.sh && exit 0
+          echo "::error::main has moved past ${GITHUB_SHA}. The publish run of its newest commit signs it; to run one now, start publish on main."
+          exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: gh-pages
