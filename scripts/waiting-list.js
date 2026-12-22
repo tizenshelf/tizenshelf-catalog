@@ -47,7 +47,7 @@ const PULLS = `query($owner: String!, $repo: String!, $after: String) {
         author { login }
         files(first: 100) { nodes { path changeType } }
         commits(last: 1) { nodes { commit { oid status { context(name: "review-card") { state } } } } }
-        comments(first: 20) { nodes { author { __typename login } body } }
+        comments(first: 20) { pageInfo { hasNextPage } nodes { author { __typename login } body } }
       }
     }
   }
@@ -181,6 +181,14 @@ async function readPulls(github, at) {
     pulls.push(...pullRequests.nodes);
     after = pullRequests.pageInfo.hasNextPage ? pullRequests.pageInfo.endCursor : null;
   } while (after);
+  // The card can be below any number of other comments: then they are all read.
+  for (const pull of pulls.filter((item) => item.comments.pageInfo?.hasNextPage && !cardOf(item))) {
+    const comments = await github.paginate(github.rest.issues.listComments, { ...at, issue_number: pull.number, per_page: 100 });
+    pull.comments.nodes = comments.map(({ user, body }) => ({
+      author: { __typename: user?.type, login: user?.login.replace(/\[bot\]$/, "") },
+      body: body ?? ""
+    }));
+  }
   // Above the limit the oldest stay: a flood of new pull requests pushes nobody out.
   const all = pulls.map(rowOf).filter(Boolean);
   const rows = all.slice(0, MAX_ROWS);
