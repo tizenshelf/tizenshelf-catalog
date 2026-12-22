@@ -50,15 +50,18 @@ owner's "Approve and deploy". When the update bot proposes that release, the
 `report` workflow checks that the package's build provenance (Sigstore) names
 that workflow at that tag, with this file and hash, and that the owner
 approved the run that it names. Then the update counts as approved by the
-owner, as if he had approved the pull request. Every other rule above still
-holds: the bot's signed commits, only version pins, VirusTotal, the open
-issues and the scanned head. The scan's findings are shown on the card, and
-do not stop it. To pass this, an attacker needs a release that the owner
-deployed, or the owner's account.
+owner, as if he had approved the pull request. These rules still hold: the
+bot's signed commits from its own branch, only app entries, VirusTotal, the
+open issues and the scanned head. The scan's own answer does not stop it. So
+its findings, and a change of a field that is not a version pin, are shown on
+the card and do not wait. To pass this, an attacker needs a release that the
+owner deployed, or the owner's account.
 
 A new app always needs a reviewer. So does a change to `rollout`, and any
-change outside app entries. When an update does not qualify, the comment on
-the pull request lists what blocked it.
+change outside app entries. The one exception is a clean Dependabot update of
+the actions, which also covers the workflows that sign the catalog. See
+[Updates of the actions](owner.md#updates-of-the-actions). When an update does
+not qualify, the comment on the pull request lists what blocked it.
 
 The `report` workflow does the merge, with the TizenShelf GitHub App's token.
 It checks out no pull request code. It merges exactly the scanned head
