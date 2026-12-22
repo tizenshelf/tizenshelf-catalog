@@ -2,7 +2,7 @@
 "use strict";
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { tryMerge, tryDependabot } = require("./merge-pr.js");
+const { tryMerge, tryDependabot, MARKER } = require("./merge-pr.js");
 
 const HEAD = "a".repeat(40);
 const BASE = "b".repeat(40);
@@ -132,6 +132,18 @@ test("an update with a commit by someone else waits for a person and says why", 
   await run();
   assert.deepEqual(names(calls), ["unlabel", "label", "comment"]);
   assert.match(calls[2][1].body, /Not merged without a review[^]*authored and committed by Dependabot/);
+});
+
+test("the merge note is the App's own comment, by login and type", async () => {
+  const other = { author: { id: 9 }, committer: { id: 9 }, commit: { verification: { verified: true }, committer: { date: "2026-12-16T10:00:00Z" } } };
+  const note = (id, login, type) => ({ id, body: MARKER, user: { login, type } });
+  const others = [note(1, "someone", "User"), note(2, "tizenshelf-bot", "User"), note(3, "other[bot]", "Bot")];
+  const first = dependabot({ commits: [other], comments: others });
+  await first.run();
+  assert.equal(first.calls[2][1].comment_id, undefined);
+  const again = dependabot({ commits: [other], comments: [...others, note(4, "tizenshelf-bot[bot]", "Bot")] });
+  await again.run();
+  assert.equal(again.calls[2][1].comment_id, 4);
 });
 
 test("an update whose checks still run is left alone", async () => {

@@ -8,6 +8,8 @@
 const { ownerApproved, blockers, dependabotBlockers, checksPending, MAIN_MOVED } = require("./merge-gate.js");
 
 const MARKER = "<!-- tizenshelf-merge -->";
+// The bot login of the TizenShelf GitHub App (docs/owner.md), which writes the comment below.
+const APP = "tizenshelf-bot[bot]";
 
 /**
  * @param {object} args
@@ -117,7 +119,9 @@ async function explain(github, owner, repo, pullNumber, state, head, reasons) {
   const comments = await github.paginate(github.rest.issues.listComments, {
     owner, repo, issue_number: pullNumber, per_page: 100,
   });
-  const mine = comments.find((comment) => comment.body && comment.body.startsWith(MARKER));
+  const mine = comments.find(
+    ({ body: text, user }) => text?.startsWith(MARKER) && user?.type === "Bot" && user.login === APP
+  );
   if (!mine) await github.rest.issues.createComment({ owner, repo, issue_number: pullNumber, body });
   else if (mine.body !== body) await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
 }
