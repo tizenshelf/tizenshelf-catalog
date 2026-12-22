@@ -316,7 +316,8 @@ jobs:
               const comments = await github.paginate(github.rest.issues.listComments, {
                 owner, repo, issue_number: prNumber, per_page: 100,
               });
-              const mine = comments.find((comment) => comment.body && comment.body.startsWith(marker));
+              const mine = comments.find((comment) => comment.body?.startsWith(marker) &&
+                comment.user?.type === 'Bot' && comment.user.login === 'github-actions[bot]');
               if (mine) {
                 await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
               } else {
