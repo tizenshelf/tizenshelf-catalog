@@ -29,7 +29,11 @@ function statsOf(body) {
   return out;
 }
 
-const verdict = (stats) => (stats.malicious + stats.suspicious > 0 ? "detected" : "clean");
+/** Clean needs an engine that answered: without one there is no analysis, so it is not known. */
+function verdict(stats) {
+  if (stats.malicious + stats.suspicious > 0) return "detected";
+  return stats.undetected + stats.harmless > 0 ? "clean" : "unknown";
+}
 
 /**
  * One call to VirusTotal with the key. A refusal, a server error or a lost connection waits for the
@@ -101,7 +105,8 @@ async function submit(hash, url, io) {
     if (!file || file.sha256 !== hash) return { status: "error", uploaded: true };
     if (attributes.status === "completed") {
       const stats = statsOf({ data: { attributes: { last_analysis_stats: attributes.stats } } });
-      return { status: verdict(stats), stats, uploaded: true };
+      const status = verdict(stats);
+      if (status !== "unknown") return { status, stats, uploaded: true };
     }
   }
   return { status: "unknown", uploaded: true };
