@@ -61,6 +61,13 @@ test("every job that merges pull requests may write workflow files", () => {
   }
 });
 
+// Run again by hand, an old publish must not sign its old entries over newer ones.
+test("publish stops when main has newer files of any path that starts it", () => {
+  const text = fs.readFileSync(path.join(dir, "publish.yml"), "utf8");
+  const paths = JSON.parse(/^ {4}paths: (\[.*\])$/m.exec(text)[1]).map((name) => name.replace(/\/\*\*$/, ""));
+  assert.ok(text.includes(`git diff --quiet HEAD FETCH_HEAD -- ${paths.join(" ")}`));
+});
+
 // An update cleared on an older main does not merge (merge-pr.js); only the bump run makes it
 // again on main. With a paths filter on its push trigger, a merge of anything else left the other
 // cleared updates waiting for the next hourly run.
