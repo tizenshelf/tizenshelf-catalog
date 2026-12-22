@@ -27,19 +27,19 @@ catalog does not name it. A program that reads it must:
 
 A row:
 
-| Field     | What it is                                                                                                                                                                                                                                             |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `pull`    | The number of the pull request                                                                                                                                                                                                                         |
-| `title`   | Its title, at most 120 characters                                                                                                                                                                                                                      |
-| `author`  | The GitHub account that opened it. `ghost` when the account is deleted                                                                                                                                                                                 |
-| `opened`  | When it was opened                                                                                                                                                                                                                                     |
-| `draft`   | `true` while its author still works on it. A draft can be tried                                                                                                                                                                                        |
-| `commit`  | Its newest commit when the list was made                                                                                                                                                                                                               |
-| `id`      | The app's id. Missing with `several` and `name`                                                                                                                                                                                                        |
-| `change`  | `new` or `update`                                                                                                                                                                                                                                      |
-| `card`    | The [review card](review.md#approval-by-the-owner) in short: the number of `findings`, what `clamav`, `osv`, `yara` and the `emulator` said, `virustotal` (or `null` without a result), and `reasons`: up to six sentences on why a person must decide |
-| `entry`   | The [entry](entries.md) at `commit`. Its icon is an address and a hash, as in every entry                                                                                                                                                              |
-| `blocked` | Why the app cannot be tried: a `code` and a `text`                                                                                                                                                                                                     |
+| Field     | What it is                                                                                                                                                                                                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pull`    | The number of the pull request                                                                                                                                                                                                                                                              |
+| `title`   | Its title, at most 120 characters                                                                                                                                                                                                                                                           |
+| `author`  | The GitHub account that opened it. `ghost` when the account is deleted                                                                                                                                                                                                                      |
+| `opened`  | When it was opened                                                                                                                                                                                                                                                                          |
+| `draft`   | `true` while its author still works on it. A draft can be tried                                                                                                                                                                                                                             |
+| `commit`  | Its newest commit when the list was made                                                                                                                                                                                                                                                    |
+| `id`      | The app's id. Missing with `several` and `name`                                                                                                                                                                                                                                             |
+| `change`  | `new` or `update`                                                                                                                                                                                                                                                                           |
+| `card`    | The [review card](review.md#approval-by-the-owner) in short: the number of `findings`, their [`kinds`](#kinds-of-findings), what `clamav`, `osv`, `yara` and the `emulator` said, `virustotal` (or `null` without a result), and `reasons`: up to six sentences on why a person must decide |
+| `entry`   | The [entry](entries.md) at `commit`. Its icon is an address and a hash, as in every entry                                                                                                                                                                                                   |
+| `blocked` | Why the app cannot be tried: a `code` and a `text`                                                                                                                                                                                                                                          |
 
 A row has `entry` or `blocked`, never both. With `entry`, the scan read
 exactly that commit: the entry was valid, and the package had the pinned size
@@ -53,6 +53,34 @@ and hash. That does not mean that the scan found nothing: read `card`.
 | `not-scanned` | There is no review card for its newest commit yet, for example after a push    |
 | `scan-failed` | The scan could not read the entry, the package or the pictures                 |
 | `entry`       | The entry is over 32 KiB, is not JSON, or its `id` is not the name of its file |
+
+### Kinds of findings
+
+`card.kinds` has a number for each kind that the scan found in the package, for
+example `{"loopback":3,"other":1}`. The numbers together are `findings`.
+
+| Kind                | What the scan saw                                          |
+| ------------------- | ---------------------------------------------------------- |
+| `eval`              | `eval` in the code                                         |
+| `new-function`      | A function made from text                                  |
+| `dynamic-code`      | Another way to run text as code                            |
+| `dynamic-require`   | A module loaded by a name that the code computes           |
+| `remote-script`     | A script loaded while the app runs                         |
+| `child-process`     | It starts other programs                                   |
+| `websocket`         | A live connection                                          |
+| `server`            | It opens a port                                            |
+| `loopback`          | The TV's own address                                       |
+| `sdbd`              | The port or the protocol of the TV's debug bridge          |
+| `shared-folder`     | The folder that apps share                                 |
+| `partner-privilege` | A privilege above the public level                         |
+| `background-start`  | A start feature in `config.xml`                            |
+| `obfuscation`       | Code that a person cannot read                             |
+| `native-binary`     | A native program                                           |
+| `binary-data`       | A file that is not text and not a known picture or sound   |
+| `unreadable-config` | A `config.xml` that the scan could not read                |
+| `other`             | A rule that is not in this table, or not named in the card |
+
+What the emulator run found is not here: it is in `emulator` and `reasons`.
 
 A pull request is not in the list when it changes no file in `apps/`, when it
 only deletes an entry, or when it is not for `main`.

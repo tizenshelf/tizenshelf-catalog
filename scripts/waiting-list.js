@@ -13,6 +13,12 @@ const PAGE = 50;
 const ENTRY = /^apps\/([a-z0-9][a-z0-9-]{1,38}[a-z0-9])\.json$/;
 // Reasons that every new app has: they say nothing about this one.
 const USUAL = /^- (This is a new app, so|Only the update bot's pull requests)/;
+// The rules of the scan (packages/catalog-tools/src/scan.ts in tizenshelf/tizenshelf).
+const KINDS = new Set([
+  "eval", "new-function", "dynamic-code", "remote-script", "child-process", "dynamic-require", "websocket", "server",
+  "shared-folder", "sdbd", "loopback", "partner-privilege", "obfuscation", "native-binary", "binary-data",
+  "unreadable-config", "background-start"
+]);
 const CARD = "<!-- tizenshelf-scan -->";
 
 // Why an app cannot be tried. The store has its own words for each code; these are for people.
@@ -56,6 +62,23 @@ function cardOf(pull) {
   return card?.body.includes(`\n_Head ${pull.headRefOid}.`) ? card.body : null;
 }
 
+/**
+ * How many findings of each kind the card lists. Every finding counts: one of an unknown rule, or
+ * one that the card leaves out, is `other`. Older cards have a line for each finding.
+ */
+function kindsOf(card, findings) {
+  const kinds = {};
+  const add = (kind, count) => (kinds[kind] = (kinds[kind] ?? 0) + count);
+  let left = findings;
+  const list = (card.split("\n## Findings\n")[1] ?? "").split("\n## ")[0];
+  for (const [, rule, count] of list.matchAll(/^- (?:\*\*new\*\* )?`([^`]*)`(?:: (\d+)| in )/gm)) {
+    add(KINDS.has(rule) ? rule : "other", Number(count ?? 1));
+    left -= Number(count ?? 1);
+  }
+  if (left > 0) add("other", left);
+  return kinds;
+}
+
 /** The card in short, or null when the scan could not finish (then it has no line of checks). */
 function readCard(card) {
   const line = /^privileges \+.*$/m.exec(card)?.[0].replaceAll("*", "");
@@ -63,8 +86,10 @@ function readCard(card) {
   const check = (name) => plain(line.split(" · ").find((part) => part.startsWith(`${name} `))?.slice(name.length + 1) ?? "unknown", 40);
   const engines = /^- `[^`]*`: .*?(\d+) malicious, (\d+) suspicious,/m.exec(card.split("\n## VirusTotal").at(-1));
   const decision = (card.split("\n## Decision\n")[1] ?? "").split(/\n## |\nSeen, and not a reason/)[0];
+  const findings = Number.parseInt(check("findings"), 10) || 0;
   return {
-    findings: Number.parseInt(check("findings"), 10) || 0,
+    findings,
+    kinds: kindsOf(card, findings),
     clamav: check("ClamAV"),
     osv: check("OSV"),
     yara: check("YARA"),
