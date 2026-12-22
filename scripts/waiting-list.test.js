@@ -169,7 +169,12 @@ function world({ pulls = [pull()], entry = {}, tree, fail, status = 502 } = {}) 
       const pageInfo = { hasNextPage: from + 50 < pulls.length, endCursor: String(from + 50) };
       return { repository: { pullRequests: { totalCount: pulls.length, pageInfo, nodes: pulls.slice(from, from + 50) } } };
     },
-    rest: { git: Object.fromEntries(["createBlob", "createTree", "createCommit", "updateRef", "createRef"].map((name) => [name, write(name)])) }
+    paginate: async (method, { issue_number }) => {
+      assert.equal(method, "listComments");
+      return [...Array.from({ length: 30 }, () => ({ user: { login: "x", type: "User" }, body: "hello" })),
+        { user: { login: "github-actions[bot]", type: "Bot" }, body: issue_number === 1 ? card : "" }];
+    },
+    rest: { issues: { listComments: "listComments" }, git: Object.fromEntries(["createBlob", "createTree", "createCommit", "updateRef", "createRef"].map((name) => [name, write(name)])) }
   };
   github.rest.git.getTree = async () => {
     if (!tree) throw Object.assign(new Error("Not Found"), { status: 404 });
@@ -181,6 +186,17 @@ function world({ pulls = [pull()], entry = {}, tree, fail, status = 502 } = {}) 
   const run = (dir) => update({ ...input, dir, now: () => NOW });
   return { run, input, outputs, wrote, names: () => wrote.map((call) => call.name) };
 }
+
+test("the card is found below any number of comments", async () => {
+  const many = (number) => {
+    const row = pull({ number, files: [file(`apps/app-${number}.json`)] });
+    return { ...row, comments: { nodes: [comment("hello", "x", "User")], pageInfo: { hasNextPage: true } } };
+  };
+  const github = world({ pulls: [many(1), many(2)] });
+  await github.run();
+  const list = JSON.parse(github.wrote[0].tree.find((file) => file.path === "waiting.json").content);
+  assert.deepEqual(list.apps.map((row) => [row.pull, row.blocked?.code]), [[2, "not-scanned"], [1, undefined]]);
+});
 
 test("every page is read, the newest pull request comes first, and a flood pushes nobody out", async () => {
   const pulls = Array.from({ length: MAX_ROWS + 20 }, (_, n) => pull({ number: n + 1, files: [file(`apps/app-${n + 1}.json`)] }));
