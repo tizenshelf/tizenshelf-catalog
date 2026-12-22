@@ -51,7 +51,7 @@ test("one line per waiting update, its reason taken from the card, the switch le
 // the merge itself would say (merge-gate.js blockers), not the card's hope.
 test("a cleared or approved update names what the merge says stops it", () => {
   const cleared = card.replace(/\*\*Not merged[^]*$/, "_It merges next._");
-  const done = { checkRuns: [{ name: "scan", status: "completed", conclusion: "success" }], card: "success" };
+  const done = { checkRuns: [{ name: "required", status: "completed", conclusion: "success" }], card: "success" };
   assert.equal(reasonOf(cleared, blockers({ approved: false, cleared: true, behind: true, ...done })), MAIN_MOVED);
   assert.match(reasonOf(cleared, blockers({ approved: false, cleared: true, behind: false, ...done })), /did not merge: read the merge job/);
   const pending = { checkRuns: [{ name: "gate", status: "queued", conclusion: null }], card: "success" };

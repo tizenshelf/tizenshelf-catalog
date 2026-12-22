@@ -38,7 +38,7 @@ function fake(state) {
     },
   };
   lists.set(github.rest.pulls.listReviews, state.reviews ?? []);
-  lists.set(github.rest.checks.listForRef, state.checks ?? [{ name: "scan", status: "completed", conclusion: "success" }]);
+  lists.set(github.rest.checks.listForRef, state.checks ?? [{ name: "required", status: "completed", conclusion: "success" }]);
   lists.set(github.rest.repos.listCommitStatusesForRef, [{ context: "review-card", state: state.card ?? "success" }]);
   lists.set(github.rest.issues.listComments, []);
   const context = { repo: { owner: "o", repo: "r" }, payload: { repository: { default_branch: "main", owner: { id: 999 } } } };
