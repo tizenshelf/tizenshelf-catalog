@@ -1,6 +1,6 @@
 # Support
 
-- **A problem with an app from the catalog?** Use **Report this app** on the
+- **A problem with an app from the catalog?** Use **Report a problem** on the
   TV. Or use the
   [report form](https://github.com/tizenshelf/tizenshelf-catalog/issues/new/choose).
 - **A problem with the store on the TV?** See
