@@ -10,11 +10,6 @@
 
 <p align="center"><a href="https://tizenshelf.github.io/tizenshelf/apps.html"><img src="https://raw.githubusercontent.com/tizenshelf/tizenshelf/main/site/assets/product/apps.webp" alt="The apps in the catalog: Nuvio, TizenTube, Free My TV, Jellyfin, StremioK, OpenIPTV, Moonlight, FAKE-08 and Twellie."></a></p>
 
-<p align="center">
-<a href="https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/check.yml?branch=main&label=check" alt="Check"></a>
-<a href="LICENSE"><img src="https://img.shields.io/github/license/tizenshelf/tizenshelf-catalog?label=licence" alt="Licence: CC0-1.0"></a>
-</p>
-
 ## Propose an app
 
 Your app must be open source and run on a Samsung TV.
