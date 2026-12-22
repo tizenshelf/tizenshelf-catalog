@@ -1,0 +1,91 @@
+# The list of waiting apps
+
+<https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/waiting/waiting.json>
+lists every open pull request that adds or changes one app. The store's
+section for developers can show all of them with one request. Without the
+list, a TV must ask GitHub several times for each app, and GitHub answers 60
+requests an hour.
+
+**Nobody approved these apps.** The file is not signed, and the signed
+catalog does not name it. A program that reads it must:
+
+- check each `entry` again, as it checks any entry;
+- install a package only when its size and its hash are the ones in the entry;
+- ignore `badge` and `rollout` in the entry: the author of the pull request
+  wrote them;
+- show every text as plain text.
+
+## The format
+
+| Field    | What it is                                                              |
+| -------- | ----------------------------------------------------------------------- |
+| `format` | `1`. It changes when a reader of the old format would read a wrong list |
+| `about`  | One sentence for a person who opens the file                            |
+| `made`   | When the list was made (UTC)                                            |
+| `left`   | How many apps are not in the list because it is full (500)              |
+| `apps`   | The rows, the newest pull request first                                 |
+
+A row:
+
+| Field     | What it is                                                                                                                                                                                                                                             |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pull`    | The number of the pull request                                                                                                                                                                                                                         |
+| `title`   | Its title, at most 120 characters                                                                                                                                                                                                                      |
+| `author`  | The GitHub account that opened it. `ghost` when the account is deleted                                                                                                                                                                                 |
+| `opened`  | When it was opened                                                                                                                                                                                                                                     |
+| `draft`   | `true` while its author still works on it. A draft can be tried                                                                                                                                                                                        |
+| `commit`  | Its newest commit when the list was made                                                                                                                                                                                                               |
+| `id`      | The app's id. Missing with `several` and `name`                                                                                                                                                                                                        |
+| `change`  | `new` or `update`                                                                                                                                                                                                                                      |
+| `card`    | The [review card](review.md#approval-by-the-owner) in short: the number of `findings`, what `clamav`, `osv`, `yara` and the `emulator` said, `virustotal` (or `null` without a result), and `reasons`: up to six sentences on why a person must decide |
+| `entry`   | The [entry](entries.md) at `commit`. Its icon is an address and a hash, as in every entry                                                                                                                                                              |
+| `blocked` | Why the app cannot be tried: a `code` and a `text`                                                                                                                                                                                                     |
+
+A row has `entry` or `blocked`, never both. With `entry`, the scan read
+exactly that commit: the entry was valid, and the package had the pinned size
+and hash. That does not mean that the scan found nothing: read `card`.
+
+| `code`        | When                                                                           |
+| ------------- | ------------------------------------------------------------------------------ |
+| `several`     | It changes more than one file, for example two entries                         |
+| `name`        | The file's name is not a valid app id                                          |
+| `renamed`     | It renames an entry                                                            |
+| `not-scanned` | There is no review card for its newest commit yet, for example after a push    |
+| `scan-failed` | The scan could not read the entry, the package or the pictures                 |
+| `entry`       | The entry is over 32 KiB, is not JSON, or its `id` is not the name of its file |
+
+A pull request is not in the list when it changes no file in `apps/`, when it
+only deletes an entry, or when it is not for `main`.
+
+## How to read it
+
+The address can give an answer that is up to 5 minutes old
+(`cache-control: max-age=300`). It has an `etag`: send it back as
+`If-None-Match`, and an unchanged list costs an empty answer (304).
+
+- After a 429 or any other error, show the last list that you have and its
+  age. Do not ask again for at least 5 minutes, or for as long as
+  `Retry-After` says. Without a list, say so and ask GitHub's API.
+- When `made` is more than 12 hours ago, say that the list is old. The apps in
+  it can still be tried, but the pull request can be closed or changed.
+
+## How it is kept up
+
+The workflow `waiting-list` runs `scripts/waiting-list.js`:
+
+- when `report` has written a review card;
+- when `publish` ends, because a merge takes an app off the list;
+- every hour. This removes a pull request that was closed without a merge.
+
+Each run reads every open pull request again: two requests for 100 of them,
+two for their entries, and three to write. So one place makes the rows, and a
+run that failed needs no repair.
+
+The file has its own branch, `waiting`, so that it can never stop the signed
+catalog on `gh-pages`. Each run replaces the branch with one new commit: it
+keeps no history. When GitHub's API fails, the run fails and the old list
+stays. The "Automation status" issue names the workflow when its last run
+failed or when its schedule stops.
+
+To see what is wrong, read the log of the last `waiting-list` run, then run
+the workflow by hand. The tests are `node --test scripts/waiting-list.test.js`.
