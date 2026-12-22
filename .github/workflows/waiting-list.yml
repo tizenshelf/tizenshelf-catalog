@@ -1,0 +1,47 @@
+name: waiting-list
+
+# Keeps waiting.json on the branch `waiting`: every open pull request that adds or changes one app,
+# for the store's section for developers (scripts/waiting-list.js; docs/waiting-list.md has the
+# format). It starts when report has written a review card, so the list is as new as the card; after
+# publish, because a merge takes an app off the list; and every hour, for a pull request that was
+# closed. It runs from the default branch and reads pull requests through the API only: it checks
+# out, downloads and runs nothing of theirs.
+# When it is red: the published file is still the last good one. Read the error, then run it by hand.
+on:
+  # Never checks out or runs pull request code (see above).
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: [report, publish]
+    types: [completed]
+  schedule:
+    - cron: "31 * * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+# One at a time, and of those that wait only the newest: each run reads everything again.
+concurrency:
+  group: waiting-list
+  cancel-in-progress: false
+
+jobs:
+  list:
+    name: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # replace the branch waiting
+      issues: read # the review cards, which are comments
+      pull-requests: read # the open pull requests
+      statuses: read # which commit a review card is for
+    steps:
+      # The default branch: the script, never a pull request.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          # GitHub's API answers a 5xx now and then: up to three more tries.
+          retries: 3
+          script: |
+            await require('./scripts/waiting-list.js').update({ github, context, core });
