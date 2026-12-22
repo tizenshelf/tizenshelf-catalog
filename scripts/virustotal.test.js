@@ -41,9 +41,9 @@ test("an unknown hash is not known, never clean; odd answers are errors", async 
   const offline = new Error("offline");
   assert.deepEqual(await lookup(HASH, io(offline, offline, offline)), { status: "error" });
   assert.deepEqual(await lookup(HASH, io(reply(200, new Error("not json")))), { status: "error" });
-  // Missing or odd counts read as zero.
+  // Missing or odd counts read as zero, and without one engine's answer there is no analysis.
   assert.deepEqual(await lookup(HASH, io(reply(200, { data: { attributes: { last_analysis_stats: { malicious: "9" } } } }))), {
-    status: "clean",
+    status: "unknown",
     stats: { malicious: 0, suspicious: 0, undetected: 0, harmless: 0 }
   });
 });
@@ -81,6 +81,14 @@ test("an unknown package is uploaded from its public address and its analysis de
     ["https://www.virustotal.com/api/v3/analyses/an-analysis", "k"]
   ]);
   assert.match(summarize(result), /`app`: uploaded for this scan, no detection/);
+});
+
+test("an analysis in which no engine answered is not known, never clean", async () => {
+  const none = { malicious: 0, suspicious: 0, undetected: 0, harmless: 0, timeout: 70 };
+  const listed = reply(200, { data: { attributes: { last_analysis_stats: none } } });
+  assert.equal((await lookupAll({ app: PACKAGE_HASH }, io(listed, file(), queued, analysis("completed", clean)), { app: URL })).status, "clean");
+  const fake = io(listed, file(), queued, ...Array.from({ length: 30 }, () => analysis("completed", none)));
+  assert.equal((await lookupAll({ app: PACKAGE_HASH }, fake, { app: URL })).status, "unknown");
 });
 
 test("an uploaded package that an engine flags is a detection", async () => {
