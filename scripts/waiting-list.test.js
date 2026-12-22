@@ -1,0 +1,181 @@
+// Run with: node --test scripts/
+"use strict";
+const assert = require("node:assert/strict");
+const test = require("node:test");
+const { rowOf, addEntry, update, MAX_ROWS } = require("./waiting-list.js");
+
+const HEAD = "a".repeat(40);
+const NOW = Date.parse("2026-12-22T12:00:00Z");
+
+// Pull request 141's review card, shortened.
+const card = [
+  "<!-- tizenshelf-scan -->",
+  "# Entry `camera-pip`",
+  "",
+  "privileges +5 −0 · hosts +1 −0 · findings 6 (**6 new**) · ClamAV clean · OSV clean · YARA no new match · dynamic **findings** · rebuild no recipe",
+  "",
+  "## Decision",
+  "",
+  "**Needs a person.**",
+  "",
+  "- This is a new app, so a person has to review it first.",
+  "- The dynamic run found: `undeclared-host` at +0 days.",
+  "",
+  "Seen, and not a reason to wait:",
+  "",
+  "- It reaches the home network: `camera.local`.",
+  "",
+  "## VirusTotal",
+  "",
+  "- `camera-pip`: uploaded for this scan, no detection: 0 malicious, 1 suspicious, 61 undetected, 0 harmless ([report](https://www.virustotal.com/)).",
+  "",
+  `_Head ${HEAD}. **Approve this pull request to merge it**: it merges once every check passed._`
+].join("\n");
+
+const comment = (body, login = "github-actions", type = "Bot") => ({ author: { __typename: type, login }, body });
+const file = (path, changeType = "ADDED") => ({ path, changeType });
+const pull = (change = {}) => ({
+  number: 141,
+  title: "build(catalog): add camera-pip",
+  createdAt: "2026-12-14T08:00:00Z",
+  isDraft: false,
+  baseRefName: "main",
+  headRefOid: HEAD,
+  changedFiles: change.files?.length ?? 1,
+  author: { login: "someone" },
+  commits: { nodes: [{ commit: { oid: HEAD, status: { context: { state: "SUCCESS" } } } }] },
+  ...change,
+  files: { nodes: change.files ?? [file("apps/camera-pip.json")] },
+  comments: { nodes: change.comments ?? [comment(card)] }
+});
+const code = (change) => rowOf(pull(change)).blocked?.code;
+
+test("a scanned app has its card in short and nothing that blocks it", () => {
+  assert.deepEqual(rowOf(pull()), {
+    pull: 141,
+    title: "build(catalog): add camera-pip",
+    author: "someone",
+    opened: "2026-12-14T08:00:00Z",
+    draft: false,
+    commit: HEAD,
+    id: "camera-pip",
+    change: "new",
+    card: {
+      findings: 6,
+      clamav: "clean",
+      osv: "clean",
+      yara: "no new match",
+      emulator: "findings",
+      virustotal: { malicious: 0, suspicious: 1 },
+      reasons: ["The dynamic run found: undeclared-host at +0 days."]
+    }
+  });
+  assert.equal(rowOf(pull({ files: [file("apps/camera-pip.json", "MODIFIED")] })).change, "update");
+});
+
+test("a pull request that offers no app to try is left out", () => {
+  assert.equal(rowOf(pull({ files: [file("README.md")] })), null);
+  assert.equal(rowOf(pull({ files: [file("apps/camera-pip.json", "DELETED")] })), null);
+  assert.equal(rowOf(pull({ baseRefName: "other" })), null);
+});
+
+test("an app that cannot be tried says why", () => {
+  assert.equal(code({ files: [file("apps/one.json"), file("apps/two.json")] }), "several");
+  assert.equal(code({ files: [file("apps/one.json"), file("scripts/scan-pr.sh", "MODIFIED")] }), "several");
+  assert.equal(code({ files: [file('apps/a") { x } #.json')] }), "name");
+  assert.equal(code({ files: [file("apps/new-name.json", "RENAMED")] }), "renamed");
+  assert.equal(code({ comments: [comment(card.replace(/^privileges.*$/m, "The artifact could not be fetched"))] }), "scan-failed");
+});
+
+test("only the bot's card for exactly the newest commit counts", () => {
+  // a force push: the card and its status are the old commit's
+  const pushed = "b".repeat(40);
+  assert.equal(code({ headRefOid: pushed }), "not-scanned");
+  assert.equal(code({ headRefOid: pushed, commits: { nodes: [{ commit: { oid: pushed, status: null } }] } }), "not-scanned");
+  assert.equal(code({ comments: [comment(card.replace(HEAD, pushed))] }), "not-scanned");
+  assert.equal(code({ comments: [comment(card, "github-actions", "User")] }), "not-scanned");
+  assert.equal(code({ comments: [comment(card, "another-app")] }), "not-scanned");
+  assert.equal(code({ comments: [comment("a stranger was first", "x", "User"), comment(card)] }), undefined);
+});
+
+test("a deleted account, a draft and a long title with markup are plain, bounded rows", () => {
+  const row = rowOf(pull({ author: null, isDraft: true, title: `<img src=x>\u202e\n${"é".repeat(5000)}` }));
+  assert.equal(row.author, "ghost");
+  assert.equal(row.draft, true);
+  assert.equal(row.blocked, undefined);
+  assert.equal([...row.title].length, 120);
+  assert.match(row.title, /^<img src=x> é+$/);
+});
+
+test("an entry that is not the one the file names is not listed", () => {
+  const row = { id: "camera-pip" };
+  const blob = (text, more) => ({ text, byteSize: text?.length ?? 0, isTruncated: false, ...more });
+  const good = '{"id":"camera-pip","name":"Camera"}';
+  assert.deepEqual(addEntry(row, blob(good)).entry, { id: "camera-pip", name: "Camera" });
+  for (const bad of [null, blob(null), blob("{"), blob("null"), blob('{"id":"nuvio"}'), blob(good, { byteSize: 40000 }), blob(good, { isTruncated: true })]) {
+    const result = addEntry(row, bad);
+    assert.equal(result.blocked.code, "entry");
+    assert.equal(result.entry, undefined);
+  }
+});
+
+// GitHub as update() sees it; `wrote` collects the calls that write, `fail` names one that fails.
+function world({ pulls = [pull()], fail, status = 502 } = {}) {
+  const wrote = [];
+  const write = (name) => async (call) => {
+    if (fail === name) throw Object.assign(new Error(name), { status });
+    wrote.push({ name, ...call });
+    return { data: { sha: `${name}-sha` } };
+  };
+  const github = {
+    graphql: async (query, { after }) => {
+      if (!query.includes("pullRequests")) {
+        if (fail === "entries") throw new Error(fail);
+        const names = [...query.matchAll(/(e\d+): object\(expression: "[0-9a-f]{40}:apps\/([a-z0-9-]+)\.json"/g)];
+        return { repository: Object.fromEntries(names.map(([, name, id]) => [name, { text: JSON.stringify({ id }), byteSize: 20, isTruncated: false }])) };
+      }
+      if (fail === "second page" && after) throw new Error(fail);
+      const from = Number(after ?? 0);
+      const pageInfo = { hasNextPage: from + 50 < pulls.length, endCursor: String(from + 50) };
+      return { repository: { pullRequests: { totalCount: pulls.length, pageInfo, nodes: pulls.slice(from, from + 50) } } };
+    },
+    rest: { git: Object.fromEntries(["createTree", "createCommit", "updateRef", "createRef"].map((name) => [name, write(name)])) }
+  };
+  const run = () =>
+    update({ github, context: { repo: { owner: "tizenshelf", repo: "tizenshelf-catalog" } }, core: { info() {} }, now: () => NOW });
+  return { run, wrote, names: () => wrote.map((call) => call.name) };
+}
+
+test("every page is read, the newest pull request comes first, and a flood pushes nobody out", async () => {
+  const pulls = Array.from({ length: MAX_ROWS + 20 }, (_, n) => pull({ number: n + 1, files: [file(`apps/app-${n + 1}.json`)] }));
+  const github = world({ pulls });
+  await github.run();
+  const [tree, commit, ref] = github.wrote;
+  const list = JSON.parse(tree.tree.find((file) => file.path === "waiting.json").content);
+  assert.equal(list.format, 1);
+  assert.equal(list.apps.length, MAX_ROWS);
+  assert.equal(list.left, 20);
+  assert.equal(list.apps[0].pull, MAX_ROWS);
+  assert.ok(list.apps.every((row) => row.entry.id === row.id && row.id === `app-${row.pull}`));
+  assert.equal(list.made, "2026-12-22T12:00:00.000Z");
+  assert.deepEqual(commit.parents, []);
+  assert.equal(commit.tree, "createTree-sha");
+  assert.deepEqual([ref.name, ref.ref, ref.sha, ref.force], ["updateRef", "heads/waiting", "createCommit-sha", true]);
+  assert.equal(github.wrote.length, 3);
+});
+
+test("an API that fails at any step leaves the published list alone", async () => {
+  const pulls = Array.from({ length: 60 }, (_, n) => pull({ number: n + 1 }));
+  for (const fail of ["second page", "entries", "createTree", "createCommit", "updateRef"]) {
+    const github = world({ pulls, fail });
+    await assert.rejects(github.run(), new RegExp(fail));
+    assert.ok(!github.names().some((name) => name.endsWith("Ref")), fail);
+  }
+});
+
+test("the first run makes the branch", async () => {
+  const github = world({ fail: "updateRef", status: 422 });
+  await github.run();
+  const made = github.wrote.at(-1);
+  assert.deepEqual([made.name, made.ref, made.sha], ["createRef", "refs/heads/waiting", "createCommit-sha"]);
+});
