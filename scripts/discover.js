@@ -11,7 +11,8 @@ const PLACEHOLDER = "0".repeat(40);
 
 /**
  * The roster's --pulls list from GitHub's pull requests: each open one that adds an app, and each
- * closed one that adds an app and was not merged (the owner said no to it).
+ * closed one of this repository that adds an app and was not merged (the owner said no to it).
+ * A closed one from a fork says nothing: anyone can open and close it.
  * `upstreams` maps a pull request number to the source its entry names, when it could be read.
  */
 function addPulls(pulls, upstreams = {}) {
@@ -19,7 +20,7 @@ function addPulls(pulls, upstreams = {}) {
   for (const pr of pulls) {
     const match = /(?:^|\/)add-([a-z0-9-]{3,40})$/.exec(pr.head?.ref ?? "");
     if (!match || !ID.test(match[1])) continue;
-    if (pr.state !== "open" && pr.merged_at) continue;
+    if (pr.state !== "open" && (pr.merged_at || pr.head.repo?.id !== pr.base.repo.id)) continue;
     const upstream = upstreams[pr.number];
     out.push({
       number: pr.number,
