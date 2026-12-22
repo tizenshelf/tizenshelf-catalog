@@ -13,6 +13,8 @@
 #   urgent (urgent.yml wrote to it).
 # - A newer version of the same app replaces the older pull request: it is
 #   closed with a link to the new one.
+# - An app that the default branch no longer lists: its pull request is closed.
+# One app's fault stops no other: the script goes on, names the app at its end and fails then.
 set -euo pipefail
 : "${UPDATE_BOT:?}" "${UPDATE_BOT_ID:?}" "${GH_TOKEN:?}" "${REPO:?}" "${BASE:?}"
 # The owner's account (CODEOWNERS) by its number, as in merge.yml.
@@ -27,36 +29,60 @@ git checkout -q -- apps
 
 remote="https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
 base_sha=$(gh api "repos/$REPO/git/ref/heads/$BASE" --jq .object.sha)
+# The entry files on the default branch: one that is not there was removed, not unreachable.
+gh api "repos/$REPO/contents/apps?ref=$base_sha" --jq '.[].name' > "$work/listed"
 # The bot's open pull requests: number, branch, head commit and the app id of its title.
 gh api --paginate "repos/$REPO/pulls?state=open&base=$BASE&per_page=100" \
   --jq ".[] | select(.user.id == $UPDATE_BOT_ID) |
     \"\(.number) \(.head.ref) \(.head.sha) \(.title | capture(\"^bump\\\\((?<id>[a-z0-9-]+)\\\\): \").id // \"-\")\"" > "$work/open"
+
+# Runs a command for app $1 on its own: when it fails, the app is remembered and the script goes on.
+failed=()
+for_app() {
+  local id=$1 status
+  shift
+  # Not `( ... ) || `, which would switch set -e off inside.
+  set +e
+  (set -e; "$@")
+  status=$?
+  set -e
+  [ "$status" -eq 0 ] || failed+=("$id")
+}
 
 # Prints the entry file $1 as it is at commit $2.
 entry_at() {
   gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/$1?ref=$2"
 }
 
+listed() {
+  grep -qxF "$1.json" "$work/listed"
+}
+
 # This run checks out the commit that started it, which can be older than the default branch:
 # the version it found can already be there (merged from an earlier pull request a moment ago).
 # A pull request of the bot whose entry is the same as on the default branch changes nothing.
-while read -r number branch head id; do
+keep_or_close() {
+  local number=$1 branch=$2 head=$3 id=$4 proposed on_base why=""
   if [ "$id" != - ]; then
-    proposed=$(entry_at "apps/$id.json" "$head")
-    on_base=$(entry_at "apps/$id.json" "$base_sha")
-    if [ "$proposed" = "$on_base" ]; then
-      gh pr close "$number" --repo "$REPO" --delete-branch --comment "$BASE has this version already." >&2
-      continue
+    if listed "$id"; then
+      proposed=$(entry_at "apps/$id.json" "$head")
+      on_base=$(entry_at "apps/$id.json" "$base_sha")
+      [ "$proposed" != "$on_base" ] || why="$BASE has this version already."
+    else
+      why="$BASE does not list this app any more."
+    fi
+    if [ -n "$why" ]; then
+      gh pr close "$number" --repo "$REPO" --delete-branch --comment "$why" >&2
+      return
     fi
   fi
-  echo "$number $branch $head $id"
-done < "$work/open" > "$work/open-left"
+  echo "$number $branch $head $id" >> "$work/open-left"
+}
+: > "$work/open-left"
+while read -r number branch head id; do
+  for_app "$id" keep_or_close "$number" "$branch" "$head" "$id"
+done < "$work/open"
 mv "$work/open-left" "$work/open"
-
-if [ "${#changed[@]}" -eq 0 ]; then
-  echo "Every listed app is already on its newest version."
-  exit 0
-fi
 
 # Commits the entry file to the branch, which starts at the default branch's head. A fresh branch
 # is made under another name first and then moved, so the pull request never shows an empty diff.
@@ -85,15 +111,18 @@ approved() {
     --jq ".[] | select(.user.id == $OWNER_ID and .state == \"APPROVED\" and .commit_id == \"$2\") | .id" | grep -q .
 }
 
-for file in "${changed[@]}"; do
-  id=$(basename "$file" .json)
+offer() {
+  local id=$1 file="apps/$1.json" version on_base branch number="" head old old_head
+  if ! listed "$id"; then
+    echo "$BASE does not list $id any more."
+    return
+  fi
   git apply "$work/$id.json.patch"
   version=$(jq -r '.source.tag // .source.version' "$file")
   on_base=$(entry_at "$file" "$base_sha")
   if [ "$on_base" = "$(cat "$file")" ]; then
     echo "$BASE has $id $version already."
-    git checkout -q -- apps
-    continue
+    return
   fi
   branch="bump/${id}-$(printf '%s' "$version" | tr -c 'A-Za-z0-9._-' '-')"
   read -r number _ head _ < <(awk -v b="$branch" '$2 == b' "$work/open") || true
@@ -126,6 +155,16 @@ for file in "${changed[@]}"; do
           gh pr close "$old" --repo "$REPO" --comment "Replaced by #$number, a newer version of the same app."
       done
   fi
-  number=""
+}
+
+[ "${#changed[@]}" -gt 0 ] || echo "Every listed app is already on its newest version."
+for file in "${changed[@]}"; do
+  id=$(basename "$file" .json)
+  for_app "$id" offer "$id"
   git checkout -q -- apps
 done
+
+if [ "${#failed[@]}" -gt 0 ]; then
+  echo "::error::No update could be offered for: ${failed[*]}"
+  exit 1
+fi
