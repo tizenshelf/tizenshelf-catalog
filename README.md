@@ -1,12 +1,14 @@
 <h1 align="center"><img src="https://raw.githubusercontent.com/tizenshelf/tizenshelf/main/site/assets/mark.svg" width="56" height="56" alt=""><br>TizenShelf catalog</h1>
 
-<p align="center">The signed list of apps that the TizenShelf store installs on Samsung TVs.</p>
+<p align="center">The signed list of apps that the TizenShelf store installs.</p>
 
 <p align="center">
-<a href="https://tizenshelf.github.io/tizenshelf/apps.html"><b>Browse the apps</b></a> ·
+<a href="https://tizenshelf.github.io/tizenshelf/apps.html"><b>See the apps</b></a> ·
 <a href="#propose-an-app"><b>Propose an app</b></a> ·
-<a href="https://github.com/tizenshelf/tizenshelf#install"><b>Get the store</b></a>
+<a href="https://tizenshelf.github.io/tizenshelf/install.html"><b>Get the store</b></a>
 </p>
+
+<p align="center"><a href="https://tizenshelf.github.io/tizenshelf/apps.html"><img src="https://raw.githubusercontent.com/tizenshelf/tizenshelf/main/site/assets/product/apps.webp" alt="The apps in the catalog: Nuvio, TizenTube, Free My TV, Jellyfin, StremioK, OpenIPTV, Moonlight, FAKE-08 and Twellie."></a></p>
 
 <p align="center">
 <a href="https://github.com/tizenshelf/tizenshelf-catalog/actions/workflows/check.yml"><img src="https://img.shields.io/github/actions/workflow/status/tizenshelf/tizenshelf-catalog/check.yml?branch=main&label=check" alt="Check"></a>
@@ -52,7 +54,7 @@ get into the entry.
 **Work on it:** [Contributing](CONTRIBUTING.md) · [For the owner](docs/owner.md) ·
 [Support](SUPPORT.md)
 
-A listed app does something it should not? Choose **Report this app** on the TV, or use the
+A listed app does something it should not? Choose **Report a problem** on the TV, or use the
 [report form](https://github.com/tizenshelf/tizenshelf-catalog/issues/new/choose).
 
 ## Licence
