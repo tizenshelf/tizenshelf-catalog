@@ -48,7 +48,9 @@ test("a certificate that no signing run of ours explains is a problem", () => {
   assert.equal(problem(cert, { ...RUN, path: ".github/workflows/scan.yml" }, REPO), "was made by .github/workflows/scan.yml");
   assert.equal(problem(cert, { ...RUN, head_branch: "evil" }, REPO), "was made on evil");
   assert.match(problem(cert, { ...RUN, head_sha: "0".repeat(40) }, REPO), /^names commit f0723136/);
-  assert.match(problem(cert, { ...RUN, run_started_at: "2026-12-05T12:00:00Z", updated_at: "2026-12-05T12:01:00Z" }, REPO), /issued outside run/);
+  assert.match(problem(cert, { ...RUN, created_at: "2026-12-05T12:00:00Z", updated_at: "2026-12-05T12:01:00Z" }, REPO), /issued outside run/);
+  // A run started again keeps the certificates of its first attempt.
+  assert.equal(problem(cert, { ...RUN, run_started_at: "2026-12-05T12:00:00Z", updated_at: "2026-12-05T12:01:00Z" }, REPO), null);
   assert.equal(problem({ ...cert, runUri: null }, RUN, REPO), "names no workflow run");
   assert.equal(problem({ ...cert, runUri: "https://github.com/evil/fork/actions/runs/1" }, RUN, REPO), "was made by a run of evil/fork");
 });
@@ -67,14 +69,14 @@ test("a timestamp run inside the part read must show up in it", () => {
 });
 
 /** A log of `size` entries: the recorded certificate at `oursAt`, padding elsewhere. */
-function fakeIo({ size, oursAt, run = RUN, timestampRuns = [], failAt = null }) {
+function fakeIo({ size, oursAt, run = RUN, timestampRuns = [], failAt = null, head = Number.MAX_SAFE_INTEGER }) {
   const pad = edited("tizenshelf/tizenshelf-catalog/.github", "xizenshelf/tizenshelf-catalog/.github");
   const saved = [];
   const io = {
     repo: REPO,
     requests: 0,
     ct: async (path) => {
-      if (path === "/ct/v1/get-sth") return { tree_size: size };
+      if (path === "/ct/v1/get-sth") return { tree_size: size, timestamp: head };
       io.requests++;
       const [, start, end] = /start=(\d+)&end=(\d+)/.exec(path).map(Number);
       if (failAt !== null && start <= failAt && failAt <= end) throw new Error("ctfe answered 503");
@@ -110,10 +112,20 @@ test("an unexplained certificate stops the watch before its batch, every time", 
 
 test("a timestamp run the log does not show fails the watch", async () => {
   const timestampRuns = [{ id: 9, conclusion: "success", run_started_at: "2026-12-05T10:52:33.870Z", updated_at: "2026-12-05T10:52:33.870Z" }];
-  const { io } = fakeIo({ size: 600, oursAt: 100, timestampRuns });
+  const { io, saved } = fakeIo({ size: 600, oursAt: 100, timestampRuns });
   const result = await watch(io, { start: "0", now: () => 1796467953870 });
   assert.equal(result.ok, false);
   assert.match(result.lines[0], /no certificate for timestamp\.yml run\(s\) 9/);
+  assert.equal(saved.at(-1), 0, "the next run reads the same part again");
+});
+
+test("a log that stopped growing fails the watch", async () => {
+  const now = () => 1796467953870;
+  const at = (hours) => fakeIo({ size: 600, oursAt: -1, head: now() - hours * 3600000 }).io;
+  assert.equal((await watch(at(1), { start: "600", now })).ok, true);
+  const stopped = await watch(at(7), { start: "600", now });
+  assert.equal(stopped.ok, false);
+  assert.match(stopped.lines[0], /has not grown for 7\.0 hours/);
 });
 
 test("a log that cannot be read, a bad checkpoint or a watch far behind fail loudly", async () => {

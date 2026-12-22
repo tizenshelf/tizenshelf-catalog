@@ -172,11 +172,11 @@ and left the log out, and a signature made inside one of our own runs (its
 certificate names that run). Rekor itself is not searched: its index cannot be
 asked by workflow, and it grows ten times faster than one run can read.
 
-When a certificate has no such run, the log cannot be read, or the watch falls
-more than six hours behind, the run fails and the alarm workflow lists cert-watch
-in its "Automation status" issue. The run's log names the log entries. A batch with an
-unexplained certificate is never passed, so every run fails until it is dealt
-with. If the checkpoint is lost (an Actions cache unused for a week), run the
+When a certificate has no such run, the log cannot be read or has not grown
+for six hours, or the watch falls more than six hours behind, the run fails
+and the alarm workflow lists cert-watch in its "Automation status" issue. The
+run's log names the log entries. A batch with an unexplained certificate is
+never passed, so every run fails until it is dealt with. If the checkpoint is lost (an Actions cache unused for a week), run the
 workflow by hand with `start` set to the last index a run reported, or to `now`.
 An unexplained certificate means someone signed as the catalog outside its
 workflows. Stop the signing workflows (unset `CATALOG_LIVE`), find out how,
