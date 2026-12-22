@@ -58,6 +58,7 @@ how your icon and your screenshots get into the entry.
 | Write or change an entry                      | [Catalog entries](docs/entries.md)                                                                        |
 | Know what happens to your pull request        | [How an app gets in](docs/review.md)                                                                      |
 | Know when an update merges without a reviewer | [What merges alone](docs/merging.md)                                                                      |
+| Read the apps that wait for a review          | [The list of waiting apps](docs/waiting-list.md)                                                          |
 | Check the catalog's signature yourself        | [The catalog's signature](https://tizenshelf.github.io/tizenshelf/docs/trust.html#the-catalogs-signature) |
 | Change the rules, the scripts or a workflow   | [Contributing](CONTRIBUTING.md)                                                                           |
 | Work on it with an AI agent                   | [For agents](AGENTS.md)                                                                                   |
