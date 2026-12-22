@@ -6,7 +6,8 @@ const test = require("node:test");
 const { addPulls, pinFrames, PLACEHOLDER } = require("./discover.js");
 
 test("open and refused pull requests that add an app reach the roster; merged ones do not", () => {
-  const pr = (number, ref, state, merged_at = null) => ({ number, head: { ref }, state, merged_at });
+  const pr = (number, ref, state, merged_at = null) => ({ number, head: { ref, repo: { id: 1 } }, base: { repo: { id: 1 } }, state, merged_at });
+  const fork = (pull, repo) => ({ ...pull, head: { ...pull.head, repo } });
   assert.deepEqual(
     addPulls(
       [
@@ -15,12 +16,17 @@ test("open and refused pull requests that add an app reach the roster; merged on
         pr(3, "discover/add-merged", "closed", "2026-12-01T00:00:00Z"),
         pr(4, "bump/beam-1.2", "open"),
         pr(5, "discover/add-$(id)", "open"),
+        // Closed from a fork, or from one that is gone: nobody's refusal.
+        fork(pr(6, "add-wanted", "closed"), { id: 2 }),
+        fork(pr(7, "add-wanted", "closed"), null),
+        fork(pr(8, "add-offered", "open"), { id: 2 }),
       ],
       { 1: "TAGISWILD/beam-tv" },
     ),
     [
       { number: 1, open: true, id: "beam", upstream: "TAGISWILD/beam-tv" },
       { number: 2, open: false, id: "old-app" },
+      { number: 8, open: true, id: "offered" },
     ],
   );
 });
