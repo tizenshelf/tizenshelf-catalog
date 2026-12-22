@@ -119,6 +119,8 @@ jobs:
       - run: |
           bash .catalog/scripts/pack-tools.sh tizenshelf "$RUNNER_TEMP/tools.tar"
           echo "$(cat .catalog/tools.sha256)  $RUNNER_TEMP/tools.tar" | sha256sum -c -
+      - name: No entry lists a revoked version
+        run: node .catalog/scripts/revoked.js tizenshelf
 
   # The one check the main ruleset requires from this workflow: it fails when any job above failed
   # or was cancelled.

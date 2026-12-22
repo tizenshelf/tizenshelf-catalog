@@ -92,7 +92,7 @@ jobs:
                 ...item.findings.slice(0, 30).map((finding) => `- ${code(finding)}`),
                 '',
                 'Until this issue is closed, the next update pull request for this app needs a person.',
-                'Look at the package; withdraw the version (revocations.json) if it is bad, or close this if the match is wrong.',
+                'Look at the package. If it is bad, revoke the version (revocations.json) and, in the same pull request, move the entry to another version or remove it. Close this if the match is wrong.',
               ].join('\n');
               const same = known.filter((issue) => issue.title === title);
               if (same.some((issue) => issue.body === body)) continue;

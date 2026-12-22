@@ -29,4 +29,6 @@ says what this trusts, and how to check a file yourself.
 
 A harmful app in the catalog is not a vulnerability report. Use **Report
 this app** on the TV, or the report form in the issues. Say if it is urgent.
-A revoked version goes into `revocations.json`. No TV can install it again.
+A revoked version goes into `revocations.json`. The same pull request moves
+the app's entry to another version, or removes the entry. When the catalog is
+published, no TV can install the revoked version again.
