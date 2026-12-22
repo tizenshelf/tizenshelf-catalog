@@ -70,7 +70,10 @@ jobs:
             });
             const hashes = {};
             const urls = {};
-            for (const file of (comparison.data.files ?? []).slice(0, 20)) {
+            const changed = (comparison.data.files ?? []).filter((file) => /^apps\/[^/]+\.json$/.test(file.filename));
+            // None is left out without a word: without this job's answer a person decides.
+            if (changed.length > 20) throw new Error(`${changed.length} entries changed: VirusTotal is asked about 20 at most. Split the pull request.`);
+            for (const file of changed) {
               const id = /^apps\/([a-z0-9][a-z0-9-]{1,38}[a-z0-9])\.json$/.exec(file.filename)?.[1];
               if (!id || !['added', 'modified'].includes(file.status)) continue;
               const content = (await github.rest.repos.getContent({ owner, repo, path: file.filename, ref: run.head_sha })).data;
