@@ -125,9 +125,10 @@ person can still read them.
 Every day, `watch.yml` asks GitHub and npm again about every listed app. An
 owner, a tag's commit, a release file or an npm maintainer can stop matching
 the entry. Then `watch.yml` opens one issue per app, labelled
-`upstream-changed`. It writes nothing to `main`. While that issue is open,
-update pull requests of that app need a reviewer. A reviewer closes the issue
-after a look.
+`upstream-changed`. It does the same when GitHub or npm does not give the
+listed release on two days in a row. It writes nothing to `main`. While that
+issue is open, update pull requests of that app need a reviewer. A reviewer
+closes the issue after a look.
 
 Every week, `rescan.yml` fetches every listed package again. It scans each
 one with ClamAV, with signatures fetched that day, and with the YARA rules.

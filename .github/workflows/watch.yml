@@ -2,8 +2,9 @@ name: watch
 
 # Every day: ask GitHub and npm again about every listed app. When an owner,
 # a tag, a release file or an npm maintainer no longer matches what its entry
-# pins, open (or update) one issue for that entry. It writes nothing to main; an
-# open issue makes the entry's next update pull request need a person (see
+# pins, or its release was not there on two days in a row, open (or update) one
+# issue for that entry (scripts/watch.js). It writes nothing to main; an open
+# issue makes the entry's next update pull request need a person (see
 # report.yml). Closing the issue says a person looked.
 on:
   schedule:
@@ -39,13 +40,30 @@ jobs:
           node-version: 22
       - run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npm ci --ignore-scripts && npm run build
         working-directory: tizenshelf-tools
-      - run: node tizenshelf-tools/packages/catalog-tools/dist/cli.js watch --entries apps --out watch.json
+      # Yesterday's report, when there is one: a release that is not there on one day can be an outage.
+      - id: day
+        run: |
+          TZ=UTC printf 'today=%(%F)T\n' "$EPOCHSECONDS" >> "$GITHUB_OUTPUT"
+          TZ=UTC printf 'yesterday=%(%F)T\n' "$((EPOCHSECONDS - 86400))" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: watch.json
+          key: watch-${{ steps.day.outputs.yesterday }}
+      - run: |
+          [ ! -f watch.json ] || mv watch.json yesterday.json
+          node tizenshelf-tools/packages/catalog-tools/dist/cli.js watch --entries apps --out watch.json
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: watch.json
+          key: watch-${{ steps.day.outputs.today }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: watch-out
-          path: watch.json
+          path: |
+            watch.json
+            yesterday.json
           retention-days: 3
 
   issues:
@@ -54,8 +72,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
+      contents: read
       issues: write # open or update the upstream-changed issue
     steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: watch-out
@@ -66,29 +89,9 @@ jobs:
           retries: 3
           script: |
             const fs = require('fs');
-            const { owner, repo } = context.repo;
-            const report = JSON.parse(fs.readFileSync('out/watch.json', 'utf8'));
-            const code = (text) => '`' + String(text).replace(/[`\r\n]+/g, ' ').slice(0, 200) + '`';
-            const label = 'upstream-changed';
-            const open = await github.paginate(github.rest.issues.listForRepo, {
-              owner, repo, state: 'open', labels: label, per_page: 100,
+            const read = (file) => JSON.parse(fs.readFileSync(`out/${file}`, 'utf8'));
+            const { openIssues } = require(`${process.env.GITHUB_WORKSPACE}/scripts/watch.js`);
+            await openIssues({
+              github, context, core, report: read('watch.json'),
+              yesterday: fs.existsSync('out/yesterday.json') ? read('yesterday.json') : null,
             });
-            for (const item of report.changed) {
-              if (!/^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$/.test(item.id)) continue;
-              const title = `upstream-changed: ${item.id}`;
-              const body = [
-                `The upstream of ${code(item.id)} no longer matches what its entry pins:`,
-                '',
-                ...item.changes.slice(0, 20).map((change) => `- ${code(change)}`),
-                '',
-                'Until this issue is closed, the next update pull request for this app needs a person.',
-                'Close it once you looked and the entry (or the app) is fine.',
-              ].join('\n');
-              const existing = open.find((issue) => issue.title === title);
-              if (existing) {
-                if (existing.body !== body) await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
-              } else {
-                await github.rest.issues.create({ owner, repo, title, body, labels: [label] });
-              }
-            }
-            core.info(`${report.changed.length} changed, ${report.unreachable.length} unreachable`);
