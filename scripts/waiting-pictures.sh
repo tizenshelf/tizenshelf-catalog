@@ -11,7 +11,7 @@ for picture in new/*; do
   # The pictures that are left wait for the next run.
   [ "$SECONDS" -gt 300 ] && break
   name=$(basename "$picture")
-  timeout -s KILL 30 bash scripts/jail.sh unshare --net --map-root-user \
+  bash scripts/jail.sh 30 unshare --net --map-root-user \
     node scripts/waiting-pictures.js "$picture" | head -c 30000 | base64 -d > "$name.part"
   code=${PIPESTATUS[0]}
   if [ "$code" -eq 0 ]; then

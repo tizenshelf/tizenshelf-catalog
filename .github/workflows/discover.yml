@@ -159,7 +159,7 @@ jobs:
             [ "$SECONDS" -gt 2400 ] && break
             "${catalog[@]}" fetch-artifact --entry "$dir/entry.json" --out "work-frames/$id" || continue
             # The package's code runs only in the jail; the frames leave through its stdout.
-            if frames=$(timeout -s KILL 300 bash scripts/jail.sh "${catalog[@]}" frames \
+            if frames=$(bash scripts/jail.sh 300 "${catalog[@]}" frames \
               --entry "$dir/entry.json" --dir "work-frames/$id" --out -); then
               printf '%s\n' "$frames" > "work-frames/$id.json"
               "${catalog[@]}" add-frames --entry "$dir/entry.json" --frames "work-frames/$id.json" \
