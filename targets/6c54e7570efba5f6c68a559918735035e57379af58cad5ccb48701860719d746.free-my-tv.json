@@ -1,0 +1,109 @@
+{
+  "id": "free-my-tv",
+  "name": "Free My TV",
+  "summary": "An ad-free home screen: your apps on one shelf, trending picks and the weather.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "simbasjungles/free-my-tv",
+    "ownerId": 192837953,
+    "tag": "v2.1.0",
+    "asset": "FreeMyTV-tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/simbasjungles/free-my-tv/releases/download/v2.1.0/FreeMyTV-tizen.wgt",
+    "sha256": "6e59a36e3cdb4db62a5cb23b580b6f8789c38af17dd94a037d8e327811b5f26a",
+    "size": 1607920
+  },
+  "author": {
+    "name": "simbasjungles",
+    "confirmed": false,
+    "github": "simbasjungles"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.channel",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-22T07:18:43Z"
+  },
+  "effects": [
+    "home-network"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/simbasjungles/free-my-tv/v1.5.0/tizen/icon.png",
+    "sha256": "e2454917cf8043eb8e8247b785da2919002d4a970600f0fc18ac45e62cca1769",
+    "size": 68167
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/41f884a7feed2d169730940eb4d29207c127ed39/screenshots/free-my-tv/1.jpg",
+      "sha256": "691735d31c1a71b69aa5ccc2c29f2ad3e0d5106e1e63ea1ebeb5b8031dab64c3",
+      "size": 28801,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/41f884a7feed2d169730940eb4d29207c127ed39/screenshots/free-my-tv/2.jpg",
+      "sha256": "4b2eab8fb3869e2ede9a517ad5d7278f25f1e53da48f30616cf595e47a19186b",
+      "size": 28549,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Free My TV is a fast home screen without ads or sponsored rows. Your streaming apps sit on one shelf, with trending picks from the apps you have, the weather and a look that follows the sunset.\n\nOn Samsung TVs it runs as an app; the TV's own home screen stays as it is.",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://freemytv.io",
+    "source": "https://github.com/simbasjungles/free-my-tv",
+    "support": "https://github.com/simbasjungles/free-my-tv/issues"
+  },
+  "tags": [
+    "launcher",
+    "home-screen"
+  ],
+  "released": "2026-12-22",
+  "listed": "2026-12-01",
+  "changes": "Free My TV 2.1: app options, photos from your phone, a What's new screen, a sharp background, Jellyfin on LG, Bluetooth headphones on more TVs, and Home fixes for Fire TV and Yandex TV.\n\nInstall\n- Google TV, Android TV and Fire TV: on 1.3 or newer, Home Settings → Updates installs it, with Android asking first. Or download FreeMyTV.apk below and install it with adb install -r FreeMyTV.apk (the README's The ready APK has the steps). If Google Play Protect holds it, choose More details → Install anyway. If you built Free My TV yourself before, switch back to Original and uninstall it first:…",
+  "languages": [
+    "ar",
+    "cs",
+    "da",
+    "de",
+    "el",
+    "en",
+    "es",
+    "fi",
+    "fr",
+    "hi",
+    "hu",
+    "id",
+    "it",
+    "ja",
+    "ko",
+    "nb",
+    "nl",
+    "pl",
+    "pt",
+    "ro",
+    "ru",
+    "sk",
+    "sv",
+    "th",
+    "tr",
+    "uk",
+    "vi",
+    "zh-CN",
+    "zh-TW"
+  ]
+}
