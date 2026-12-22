@@ -1,8 +1,12 @@
 // Run with: node --test scripts/
 "use strict";
 const assert = require("node:assert/strict");
+const { createHash } = require("node:crypto");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
 const test = require("node:test");
-const { rowOf, addEntry, update, MAX_ROWS } = require("./waiting-list.js");
+const { rowOf, addEntry, collect, update, MAX_ROWS } = require("./waiting-list.js");
 
 const HEAD = "a".repeat(40);
 const NOW = Date.parse("2026-12-22T12:00:00Z");
@@ -19,7 +23,7 @@ const card = [
   "**Needs a person.**",
   "",
   "- This is a new app, so a person has to review it first.",
-  "- The dynamic run found: `undeclared-host` at +0 days.",
+  "- The dynamic run found: `undeclared-host at +0 days`.",
   "",
   "Seen, and not a reason to wait:",
   "",
@@ -74,6 +78,7 @@ test("a scanned app has its card in short and nothing that blocks it", () => {
       osv: "clean",
       yara: "no new match",
       emulator: "findings",
+      emulatorKinds: { "undeclared-host": 1 },
       virustotal: { malicious: 0, suspicious: 1 },
       reasons: ["The dynamic run found: undeclared-host at +0 days."]
     }
@@ -85,6 +90,17 @@ test("a card with a line for each finding gives the same kinds", () => {
   const lines = "- **new** `eval` in `a.js:1`: `eval(`\n- `eval` in `b.js:2`: `eval(`\n- `__proto__` in `c.js:3`: `x`";
   const old = card.replace(/- `loopback`[^]*?\n\n/, `${lines}\n\n`).replace("findings 6 (**6 new**)", "findings 3");
   assert.deepEqual(rowOf(pull({ comments: [comment(old)] })).card.kinds, { eval: 2, other: 1 });
+});
+
+test("the emulator's findings count the clock settings, also past the card's 50 lines", () => {
+  const kinds = (reason, lines = "") => {
+    const text = card.replace(/- The dynamic run found: .*/, reason).replace("## VirusTotal", `${lines}\n## VirusTotal`);
+    return rowOf(pull({ comments: [comment(text)] })).card.emulatorKinds;
+  };
+  const line = "  - `crash` at +0 days: `sdbd at +90 days`";
+  assert.deepEqual(kinds("- The dynamic run found: `crash at +0 days`, `crash at +30 days`, `cpu-hog at +0 days`.", `${line}\n${line}`), { crash: 2, "cpu-hog": 1 });
+  assert.deepEqual(kinds("- The dynamic run found: `a-new-kind at +0 days`."), { other: 1 });
+  assert.deepEqual(kinds("- Something else."), { other: 1 });
 });
 
 test("a pull request that offers no app to try is left out", () => {
@@ -134,7 +150,7 @@ test("an entry that is not the one the file names is not listed", () => {
 });
 
 // GitHub as update() sees it; `wrote` collects the calls that write, `fail` names one that fails.
-function world({ pulls = [pull()], fail, status = 502 } = {}) {
+function world({ pulls = [pull()], entry = {}, tree, fail, status = 502 } = {}) {
   const wrote = [];
   const write = (name) => async (call) => {
     if (fail === name) throw Object.assign(new Error(name), { status });
@@ -146,18 +162,24 @@ function world({ pulls = [pull()], fail, status = 502 } = {}) {
       if (!query.includes("pullRequests")) {
         if (fail === "entries") throw new Error(fail);
         const names = [...query.matchAll(/(e\d+): object\(expression: "[0-9a-f]{40}:apps\/([a-z0-9-]+)\.json"/g)];
-        return { repository: Object.fromEntries(names.map(([, name, id]) => [name, { text: JSON.stringify({ id }), byteSize: 20, isTruncated: false }])) };
+        return { repository: Object.fromEntries(names.map(([, name, id]) => [name, { text: JSON.stringify({ id, ...entry[id] }), byteSize: 20, isTruncated: false }])) };
       }
       if (fail === "second page" && after) throw new Error(fail);
       const from = Number(after ?? 0);
       const pageInfo = { hasNextPage: from + 50 < pulls.length, endCursor: String(from + 50) };
       return { repository: { pullRequests: { totalCount: pulls.length, pageInfo, nodes: pulls.slice(from, from + 50) } } };
     },
-    rest: { git: Object.fromEntries(["createTree", "createCommit", "updateRef", "createRef"].map((name) => [name, write(name)])) }
+    rest: { git: Object.fromEntries(["createBlob", "createTree", "createCommit", "updateRef", "createRef"].map((name) => [name, write(name)])) }
   };
-  const run = () =>
-    update({ github, context: { repo: { owner: "tizenshelf", repo: "tizenshelf-catalog" } }, core: { info() {} }, now: () => NOW });
-  return { run, wrote, names: () => wrote.map((call) => call.name) };
+  github.rest.git.getTree = async () => {
+    if (!tree) throw Object.assign(new Error("Not Found"), { status: 404 });
+    return { data: { tree: tree.map((name) => ({ path: name, type: "blob", sha: `old ${name}` })) } };
+  };
+  const outputs = {};
+  const core = { info() {}, warning() {}, setOutput: (name, value) => void (outputs[name] = value) };
+  const input = { github, context: { repo: { owner: "tizenshelf", repo: "tizenshelf-catalog" } }, core };
+  const run = (dir) => update({ ...input, dir, now: () => NOW });
+  return { run, input, outputs, wrote, names: () => wrote.map((call) => call.name) };
 }
 
 test("every page is read, the newest pull request comes first, and a flood pushes nobody out", async () => {
@@ -192,4 +214,56 @@ test("the first run makes the branch", async () => {
   await github.run();
   const made = github.wrote.at(-1);
   assert.deepEqual([made.name, made.ref, made.sha], ["createRef", "refs/heads/waiting", "createCommit-sha"]);
+});
+
+// Four apps without an icon: a picture on the branch, a new one, a wrong one, one refused before.
+const hash = (letter) => letter.repeat(64);
+const shot = (sha256) => ({ screenshots: [{ url: "https://example.org/1.jpg", sha256 }] });
+const four = {
+  pulls: ["one", "two", "three", "four"].map((id, n) => pull({ number: n + 1, files: [file(`apps/app-${id}.json`)] })),
+  entry: { "app-one": shot(hash("1")), "app-two": shot(hash("2")), "app-three": shot(hash("3")), "app-four": shot(hash("4")) },
+  tree: ["waiting.json", `pictures/${hash("1")}.jpg`, `pictures/${hash("4")}.refused`, `pictures/${hash("9")}.jpg`]
+};
+const small = Buffer.from("ffd8ffc0000b080064006401011100ffda0008010100003f0000ffd9", "hex");
+
+test("the branch keeps its pictures, takes new ones that are right and drops those of apps that left", async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "waiting-"));
+  t.after(() => fs.rmSync(dir, { recursive: true }));
+  fs.writeFileSync(path.join(dir, `${hash("2")}.jpg`), small);
+  fs.writeFileSync(path.join(dir, `${hash("3")}.jpg`), "<html>");
+  fs.writeFileSync(path.join(dir, `${hash("8")}.jpg`), small); // nobody asked for this one
+  const github = world(four);
+  await github.run(dir);
+  const { tree } = github.wrote.find((call) => call.name === "createTree");
+  assert.deepEqual(tree.slice(2).map((entry) => [entry.path, entry.sha]).sort(), [
+    [`pictures/${hash("1")}.jpg`, `old pictures/${hash("1")}.jpg`],
+    [`pictures/${hash("2")}.jpg`, "createBlob-sha"],
+    [`pictures/${hash("4")}.refused`, `old pictures/${hash("4")}.refused`]
+  ]);
+  const { apps } = JSON.parse(tree[1].content);
+  assert.deepEqual(apps.map((row) => row.picture), [undefined, undefined, `pictures/${hash("2")}.jpg`, `pictures/${hash("1")}.jpg`]);
+});
+
+test("without new pictures no browser is asked for, and a wrong one is only left out", async (t) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "waiting-"));
+  const before = process.cwd();
+  process.chdir(dir);
+  t.after(() => {
+    process.chdir(before);
+    fs.rmSync(dir, { recursive: true });
+  });
+  const made = world({ ...four, tree: ["1", "2", "3", "4"].map((n) => `pictures/${hash(n)}.jpg`) });
+  await collect({ ...made.input, fetchFile: () => assert.fail("nothing to fetch") });
+  assert.deepEqual(made.outputs, { draw: "false", new: "false" });
+
+  const svg = Buffer.from("<svg/>");
+  const good = small;
+  const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
+  const entry = { "app-one": shot(sha(good)), "app-two": shot(sha(svg)), "app-three": shot(hash("3")) };
+  const files = [good, svg, good];
+  const github = world({ pulls: four.pulls, entry });
+  await collect({ ...github.input, fetchFile: async () => new Response(files.pop()) });
+  assert.deepEqual(github.outputs, { draw: "true", new: "true" });
+  assert.deepEqual(fs.readdirSync("new"), [sha(good)]);
+  assert.deepEqual(fs.readdirSync("small"), [`${sha(svg)}.refused`]);
 });

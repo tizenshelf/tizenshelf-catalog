@@ -6,6 +6,8 @@ name: waiting-list
 # publish, because a merge takes an app off the list; and every hour, for a pull request that was
 # closed. It runs from the default branch and reads pull requests through the API only: it checks
 # out, downloads and runs nothing of theirs.
+# The job pictures makes a small picture for each app without an icon. It is the only one that
+# decodes a stranger's file, and it cannot write; without it the list goes out all the same.
 # When it is red: the published file is still the last good one. Read the error, then run it by hand.
 on:
   # Never checks out or runs pull request code (see above).
@@ -24,8 +26,66 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  pictures:
+    name: pictures
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+      issues: read # the review cards, which are comments
+      pull-requests: read # the open pull requests
+      statuses: read # which commit a review card is for
+    outputs:
+      new: ${{ steps.collect.outputs.new }}
+    steps:
+      # The default branch: the scripts, never a pull request.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: scripts
+          persist-credentials: false
+      # Which pictures are missing. Most runs end here: no browser is installed for nothing.
+      - id: collect
+        timeout-minutes: 5
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          retries: 3
+          script: |
+            await require('./scripts/waiting-list.js').collect({ github, context, core });
+      # Only for its pinned playwright-core; nothing of it is built.
+      - if: steps.collect.outputs.draw == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tizenshelf/tizenshelf
+          ref: a322843005bbaac8ffd3a42f5a39c61b87ae6b65
+          path: tizenshelf-tools
+          persist-credentials: false
+      # Without --with-deps: the runner has Chrome and so its libraries, and apt has taken 18 minutes.
+      - if: steps.collect.outputs.draw == 'true'
+        timeout-minutes: 6
+        run: |
+          bash "$GITHUB_WORKSPACE/scripts/retry.sh" npm ci --ignore-scripts
+          bash "$GITHUB_WORKSPACE/scripts/retry.sh" npx playwright-core install --only-shell chromium
+        working-directory: tizenshelf-tools
+      # As in scan.yml: Ubuntu 24.04 blocks the jail's user namespaces by default.
+      - if: steps.collect.outputs.draw == 'true'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - if: steps.collect.outputs.draw == 'true'
+        timeout-minutes: 7
+        run: bash scripts/waiting-pictures.sh
+        env:
+          TOOLS: ${{ github.workspace }}/tizenshelf-tools
+      - if: steps.collect.outputs.new == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: small
+          path: small
+          retention-days: 1
+
   list:
     name: list
+    needs: pictures
+    # Also when the pictures failed: then the new apps have none yet.
+    if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -39,6 +99,12 @@ jobs:
         with:
           sparse-checkout: scripts
           persist-credentials: false
+      - if: needs.pictures.outputs.new == 'true'
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: small
+          path: small
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           # GitHub's API answers a 5xx now and then: up to three more tries.
