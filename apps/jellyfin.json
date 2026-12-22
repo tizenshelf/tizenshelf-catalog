@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2026-12-21-1853",
+    "tag": "2026-12-22-1641",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-21-1853/Jellyfin.wgt",
-    "sha256": "c0500ef1ed3d98d9b952cf0d9270318d15fa69c332e5e8dd3b83adc82f28116d",
-    "size": 10768527
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-22-1641/Jellyfin.wgt",
+    "sha256": "1cba17c1d4fd31366b9c6aeafa31855df62bf939a52bd2098615f3da741e39b4",
+    "size": 10768517
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
@@ -72,9 +72,9 @@
     "shows",
     "music"
   ],
-  "released": "2026-12-21",
+  "released": "2026-12-22",
   "listed": "2026-12-01",
-  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/3442d92d65d281b264a13c3337a5d10d21c581c2\n Translated using Weblate (Lithuanian)\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/lt/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
+  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/bc29214382f4c6d19a30286ca55bbd412b61b8b3\n Translated using Weblate (Catalan)\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/ca/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
   "requires": [
     "own-server"
   ]
