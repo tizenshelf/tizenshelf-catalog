@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "simbasjungles/free-my-tv",
     "ownerId": 192837953,
-    "tag": "v2.0.0",
+    "tag": "v2.1.0",
     "asset": "FreeMyTV-tizen.wgt"
   },
   "artifact": {
-    "url": "https://github.com/simbasjungles/free-my-tv/releases/download/v2.0.0/FreeMyTV-tizen.wgt",
-    "sha256": "d419f925504cd1c374334f2aa2eabc93852c9d7bc7ace5600f1ab759e18830cb",
-    "size": 1592946
+    "url": "https://github.com/simbasjungles/free-my-tv/releases/download/v2.1.0/FreeMyTV-tizen.wgt",
+    "sha256": "6e59a36e3cdb4db62a5cb23b580b6f8789c38af17dd94a037d8e327811b5f26a",
+    "size": 1607920
   },
   "author": {
     "name": "simbasjungles",
@@ -39,6 +39,9 @@
     "approvedBy": "human",
     "mergedAt": "2026-12-01T00:00:00Z"
   },
+  "effects": [
+    "home-network"
+  ],
   "icon": {
     "url": "https://raw.githubusercontent.com/simbasjungles/free-my-tv/v1.5.0/tizen/icon.png",
     "sha256": "e2454917cf8043eb8e8247b785da2919002d4a970600f0fc18ac45e62cca1769",
@@ -69,9 +72,9 @@
     "launcher",
     "home-screen"
   ],
-  "released": "2026-12-03",
+  "released": "2026-12-22",
   "listed": "2026-12-01",
-  "changes": "A small clock at the top right, a Schedule theme that darkens the home screen between two times you choose, three levels of background blur, and Hungarian. Picks without a key, from TVmaze. Trakt sign-in with your own client id. Posters with IMDb, Metacritic and Rotten Tomatoes scores through RPDB. The Live TV button can open Samsung TV Plus.",
+  "changes": "Free My TV 2.1: app options, photos from your phone, a What's new screen, a sharp background, Jellyfin on LG, Bluetooth headphones on more TVs, and Home fixes for Fire TV and Yandex TV.\n\nInstall\n- Google TV, Android TV and Fire TV: on 1.3 or newer, Home Settings → Updates installs it, with Android asking first. Or download FreeMyTV.apk below and install it with adb install -r FreeMyTV.apk (the README's The ready APK has the steps). If Google Play Protect holds it, choose More details → Install anyway. If you built Free My TV yourself before, switch back to Original and uninstall it first:…",
   "languages": [
     "ar",
     "cs",
