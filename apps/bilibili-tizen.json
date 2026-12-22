@@ -99,5 +99,6 @@
   "links": {
     "source": "https://github.com/titlog/bilibili-tizen"
   },
-  "released": "2026-12-20"
+  "released": "2026-12-20",
+  "changes": "修复\n\n- 电视待机时应用开着，醒来那一刻推荐、动态等页面有时直接出错误页（其实是请求跨过了待机）。现在当作刚醒来，自动再要一次。\n- 有的电视一直更新不到新版本：开机后很快就开始看视频、一个接一个看，更新检查就一直往后推。现在每次开机或醒来都会先查一次（只取一个很小的清单），有新版本的话等暂停或退出视频再下载。\n- 只有预告花絮、还没有正片的影视（比如还没上映的电影），点开会提示「番剧集数信息不完整」。现在会放第一个预告；一个能放的都没有就说一声。\n\n改进\n\n- 诊断日志里会记下上一次启动走到了哪一步，方便查老版本安装包把更新包标坏的原因。\n\n---\n\nFixed\n\n- With the app left open in standby, pages such as Recommended or Dynamics sometimes showed the error page the moment the TV woke (the request had spanned the standby). The app now treats that as a wake and asks again.\n- Some TVs never got new versions: when videos started soon after launch and ran one after…"
 }
