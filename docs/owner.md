@@ -124,7 +124,8 @@ still shows the old head, run `propose` by hand again.
 The signing workflows build the catalog tools from one pinned tizenshelf commit and use them
 only when the build matches `tools.sha256` byte for byte. To move the pin:
 
-1. Change the commit in `publish.yml`, `timestamp.yml`, `bump.yml` (and the scan workflows).
+1. Change the commit in `publish.yml`, `timestamp.yml`, `bump.yml` (and the scan workflows and
+   `waiting-list.yml`).
 2. On your own computer, check out that commit, run `npm ci --ignore-scripts && npm run build`,
    then `scripts/pack-tools.sh <checkout> tools.tar` from this repository, and write the
    SHA-256 of `tools.tar` into `tools.sha256`.

@@ -5,10 +5,14 @@
 // and never run. Nobody approved these apps: the file is not signed and the catalog never names it.
 "use strict";
 
+const fs = require("node:fs");
+const { sourceOf, isSmallJpeg, fetchSource } = require("./waiting-pictures.js");
+
 const BRANCH = "waiting";
 const README = "The apps that wait for a review; docs/waiting-list.md on main tells more. A workflow replaces this branch.\n";
 const MAX_ROWS = 500;
 const MAX_ENTRY_BYTES = 32 * 1024;
+const MAX_NEW_PICTURES = 40;
 const PAGE = 50;
 const ENTRY = /^apps\/([a-z0-9][a-z0-9-]{1,38}[a-z0-9])\.json$/;
 // Reasons that every new app has: they say nothing about this one.
@@ -19,6 +23,8 @@ const KINDS = new Set([
   "shared-folder", "sdbd", "loopback", "partner-privilege", "obfuscation", "native-binary", "binary-data",
   "unreadable-config", "background-start"
 ]);
+// The kinds of the emulator run (dynamic-run.ts beside it).
+const EMULATOR_KINDS = new Set(["undeclared-host", "remote-script", "cpu-hog", "sdbd", "crash"]);
 const CARD = "<!-- tizenshelf-scan -->";
 
 // Why an app cannot be tried. The store has its own words for each code; these are for people.
@@ -79,6 +85,22 @@ function kindsOf(card, findings) {
   return kinds;
 }
 
+/**
+ * What the emulator run found: for each kind, at how many of its four clock settings. The reason
+ * names every kind; the lines below the run stop after 50.
+ */
+function emulatorKindsOf(card, emulator) {
+  const seen = new Set();
+  const reason = /^- The dynamic run found: (.*)$/m.exec(card)?.[1] ?? "";
+  for (const [, rule, days] of [...reason.matchAll(/`([a-z-]+) at \+(\d+) days`/g), ...card.matchAll(/^ {2}- `([^`]*)` at \+(\d+) days/gm)]) {
+    seen.add(`${EMULATOR_KINDS.has(rule) ? rule : "other"} ${days}`);
+  }
+  if (!seen.size && emulator === "findings") return { other: 1 };
+  const kinds = {};
+  for (const [kind] of [...seen].map((text) => text.split(" "))) kinds[kind] = (kinds[kind] ?? 0) + 1;
+  return kinds;
+}
+
 /** The card in short, or null when the scan could not finish (then it has no line of checks). */
 function readCard(card) {
   const line = /^privileges \+.*$/m.exec(card)?.[0].replaceAll("*", "");
@@ -94,6 +116,7 @@ function readCard(card) {
     osv: check("OSV"),
     yara: check("YARA"),
     emulator: check("dynamic"),
+    emulatorKinds: emulatorKindsOf(card, check("dynamic")),
     virustotal: engines ? { malicious: Number(engines[1]), suspicious: Number(engines[2]) } : null,
     reasons: decision
       .split("\n")
@@ -190,18 +213,94 @@ function render(rows, left, now) {
   return `${JSON.stringify(head).slice(0, -1)},"apps":[\n${lines}\n]}\n`;
 }
 
-/** From github-script in waiting-list.yml. An error at any step leaves the branch as it is. */
-async function update({ github, context, core, now = Date.now }) {
+/** The files in pictures/ on the branch: name to git's blob id. Empty before the first run. */
+async function readPictures(github, at) {
+  try {
+    const { data } = await github.rest.git.getTree({ ...at, tree_sha: BRANCH, recursive: "1" });
+    const files = data.tree.filter((file) => file.type === "blob" && file.path.startsWith("pictures/"));
+    return new Map(files.map((file) => [file.path.slice("pictures/".length), file.sha]));
+  } catch (error) {
+    if (error.status === 404) return new Map();
+    throw error;
+  }
+}
+
+/** The screenshots that the list needs small, by hash. */
+const sourcesOf = (rows) => new Map(rows.map((row) => sourceOf(row.entry)).filter(Boolean).map((shot) => [shot.sha256, shot]));
+
+/**
+ * The first job: fetches the screenshots that have no small picture yet into new/, and names those
+ * that never can have one in small/. The outputs say whether a browser and an artifact are needed.
+ */
+async function collect({ github, context, core, fetchFile }) {
+  const { owner, repo } = context.repo;
+  const at = { owner, repo };
+  const made = await readPictures(github, at);
+  const sources = [...sourcesOf((await readPulls(github, at)).rows).values()].filter(
+    ({ sha256 }) => !made.has(`${sha256}.jpg`) && !made.has(`${sha256}.refused`)
+  );
+  fs.mkdirSync("new", { recursive: true });
+  fs.mkdirSync("small", { recursive: true });
+  let fetched = 0;
+  let refused = 0;
+  for (const shot of sources.slice(0, MAX_NEW_PICTURES)) {
+    try {
+      fs.writeFileSync(`new/${shot.sha256}`, await fetchSource(shot, fetchFile));
+      fetched += 1;
+    } catch (error) {
+      core.warning(`No small picture of ${plain(shot.url, 200)}: ${plain(error.message, 200)}`);
+      if (!error.final) continue;
+      fs.writeFileSync(`small/${shot.sha256}.refused`, `${error.message}\n`);
+      refused += 1;
+    }
+  }
+  core.info(`${sources.length} new pictures: ${fetched} fetched, ${refused} refused.`);
+  core.setOutput("draw", String(fetched > 0));
+  core.setOutput("new", String(fetched + refused > 0));
+}
+
+/** The branch's files for the list's pictures: those it has, and the new ones in `dir` that are right. */
+async function pictureFiles({ github, at, core, rows, dir }) {
+  const made = await readPictures(github, at);
+  const files = [];
+  for (const hash of sourcesOf(rows).keys()) {
+    const has = [`${hash}.jpg`, `${hash}.refused`].find((name) => made.has(name));
+    if (has) {
+      files.push({ path: `pictures/${has}`, mode: "100644", type: "blob", sha: made.get(has) });
+    } else if (fs.existsSync(`${dir}/${hash}.jpg`)) {
+      // From a job that decoded a stranger's file: only a plain small JPEG is taken.
+      const bytes = fs.readFileSync(`${dir}/${hash}.jpg`);
+      if (!isSmallJpeg(bytes)) {
+        core.warning(`${hash}.jpg is not a small JPEG: left out.`);
+        continue;
+      }
+      const { sha } = (await github.rest.git.createBlob({ ...at, content: bytes.toString("base64"), encoding: "base64" })).data;
+      files.push({ path: `pictures/${hash}.jpg`, mode: "100644", type: "blob", sha });
+    } else if (fs.existsSync(`${dir}/${hash}.refused`)) {
+      files.push({ path: `pictures/${hash}.refused`, mode: "100644", type: "blob", content: "No small picture can be made of it.\n" });
+    }
+  }
+  return files;
+}
+
+/** The second job. An error at any step leaves the branch as it is. */
+async function update({ github, context, core, dir = "small", now = Date.now }) {
   const { owner, repo } = context.repo;
   const at = { owner, repo };
   const { rows, left, open } = await readPulls(github, at);
+  const pictures = await pictureFiles({ github, at, core, rows, dir });
+  const paths = new Set(pictures.map((file) => file.path));
+  for (const row of rows) {
+    const path = `pictures/${sourceOf(row.entry)?.sha256}.jpg`;
+    if (paths.has(path)) row.picture = path;
+  }
   const text = render(rows, left, now());
   const tried = rows.filter((row) => !row.blocked).length;
-  core.info(`${open} open pull requests, ${rows.length} rows, ${tried} can be tried, ${Buffer.byteLength(text)} bytes.`);
+  core.info(`${open} open pull requests, ${rows.length} rows, ${tried} can be tried, ${pictures.length} pictures, ${Buffer.byteLength(text)} bytes.`);
 
   // A commit without a parent, so the branch keeps no history. It becomes public with the last call.
   const file = (path, content) => ({ path, mode: "100644", type: "blob", content });
-  const tree = await github.rest.git.createTree({ ...at, tree: [file("README.md", README), file("waiting.json", text)] });
+  const tree = await github.rest.git.createTree({ ...at, tree: [file("README.md", README), file("waiting.json", text), ...pictures] });
   const message = `waiting: ${rows.length} pull requests`;
   const { sha } = (await github.rest.git.createCommit({ ...at, message, tree: tree.data.sha, parents: [] })).data;
   try {
@@ -213,4 +312,4 @@ async function update({ github, context, core, now = Date.now }) {
   }
 }
 
-module.exports = { rowOf, addEntry, update, MAX_ROWS };
+module.exports = { rowOf, addEntry, collect, update, MAX_ROWS };

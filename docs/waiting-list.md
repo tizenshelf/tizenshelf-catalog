@@ -27,19 +27,20 @@ catalog does not name it. A program that reads it must:
 
 A row:
 
-| Field     | What it is                                                                                                                                                                                                                                                                                  |
-| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pull`    | The number of the pull request                                                                                                                                                                                                                                                              |
-| `title`   | Its title, at most 120 characters                                                                                                                                                                                                                                                           |
-| `author`  | The GitHub account that opened it. `ghost` when the account is deleted                                                                                                                                                                                                                      |
-| `opened`  | When it was opened                                                                                                                                                                                                                                                                          |
-| `draft`   | `true` while its author still works on it. A draft can be tried                                                                                                                                                                                                                             |
-| `commit`  | Its newest commit when the list was made                                                                                                                                                                                                                                                    |
-| `id`      | The app's id. Missing with `several` and `name`                                                                                                                                                                                                                                             |
-| `change`  | `new` or `update`                                                                                                                                                                                                                                                                           |
-| `card`    | The [review card](review.md#approval-by-the-owner) in short: the number of `findings`, their [`kinds`](#kinds-of-findings), what `clamav`, `osv`, `yara` and the `emulator` said, `virustotal` (or `null` without a result), and `reasons`: up to six sentences on why a person must decide |
-| `entry`   | The [entry](entries.md) at `commit`. Its icon is an address and a hash, as in every entry                                                                                                                                                                                                   |
-| `blocked` | Why the app cannot be tried: a `code` and a `text`                                                                                                                                                                                                                                          |
+| Field     | What it is                                                                                                                                                                                                                                                                                                                         |
+| --------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `pull`    | The number of the pull request                                                                                                                                                                                                                                                                                                     |
+| `title`   | Its title, at most 120 characters                                                                                                                                                                                                                                                                                                  |
+| `author`  | The GitHub account that opened it. `ghost` when the account is deleted                                                                                                                                                                                                                                                             |
+| `opened`  | When it was opened                                                                                                                                                                                                                                                                                                                 |
+| `draft`   | `true` while its author still works on it. A draft can be tried                                                                                                                                                                                                                                                                    |
+| `commit`  | Its newest commit when the list was made                                                                                                                                                                                                                                                                                           |
+| `id`      | The app's id. Missing with `several` and `name`                                                                                                                                                                                                                                                                                    |
+| `change`  | `new` or `update`                                                                                                                                                                                                                                                                                                                  |
+| `card`    | The [review card](review.md#approval-by-the-owner) in short: the number of `findings`, their [`kinds`](#kinds-of-findings), what `clamav`, `osv`, `yara` and the `emulator` said, [`emulatorKinds`](#kinds-of-findings), `virustotal` (or `null` without a result), and `reasons`: up to six sentences on why a person must decide |
+| `entry`   | The [entry](entries.md) at `commit`. Its icon is an address and a hash, as in every entry                                                                                                                                                                                                                                          |
+| `picture` | For an app without an icon: the path of a small picture of its first screenshot, on the same branch. Missing when there is none                                                                                                                                                                                                    |
+| `blocked` | Why the app cannot be tried: a `code` and a `text`                                                                                                                                                                                                                                                                                 |
 
 A row has `entry` or `blocked`, never both. With `entry`, the scan read
 exactly that commit: the entry was valid, and the package had the pinned size
@@ -80,7 +81,40 @@ example `{"loopback":3,"other":1}`. The numbers together are `findings`.
 | `unreadable-config` | A `config.xml` that the scan could not read                |
 | `other`             | A rule that is not in this table, or not named in the card |
 
-What the emulator run found is not here: it is in `emulator` and `reasons`.
+`card.emulatorKinds` has what the scan saw when the app ran in the emulator, for
+example `{"crash":3}`. The emulator runs the app at four clock settings (now,
+and 30, 90 and 365 days ahead), and the number says at how many of them it was
+seen. It is `{}` when nothing was found.
+
+| Kind              | What the emulator saw                          |
+| ----------------- | ---------------------------------------------- |
+| `undeclared-host` | It asked a host that the entry does not name   |
+| `remote-script`   | It loaded a script from the internet           |
+| `cpu-hog`         | It kept the processor busy                     |
+| `sdbd`            | It talked to the port of the TV's debug bridge |
+| `crash`           | It or its service crashed                      |
+| `other`           | A kind that is not in this table               |
+
+## The small pictures
+
+`https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/waiting/` and
+the row's `picture` give a JPEG of at most 300 pixels a side and 16 KiB. Its
+name is the hash of the screenshot, so one name always has the same picture.
+
+A screenshot is a stranger's file. The job `pictures` therefore cannot write
+anything:
+
+1. It fetches each screenshot that has no small picture yet. It takes only a
+   PNG or JPEG of at most 1 MiB and 4096 pixels a side with the hash in the
+   entry.
+2. A browser draws it small. Each picture has a browser and a jail of its own
+   (`scripts/jail.sh`), without a network, for at most 30 seconds.
+
+The job `list` does not decode a picture. It takes only a plain JPEG of the
+right size, under the name of a screenshot that the list needs. A picture that
+cannot be made has a mark, `<hash>.refused`, and is not tried again. When
+an app leaves the list, its picture leaves the branch. The log of `pictures`
+names each picture that was left out and why.
 
 A pull request is not in the list when it changes no file in `apps/`, when it
 only deletes an entry, or when it is not for `main`.
@@ -106,8 +140,10 @@ The workflow `waiting-list` runs `scripts/waiting-list.js`:
 - every hour. This removes a pull request that was closed without a merge.
 
 Each run reads every open pull request again: two requests for 100 of them,
-two for their entries, and three to write. So one place makes the rows, and a
-run that failed needs no repair.
+two for their entries, one for the pictures on the branch, and three to write.
+So one place makes the rows, and a run that failed needs no repair. The job
+`pictures` reads the same first. It installs a browser only when a picture is
+new, and the list goes out also when that job fails.
 
 The file has its own branch, `waiting`, so that it can never stop the signed
 catalog on `gh-pages`. Each run replaces the branch with one new commit: it
@@ -116,4 +152,4 @@ stays. The "Automation status" issue names the workflow when its last run
 failed or when its schedule stops.
 
 To see what is wrong, read the log of the last `waiting-list` run, then run
-the workflow by hand. The tests are `node --test scripts/waiting-list.test.js`.
+the workflow by hand. The tests are `node --test scripts/waiting-*.test.js`.
