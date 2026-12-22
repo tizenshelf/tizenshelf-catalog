@@ -190,7 +190,10 @@ Moved: [What merges alone](merging.md#urgent-versions).
 ## Report a problem and revocations
 
 Open an issue with the "Report an app" form. A version that proves unsafe
-goes into `revocations.json` and into the entry's `revoked` list.
+goes into `revocations.json` and into the entry's `revoked` list. In the same
+pull request, move the entry to another version, or remove the entry. The
+`publish` workflow does not sign a catalog that lists a revoked version, so
+the `check` workflow refuses a pull request that leaves one listed.
 
 - The catalog publishes the list as a signed part of the catalog, the target
   `revocations.json`.
