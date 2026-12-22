@@ -48,16 +48,16 @@ while IFS=$'\t' read -r status file; do
     # Three minutes per clock setting, as the plan says. The package's code runs in the jail
     # (scripts/jail.sh); the result leaves through its stdout into a shell variable and is written
     # to disk only after the jail is gone, so no process of the package can touch the file.
-    # SIGKILL at once: the run inside is the jail's init, which ignores SIGTERM, and on the runner
-    # a SIGTERM ended nothing (only the SIGKILL 30 s later did). A killed unshare takes the whole
-    # jail with it (--kill-child).
-    result=$(timeout -s KILL "$ENTRY_LIMIT" bash scripts/jail.sh \
+    # At the limit it uses SIGKILL at once: the run inside is the jail's init, which ignores SIGTERM,
+    # and on the runner a SIGTERM ended nothing (only the SIGKILL 30 s later did). A killed unshare
+    # takes the whole jail with it (--kill-child).
+    result=$(bash scripts/jail.sh "$ENTRY_LIMIT" \
       "${catalog[@]}" dynamic-run --entry "$file" --dir "work-dynamic/$id/pkg" --duration-ms 180000 --out - \
       2> "work-dynamic/$id/run.log")
     status=$?
     if [ "$status" -eq 0 ]; then
       printf '%s\n' "$result" > "$OUT/$id.json"
-    elif [ "$status" -eq 124 ] || [ "$status" -eq 137 ]; then
+    elif [ "$status" -eq 137 ]; then
       echo "dynamic run of $id did not finish within $ENTRY_LIMIT s"
     else
       echo "dynamic run of $id failed"
