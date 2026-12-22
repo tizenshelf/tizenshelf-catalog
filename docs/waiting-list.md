@@ -112,7 +112,7 @@ anything:
 
 The job `list` does not decode a picture. It takes only a plain JPEG of the
 right size, under the name of a screenshot that the list needs. A picture that
-cannot be made has a mark, `<hash>.refused`, and is not tried again. When
+cannot be made, or is nearly empty, has a mark, `<hash>.refused`, and is not tried again. When
 an app leaves the list, its picture leaves the branch. The log of `pictures`
 names each picture that was left out and why.
 
