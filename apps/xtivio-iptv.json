@@ -58,5 +58,6 @@
     "homepage": "https://xtivio.vip",
     "source": "https://github.com/xtivio/xtivio-iptv"
   },
-  "released": "2026-12-15"
+  "released": "2026-12-15",
+  "changes": "First Windows release, updated sports screen, added multiview for Windows, Android and FireTV including an experimental multiview feature for one connection services, other minor fixes and tweaks\n\nSHA-256\n\n```\n466e588bf70d78a0af831fcf1971bd55c0743771fa83557025e8fb49af911ac6  xtivio-1.0.15.apk\n37624e78864ff376a5b354e1fce6a508a65ab6053192dbfb1e79afb3ee6b7fbc  xtivio-1.0.15.wgt\n4829bedcd01d954e1ac3ca4a005cfca9cb750519faee9f93a7df00ba95f176db  xtivio-1.0.15-720.ipk\ne092f06ed4f929883ebfb59cced3de2867b5883fddfdd3936149c408a4a6149b  xtivio-1.0.15-1080.ipk…"
 }
