@@ -11,7 +11,8 @@
 // certificate names, and the certificate must be issued while that run ran. Every timestamp.yml
 // run that succeeded inside the part of the log read must show up there, or the log read is not
 // the one Fulcio writes to. The checkpoint (the next log index) is written after every checked
-// batch; a batch with a problem is not passed, so every later run reports it again.
+// batch; a batch with a problem is not passed, and a part read that misses a run is read again, so
+// every later run reports it again. A log whose head is over six hours old fails too.
 // Usage: node scripts/cert-watch.js CHECKPOINT_FILE (environment: GH_TOKEN, GITHUB_REPOSITORY,
 // START to begin a lost checkpoint at a log index or at "now").
 "use strict";
@@ -129,7 +130,8 @@ function problem(cert, run, repo) {
   if (!WORKFLOWS.includes(run.path)) return "was made by " + run.path;
   if (run.head_branch !== "main") return "was made on " + run.head_branch;
   if (cert.commit !== run.head_sha) return "names commit " + cert.commit + ", run " + match[2] + " ran " + run.head_sha;
-  const from = Date.parse(run.run_started_at) - SKEW_MS;
+  // From its creation: a run started again keeps the certificates of its first attempt.
+  const from = Date.parse(run.created_at) - SKEW_MS;
   const to = Date.parse(run.updated_at) + SKEW_MS;
   if (cert.timestamp < from || cert.timestamp > to) return "was issued outside run " + match[2];
   return null;
@@ -182,6 +184,11 @@ async function watch(io, { start, now, budgetMs = BUDGET_MS }) {
   // Kept from the start: a watch begun at "now", or one stopped by its first batch, still leaves
   // the next run a place to begin (else every scheduled run fails with no checkpoint).
   io.save(next);
+  const headHours = (now() - sth.timestamp) / 3600000;
+  if (!(headHours <= MAX_LAG_HOURS)) {
+    lines.push(`The log has not grown for ${headHours.toFixed(1)} hours: Fulcio may write to another log now.`);
+    return { ok: false, lines, next };
+  }
   const firstIndex = next;
   const started = io.started ?? now();
   const seen = new Set();
@@ -220,11 +227,13 @@ async function watch(io, { start, now, budgetMs = BUDGET_MS }) {
   if (checked > 0) {
     const missing = unseen(await io.timestampRuns(firstTime), seen, firstTime, lastTime);
     if (missing.length) {
+      // The next run must read this part again, or it would pass without the missing certificate.
+      io.save(firstIndex);
       lines.push(
         `The log shows no certificate for timestamp.yml run(s) ${missing.map((run) => run.id).join(", ")}, ` +
           "which signed in the part read: it is not the log Fulcio writes to, or it is incomplete."
       );
-      return { ok: false, lines, next };
+      return { ok: false, lines, next: firstIndex };
     }
   }
   const lagHours = lastTime === null ? 0 : (now() - lastTime) / 3600000;
