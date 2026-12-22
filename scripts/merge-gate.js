@@ -99,6 +99,8 @@ function ownerApproved(reviews, ownerId, head) {
 
 // The dynamic run may fail on its own (continue-on-error); the review card then says it did not happen.
 const MAY_FAIL = ["dynamic"];
+// The checks that the main ruleset requires. The App that merges is not held by the ruleset.
+const REQUIRED_CHECKS = ["required"];
 
 /**
  * What still stops a merge of a head commit: a check run that has not finished or did not pass, or
@@ -115,6 +117,11 @@ function mergeBlockers({ checkRuns, card }) {
     if (run.status !== "completed") reasons.push("The check " + name(run) + " has not finished: the merge is tried again when it finishes.");
     else if (!["success", "neutral", "skipped"].includes(run.conclusion) && !MAY_FAIL.includes(run.name)) {
       reasons.push("The check " + name(run) + " did not pass: a fix is a new head, which needs a new approval.");
+    }
+  }
+  for (const required of REQUIRED_CHECKS) {
+    if (checkRuns.length && !checkRuns.some((run) => run.name === required)) {
+      reasons.push("The check `" + required + "` has not run on this commit yet: the merge is tried again when it finishes.");
     }
   }
   if (card !== "success") reasons.push("No review card was posted for this commit yet: the merge is tried again when the scan reports.");
@@ -145,8 +152,6 @@ function blockers({ approved, cleared, behind, checkRuns, card }) {
 
 // Dependabot's account. It updates only the actions that the workflows use (.github/dependabot.yml).
 const DEPENDABOT_ID = 49699333;
-// The checks that the main ruleset requires.
-const REQUIRED_CHECKS = ["required"];
 
 /**
  * What stops a Dependabot pull request from merging without a review; empty when nothing does.

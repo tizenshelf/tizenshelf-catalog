@@ -127,13 +127,16 @@ test("only the owner's latest review, approving exactly the head, counts", () =>
 
 test("a merge waits for every check and the review card; only the dynamic run may fail", () => {
   const ok = (name) => ({ name, status: "completed", conclusion: "success" });
-  assert.deepEqual(mergeBlockers({ checkRuns: [ok("scan"), ok("yara")], card: "success" }), []);
+  assert.deepEqual(mergeBlockers({ checkRuns: [ok("required"), ok("scan")], card: "success" }), []);
+  assert.deepEqual(mergeBlockers({ checkRuns: [ok("scan")], card: "success" }), [
+    "The check `required` has not run on this commit yet: the merge is tried again when it finishes.",
+  ]);
   assert.deepEqual(
-    mergeBlockers({ checkRuns: [ok("scan"), { name: "dynamic", status: "completed", conclusion: "failure" }], card: "success" }),
+    mergeBlockers({ checkRuns: [ok("required"), { name: "dynamic", status: "completed", conclusion: "failure" }], card: "success" }),
     []
   );
   const reasons = mergeBlockers({
-    checkRuns: [{ name: "gate", status: "in_progress", conclusion: null }, { name: "y`ara\n", status: "completed", conclusion: "failure" }],
+    checkRuns: [ok("required"), { name: "gate", status: "in_progress", conclusion: null }, { name: "y`ara\n", status: "completed", conclusion: "failure" }],
     card: undefined,
   });
   assert.deepEqual(reasons, [
@@ -148,7 +151,7 @@ test("a merge waits for every check and the review card; only the dynamic run ma
 
 // The card and the list of waits said "merges next" for an update the merge would not take.
 test("what stops a merge: the approval, then a main that moved under a cleared update, then checks", () => {
-  const done = { checkRuns: [{ name: "scan", status: "completed", conclusion: "success" }], card: "success" };
+  const done = { checkRuns: [{ name: "required", status: "completed", conclusion: "success" }], card: "success" };
   assert.deepEqual(blockers({ approved: false, cleared: false, behind: false, ...done }), [WAITS_FOR_OWNER]);
   assert.deepEqual(blockers({ approved: false, cleared: true, behind: true, ...done }), [MAIN_MOVED]);
   assert.deepEqual(blockers({ approved: true, cleared: false, behind: true, ...done }), []);
