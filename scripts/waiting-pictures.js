@@ -8,6 +8,8 @@ const { createHash } = require("node:crypto");
 
 const SIDE = 300;
 const MAX_SMALL_BYTES = 16 * 1024;
+// Under this, a small picture is one colour with a line of text: the store's letters say more.
+const MIN_SMALL_BYTES = 2100;
 const MAX_SOURCE_BYTES = 1024 * 1024;
 const MAX_SOURCE_SIDE = 4096;
 
@@ -117,7 +119,9 @@ async function shrink(path) {
   try {
     const { type } = readHeader(bytes);
     const small = await page.evaluate(draw, { data: bytes.toString("base64"), type, side: SIDE, limit: MAX_SMALL_BYTES });
-    process.stdout.write(withoutProfile(Buffer.from(small, "base64")).toString("base64"));
+    const jpeg = withoutProfile(Buffer.from(small, "base64"));
+    if (jpeg.length < MIN_SMALL_BYTES) throw new Error("nearly empty");
+    process.stdout.write(jpeg.toString("base64"));
   } catch (error) {
     console.error(String(error.message).split("\n")[0].slice(0, 200));
     process.exitCode = 3;

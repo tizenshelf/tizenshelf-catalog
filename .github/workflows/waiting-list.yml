@@ -74,7 +74,8 @@ jobs:
         run: bash scripts/waiting-pictures.sh
         env:
           TOOLS: ${{ github.workspace }}/tizenshelf-tools
-      - if: steps.collect.outputs.new == 'true'
+      # Also when one picture made the step before red: the others are good.
+      - if: ${{ !cancelled() && steps.collect.outputs.new == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: small
@@ -85,7 +86,7 @@ jobs:
     name: list
     needs: pictures
     # Also when the pictures failed: then the new apps have none yet.
-    if: always()
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

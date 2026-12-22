@@ -5,6 +5,7 @@
 # Environment: TOOLS (a tizenshelf checkout with its dependencies). Fails when the browser does not start.
 set -uo pipefail
 mkdir -p small
+failed=0
 for picture in new/*; do
   [ -f "$picture" ] || continue
   # The pictures that are left wait for the next run.
@@ -18,7 +19,9 @@ for picture in new/*; do
     continue
   fi
   rm -f "$name.part"
-  [ "$code" -eq 1 ] && { echo "::error::The browser did not start."; exit 1; }
+  # Not refused, and the others go on: one picture that ends the browser badly must not stop them all.
+  [ "$code" -eq 1 ] && { echo "::error::The browser did not start for $name."; failed=1; continue; }
   echo "::warning::$name cannot be drawn (exit $code)."
   echo "It cannot be drawn." > "small/$name.refused"
 done
+exit "$failed"
