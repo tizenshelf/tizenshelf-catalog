@@ -102,7 +102,7 @@ const release = ({ files = ["apps/tizenshelf.json"], url = URL, sha256 = SHA, at
         getCommit: async () => ({ data: { files: files.map((filename) => ({ filename })) } }),
         getContent: async ({ path, ref }) => {
           assert.equal(path, "apps/tizenshelf.json");
-          assert.equal(ref, "c1");
+          assert.match(ref, /^c[1-3]$/);
           return { data: { content: entry } };
         },
       },
@@ -123,16 +123,24 @@ test("an own release the owner deployed counts as approved, re-checked from the 
   const facts = release();
   assert.equal(await ownReleaseDeployed(facts), true);
   assert.deepEqual(facts.seen, [{ url: URL, tag: TAG, asset: ASSET, sha256: SHA }]);
-  // In the history: the bot merged it with no review, after `since`.
-  const node = (oid) => ({ oid, associatedPullRequests: { nodes: [pull()] } });
+  // In the history: the bot merged each with no review. Asked for: c3, still on its way to the TVs,
+  // and c2, the newest that every TV has.
+  const now = Date.parse("2026-12-22T12:00:00Z");
+  const node = (oid, committedDate) => ({ oid, committedDate, associatedPullRequests: { nodes: [pull()] } });
   const github = {
     ...facts.github,
     graphql: async () => ({
-      repository: { databaseId: 5, object: { history: { nodes: [node("c1"), node("s"), node("c0")], pageInfo: { hasNextPage: false } } } },
+      repository: { databaseId: 5, object: { history: { nodes: [node("c3", "2026-12-19T12:00:01Z"), node("c2", "2026-12-19T12:00:00Z"), node("c1", "2026-12-18T12:00:00Z")], pageInfo: { hasNextPage: false } } } },
     }),
   };
-  const ask = { github, attest: facts.attest, owner: "o", repo: "r", sha: HEAD, branch: "main", ownerId: OWNER, since: "s" };
-  assert.deepEqual(await approvedCommits(ask), ["c1"]);
+  const ask = { github, attest: facts.attest, owner: "o", repo: "r", sha: HEAD, branch: "main", ownerId: OWNER, since: "s", now };
+  assert.deepEqual(await approvedCommits(ask), ["c3", "c2"]);
+  assert.equal(facts.seen.length, 3, "c1 is not asked for");
+  // A release that is gone stops the publish only while it is on its way to the TVs.
+  const gone = async () => { throw new Error("404"); };
+  await assert.rejects(approvedCommits({ ...ask, attest: gone }), /404/);
+  assert.deepEqual(await approvedCommits({ ...ask, attest: gone, now: now + 1000 }), []);
+  assert.deepEqual(await approvedCommits({ ...ask, since: "c2" }), ["c3"]);
 });
 
 test("an own release without every proof does not", async () => {

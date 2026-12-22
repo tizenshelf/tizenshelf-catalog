@@ -15,6 +15,8 @@ const path = require("node:path");
 const { ownerApproved } = require("./merge-gate.js");
 const { releaseOf, provenanceRun, ownerDeployed, REPO, WORKFLOW } = require("./own-release.js");
 
+// As EVERYONE_HOURS in tizenshelf's packages/core: by then a version is on every TV, approved or not.
+const EVERYONE_MS = 72 * 3600 * 1000;
 const OWN_ENTRY = "apps/tizenshelf.json";
 
 const QUERY = `query ($owner: String!, $repo: String!, $sha: String!, $after: String) {
@@ -26,6 +28,7 @@ const QUERY = `query ($owner: String!, $repo: String!, $sha: String!, $after: St
           pageInfo { hasNextPage endCursor }
           nodes {
             oid
+            committedDate
             associatedPullRequests(first: 10) {
               nodes {
                 merged
@@ -136,12 +139,24 @@ function attestWith(exec) {
 
 /**
  * The approved commits among those that touched the app entries, newest first. Own releases are
- * checked only after `since` (older commits keep their stamp), so each publish checks a few.
+ * checked after `since`: each one that is still on its way to the TVs, and the newest one that every
+ * TV has. The latter's yes only says who approved it, so when it does not answer nothing stops.
  */
-async function approvedCommits({ github, owner, repo, sha, branch, ownerId, since, attest }) {
+async function approvedCommits({ github, owner, repo, sha, branch, ownerId, since, attest, now = Date.now() }) {
   if (!Number.isInteger(ownerId) || ownerId <= 0) throw new Error("The owner's numeric id is not set");
   const commits = [];
   let old = false;
+  const deployed = async (oid, everywhere) => {
+    try {
+      const yes = await ownReleaseDeployed({ github, attest, owner, repo, oid, ownerId });
+      old ||= yes && everywhere;
+      return yes;
+    } catch (error) {
+      if (!everywhere) throw error;
+      console.log(`${oid}: not asked who approved it: ${error.message}`);
+      return false;
+    }
+  };
   for (let after = null; ; ) {
     const { repository } = await github.graphql(QUERY, { owner, repo, sha, after });
     const { nodes, pageInfo } = repository.object.history;
@@ -153,7 +168,7 @@ async function approvedCommits({ github, owner, repo, sha, branch, ownerId, sinc
         approvedByOwner(pulls, facts) ||
         (!old &&
           mergedHere(pulls, facts).length > 0 &&
-          (await ownReleaseDeployed({ github, attest, owner, repo, oid: node.oid, ownerId })))
+          (await deployed(node.oid, now - Date.parse(node.committedDate) >= EVERYONE_MS)))
       ) {
         commits.push(node.oid);
       }
