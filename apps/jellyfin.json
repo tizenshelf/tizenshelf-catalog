@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2026-12-22-1641",
+    "tag": "2026-12-23-0215",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-22-1641/Jellyfin.wgt",
-    "sha256": "1cba17c1d4fd31366b9c6aeafa31855df62bf939a52bd2098615f3da741e39b4",
-    "size": 10768517
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-23-0215/Jellyfin.wgt",
+    "sha256": "67b734d522300a045597db4c8d7ca30f0ec1764804bf7dc1793f21d4e6166c62",
+    "size": 10768534
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
@@ -72,9 +72,9 @@
     "shows",
     "music"
   ],
-  "released": "2026-12-22",
+  "released": "2026-12-23",
   "listed": "2026-12-01",
-  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/bc29214382f4c6d19a30286ca55bbd412b61b8b3\n Translated using Weblate (Catalan)\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/ca/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
+  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/5732945f031910d98c36ab392c70aa356f8f7f2c\n Translated using Weblate (Serbian)\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/sr/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
   "requires": [
     "own-server"
   ]
