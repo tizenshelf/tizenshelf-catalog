@@ -67,5 +67,6 @@
   "links": {
     "source": "https://github.com/threadalus/Auger-Tizen"
   },
-  "released": "2026-12-19"
+  "released": "2026-12-19",
+  "changes": "Released: 2026-12-19\n\nFixed\n\n- Opening the same series again and again, or returning to it after each episode, no longer uses more memory each time. Before, Auger kept the old pages, which could slow down TVs with less memory.\n\nFull technical details in CHANGELOG.md. Need help? See Reporting Bugs."
 }
