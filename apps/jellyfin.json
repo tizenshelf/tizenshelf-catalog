@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2026-12-23-0215",
+    "tag": "2026-12-23-0846",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-23-0215/Jellyfin.wgt",
-    "sha256": "67b734d522300a045597db4c8d7ca30f0ec1764804bf7dc1793f21d4e6166c62",
-    "size": 10768534
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-23-0846/Jellyfin.wgt",
+    "sha256": "81c9bfc2d0f1b1e570ecaf35c160d2d519bbb838acc0faff47db461f9a631db4",
+    "size": 10768541
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
@@ -74,7 +74,7 @@
   ],
   "released": "2026-12-23",
   "listed": "2026-12-01",
-  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/5732945f031910d98c36ab392c70aa356f8f7f2c\n Translated using Weblate (Serbian)\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/sr/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
+  "changes": "Cause of the update\nNew commit to release-12.z https://github.com/jellyfin/jellyfin-web/commit/1c65bb3d3c6691fa280a04a19cfbb4cfac91449e\n Merge pull request #8941 from heyhippari/fix/library-editor-stuck-submit\n\n Fix stuck submit on library editor\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/2c55f55bd4fcaf4ac10819708f63f01e62a2b76d\n Translated using Weblate (Dutch)\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/nl/\n\nLook at the readme for information about the different versions.\nNormal Version…",
   "requires": [
     "own-server"
   ]
