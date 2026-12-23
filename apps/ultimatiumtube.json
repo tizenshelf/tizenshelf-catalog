@@ -1,0 +1,61 @@
+{
+  "id": "ultimatiumtube",
+  "name": "UltimatiumTube",
+  "summary": "Ad free youtube for samsung TVs",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "AdvaithAvinash/UltimatiumTube",
+    "ownerId": 286106382,
+    "tag": "stable-v1.19.4",
+    "asset": "UltimatiumTubetizen5.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/AdvaithAvinash/UltimatiumTube/releases/download/stable-v1.19.4/UltimatiumTubetizen5.0.wgt",
+    "sha256": "f6d1b38e6673883bb6349b8a5776c86945fa2946c9c3d029f92e5fcdc3049b8f",
+    "size": 2160566
+  },
+  "author": {
+    "name": "AdvaithAvinash",
+    "confirmed": false,
+    "github": "AdvaithAvinash"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/unlimitedstorage"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-23T08:40:55.244Z"
+  },
+  "effects": [
+    "comes-forward",
+    "listens",
+    "service"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/4ea724dbbca0bcf6d832f54647efad0b812a20c1/screenshots/ultimatiumtube/1.jpg",
+      "sha256": "ae9786922b068ed54c1a96e3ac1ab96bb2c4e104a9e2394a8c507324860a2cf5",
+      "size": 36754,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "UltimatiumTube is a Tizen web app by AdvaithAvinash. TizenShelf lists version stable-v1.19.4 from the GitHub repository AdvaithAvinash/UltimatiumTube, released on 2026-12-16. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/AdvaithAvinash/UltimatiumTube"
+  },
+  "released": "2026-12-16"
+}
