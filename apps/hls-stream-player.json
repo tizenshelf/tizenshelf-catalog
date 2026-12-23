@@ -91,5 +91,6 @@
   "links": {
     "source": "https://github.com/yavuzKomecoglu/hls-stream-player"
   },
-  "released": "2026-12-21"
+  "released": "2026-12-21",
+  "changes": "Samsung Tizen TV\n\n- Apps2Samsung support: every release now also contains HLSStreamPlayer--Tizen.wgt, a plain\n    unsigned package that Apps2Samsung signs with your own Samsung certificate and\n    installs — no Tizen Studio needed. A ready catalog entry for the Apps2Samsung community list is in\n    tizen/apps2samsung/. The Tizen.zip with sign-and-install.sh is still published.\n\n   ⚠️  If the app is already installed with Tizen Studio (sign-and-install.sh), keep updating it that way:\n   a package signed with a different certificate cannot update it, and uninstalling deletes its playlists.…"
 }
