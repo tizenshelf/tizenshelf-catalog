@@ -1,0 +1,105 @@
+{
+  "id": "velox",
+  "name": "Velox",
+  "summary": "A fast Plex client for Samsung Tizen TVs, including Tizen 6.0",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "SuperDOS/velox",
+    "ownerId": 7214952,
+    "tag": "v1.7.2",
+    "asset": "velox.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/SuperDOS/velox/releases/download/v1.7.2/velox.wgt",
+    "sha256": "b663bce564a120146da68f9bf4a8da22b09bfdf999205ccea67059658bcfa3f1",
+    "size": 997908
+  },
+  "author": {
+    "name": "SuperDOS",
+    "confirmed": false,
+    "github": "SuperDOS"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/avplay",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-24T08:42:31.361Z"
+  },
+  "effects": [
+    "service"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/SuperDOS/velox/v1.7.2/app/icon.png",
+    "sha256": "5f7f1be8c9d0f9d787cc848706ebac8fdbf053e4ee85a6f37afe4575577613a1",
+    "size": 15695
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/SuperDOS/velox/28cea21c08298793a0805cedbd8b9f27b7c93725/docs/media/home.jpg",
+      "sha256": "37a29e4b57879c9f9bfd48196ac4fb75cf6b168d6e236c88af8f557ef7a19aa7",
+      "size": 282047,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperDOS/velox/28cea21c08298793a0805cedbd8b9f27b7c93725/docs/media/detail.jpg",
+      "sha256": "f1a7c675acff39f552b507c7741a06bef264eae8cfd626c4be3a32cfbc51345c",
+      "size": 283518,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperDOS/velox/28cea21c08298793a0805cedbd8b9f27b7c93725/docs/media/season.jpg",
+      "sha256": "7af9338974d08a058ff1179ccc3746aabbffad81f2c41401c50be490428f9e83",
+      "size": 333637,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperDOS/velox/28cea21c08298793a0805cedbd8b9f27b7c93725/docs/media/movie.jpg",
+      "sha256": "c372f87ac0f038ae1899a9ae9a9a0dc663f82afd3d8aeb17913076f051a26d55",
+      "size": 515698,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperDOS/velox/28cea21c08298793a0805cedbd8b9f27b7c93725/docs/media/shared-row.jpg",
+      "sha256": "b763ea799150ce94438452e306e429113efcdb4cd63f90e2144ea3d317078ffb",
+      "size": 518783,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperDOS/velox/28cea21c08298793a0805cedbd8b9f27b7c93725/docs/media/shared-title.jpg",
+      "sha256": "1870f5ac237a5a97dc7c43f8677a98874f1fa8413efe47dbfb19a55fffe831b8",
+      "size": 457145,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperDOS/velox/28cea21c08298793a0805cedbd8b9f27b7c93725/docs/media/diary.jpg",
+      "sha256": "444988bac8ab1f33fb06a2d3682ad9c51e97fe58e7536f81606de34927a42322",
+      "size": 143373,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/SuperDOS/velox/28cea21c08298793a0805cedbd8b9f27b7c93725/docs/media/diary-films.jpg",
+      "sha256": "ce54c377233dc8203b733cb3e050a4fbfb5bf1370eab07f0e4a06a098901f2d3",
+      "size": 364362,
+      "by": "project"
+    }
+  ],
+  "description": "Velox is a Tizen web app by SuperDOS. TizenShelf lists version v1.7.2 from the GitHub repository SuperDOS/velox, released on 2026-12-11. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/SuperDOS/velox"
+  },
+  "released": "2026-12-11"
+}
