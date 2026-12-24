@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "Kepler75/StremioK",
     "ownerId": 5480393,
-    "tag": "v2.4.27",
-    "asset": "StremioK-2.4.27.wgt"
+    "tag": "v2.4.29",
+    "asset": "StremioK-2.4.29.wgt"
   },
   "artifact": {
-    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.27/StremioK-2.4.27.wgt",
-    "sha256": "3237092a6be387312be587f75cf4508d95c8036de6b009e1938a39d9d61ed75b",
-    "size": 3642298
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.29/StremioK-2.4.29.wgt",
+    "sha256": "352b32b927e1058b003697ba2b55d19805c79a558bfa5a42975bd148c21483ab",
+    "size": 3752211
   },
   "author": {
     "name": "Kepler75",
@@ -77,9 +77,9 @@
     "plex",
     "trakt"
   ],
-  "released": "2026-12-18",
+  "released": "2026-12-23",
   "listed": "2026-12-01",
-  "changes": "New:\n- A second channel in a small picture (#49), Menu › Second channel: one of your playlists'\n  channels, silent, over a channel, a film or an episode; swap, move or close it. Only on TVs\n  where the Multiview test played 2 videos at once.\n- Over a film, Watch it full screen pauses it and shows the channel big with its sound\n  (CH+ / CH− change it; OK or BACK: back to the film).\n- Multiview test: a picture in picture too, once 2 have played at once.\n\nFixed:\n- DTS conversion with 4K files (#53): it looked for the sound only in the first 1 MB, which\n  a 4K video's first frame can fill, and…",
+  "changes": "Fixed:\n- An audio file next to an MKV (#53) that's really an audio-only MKV: ffmpeg saving a track\n  as Film.eng.eac3 writes one under that name, and StremioK left it out. Its AC-3 or E-AC-3\n  sound now plays as one more track; Film.eng.mka works too. The first play reads the file\n  through once.\n- A raw .ac3 / .eac3 with stray bytes before its sound is no longer left out.\n- After a DTS conversion (#53) the audio menu showed the AC-3 track as chosen while the\n  converted DTS played, and the first switch to AC-3 stuttered. Both fixed.",
   "languages": [
     "en",
     "ar",
