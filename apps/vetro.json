@@ -70,5 +70,6 @@
   "links": {
     "source": "https://github.com/andrearicci93/vetro"
   },
-  "released": "2026-12-23"
+  "released": "2026-12-23",
+  "changes": "Vetro 0.7.9 is built from main at d774a95, and the same commit is tagged v0.7.9.\n\nWhat changed\n\nUpdates confirm before they announce\n\nThe dashboard used to say an update had succeeded as soon as the new version started. It now waits for the TV to confirm it. If you reopen the dashboard while confirmation is pending, it keeps checking. If Vetro comes back on the previous version, the dashboard reports that version and does not guess why. The updater and its confirmation are unchanged: this is a reporting fix (#484).\n\nRoot Companion when the route does not use it\n\nOn a TV whose root comes from…"
 }
