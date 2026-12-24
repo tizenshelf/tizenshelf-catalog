@@ -57,5 +57,6 @@
   "links": {
     "source": "https://github.com/AdvaithAvinash/UltimatiumTube"
   },
-  "released": "2026-12-16"
+  "released": "2026-12-16",
+  "changes": "UltimatiumTube Stable v1.19.4\n\nWhich file: UltimatiumTube is supported on Tizen 3.0 and newer.\n- Tizen 5 or under (3.0, 4.0, 5.0): UltimatiumTubetizen5.0.wgt\n- Tizen 5.5 or above: UltimatiumTubetizen5.5.wgt\n- Android TV, Google TV, Fire TV: UltimatiumTube.apk\n\nTizen 5.5 and above: this version arrives by itself through the app's self-update; installing the .wgt also works. Tizen 5.0 and under: install the new .wgt, as for every version. Android: if you are coming from v1.17 or older, uninstall the old app first (the APK has been signed with a new key since v1.18).\n\nFixed\n- Lyrics for every…"
 }
