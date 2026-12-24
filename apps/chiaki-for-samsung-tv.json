@@ -1,0 +1,112 @@
+{
+  "id": "chiaki-for-samsung-tv",
+  "name": "Chiaki for Samsung TV",
+  "summary": "Unofficial PlayStation Remote Play client for Samsung Tizen TVs, based on chiaki-ng",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "wrongsounds/chiaki-for-samsung-tv",
+    "ownerId": 155465133,
+    "tag": "v0.6.0",
+    "asset": "Chiaki-GameMode-test-v0.6.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/wrongsounds/chiaki-for-samsung-tv/releases/download/v0.6.0/Chiaki-GameMode-test-v0.6.0.wgt",
+    "sha256": "d09856a2f705eba7a2a70b78d7082fdd725618945af6b4a5be944180b4baefcb",
+    "size": 2789553
+  },
+  "author": {
+    "name": "wrongsounds",
+    "confirmed": false,
+    "github": "wrongsounds"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/system",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "127.0.0.1",
+    "api.github.com",
+    "asm.np.community.playstation.net",
+    "auth.api.sonyentertainmentnetwork.com",
+    "ca.account.sony.com",
+    "mobile-pushcl.np.communication.playstation.net",
+    "remoteplay.dl.playstation.net",
+    "web.np.playstation.com"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-24T08:42:28.947Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/v0.6.0/chiaki/mod/icon.png",
+    "sha256": "651b5f338cb3c1b60fbebf44e3f306234190141548376d527cd0c6155c78b4c7",
+    "size": 34034
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/76d5a33a0bf68297d86c201aa344dc86f3b09ccb/docs/images/banner.png",
+      "sha256": "9be807cba2167affeca2244fb7630fd5333ffc77d1b69ec210a44c2b068b846e",
+      "size": 299230,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/76d5a33a0bf68297d86c201aa344dc86f3b09ccb/docs/images/home.png",
+      "sha256": "677522cf84ec8acd1bd0df6e3930760d02d111669035a205f975dd8c21441f00",
+      "size": 679732,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/76d5a33a0bf68297d86c201aa344dc86f3b09ccb/docs/images/settings.png",
+      "sha256": "42e5464e247ef89036e14bed944b12c3047f9042c1725bd8c9fd761d8446c341",
+      "size": 342113,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/76d5a33a0bf68297d86c201aa344dc86f3b09ccb/docs/images/menu.png",
+      "sha256": "ddfe947cfab2e4d592c105ac9269e95d17524ccc222eb9e14ccc5fe4511aefe5",
+      "size": 628136,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/76d5a33a0bf68297d86c201aa344dc86f3b09ccb/docs/images/psn.png",
+      "sha256": "354ad6348a55eb47f952565089c354acf41b564bcc5b63fc02efdba968f7d5c3",
+      "size": 339225,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/76d5a33a0bf68297d86c201aa344dc86f3b09ccb/docs/images/welcome.png",
+      "sha256": "23ff3ed0c8a7509a3b95d5b6e278489f8d3423240f4248b945c922f7625f7ee9",
+      "size": 359711,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/76d5a33a0bf68297d86c201aa344dc86f3b09ccb/docs/images/about.png",
+      "sha256": "cbb32079480080169dc2569622d6bada00839965b879ea08082e3bc451e32838",
+      "size": 333379,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/wrongsounds/chiaki-for-samsung-tv/76d5a33a0bf68297d86c201aa344dc86f3b09ccb/docs/images/maintenance.png",
+      "sha256": "2a87ad7d89f91979c99ac7d4e42f09052c66c048d14cdbff34293fbf5408c3fa",
+      "size": 328524,
+      "by": "project"
+    }
+  ],
+  "description": "Chiaki for Samsung TV is a Tizen web app by wrongsounds. TizenShelf lists version v0.6.0 from the GitHub repository wrongsounds/chiaki-for-samsung-tv, released on 2026-12-13. Its licence is AGPL-3.0-only.",
+  "license": "AGPL-3.0-only",
+  "links": {
+    "homepage": "https://wrongsounds.pages.dev/chiaki/en/",
+    "source": "https://github.com/wrongsounds/chiaki-for-samsung-tv"
+  },
+  "released": "2026-12-13"
+}
