@@ -1,0 +1,43 @@
+{
+  "id": "tv-launcher",
+  "name": "TV Launcher",
+  "summary": "Apple TV-style tile launcher for Samsung Tizen TVs, run through TizenBrew",
+  "category": "tools",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "@thery/tv-launcher",
+    "version": "1.0.1",
+    "maintainers": [
+      "thery"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/@thery/tv-launcher/-/tv-launcher-1.0.1.tgz",
+    "sha256": "e8ed9da242deb6a9955720d46f090a18cf379007594afaceb057b44efb120178",
+    "size": 3406
+  },
+  "author": {
+    "name": "thery",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T00:59:39.162Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/455c4fb5714b142c30d1d63fe91d35939f04e5de/screenshots/tv-launcher/1.jpg",
+      "sha256": "d249458f334698770e4784bc4887981e6b13a0d3bfb17b489700f33fbd559cf8",
+      "size": 57687,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "TV Launcher is a TizenBrew app module by thery. TizenShelf lists version 1.0.1 from the npm package @thery/tv-launcher. Its licence is MIT.",
+  "license": "MIT"
+}
