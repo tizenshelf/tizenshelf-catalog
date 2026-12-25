@@ -1,0 +1,38 @@
+{
+  "id": "kodi-tizen",
+  "name": "Kodi",
+  "summary": "Kodi Remote Client for Samsung Smart TV via TizenBrew — connects to a real Kodi instance via JSON-RPC API",
+  "category": "tools",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "@the.404guy/kodi-tizen",
+    "version": "1.0.0",
+    "maintainers": [
+      "the.404guy"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/@the.404guy/kodi-tizen/-/kodi-tizen-1.0.0.tgz",
+    "sha256": "a07fc533effbcda86f4a100375bfbc251245db8cb099c3365bfb7aec148bf50c",
+    "size": 23288
+  },
+  "author": {
+    "name": "the.404guy",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T09:41:44.469Z"
+  },
+  "effects": [
+    "service"
+  ],
+  "description": "Kodi is a TizenBrew app module by the.404guy. TizenShelf lists version 1.0.0 from the npm package @the.404guy/kodi-tizen. Its licence is GPL-2.0-only.",
+  "license": "GPL-2.0-only"
+}
