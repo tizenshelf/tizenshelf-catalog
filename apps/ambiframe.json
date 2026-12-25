@@ -1,0 +1,76 @@
+{
+  "id": "ambiframe",
+  "name": "AmbiFrame",
+  "summary": "Shows a new photograph, the weather and the news when you are not watching.",
+  "category": "photos",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "guconstantino/ambiframe",
+    "ownerId": 9099694,
+    "tag": "v1.0.0",
+    "asset": "ambiframe-v1.0.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/guconstantino/ambiframe/releases/download/v1.0.0/ambiframe-v1.0.0.wgt",
+    "sha256": "754936f673c22d4dba6525409a27282d78688c0b30a298bd3634372297af194b",
+    "size": 1989219
+  },
+  "author": {
+    "name": "guconstantino",
+    "confirmed": false,
+    "github": "guconstantino"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/power",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:37:03.254Z"
+  },
+  "effects": [
+    "home-network"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/guconstantino/ambiframe/f5081db2fb29bcc2b575892c368f261ccf49d027/assets/screenshots/settings-modal-preview.png",
+      "sha256": "41c544f89291e8ada908bd3b9fb3bb795c01f8d79ddc1da3f92f6ea5dc19eb47",
+      "size": 964628,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/5264b41f894333234a09c358f07caa4fe80f1a66/screenshots/ambiframe/1.jpg",
+      "sha256": "50ca79d8276197ed3855fdec1fcd449ae6756a7a22a3f01b5d4271534d3b1b31",
+      "size": 341899,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/5264b41f894333234a09c358f07caa4fe80f1a66/screenshots/ambiframe/2.jpg",
+      "sha256": "462d14be068c2c11ca759db8aa80f22c48996cadcd15cc98044be5aecd95d7a2",
+      "size": 328210,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "AmbiFrame shows a new 4K photograph from Unsplash every day, with the local weather and the news, when you are not watching the TV.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/guconstantino/ambiframe",
+    "support": "https://github.com/guconstantino/ambiframe/issues"
+  },
+  "tags": [
+    "ambient",
+    "art"
+  ],
+  "released": "2026-10-19",
+  "changes": "🖼️ AmbiFrame v1.0.0 - Initial Public Release\n\nTransform any Samsung Smart TV into a gallery-grade ambient art piece.\n\n✨ Features:\n- Daily 4K Wallpapers: 5 fresh Unsplash photographs rotating daily by date seed + 5 offline bundled fallbacks.\n- Hyper-Local Weather: Real-time temperature, rain probability, AQI, UV index, and moon phases via Open-Meteo.\n- Interactive Regional News: Google News (Top stories, Tech, Business) & G1 with 16:9 thumbnails and QR transfer to mobile.\n- Streaming Radar: Trending movies & series with TMDB ratings and synopsis.\n- Financial Ticker: Live USD, EUR, and…"
+}
