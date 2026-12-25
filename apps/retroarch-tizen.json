@@ -1,0 +1,59 @@
+{
+  "id": "retroarch-tizen",
+  "name": "RetroArch",
+  "summary": "RetroArch for Samsung Tizen TVs (TizenBrew module + .wgt): remote control, USB/network ROM loading",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Sype0/retroarch-tizen",
+    "ownerId": 97012336,
+    "tag": "v0.3.4",
+    "asset": "RetroArch.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Sype0/retroarch-tizen/releases/download/v0.3.4/RetroArch.wgt",
+    "sha256": "a3f3f7f5107c143ac1dd820eb52bc2b14ab0a82be965047111aa9e7bbb25e662",
+    "size": 118254
+  },
+  "author": {
+    "name": "Sype0",
+    "confirmed": false,
+    "github": "Sype0"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/externalstorage",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/mediastorage",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-22T08:20:54.776Z"
+  },
+  "effects": [
+    "home-network"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/d581f3479a0d5b5199e4af0a682df26e7097f8ba/screenshots/retroarch-tizen/1.jpg",
+      "sha256": "0880a1d9bc6065f019bd4ebfafc7362dffa77a5a182aab82b1473b2b29e594e4",
+      "size": 148728,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "RetroArch is a Tizen web app by Sype0. TizenShelf lists version v0.3.4 from the GitHub repository Sype0/retroarch-tizen, released on 2026-12-02. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/Sype0/retroarch-tizen"
+  },
+  "released": "2026-12-02",
+  "changes": "Install\n\n- TizenBrew module: gh/Sype0/retroarch-tizen\n- WGT: TizenBrew Installer → install from GitHub → Sype0/retroarch-tizen, or RetroArch.wgt below\n\nCores are downloaded from https://sype0.github.io/retroarch-tizen/ on first start.\nRequires a TV with Tizen 6.5+ (2022 or newer). Details in the README."
+}
