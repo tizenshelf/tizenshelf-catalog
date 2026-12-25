@@ -70,7 +70,7 @@ test("publish stops when main has newer files of any path that starts it", () =>
 
 // An update cleared on an older main does not merge (merge-pr.js); only the bump run makes it
 // again on main. With a paths filter on its push trigger, a merge of anything else left the other
-// cleared updates waiting for the next hourly run.
+// cleared updates waiting for the next look.
 test("the update bot runs after every push to main", () => {
   const text = fs.readFileSync(path.join(dir, "bump.yml"), "utf8");
   const push = /\n {2}push:\n((?: {4}.*\n)+)/.exec(text);

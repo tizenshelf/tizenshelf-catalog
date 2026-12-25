@@ -40,7 +40,7 @@ how your icon and your screenshots get into the entry.
 - **A badge.** Reviewed means that a reviewer read the package. The other
   apps are marked Community, and the TV warns you before it installs one.
   [Badges in full](docs/review.md#badges-in-full)
-- **Its updates.** Every hour, the update bot looks for a new version and
+- **Its updates.** Every 15 minutes, the update bot looks for a new version and
   proposes it. [Updates](docs/review.md#updates)
 - **A public signature.** The workflows of this repository sign the catalog
   with Sigstore, and the TV accepts no other signer.

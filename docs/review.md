@@ -136,7 +136,7 @@ Moved: [What merges alone](merging.md#watching-upstream).
 
 ## Updates
 
-Updates of listed apps normally come from the update bot. Every hour, a
+Updates of listed apps normally come from the update bot. Every 15 minutes, a
 scheduled workflow asks GitHub and npm for the newest version of every
 entry. A TizenShelf release starts it at once. It opens a pull request with the fields that it resolved itself. So
 nobody types a hash by hand.
@@ -145,8 +145,8 @@ The bot keeps its pull requests current:
 
 - When `main` moved past an open update, for example with a merge or a new
   tools pin, the bot makes the branch again on `main` with the entry resolved
-  now. It does this a few minutes after each push to `main`, not only once an
-  hour. The scan then runs again by itself. The bot leaves a branch alone when the
+  now. It does this a few minutes after each push to `main`, not only at the next
+  look. The scan then runs again by itself. The bot leaves a branch alone when the
   owner approved its head, or when it is marked urgent.
 - A newer version of an app closes the older pull request of that app, with
   a link to the new one.
