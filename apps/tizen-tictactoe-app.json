@@ -1,0 +1,48 @@
+{
+  "id": "tizen-tictactoe-app",
+  "name": "Tic Tac Toe TV",
+  "summary": "Tic Tac Toe TV (Tizen / Samsung TV)",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "tarsislimadev/tizen-tictactoe-app",
+    "ownerId": 69215425,
+    "tag": "v1.0.0",
+    "asset": "TicTacToeTV-1.0.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/tarsislimadev/tizen-tictactoe-app/releases/download/v1.0.0/TicTacToeTV-1.0.0.wgt",
+    "sha256": "34730f4285fae1e1b9e55c4cc9433dcf76ffb9221f5609a429ad0aa93d3a742e",
+    "size": 14583
+  },
+  "author": {
+    "name": "tarsislimadev",
+    "confirmed": false,
+    "github": "tarsislimadev"
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "5.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T00:16:06.951Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/a1a4fb4fc8827f7a28d1c723a1c28f990c321f99/screenshots/tizen-tictactoe-app/1.jpg",
+      "sha256": "9dac28b9cccdcd7bbf80f21bf7b2a8ccf8b3113da054dc26e851edd52fdf240a",
+      "size": 61823,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Tic Tac Toe TV is a Tizen web app by tarsislimadev. TizenShelf lists version v1.0.0 from the GitHub repository tarsislimadev/tizen-tictactoe-app, released on 2026-11-30. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/tarsislimadev/tizen-tictactoe-app"
+  },
+  "released": "2026-11-30",
+  "changes": "Full Changelog: https://github.com/tarsislimadev/tizen-tictactoe-app/commits/v1.0.0"
+}
