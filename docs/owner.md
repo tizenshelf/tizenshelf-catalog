@@ -11,6 +11,13 @@ the merge, as the merge itself checks it. It changes by itself every hour. Open
 a pull request from the list only to approve it or to read its card. New
 apps are not in the list: each one is its own pull request.
 
+When an update starts to wait, a comment on its pull request names your
+account, so GitHub tells you within minutes. You hear once per cause: when a
+newer version replaces the update and waits for the same reasons, there is no
+second comment. Its card says since when the app waits and which version
+people still get. After an update of the app merged, the same reason counts as
+new.
+
 ## Approval by the owner
 
 The bot comment on a pull request is the review card.
