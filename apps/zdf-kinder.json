@@ -1,0 +1,55 @@
+{
+  "id": "zdf-kinder",
+  "name": "ZDF-Kinder",
+  "summary": "ZDF-Kinder is a Tizen Module that provides a clean child-friendly version of ZDF Kinder webpage for streaming on your Tizen (Samsung) TVs.",
+  "category": "video",
+  "kind": "tizenbrew-mods",
+  "source": {
+    "type": "npm",
+    "package": "@daler-daler/zdf-kinder",
+    "version": "1.0.18",
+    "maintainers": [
+      "daler-daler"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/@daler-daler/zdf-kinder/-/zdf-kinder-1.0.18.tgz",
+    "sha256": "c0fb31d1ba30f0e2f1e54a7a0ebb9eacc69a39f99554e4c5cbbc96ee9646cdea",
+    "size": 14383
+  },
+  "author": {
+    "name": "daler-daler",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": true,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-16T08:32:42.061Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/c205b1acf20938f3414c3243207fc09698a9679f/screenshots/zdf-kinder/1.jpg",
+      "sha256": "3bb0ebfac69d28c3eb8378d6b37b0782c47a7ecaf117740e89849d9fa2e98c0c",
+      "size": 208585,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/c205b1acf20938f3414c3243207fc09698a9679f/screenshots/zdf-kinder/2.jpg",
+      "sha256": "d73571e81ce9a774f9081b08a4b90afabfcfa26b93c6b4f541787b593c1b2741",
+      "size": 208576,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/c205b1acf20938f3414c3243207fc09698a9679f/screenshots/zdf-kinder/3.jpg",
+      "sha256": "874eee384c8bbe2930f128c8e4f8b17dd992266c3cc9cae52a115ff66add107c",
+      "size": 208591,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "ZDF-Kinder is a TizenBrew module that changes a website by daler-daler. TizenShelf lists version 1.0.18 from the npm package @daler-daler/zdf-kinder. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only"
+}
