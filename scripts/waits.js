@@ -22,10 +22,27 @@ const items = (text) =>
     .map((line) => line.slice(2).trim());
 
 /**
+ * What a person has to decide, from a review card: the gate's reasons, and the scan's own in place
+ * of the gate's word that the scan wants one. Not the switch, and not what the scan only noted.
+ */
+function causesOf(card) {
+  const gate = items(card.split(NOT_MERGED)[1] || "").filter((reason) => !SWITCH.test(reason));
+  const decision = (card.split("## Decision")[1] || "").split(/\n## |\nSeen, and not a reason to wait:/)[0];
+  const scan = items(decision);
+  return gate.flatMap((reason) => (SCAN.test(reason) && scan.length ? scan : [reason]));
+}
+
+/** One bounded line; a code span that the cut left open is closed, so no text comes out of it. */
+function short(line) {
+  if (line.length <= 300) return line;
+  const cut = line.slice(0, 299);
+  return `${cut}${cut.split("`").length % 2 ? "" : "`"}…`;
+}
+
+/**
  * Why a review card's pull request waits, in one line. `stops` is what merge-gate.js's blockers()
- * says stops the merge, the same function the merge reads. While it waits for the owner: the
- * scan's own reasons when the gate says the scan wants a person, else the gate's first reason that
- * is not the switch. Reason texts are the tools' fixed sentences; anything from a package in them
+ * says stops the merge, the same function the merge reads. While it waits for the owner: what he
+ * has to decide (causesOf). Reason texts are the tools' fixed sentences; anything from a package in them
  * is a code span.
  */
 function reasonOf(card, stops = [WAITS_FOR_OWNER]) {
@@ -33,12 +50,9 @@ function reasonOf(card, stops = [WAITS_FOR_OWNER]) {
   if (stops[0] !== WAITS_FOR_OWNER) {
     return stops[0] ?? "Nothing stops it, but it did not merge: read the merge job of its last report run.";
   }
-  const gate = card.split(NOT_MERGED)[1] || "";
-  const reasons = items(gate).filter((reason) => !SWITCH.test(reason));
-  const scan = items((card.split("## Decision")[1] || "").split("\n## ")[0]);
-  const line = reasons.some((reason) => SCAN.test(reason)) && scan.length ? scan.join(" ") : reasons[0];
-  if (!line) return "Every check passed: it waits only for the switch (AUTO_MERGE_ENABLED) or your approval.";
-  return line.length > 300 ? `${line.slice(0, 299)}…` : line;
+  const causes = causesOf(card);
+  if (!causes.length) return "Every check passed: it waits only for the switch (AUTO_MERGE_ENABLED) or your approval.";
+  return short(causes.join(" "));
 }
 
 /**
