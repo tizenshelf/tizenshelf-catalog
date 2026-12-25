@@ -47,6 +47,21 @@ test("one line per waiting update, its reason taken from the card, the switch le
   assert.equal(body([], now), "Nothing waits for you.\n");
 });
 
+// #310 was listed with two notes of its card as if they were reasons to wait.
+test("what the scan only noted is no reason, and every reason of the gate is one", () => {
+  const noted = card
+    .replace("\n\n## Findings", "\n\nSeen, and not a reason to wait:\n\n- New hosts of domains it already used: `a.example.org`.\n\n## Findings")
+    .replace("\n\n_Head", "\n- VirusTotal engines flag a package of this change (see the report above).\n\n_Head");
+  assert.equal(
+    reasonOf(noted),
+    "The scan found 1 new finding(s): `binary-data`. It starts reaching the home network (`10.0.0.1`). " +
+      "VirusTotal engines flag a package of this change (see the report above)."
+  );
+  const long = reasonOf(card.replace("`binary-data`.\n", "`" + "@someone ".repeat(60) + "`.\n"));
+  assert.match(long, /`…$/);
+  assert.equal(long.split("`").length % 2, 1);
+});
+
 // A cleared update whose main moved was listed as "merges next" by the card; the line is now what
 // the merge itself would say (merge-gate.js blockers), not the card's hope.
 test("a cleared or approved update names what the merge says stops it", () => {
