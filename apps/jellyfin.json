@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2026-12-25-0231",
+    "tag": "2026-12-25-1022",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-25-0231/Jellyfin.wgt",
-    "sha256": "2412682dd050b81b17bdbf52aad524da7d4d43dabfe329d6582ce76ab8520f82",
-    "size": 10768537
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-25-1022/Jellyfin.wgt",
+    "sha256": "ba46a17713a1a987dad3baa2f0412e47221b407e84c9214e67406ea767ed6fdd",
+    "size": 10768543
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
@@ -74,7 +74,7 @@
   ],
   "released": "2026-12-25",
   "listed": "2026-12-01",
-  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/1516b693318eda05fc08ddd31c8aec1621f4defd\n Update translation files\n\n Updated by \"Remove blank strings\" hook in Weblate.\n\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
+  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/4e8f409d337c0dab9c6dcaf6ab7d315d3067e34d\n Update translation files\n\n Updated by \"Remove blank strings\" hook in Weblate.\n\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
   "requires": [
     "own-server"
   ]
