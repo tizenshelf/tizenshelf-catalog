@@ -1,0 +1,74 @@
+{
+  "id": "mimo-iptv-lg-webos-tv",
+  "name": "MIMO IPTV",
+  "summary": "Bring-your-own-playlist IPTV player for LG webOS, Android/Android TV, Samsung Tizen and iPhone (web app). No playlists or accounts included.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "mhassan9021/Mimo-IPTV-Lg-webos-tv-",
+    "ownerId": 251155303,
+    "tag": "v0.9.265",
+    "asset": "mimo-iptv-tizen-0.9.265.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/mhassan9021/Mimo-IPTV-Lg-webos-tv-/releases/download/v0.9.265/mimo-iptv-tizen-0.9.265.wgt",
+    "sha256": "ac4624834dc209881c61d87c4fdd6a9b0a47e12c0c5a53e135ab4e961f796415",
+    "size": 10029235
+  },
+  "author": {
+    "name": "mhassan9021",
+    "confirmed": false,
+    "github": "mhassan9021"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-25T08:38:30.090Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/mhassan9021/Mimo-IPTV-Lg-webos-tv-/v0.9.265/assets/icon512.png",
+    "sha256": "9b4843f9c76d8e1e9d30130b79d5e4f54bc8915bf8cec6b0419dfc94aba2c302",
+    "size": 118189
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/mhassan9021/Mimo-IPTV-Lg-webos-tv-/1b62946f6869e8ab40e2757a5fb1dabc0fd47940/screenshots/home.jpg",
+      "sha256": "ff683b89dda7f3dc97a149d1785033d970562f94059d22d7b4d713573758dd56",
+      "size": 174287,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mhassan9021/Mimo-IPTV-Lg-webos-tv-/1b62946f6869e8ab40e2757a5fb1dabc0fd47940/screenshots/live-tv.jpg",
+      "sha256": "ae4e73b59c2c8d1a10c1c5f45bbf94e2ca940c19754ca8508480ce4635570e3a",
+      "size": 115599,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mhassan9021/Mimo-IPTV-Lg-webos-tv-/1b62946f6869e8ab40e2757a5fb1dabc0fd47940/screenshots/live-match.jpg",
+      "sha256": "f9ce00df78c3ebfc38a9b94918560cc60351f86e049c983369fa3349c43a9a98",
+      "size": 146641,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/mhassan9021/Mimo-IPTV-Lg-webos-tv-/1b62946f6869e8ab40e2757a5fb1dabc0fd47940/screenshots/quran.jpg",
+      "sha256": "54872c7202b3f27bcb88d4956810726441971497e50853242e1759775b846319",
+      "size": 208907,
+      "by": "project"
+    }
+  ],
+  "description": "MIMO IPTV is a Tizen web app by mhassan9021. TizenShelf lists version v0.9.265 from the GitHub repository mhassan9021/Mimo-IPTV-Lg-webos-tv-, released on 2026-12-24. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/mhassan9021/Mimo-IPTV-Lg-webos-tv-"
+  },
+  "released": "2026-12-24"
+}
