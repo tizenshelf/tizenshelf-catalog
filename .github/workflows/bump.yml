@@ -1,6 +1,6 @@
 name: bump
 
-# The update bot: every hour it asks GitHub and npm for the newest version of each
+# The update bot: every 15 minutes it asks GitHub and npm for the newest version of each
 # listed app and opens a pull request per app that moved. The entry fields come
 # from the tools' own requests and from a download they measure, never from a
 # person's typing. The scan then reports on the pull request as on any other, and
@@ -13,14 +13,14 @@ name: bump
 # default token would not start the scan workflow.
 on:
   schedule:
-    - cron: "41 * * * *"
+    - cron: "8,23,38,53 * * * *"
   # Main moved (a merge, a new tools pin, a new entry field): the open update pull requests that
   # are behind are made again on main at once and scanned again (scripts/open-bump-prs.sh), so a
-  # cleared update does not wait for the next hour.
+  # cleared update does not wait for the next look.
   push:
     branches: [main]
   # A TizenShelf release was published (tizenshelf/tizenshelf's release.yml): look at once rather
-  # than at the next hour. Nothing of the event is read.
+  # than at the next look. Nothing of the event is read.
   repository_dispatch:
     types: [tizenshelf-release]
   workflow_dispatch:
@@ -42,11 +42,6 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          repository: tizenshelf/tizenshelf
-          ref: a322843005bbaac8ffd3a42f5a39c61b87ae6b65
-          persist-credentials: false
       # This repository's packing script and the tools' expected hash (tools.sha256).
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -57,22 +52,52 @@ jobs:
             tools.sha256
           sparse-checkout-cone-mode: false
           persist-credentials: false
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      # The tools as an earlier run packed them. Used only when they are byte for byte what
+      # tools.sha256 says, so a changed or damaged copy is never used: then they are built, as when
+      # there is no copy. check.yml proves on every pull request and push that the pin builds to it.
+      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: cache
+        with:
+          path: ${{ runner.temp }}/tools.tar
+          key: tools-${{ hashFiles('.catalog/tools.sha256') }}
+      - id: packed
+        run: |
+          if echo "$(cat .catalog/tools.sha256)  $RUNNER_TEMP/tools.tar" | sha256sum -c -; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            rm -f "$RUNNER_TEMP/tools.tar"
+          fi
+      - if: steps.packed.outputs.ready != 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tizenshelf/tizenshelf
+          ref: a322843005bbaac8ffd3a42f5a39c61b87ae6b65
+          path: tizenshelf-tools
+          persist-credentials: false
+      - if: steps.packed.outputs.ready != 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
       # The tools' dependencies: npm tries each download five times before the step fails.
-      - run: bash .catalog/scripts/retry.sh npm ci --ignore-scripts && npm run build
+      - if: steps.packed.outputs.ready != 'true'
+        run: bash "$GITHUB_WORKSPACE/.catalog/scripts/retry.sh" npm ci --ignore-scripts && npm run build
+        working-directory: tizenshelf-tools
         env:
           npm_config_fetch_retries: "5"
-      - id: pack
+      - if: steps.packed.outputs.ready != 'true'
         run: |
           # The tools build byte for byte the same: a build that differs from the hash this
           # repository holds (made apart from these workflows) is not used.
-          bash .catalog/scripts/pack-tools.sh . "$RUNNER_TEMP/tools.tar"
+          bash .catalog/scripts/pack-tools.sh tizenshelf-tools "$RUNNER_TEMP/tools.tar"
           echo "$(cat .catalog/tools.sha256)  $RUNNER_TEMP/tools.tar" | sha256sum -c -
           # The bundle must load on its own: unpack it elsewhere and start the tool.
           mkdir "$RUNNER_TEMP/check" && tar -xf "$RUNNER_TEMP/tools.tar" -C "$RUNNER_TEMP/check"
           node "$RUNNER_TEMP/check/packages/catalog-tools/dist/cli.js" help > /dev/null
+      - if: steps.packed.outputs.ready != 'true' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/tools.tar
+          key: ${{ steps.cache.outputs.cache-primary-key }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: tools
