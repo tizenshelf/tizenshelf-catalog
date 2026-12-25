@@ -1,0 +1,108 @@
+{
+  "id": "stremiok",
+  "name": "StremioK",
+  "summary": "A Stremio add-on client for Tizen 3.0 and newer: catalogs, sources, subtitles and Trakt.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Kepler75/StremioK",
+    "ownerId": 5480393,
+    "tag": "v2.4.31",
+    "asset": "StremioK-2.4.31.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.31/StremioK-2.4.31.wgt",
+    "sha256": "89e145e28ba52c7d00a6ebc032b5d1f715f57be7b182e762ea88f5b7d674d012",
+    "size": 3797159
+  },
+  "author": {
+    "name": "Kepler75",
+    "confirmed": false,
+    "github": "Kepler75"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/drmplay",
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-25T11:59:56Z"
+  },
+  "background": [
+    "app-control",
+    "preview"
+  ],
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Kepler75/StremioK/v2.4.17/icon.png",
+    "sha256": "56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc",
+    "size": 85615
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/0b07b15cbfd2739ed6d0775070da48fb480ebe5a/screenshots/stremiok/1.jpg",
+      "sha256": "8f1ecfaa1cffc08b47a13f075eb9a0bef9de66abdbc63ece8e0a435eb918f191",
+      "size": 29303,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "StremioK is a from-scratch client for Stremio add-ons, written in ES5 for the old Chromium of Tizen 3.0 TVs and tested up to Tizen 6.0. Catalogs, sources and subtitles come from the add-ons you add.\n\nIt syncs Continue Watching with Trakt or Stremio, plays through Samsung's AVPlay with resume and skip intro, and also handles IPTV playlists and radio.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/Kepler75/StremioK",
+    "support": "https://github.com/Kepler75/StremioK/issues",
+    "privacy": "https://github.com/Kepler75/StremioK/blob/v2.4.21/docs/PRIVACY.md"
+  },
+  "tags": [
+    "stremio",
+    "addons",
+    "iptv",
+    "jellyfin",
+    "plex",
+    "trakt"
+  ],
+  "released": "2026-12-24",
+  "listed": "2026-12-01",
+  "changes": "New:\n- Home Assistant (over MQTT, the Mosquitto add-on as it comes): StremioK shows up as a device\n  with what it's playing, the poster, how far in, the stream info and the screen it's on. Set it\n  up in Settings › Content › Integrations › Home Assistant; see\n  Home Assistant. Nothing is sent during Private viewing.\n- Home Assistant commands, with Accept commands on: the remote's buttons, the playing\n  video's audio track and subtitle language, Go to (a Home tab, Search, Discover or Settings),\n  and Open to search. StremioK wakes and comes to the front for them. Play links, its own switch,…",
+  "languages": [
+    "en",
+    "ar",
+    "ca",
+    "de",
+    "es",
+    "fi",
+    "fr",
+    "he",
+    "hi",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "pt-BR",
+    "ru",
+    "tr",
+    "zh-CN"
+  ],
+  "observedHosts": [
+    "cinemeta-catalogs.strem.io",
+    "opensubtitles-v3.strem.io",
+    "registry.npmjs.org",
+    "v3-cinemeta.strem.io"
+  ]
+}
