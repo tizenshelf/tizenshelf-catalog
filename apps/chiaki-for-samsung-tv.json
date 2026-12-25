@@ -108,5 +108,6 @@
     "homepage": "https://wrongsounds.pages.dev/chiaki/en/",
     "source": "https://github.com/wrongsounds/chiaki-for-samsung-tv"
   },
-  "released": "2026-12-13"
+  "released": "2026-12-13",
+  "changes": "The frozen-picture fix is now built into the core, and TV Game Mode for a much lower delay.\n\nHighlights\n- The frozen-picture fix is now inside the core: the fix included as source in 0.5.10 is compiled into the core from this version, so it takes effect. A stuck video unit no longer leaves the picture frozen. It applies to every TV that uses the main engine (2021 and later).\n- More accurate loss figures: the lost-packet count in the statistics no longer jumps to huge values when the 16-bit packet counter wraps around, and the first packet no longer counts everything before it as lost.\n- TV…"
 }
