@@ -1,0 +1,35 @@
+{
+  "id": "tizenbrew-module",
+  "name": "TizenBrew Web Module",
+  "summary": "A simple web module for TizenBrew",
+  "category": "tools",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "@jamicodere/tizenbrew-module",
+    "version": "1.0.2",
+    "maintainers": [
+      "jamicodere"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/@jamicodere/tizenbrew-module/-/tizenbrew-module-1.0.2.tgz",
+    "sha256": "1cf6744d3380ca3da639bd0e199b63ef2f21e1373e4390154f951834f0b03223",
+    "size": 576
+  },
+  "author": {
+    "name": "jamicodere",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-16T08:32:40.355Z"
+  },
+  "description": "TizenBrew Web Module is a TizenBrew app module by jamicodere. TizenShelf lists version 1.0.2 from the npm package @jamicodere/tizenbrew-module. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only"
+}
