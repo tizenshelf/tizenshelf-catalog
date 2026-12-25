@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "Kepler75/StremioK",
     "ownerId": 5480393,
-    "tag": "v2.4.31",
-    "asset": "StremioK-2.4.31.wgt"
+    "tag": "v2.5.0",
+    "asset": "StremioK-2.5.0.wgt"
   },
   "artifact": {
-    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.4.31/StremioK-2.4.31.wgt",
-    "sha256": "89e145e28ba52c7d00a6ebc032b5d1f715f57be7b182e762ea88f5b7d674d012",
-    "size": 3797159
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.0/StremioK-2.5.0.wgt",
+    "sha256": "f74f76601532b9b30fc9f60e813c7b1c77c778c460eadde5bfb9231086a3ebab",
+    "size": 3800561
   },
   "author": {
     "name": "Kepler75",
@@ -77,9 +77,9 @@
     "plex",
     "trakt"
   ],
-  "released": "2026-12-24",
+  "released": "2026-12-25",
   "listed": "2026-12-01",
-  "changes": "New:\n- Home Assistant (over MQTT, the Mosquitto add-on as it comes): StremioK shows up as a device\n  with what it's playing, the poster, how far in, the stream info and the screen it's on. Set it\n  up in Settings › Content › Integrations › Home Assistant; see\n  Home Assistant. Nothing is sent during Private viewing.\n- Home Assistant commands, with Accept commands on: the remote's buttons, the playing\n  video's audio track and subtitle language, Go to (a Home tab, Search, Discover or Settings),\n  and Open to search. StremioK wakes and comes to the front for them. Play links, its own switch,…",
+  "changes": "New:\n- 2016 TVs (Tizen 2.4): StremioK now installs and runs on them, from the same .wgt\n  (Apps2Samsung or Tizen Studio). YouTube and trailers should play there too, their sound\n  converted for that TV's player by StremioK's service. What's different on those TVs is in\n  2016 TVs. Thanks to\n  u/MRN-b7, who ran seven rounds of test packages on his.\n\nFixed:\n- A 24-bit PCM track (#53) is now really made 16 bit: the TV reports one refusal twice, and\n  the second report made StremioK give the conversion up at once, leaving the track out.\n- The audio menu ticks the track that plays (#53): with a…",
   "languages": [
     "en",
     "ar",
