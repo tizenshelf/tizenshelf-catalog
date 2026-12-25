@@ -101,5 +101,6 @@
   "links": {
     "source": "https://github.com/SuperDOS/velox"
   },
-  "released": "2026-12-11"
+  "released": "2026-12-11",
+  "changes": "A fast Plex app for Samsung TVs, including older Tizen 6.0 models. Opens in about a second, scrolls smoothly, plays your files as they are. Built on SamSUCKS by rfaile313.\n\nInstall\n\nVelox is in the Apps2Samsung catalog, so with Apps2Samsung you can install it by name, or download velox.wgt below:\n\n```sh\n./apps2samsung-cli install Velox --tv  --launch\n./apps2samsung-cli install velox.wgt --tv  --launch\n```\n\nInstalling over an existing copy keeps your sign-in and settings. Full steps (Developer Mode, signing, first sign-in) are in the README.\n\nWhat's new\n\nHome\n- Back no longer closes Velox: at…"
 }
