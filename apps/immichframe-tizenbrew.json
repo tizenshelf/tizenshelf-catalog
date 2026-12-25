@@ -1,0 +1,46 @@
+{
+  "id": "immichframe-tizenbrew",
+  "name": "ImmichFrame",
+  "summary": "A TizenBrew application module for viewing an ImmichFrame server on Samsung TVs",
+  "category": "tools",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "immichframe-tizenbrew",
+    "version": "0.1.2",
+    "maintainers": [
+      "respie"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/immichframe-tizenbrew/-/immichframe-tizenbrew-0.1.2.tgz",
+    "sha256": "5b1eeb6717922e332f5bacabb11ab0ad6450bfae40441a018ab888974a13d0a9",
+    "size": 4871
+  },
+  "author": {
+    "name": "respie",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T00:59:36.656Z"
+  },
+  "effects": [
+    "home-network"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/e4dc6b2b1ea9c3dc43654f7a40a63fe17db1eef1/screenshots/immichframe-tizenbrew/1.jpg",
+      "sha256": "be3b6b0a6e35f94a6bf4d3f65611d7ec0043df2d4147436b7a3ea4def98006fc",
+      "size": 41460,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "ImmichFrame is a TizenBrew app module by respie. TizenShelf lists version 0.1.2 from the npm package immichframe-tizenbrew. Its licence is MIT.",
+  "license": "MIT"
+}
