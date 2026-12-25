@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2026-12-24-1714",
+    "tag": "2026-12-25-0231",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-24-1714/Jellyfin.wgt",
-    "sha256": "dfa2528e58d63396cdc5869286c62940997485e3a1ad902dea9cceab73cd68d4",
-    "size": 10768534
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-25-0231/Jellyfin.wgt",
+    "sha256": "2412682dd050b81b17bdbf52aad524da7d4d43dabfe329d6582ce76ab8520f82",
+    "size": 10768537
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
@@ -72,9 +72,9 @@
     "shows",
     "music"
   ],
-  "released": "2026-12-24",
+  "released": "2026-12-25",
   "listed": "2026-12-01",
-  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-tizen/commit/ca9421dc7040f00fe558a1de7836a64cbbe11974\n Merge pull request #447 from Jaisiero/csp-allow-blob-workers\n\n Allow blob URLs in CSP so workers can run\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/e0b2c7b89125b3cee2dab955d855f17612aceb8c\n Update translation files\n\n Updated by \"Remove blank strings\" hook in Weblate.\n\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/\n\nLook at the readme for information about the different…",
+  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/1516b693318eda05fc08ddd31c8aec1621f4defd\n Update translation files\n\n Updated by \"Remove blank strings\" hook in Weblate.\n\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
   "requires": [
     "own-server"
   ]
