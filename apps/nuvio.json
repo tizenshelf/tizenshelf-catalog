@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.8.1",
-    "asset": "NuvioTV-Tizen-1.8.1.wgt"
+    "tag": "1.8.2",
+    "asset": "NuvioTV-Tizen-1.8.2.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.8.1/NuvioTV-Tizen-1.8.1.wgt",
-    "sha256": "21d2db3a70a832d4c6898d9a7276957363b94f1b54c936dde85d047402860060",
-    "size": 18097500
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.8.2/NuvioTV-Tizen-1.8.2.wgt",
+    "sha256": "ff9307040506603cef7b27704e7d087ce39e8ad2fb337b44247d9d8fad98a04d",
+    "size": 18272460
   },
   "author": {
     "name": "NuvioMedia",
@@ -80,9 +80,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-23",
+  "released": "2026-12-25",
   "listed": "2026-12-01",
-  "changes": "Improvements & Fixes\n- Count full AC-3 SimpleBlock size in Matroska conversion (@WhiteGiso)\n- Map Cantonese and Norwegian audio language aliases (@WhiteGiso)\n- Convert DTS-only audio when no preferred target applies (@WhiteGiso)\n- Fixed original audio language before metadata enrichment (@WhiteGiso)\n- Finish audio conversion when video outlasts the audio track (@WhiteGiso)\n- Added the RAM playback buffer in the stats HUD (@WhiteGiso)\n- Ship a Full HD package for TVs with a 1280x720 graphics plane (@WhiteGiso)\n- Download the RAM buffer over parallel connections (@WhiteGiso)\n- Align tracking,…",
+  "changes": "Fire TV with Vega OS: install without external steps\nNuvio TV can now be installed on Fire TV devices with Vega OS entirely from Nuvio TV Installer 2.2.0, on Windows, macOS, Linux, Android, iPhone and iPad. No Vega SDK or command line is needed.\n\nSelect Vega OS and choose Install. If Developer Mode is off, a guided setup turns it on during the installation:\n1. Sign in to Amazon and allow the request. A free Amazon developer account with completed registration is required.\n2. Follow the steps on the TV and type the code it shows.\n3. Set Connection Mode to TCP/IP on the TV. The Installer finds…",
   "languages": [
     "en",
     "ar",
