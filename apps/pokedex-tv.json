@@ -1,0 +1,63 @@
+{
+  "id": "pokedex-tv",
+  "name": "Pokédex",
+  "summary": "A TV home screen where every app has a Pokémon partner. Samsung, LG, Android TV.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Meirwolf1289/pokedex-tv",
+    "ownerId": 194253915,
+    "tag": "v0.1.0",
+    "asset": "Pokedex-tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Meirwolf1289/pokedex-tv/releases/download/v0.1.0/Pokedex-tizen.wgt",
+    "sha256": "5328621e822d5101bfb64f584b1305462ae95d0c3b902dc6d203f67b53418ac0",
+    "size": 93587
+  },
+  "author": {
+    "name": "Meirwolf1289",
+    "confirmed": false,
+    "github": "Meirwolf1289"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/system",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-13T09:28:09.649Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Meirwolf1289/pokedex-tv/v0.1.0/tizen/icon.png",
+    "sha256": "58dcd1902c3e3f5f58ef2cd6b820ed2e4c7e859124c3d952c4ba98d1fe0e9d0c",
+    "size": 5531
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ca8991ce99cd6f4fde08aa65160aaf9e3df7f045/screenshots/pokedex-tv/1.jpg",
+      "sha256": "549d7d9c5fa8a90aa77dcb3cb9199a5daf9b6ac5f3052d2b4eae4e40c774c0b5",
+      "size": 140386,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Pokédex is a Tizen web app by Meirwolf1289. TizenShelf lists version v0.1.0 from the GitHub repository Meirwolf1289/pokedex-tv, released on 2026-10-30. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/Meirwolf1289/pokedex-tv"
+  },
+  "released": "2026-10-30"
+}
