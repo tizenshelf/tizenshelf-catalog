@@ -8,6 +8,8 @@ name: report
 # anything from the pull request: it reads the files the scan produced as data,
 # and posts the report only when the pull request touches nothing but app entries
 # (otherwise the report could be anything a changed workflow wrote).
+# An update of the bot that does not merge by itself gets one comment that names the owner, so
+# GitHub tells him; not when the app's version before it waited for the same reasons.
 #
 # The decision for the bot is scripts/merge-gate.js (from the default branch). The
 # merge itself is a second job, scripts/merge-pr.js with the TizenShelf GitHub App's
@@ -315,12 +317,26 @@ jobs:
               const preview = files.some((file) => file.status === 'added')
                 ? `To see it on a TV with TizenShelf: Settings, For developers, #${prNumber}.\n\n`
                 : '';
-              const body = `${marker}\n${report}\n${preview}${footer}\n`;
               const comments = await github.paginate(github.rest.issues.listComments, {
                 owner, repo, issue_number: prNumber, per_page: 100,
               });
               const mine = comments.find((comment) => comment.body?.startsWith(marker) &&
                 comment.user?.type === 'Bot' && comment.user.login === 'github-actions[bot]');
+              // The bot's update of one app that waits: the owner hears once per cause (scripts/waits.js).
+              let note = '';
+              const entryFile = `${process.env.GITHUB_WORKSPACE}/apps/${entries[0]}.json`;
+              if (!gate.merge && botId > 0 && pr.user.id === botId && entries.length === 1 && fs.existsSync(entryFile)) {
+                const { waitOf } = require(`${process.env.GITHUB_WORKSPACE}/scripts/waits.js`);
+                const { source } = JSON.parse(fs.readFileSync(entryFile, 'utf8'));
+                const wait = await waitOf({
+                  github, owner, repo, botId, id: entries[0], number: prNumber, listed: source.tag ?? source.version,
+                  card: `${report}\n${footer}`, old: mine?.body,
+                });
+                if (wait.note) note = `${wait.note}\n\n`;
+                // Before the card, which the next report compares with: a failure between the two tells him twice, never not at all.
+                if (wait.comment) await github.rest.issues.createComment({ owner, repo, issue_number: prNumber, body: wait.comment });
+              }
+              const body = `${marker}\n${report}\n${preview}${note}${footer}\n`;
               if (mine) {
                 await github.rest.issues.updateComment({ owner, repo, comment_id: mine.id, body });
               } else {

@@ -25,6 +25,8 @@ const run = (hoursAgo, conclusion, event = "schedule", minutes = 5) => ({
 
 test("schedules read as their period", () => {
   assert.equal(cronPeriodHours("41 * * * *"), 1);
+  // More than one look an hour still counts as an hour: GitHub starts such runs late or drops some.
+  assert.equal(cronPeriodHours("8,23,38,53 * * * *"), 1);
   assert.equal(cronPeriodHours("17 3,15 * * *"), 12);
   assert.equal(cronPeriodHours("41 4 * * *"), 24);
   assert.equal(cronPeriodHours("29 3 * * 0"), 168);
