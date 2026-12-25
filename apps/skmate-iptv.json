@@ -1,0 +1,91 @@
+{
+  "id": "skmate-iptv",
+  "name": "SkMate IPTV",
+  "summary": "SkMate IPTV — free, open-source IPTV player without ads for Android TV, Google TV, Fire TV, LG webOS and Samsung Tizen smart TVs. M3U, Xtream Codes, Stalker por",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "swensi17/skmate-iptv",
+    "ownerId": 181686940,
+    "tag": "v2.9.15",
+    "asset": "SkMate-IPTV-tizen-v2.9.15.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/swensi17/skmate-iptv/releases/download/v2.9.15/SkMate-IPTV-tizen-v2.9.15.wgt",
+    "sha256": "5739ff0dabbda06b59ada8f10e56bc8f035d1244ea1f159b0e0ce7b0b73aab4e",
+    "size": 5105753
+  },
+  "author": {
+    "name": "swensi17",
+    "confirmed": false,
+    "github": "swensi17"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.4",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-20T08:15:30.024Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/swensi17/skmate-iptv/v2.9.15/libmpv/extras/icon.png",
+    "sha256": "b5f19ad1a3ca691a41109b507ba76a4aa6bc9b09ec3bce28aa9cd08269f59e4d",
+    "size": 49470
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/swensi17/skmate-iptv/d3f5687485e79d08ca383fd8a6a457ec97656550/docs/screenshots/home-oled-guide.jpg",
+      "sha256": "d6130c72a2a09ca3808e17b590769b3b7f6172f74b0a1363e0386127db923c7a",
+      "size": 202651,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/swensi17/skmate-iptv/d3f5687485e79d08ca383fd8a6a457ec97656550/docs/screenshots/home-dark-guide.jpg",
+      "sha256": "2a287e76c3a30b879a8003f4384bdade7c4c11ac67d977146bfa4ab0c72ce1b6",
+      "size": 196570,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/swensi17/skmate-iptv/d3f5687485e79d08ca383fd8a6a457ec97656550/docs/screenshots/home-light-guide.jpg",
+      "sha256": "9b2994bb69c627795f9a33508765aaa09c9d3febd0560a42c668428cbc0ba264",
+      "size": 208858,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/swensi17/skmate-iptv/d3f5687485e79d08ca383fd8a6a457ec97656550/docs/screenshots/home-oled-plain.jpg",
+      "sha256": "ff3c83fdb379eec6b1547efdb3ed0acec69ac2370e7cfa40b5b5099c9781cbd0",
+      "size": 205650,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/swensi17/skmate-iptv/d3f5687485e79d08ca383fd8a6a457ec97656550/docs/screenshots/home-dark-plain.jpg",
+      "sha256": "bd74649faf071f4fb0ae720865c7e1ed96b42099c6dfbc0fd764b1f3284c4d13",
+      "size": 182218,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/swensi17/skmate-iptv/d3f5687485e79d08ca383fd8a6a457ec97656550/docs/screenshots/home-light-plain.jpg",
+      "sha256": "47200f32bc81f48333d07a5327ba08045617b7e14c25d61f2a34a341c7dcd391",
+      "size": 210796,
+      "by": "project"
+    }
+  ],
+  "description": "SkMate IPTV is a Tizen web app by swensi17. TizenShelf lists version v2.9.15 from the GitHub repository swensi17/skmate-iptv, released on 2026-12-14. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://github.com/swensi17/skmate-iptv/releases/latest",
+    "source": "https://github.com/swensi17/skmate-iptv"
+  },
+  "released": "2026-12-14",
+  "changes": "skmate iptv 2.9.15 · stable\n\nчто нового\n- строки каналов не сжимаются при крупном шрифте: название, передача и полоса помещаются\n- после запуска канал открывается в том списке, откуда его смотрели: избранное, недавние, свои категории\n\nфайлы\n- SkMate-IPTV-v2.9.15-arm.apk: android tv, google tv, fire tv, любые arm-приставки\n- SkMate-IPTV-v2.9.15-arm64.apk: приставки на 64-битной системе, приложение обновляется на неё само\n- SkMate-IPTV-v2.9.15-x86_64.apk: эмуляторы и приставки на intel\n- SkMate-IPTV.apk: та же arm-сборка, постоянная ссылка\n- SHA256SUMS.txt: контрольные суммы\n\nsamsung и lg…"
+}
