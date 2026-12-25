@@ -1,0 +1,66 @@
+{
+  "id": "reolink-viewer",
+  "name": "Reolink Viewer",
+  "summary": "Shows a Reolink camera in your home on the TV.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Apps2Samsung/ReolinkViewer",
+    "ownerId": 253723308,
+    "tag": "v1.2.0",
+    "asset": "ReolinkViewer-legacy.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Apps2Samsung/ReolinkViewer/releases/download/v1.2.0/ReolinkViewer-legacy.wgt",
+    "sha256": "9074409660d9e6e0620c586c4c70d1f054ca11c14aa6276e7064f263a611e315",
+    "size": 82186
+  },
+  "author": {
+    "name": "Apps2Samsung",
+    "confirmed": false,
+    "github": "Apps2Samsung"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.4",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-10T17:36:06.386Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Apps2Samsung/ReolinkViewer/v1.2.0/icon.png",
+    "sha256": "5df374d6259c8b1fae5718aaea35ae07c245bcef6931d5a2da54d27f4c91d31c",
+    "size": 3330
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/749ed7345587f1671c0e17b288cdf996761c7b41/screenshots/reolink-viewer/1.jpg",
+      "sha256": "0b5270c5862ac2d795fddad55dbacb5e3f3cc38e7cdc594de2947af28bd6689f",
+      "size": 93222,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Reolink Viewer shows the live picture of a Reolink camera on your home network. You type the camera's address and login. It uses no cloud service.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/Apps2Samsung/ReolinkViewer",
+    "support": "https://github.com/Apps2Samsung/ReolinkViewer/issues"
+  },
+  "tags": [
+    "camera",
+    "reolink"
+  ],
+  "released": "2026-11-25",
+  "changes": "What's Changed\n- Add a camera grid: up to four cameras on screen at once by @PatrickSt1991 in https://github.com/Apps2Samsung/ReolinkViewer/pull/3\n\nFull Changelog: https://github.com/Apps2Samsung/ReolinkViewer/compare/v1.1.0...v1.2.0",
+  "requires": [
+    "own-server"
+  ]
+}
