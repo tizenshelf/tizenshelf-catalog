@@ -70,5 +70,6 @@
   "links": {
     "source": "https://github.com/mhassan9021/Mimo-IPTV-Lg-webos-tv-"
   },
-  "released": "2026-12-24"
+  "released": "2026-12-24",
+  "changes": "Mimo IPTV 0.9.265\n\nThree fixes, in both Windows packages and every other build.\n\nMulti Screen fits the window. The pane grid was a fixed 1920x1080 layer sitting beside the scaled canvas, so on any window smaller than that the bottom row was cut off: no \"Empty\" label, no \"Choose a channel\", no buttons. It now lives inside the canvas and its two rows share the height left after the header, so no pane is ever clipped. The placeholder is centred in every pane, left and right alike, in either text direction. Checked at 1440x900, 1024x700 and 1920x1080.\n\nSplash: one centre axis. The logo tile,…"
 }
