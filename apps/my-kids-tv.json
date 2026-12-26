@@ -1,0 +1,72 @@
+{
+  "id": "my-kids-tv",
+  "name": "My Kids TV",
+  "summary": "A calm, ad-free TV home screen for kids: age-right picks from vetted catalogs (4-6, 7-10, 11-13), parent PIN, no tracking. Google TV, Android TV, LG and Samsung",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "suboss87/my-kids-tv",
+    "ownerId": 11032439,
+    "tag": "v1.2.0",
+    "asset": "MyKidsTV-tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/suboss87/my-kids-tv/releases/download/v1.2.0/MyKidsTV-tizen.wgt",
+    "sha256": "a10b774534863c08882d29c667771bf21fc286e38ca6b6d4df2ab0d851902407",
+    "size": 748007
+  },
+  "author": {
+    "name": "suboss87",
+    "confirmed": false,
+    "github": "suboss87"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-26T08:21:46.267Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/suboss87/my-kids-tv/v1.2.0/docs/images/icon.png",
+    "sha256": "177487f60de320531bd18d51b800eccf6bc2de0fd8f07692cc3c17f3e9e40c19",
+    "size": 64914
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/suboss87/my-kids-tv/7ac42cf673899aa1564351e72fa637aa91a914a2/docs/images/home.jpg",
+      "sha256": "95be168a0500663d11e347c80775e4df762345dfb5554c639137f4d72879c079",
+      "size": 196197,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/suboss87/my-kids-tv/7ac42cf673899aa1564351e72fa637aa91a914a2/docs/images/apps.jpg",
+      "sha256": "bd73769a3f4e3b98c5eea573f98247a7f197e95c486f1c8d7edf0aa9e4cf94aa",
+      "size": 197673,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/e433565b73622f96a931737995123470b01c4d94/screenshots/my-kids-tv/1.jpg",
+      "sha256": "b0c503e67af5db861e1f4ec8e1ba19e45c5169808b7375b343e38adf407b69f4",
+      "size": 45155,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "My Kids TV is a Tizen web app by suboss87. TizenShelf lists version v1.2.0 from the GitHub repository suboss87/my-kids-tv, released on 2026-10-25. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/suboss87/my-kids-tv"
+  },
+  "released": "2026-10-25"
+}
