@@ -65,5 +65,6 @@
   "links": {
     "source": "https://github.com/jhassan8/crunchyroll-tizen"
   },
-  "released": "2026-12-24"
+  "released": "2026-12-24",
+  "changes": "Buy Me A Coffee | PayPal Donate\n\nWhat's Changed\nPlayer\n- Pause with a single OK press: with the controls hidden, one press pauses and shows them. Skip intro and next episode still come first when offered. By @Tainan404 in #125\n- Back hides the controls, the pause sign and the next episode card before leaving the player, so you can see the whole picture while paused. Stop still closes the player right away. By @Tainan404 in #125\n- Both options are in Settings  Playback, on by default.\n- Fixed the controls sometimes hiding too early after being shown again.\n\nSettings\n- About shows the…"
 }
