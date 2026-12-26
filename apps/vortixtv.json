@@ -1,0 +1,70 @@
+{
+  "id": "vortixtv",
+  "name": "VortixTV",
+  "summary": "IPTV Player for Tizen OS Samsung TVs",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Rusty24h/VortixTV",
+    "ownerId": 100967524,
+    "tag": "2.3.2",
+    "asset": "VortixTV.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Rusty24h/VortixTV/releases/download/2.3.2/VortixTV.wgt",
+    "sha256": "00f5be83efb4af3335dc2d9c45f63a40a72eac404a8265aa3fe3edebc485b44e",
+    "size": 2189335
+  },
+  "author": {
+    "name": "Rusty24h",
+    "confirmed": false,
+    "github": "Rusty24h"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/avplay",
+    "http://developer.samsung.com/privilege/drmplay",
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/externalstorage",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/mediastorage",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.display",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "4.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-26T08:21:44.374Z"
+  },
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/86e928bbb359f10e2b539d2490e79786da2a3830/screenshots/vortixtv/1.jpg",
+      "sha256": "4714e72778a9cffc72d4cd1d93bc6b08138ed64c4565f35232a8e4b9c299c6a3",
+      "size": 108615,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "VortixTV is a Tizen web app by Rusty24h. TizenShelf lists version 2.3.2 from the GitHub repository Rusty24h/VortixTV, released on 2026-12-25. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://ko-fi.com/rusty24h",
+    "source": "https://github.com/Rusty24h/VortixTV"
+  },
+  "released": "2026-12-25"
+}
