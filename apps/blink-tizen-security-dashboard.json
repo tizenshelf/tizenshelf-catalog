@@ -1,0 +1,75 @@
+{
+  "id": "blink-tizen-security-dashboard",
+  "name": "Blink Live",
+  "summary": "Monokai Pro–styled Samsung Tizen TV dashboard for live Blink cameras, with AVPlay, raw TS low latency and an HLS bridge.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "REFFIXX/blink-tizen-security-dashboard",
+    "ownerId": 270945826,
+    "tag": "v1.1.1",
+    "asset": "BlinkLive.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/REFFIXX/blink-tizen-security-dashboard/releases/download/v1.1.1/BlinkLive.wgt",
+    "sha256": "d03edde6e117445d93898d1129229a4ccccb0dfed77aeb2c71d47fe3e29eec91",
+    "size": 267183
+  },
+  "author": {
+    "name": "REFFIXX",
+    "confirmed": false,
+    "github": "REFFIXX"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-17T08:32:05.138Z"
+  },
+  "effects": [
+    "home-network"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/REFFIXX/blink-tizen-security-dashboard/v1.1.1/tizen/assets/icon.png",
+    "sha256": "b21e858b0f79202c24886f2e2dde42fd511f47ac8461e81383b184915b81422c",
+    "size": 58468
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/REFFIXX/blink-tizen-security-dashboard/458446e69af08b20504a53baafb2765fadd7ba60/docs/screenshots/setup.png",
+      "sha256": "788ab0b6512fefefe387a349de9d71271bd9ef9404346ef4da551f550e2f6e1d",
+      "size": 651588,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/54fd3bee06a9eee7af8957397f0c9fb17913084e/screenshots/blink-tizen-security-dashboard/1.jpg",
+      "sha256": "f3af20a68e8377f490216d6ba1634bcf75f0e3d3770321927577290058665ece",
+      "size": 60184,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/54fd3bee06a9eee7af8957397f0c9fb17913084e/screenshots/blink-tizen-security-dashboard/2.jpg",
+      "sha256": "b1fb80fe1ef398b64987806c837e50c458d207f782e7a61fbc5759c5488e03b1",
+      "size": 60180,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Blink Live is a Tizen web app by REFFIXX. TizenShelf lists version v1.1.1 from the GitHub repository REFFIXX/blink-tizen-security-dashboard, released on 2026-12-17. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://reffix.dk/BlinkLive",
+    "source": "https://github.com/REFFIXX/blink-tizen-security-dashboard"
+  },
+  "released": "2026-12-17",
+  "changes": "Fixed\n\n/api/health is public, and it was publishing the HLS and MPEG-TS session ids. Those ids are the stream URLs, and those URLs do not use the bridge token. Anyone who could open the bridge could read an id and watch the camera.\n\nHealth now lists stream-1, stream-2, and so on. The TV only counts those entries, so the app on the TV does not change. /api/doctor still shows the real ids. With BRIDGETOKEN` set, doctor requires that token.\n\nUpdate\n\nPull the new image and recreate the container. The blink-live-data volume keeps the Blink login. Leave the widget that is already on the TV. The…"
+}
