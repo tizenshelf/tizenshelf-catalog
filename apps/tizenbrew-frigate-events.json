@@ -1,0 +1,43 @@
+{
+  "id": "tizenbrew-frigate-events",
+  "name": "Frigate TV",
+  "summary": "Revoir les événements Frigate (alertes et détections) sur TV Samsung via TizenBrew, à la télécommande, à travers l'intégration Frigate de Home Assistant.",
+  "category": "tools",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "tizenbrew-frigate-events",
+    "version": "1.0.0",
+    "maintainers": [
+      "djangoo06"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/tizenbrew-frigate-events/-/tizenbrew-frigate-events-1.0.0.tgz",
+    "sha256": "35fb54e202d9b621ba055190cd7d58e87b7307c75f3578d8e540d3099ebc2560",
+    "size": 11484
+  },
+  "author": {
+    "name": "djangoo06",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T09:41:44.513Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/f724e9d18946771cb0a95f8bc5e7c5660ff0fa93/screenshots/tizenbrew-frigate-events/1.jpg",
+      "sha256": "15cafa804ba82d4c08897f6fabc94fd09c14ee526f605d74a67ab26a01e67729",
+      "size": 68273,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Frigate TV is a TizenBrew app module by djangoo06. TizenShelf lists version 1.0.0 from the npm package tizenbrew-frigate-events. Its licence is MIT.",
+  "license": "MIT"
+}
