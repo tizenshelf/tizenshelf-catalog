@@ -66,5 +66,6 @@
     "homepage": "https://ko-fi.com/rusty24h",
     "source": "https://github.com/Rusty24h/VortixTV"
   },
-  "released": "2026-12-25"
+  "released": "2026-12-25",
+  "changes": "VortixTV v2.3.2\n\nVortixTV v2.3.2 introduces the Liquid Glass (Translucent) UI surface, Home Hub Live Sports & Events Spotlight, OLED Ambient Screensaver & Radio Mode, Phone Remote Control Pad in the LAN Companion (/setup), and Mini-Picture Seamless Resume, alongside live-verified stability fixes and full 43-language localization updates.\n\n---\n\n✨ What's New\n\n💎 Liquid Glass UI & Balanced Appearance Layout\n- Liquid Glass (Translucent) Surface: Added a new Liquid Glass surface style in Settings → Appearance alongside Classic Dark, coexisting cleanly across all 7 accent themes and optional…"
 }
