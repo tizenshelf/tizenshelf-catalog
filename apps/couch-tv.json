@@ -1,0 +1,107 @@
+{
+  "id": "couch-tv",
+  "name": "Couch TV",
+  "summary": "Your Own TV Home Screen - Faster, nicer, removes spyware and tonnes more features.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Seagey/couch-tv",
+    "ownerId": 199005374,
+    "tag": "v0.13.38",
+    "asset": "couch-tv-samsung.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Seagey/couch-tv/releases/download/v0.13.38/couch-tv-samsung.wgt",
+    "sha256": "e3a4c02f736940f48ad894cbdcb42f3c347ff4045fa95c11ab36acb53755189f",
+    "size": 33572051
+  },
+  "author": {
+    "name": "Seagey",
+    "confirmed": false,
+    "github": "Seagey"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-17T08:30:33.873Z"
+  },
+  "effects": [
+    "home-network"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Seagey/couch-tv/v0.13.38/remote/public/icons/icon-512.png",
+    "sha256": "81b58adf95bac29e7121db2c1798b59a7dcc9d0eb695d9b252c14d55f6d94ca9",
+    "size": 97255
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/Seagey/couch-tv/baab5f41d02cc168d05dcbde9b39ab28acba4843/docs/screens/banner.png",
+      "sha256": "9025869105b629bb67275c94cb06040dbcaf9d24a4f8edbcffd915429d4f29fe",
+      "size": 539006,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Seagey/couch-tv/baab5f41d02cc168d05dcbde9b39ab28acba4843/docs/screens/home-night.jpg",
+      "sha256": "b0f5ac2e52e6cbe9791cd4fa3b62ee0928ca05d8bebdfdacaa6608ec79a1db85",
+      "size": 115039,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Seagey/couch-tv/baab5f41d02cc168d05dcbde9b39ab28acba4843/docs/screens/home-golden.jpg",
+      "sha256": "5ffa2603bc279ef78f39d378e2b4c10f0b68c4a36466632f0b4bac59ecfca68a",
+      "size": 112812,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Seagey/couch-tv/baab5f41d02cc168d05dcbde9b39ab28acba4843/docs/screens/home-water.jpg",
+      "sha256": "060b6627175f936f42a8c19df353ca67786ef5240d8334d45913857b196bcaff",
+      "size": 174338,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Seagey/couch-tv/baab5f41d02cc168d05dcbde9b39ab28acba4843/docs/screens/home-fog.jpg",
+      "sha256": "75c0befad97d21da39c3269aa0270b42a1f77f4567199be390373b34ddfc8285",
+      "size": 96769,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Seagey/couch-tv/baab5f41d02cc168d05dcbde9b39ab28acba4843/docs/screens/home-dawn.jpg",
+      "sha256": "668686dbbdcd794877fe64902c42808b8ad98edd7cf7c49135c8d5a6e2a3a09a",
+      "size": 107152,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Seagey/couch-tv/baab5f41d02cc168d05dcbde9b39ab28acba4843/docs/screens/home-classic.jpg",
+      "sha256": "f5d42c112102bd00099e7ff2490a6695cb322ae5ca97227fe5eea677a700611b",
+      "size": 166463,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Seagey/couch-tv/baab5f41d02cc168d05dcbde9b39ab28acba4843/docs/screens/kids-home.jpg",
+      "sha256": "19a523aef10c725599cdadb6dd6aa1a0447aa1f932b9de26f7a058584b9c774b",
+      "size": 252015,
+      "by": "project"
+    }
+  ],
+  "description": "Couch TV is a Tizen web app by Seagey. TizenShelf lists version v0.13.38 from the GitHub repository Seagey/couch-tv, released on 2026-12-09. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://couchtv.joshuaseage.com",
+    "source": "https://github.com/Seagey/couch-tv"
+  },
+  "released": "2026-12-09",
+  "changes": "Couch TV 0.13.38: a simpler Couch TV Studio editor\n\nCouch TV Studio\n- One Clock: the Tall, Digital and Glass clocks are now one Clock with a Look choice. It has AM/PM on or off and the date off, short or long. The font you pick now changes the numbers too. A new Clock starts with the Tall clock's font.\n- Clock and date: a small widget with the time and the date together.\n- Widgets fit what is inside: Snug, Normal and Airy are gone. Every widget is as small as its words or icons let it be.\n- Free sizing and layers: drag any edge or corner of a widget to size it. Widgets can sit over each…"
+}
