@@ -368,3 +368,17 @@ test("a workflow that no longer exists drops out of the list", () => {
   const steps = plan(new Map([["A", { failing: false }]]), [gone], Date.now());
   assert.deepEqual(steps, [{ kind: "close", number: 7, body: "Nothing fails now; closing." }]);
 });
+
+test("a release that waits over a day for its approval is named", () => {
+  const waits = (hoursAgo) => ({ ...run(hoursAgo, null, "push"), status: "waiting" });
+  assert.equal(verdict([waits(23), run(200, "success", "push")], null, NOW).failing, false);
+  assert.deepEqual(verdict([waits(25), run(200, "success", "push")], null, NOW), {
+    failing: true,
+    reason:
+      'A run from 2026-12-04 11:00 UTC waits for "Approve and deploy": approve it or reject it.',
+    url: "https://example.test/runs/25"
+  });
+  // A failure says more than the wait.
+  const failed = verdict([waits(25), run(30, "failure", "push")], null, NOW);
+  assert.match(failed.reason, /ended failure/);
+});
