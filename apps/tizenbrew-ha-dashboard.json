@@ -1,0 +1,46 @@
+{
+  "id": "tizenbrew-ha-dashboard",
+  "name": "Home Assistant TV",
+  "summary": "Tableau de bord Home Assistant (caméras, lumières, clim, capteurs) pour TV Samsung via TizenBrew, pilotable à la télécommande.",
+  "category": "tools",
+  "kind": "tizenbrew-app",
+  "source": {
+    "type": "npm",
+    "package": "tizenbrew-ha-dashboard",
+    "version": "1.2.0",
+    "maintainers": [
+      "djangoo06"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/tizenbrew-ha-dashboard/-/tizenbrew-ha-dashboard-1.2.0.tgz",
+    "sha256": "63b213c1e8d27bf887a94cc4a115a0110edc413320f32645c770e0794b4b17bf",
+    "size": 20702
+  },
+  "author": {
+    "name": "djangoo06",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-15T00:16:20.934Z"
+  },
+  "effects": [
+    "home-network"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/a2ccff9a34b382f7e2c7664d1bdbac90cd91c470/screenshots/tizenbrew-ha-dashboard/1.jpg",
+      "sha256": "67ca771ead083a3b9cb7aa9a42c1185903867aed4172be56b0c24cc8cfc4b523",
+      "size": 82848,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Home Assistant TV is a TizenBrew app module by djangoo06. TizenShelf lists version 1.2.0 from the npm package tizenbrew-ha-dashboard. Its licence is MIT.",
+  "license": "MIT"
+}
