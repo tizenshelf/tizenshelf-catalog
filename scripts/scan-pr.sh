@@ -91,6 +91,13 @@ if [ "$PR_AUTHOR" = "$UPDATE_BOT" ]; then
   done
 fi
 
+# The hosts the owner accepted for every app, as the base commit has them: a pull request cannot
+# add a host to the list that its own scan reads.
+accepted_args=()
+if git show "$BASE_SHA:accepted-hosts.json" > work/accepted-hosts.json 2> /dev/null; then
+  accepted_args=(--accepted-hosts work/accepted-hosts.json)
+fi
+
 for entry in "${changed[@]}"; do
   id=$(basename "$entry" .json)
   if ! [[ "$id" =~ ^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$ ]]; then
@@ -180,7 +187,7 @@ for entry in "${changed[@]}"; do
   # it, a shared runner address ran out and the facts were "unconfirmed"). It goes to this command
   # alone: never exported, so no scanner, rebuild or container gets it.
   if GITHUB_TOKEN="$token" $catalog review --entry "$entry" --dir "$dir/new" "${previous_args[@]}" \
-    "${yara_args[@]}" "${dynamic_args[@]}" "${rebuild_args[@]}" --scanned-sha "$PR_HEAD_SHA" --revocations revocations.json --artifact "$dir/artifact" --pr-author "${urgent_by[$entry]:-$PR_AUTHOR}" --bot "$UPDATE_BOT" \
+    "${yara_args[@]}" "${dynamic_args[@]}" "${rebuild_args[@]}" "${accepted_args[@]}" --scanned-sha "$PR_HEAD_SHA" --revocations revocations.json --artifact "$dir/artifact" --pr-author "${urgent_by[$entry]:-$PR_AUTHOR}" --bot "$UPDATE_BOT" \
     --clamav "$clamav" --osv "$osv" --report "$dir/report.md" --decision "$dir/decision.json" >"$dir/review.log" 2>&1; then
     cat "$dir/report.md" >> out/report.md
     grep -q '"wouldMerge":true' "$dir/decision.json" || would_merge=false

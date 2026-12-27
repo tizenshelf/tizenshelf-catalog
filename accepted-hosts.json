@@ -1,0 +1,7 @@
+[
+  {
+    "host": "i.ytimg.com",
+    "gives": "YouTube's preview pictures of videos.",
+    "why": "It only gives out pictures. Nobody outside YouTube can put a server there or read what an app sends to it."
+  }
+]

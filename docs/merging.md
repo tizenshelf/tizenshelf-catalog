@@ -95,6 +95,13 @@ that the change gives the app no new reach.
   `.test` is a note. Why this is safe: these endings are kept free for
   examples (RFC 2606). Nobody can register such a name, so nobody receives
   what is sent to it. `example.com` is a real host and waits.
+- **Hosts accepted for every app.** [accepted-hosts.json](../accepted-hosts.json)
+  lists hosts that the owner accepted once for all apps, each with what it
+  gives out and why. A new host that is on the list is a note. Why this is
+  safe: the list has exact names only, and no host where a stranger can get an
+  account and read what is sent there: no storage, no API, no redirector. The
+  scan reads the list from `main`, never from the pull request. A change to the
+  list needs the owner's review, as every change outside app entries does.
 - **The TV itself.** `localhost` and `127.0.0.1` are the TV, not a host. The
   scan still shows each new local address as a `loopback` finding.
 - **The home network.** Private addresses (`10.x`, `172.16-31.x`, the `192.168` range,
