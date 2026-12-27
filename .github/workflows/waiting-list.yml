@@ -56,7 +56,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tizenshelf/tizenshelf
-          ref: a322843005bbaac8ffd3a42f5a39c61b87ae6b65
+          ref: 2ad1176fc0d3b6e6c2bd81e3da66e4521bb1f0b0
           path: tizenshelf-tools
           persist-credentials: false
       # Without --with-deps: the runner has Chrome and so its libraries, and apt has taken 18 minutes.
