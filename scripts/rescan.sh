@@ -16,7 +16,7 @@ for entry in apps/*.json; do
   [ -e "$entry" ] || continue
   id=$(basename "$entry" .json)
   [[ "$id" =~ ^[a-z0-9][a-z0-9-]{1,38}[a-z0-9]$ ]] || continue
-  if ! $catalog fetch-artifact --entry "$entry" --out "work/pkgs/$id" > "work/$id.fetch.log" 2>&1; then
+  if ! bash scripts/retry.sh $catalog fetch-artifact --entry "$entry" --out "work/pkgs/$id" > "work/$id.fetch.log" 2>&1; then
     unfetched+=("$id")
     rm -rf "work/pkgs/$id"
   fi
