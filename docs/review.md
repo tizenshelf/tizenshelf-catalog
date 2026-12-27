@@ -92,6 +92,14 @@ hash and uploads it. Then it waits up to 30 minutes for the analysis. The
 comment shows the verdicts of the engines. A package without an analysis is
 "not known", not clean.
 
+An app may ask only for privileges of the public level. The one exception is
+TizenShelf's own store: it has `appmanager.certificate`, a partner-level
+privilege. With it, the store asks the TV which certificate signed an app
+before it updates it. The store's entry lists only the public privileges, and
+the review card names this one. For any other app, and for any other privilege
+above the public level, the tools refuse the entry or the update waits for a
+person.
+
 A bot comment shows the result and sets the label `needs-review`.
 
 The package's own code runs only in the `dynamic` job of the scan workflow.
