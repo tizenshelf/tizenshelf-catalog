@@ -1,0 +1,80 @@
+{
+  "id": "tizen-steam-link",
+  "name": "Tizen Steam Link",
+  "summary": "Play the games on your PC or Steam Deck on the TV, over Steam Remote Play. Unofficial, not made by Valve.",
+  "category": "games",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "pebeto/tizen-steam-link",
+    "ownerId": 28990958,
+    "tag": "v0.4.2",
+    "asset": "TizenSteamLink-0.4.2.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/pebeto/tizen-steam-link/releases/download/v0.4.2/TizenSteamLink-0.4.2.wgt",
+    "sha256": "5f827e64528cbb06e15410f0bc2b8d76f7f1cd60b9b447666940c4e971f22e66",
+    "size": 409982
+  },
+  "author": {
+    "name": "pebeto",
+    "confirmed": false,
+    "github": "pebeto"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/fullscreen",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-16T21:42:43.605Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/pebeto/tizen-steam-link/v0.4.2/web/icon.png",
+    "sha256": "bbd62b2e217768c03a426523dfead5a5e80ee46d97b63e2f005c563ecb0e8666",
+    "size": 15688
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/pebeto/tizen-steam-link/2ebc76d1ab42b0ee59af1a991ba06319fc3f34e3/docs/images/home.png",
+      "sha256": "62b7fbef7f00e8bba0d5bd62b9e3970d82f1bd345ca902353d5164d827c83410",
+      "size": 318501,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pebeto/tizen-steam-link/2ebc76d1ab42b0ee59af1a991ba06319fc3f34e3/docs/images/pairing.png",
+      "sha256": "be7c841003ff9eadae7ca5724e3a96c0a4151ea9a6fab96937ab0c6f49e88d32",
+      "size": 187782,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/pebeto/tizen-steam-link/2ebc76d1ab42b0ee59af1a991ba06319fc3f34e3/docs/images/stream-menu.png",
+      "sha256": "5e5bacc2daa4abadf73c98c174377149189da6d8fb6e515e81ba61b5092578ce",
+      "size": 100583,
+      "by": "project"
+    }
+  ],
+  "description": "Tizen Steam Link plays the games of a computer that runs Steam, or of a Steam Deck, on the TV. It uses Steam Remote Play, the protocol of Valve's own Steam Link app; it is not made or endorsed by Valve. It finds the computers on your network and pairs with each through a PIN. It streams with the TV's hardware video decoder and asks the TV for Game Mode. Controllers, keyboards and mice plugged into the TV go through to the computer.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/pebeto/tizen-steam-link",
+    "support": "https://github.com/pebeto/tizen-steam-link/issues"
+  },
+  "changes": "What's Changed\n- fix: Stop embind string returns from corrupting the heap by @duncanrpnz in https://github.com/pebeto/tizen-steam-link/pull/18\n\nNew Contributors\n- @duncanrpnz made their first contribution in https://github.com/pebeto/tizen-steam-link/pull/18\n\nFull Changelog: https://github.com/pebeto/tizen-steam-link/compare/v0.4.1...v0.4.2",
+  "requires": [
+    "gaming-pc"
+  ],
+  "released": "2026-11-28",
+  "tags": [
+    "steam",
+    "remote-play",
+    "game-streaming"
+  ]
+}
