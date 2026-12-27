@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "Kepler75/StremioK",
     "ownerId": 5480393,
-    "tag": "v2.5.0",
-    "asset": "StremioK-2.5.0.wgt"
+    "tag": "v2.5.1",
+    "asset": "StremioK-2.5.1.wgt"
   },
   "artifact": {
-    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.0/StremioK-2.5.0.wgt",
-    "sha256": "f74f76601532b9b30fc9f60e813c7b1c77c778c460eadde5bfb9231086a3ebab",
-    "size": 3800561
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.1/StremioK-2.5.1.wgt",
+    "sha256": "0c65585d4f33c24c2ab3d86f070b62373aad2cd0642b13430a52767653c618d2",
+    "size": 3817856
   },
   "author": {
     "name": "Kepler75",
@@ -77,9 +77,9 @@
     "plex",
     "trakt"
   ],
-  "released": "2026-12-25",
+  "released": "2026-12-27",
   "listed": "2026-12-01",
-  "changes": "New:\n- 2016 TVs (Tizen 2.4): StremioK now installs and runs on them, from the same .wgt\n  (Apps2Samsung or Tizen Studio). YouTube and trailers should play there too, their sound\n  converted for that TV's player by StremioK's service. What's different on those TVs is in\n  2016 TVs. Thanks to\n  u/MRN-b7, who ran seven rounds of test packages on his.\n\nFixed:\n- A 24-bit PCM track (#53) is now really made 16 bit: the TV reports one refusal twice, and\n  the second report made StremioK give the conversion up at once, leaving the track out.\n- The audio menu ticks the track that plays (#53): with a…",
+  "changes": "New:\n- An Xtream account's end: under the playlist in Settings › Content › IPTV, the date its\n  provider gives and how many connections it allows. From 7 days before, a reminder once a day; a\n  playlist that can't be read because the account ended says so.\n- A user agent per playlist: OK on a playlist › User agent: Automatic, VLC, IPTV Smarters,\n  Android (okhttp), Kodi or your own, for providers that play only to apps they know. A channel\n  the playlist gives its own keeps that.\n- Back to live: a live channel you paused, or that was held up buffering, plays on from where\n  it stopped; hold…",
   "languages": [
     "en",
     "ar",
