@@ -67,12 +67,16 @@ jobs:
           if-no-files-found: ignore
           retention-days: 3
       # A pull request that changes the dynamic run also runs the canary: the first listed app must
-      # load at every clock setting on this runner, or this step fails.
+      # load at every clock setting on this runner, and a service must start, or this step fails.
       - if: github.event_name == 'pull_request'
         run: |
           git diff --quiet HEAD^1 HEAD -- scripts/jail.sh scripts/dynamic-pr.sh .github/workflows/scan.yml && exit 0
           CANARY=1 OUT=canary-out bash scripts/dynamic-pr.sh
           jq -e -s 'length == 1 and all(.[]; [.perClock[].loaded] | all)' canary-out/*.json
+          # The canary may have no service. The tools' own test starts one, and it passes only when
+          # what the service does is seen; a skipped test does not match.
+          bash scripts/jail.sh 120 node --test --test-reporter=tap --test-name-pattern='opens the TV.s own debug bridge' \
+            tizenshelf-tools/packages/catalog-tools/test/dynamic-run.test.mjs | grep -E '^ *ok [0-9]+ - a service that opens[^#]*$'
         env:
           TOOLS: ${{ github.workspace }}/tizenshelf-tools
 
