@@ -91,6 +91,10 @@ that the change gives the app no new reach.
   such as `github.io` every name is its own owner: `b.github.io` is new next
   to `a.github.io`. To reach a new owner, an attacker needs a new domain, and
   that waits.
+- **Names that cannot exist.** A new name under `.example`, `.invalid` or
+  `.test` is a note. Why this is safe: these endings are kept free for
+  examples (RFC 2606). Nobody can register such a name, so nobody receives
+  what is sent to it. `example.com` is a real host and waits.
 - **The TV itself.** `localhost` and `127.0.0.1` are the TV, not a host. The
   scan still shows each new local address as a `loopback` finding.
 - **The home network.** Private addresses (`10.x`, `172.16-31.x`, the `192.168` range,
