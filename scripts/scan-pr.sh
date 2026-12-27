@@ -50,8 +50,25 @@ export DOCKER_CONFIG
 # The OSV image, pulled once with retries; a pull that still fails shows up as a scanner error.
 bash scripts/retry.sh docker pull -q "$OSV_IMAGE" || true
 # wouldMerge records whether every entry passed the merge rule; report.yml decides
-# whether that is then acted on.
+# whether that is then acted on. finished says whether every entry was scanned to its end; when it
+# is false, scan.yml ends red after the upload, so nothing merges until the scan ran again.
 would_merge=true
+finished=true
+
+# The scan of an entry ends here without a verdict: $1 says why, with the start of the log $2. When
+# an outside service refused every try, its error (scripts/retry.sh) is repeated outside the log:
+# rerun.yml reads it and runs the job once more.
+not_finished() {
+  {
+    echo "**The scan of this entry did not finish.** $1:"
+    echo
+    sed 's/^/    /' "$2" | head -20
+    echo
+  } >> out/report.md
+  grep -m 1 '^::error title=outside service::' "$2" || true
+  would_merge=false
+  finished=false
+}
 
 # Renames are shown as a removal and an addition, so a renamed entry is scanned
 # as the new app it is; a removal or any other status is never merged alone.
@@ -112,24 +129,12 @@ for entry in "${changed[@]}"; do
 
   # The same tools, from the pinned tizenshelf commit, for the new and the old version.
   if ! $download fetch-artifact --entry "$entry" --out "$dir/new" --keep "$dir/artifact" >"$dir/fetch.log" 2>&1; then
-    {
-      echo "The artifact could not be fetched or does not match its pinned size and hash:"
-      echo
-      sed 's/^/    /' "$dir/fetch.log" | head -20
-      echo
-    } >> out/report.md
-    would_merge=false
+    not_finished "The artifact could not be fetched or does not match its pinned size and hash" "$dir/fetch.log"
     continue
   fi
   # The icon and screenshots: pinned like the artifact, checked like it, never merged unchecked.
   if ! $download check-media --entry "$entry" >"$dir/media.log" 2>&1; then
-    {
-      echo "The icon or a screenshot could not be fetched, does not match its pin, or is not a PNG or JPEG within the limits:"
-      echo
-      sed 's/^/    /' "$dir/media.log" | head -20
-      echo
-    } >> out/report.md
-    would_merge=false
+    not_finished "The icon or a screenshot could not be fetched, does not match its pin, or is not a PNG or JPEG within the limits" "$dir/media.log"
     continue
   fi
   previous_args=()
@@ -142,13 +147,13 @@ for entry in "${changed[@]}"; do
     fi
   fi
 
-  # YARA: no yara file at all (a failed scan) makes the review report "could not scan".
-  yara_args=()
-  if yara_scan "$dir/new" > "$dir/yara.txt" 2> "$dir/yara.log"; then
-    yara_args=(--yara "$dir/yara.txt")
-    if [ "${#previous_args[@]}" -gt 0 ] && yara_scan "$dir/old" > "$dir/yara-previous.txt" 2>> "$dir/yara.log"; then
-      yara_args+=(--yara-previous "$dir/yara-previous.txt")
-    fi
+  if ! yara_scan "$dir/new" > "$dir/yara.txt" 2> "$dir/yara.log"; then
+    not_finished "YARA could not scan the package" "$dir/yara.log"
+    continue
+  fi
+  yara_args=(--yara "$dir/yara.txt")
+  if [ "${#previous_args[@]}" -gt 0 ] && yara_scan "$dir/old" > "$dir/yara-previous.txt" 2>> "$dir/yara.log"; then
+    yara_args+=(--yara-previous "$dir/yara-previous.txt")
   fi
 
   # The dynamic run happened in another job (the package's code runs there); its result is data
@@ -192,17 +197,11 @@ for entry in "${changed[@]}"; do
     cat "$dir/report.md" >> out/report.md
     grep -q '"wouldMerge":true' "$dir/decision.json" || would_merge=false
   else
-    {
-      echo "The review failed:"
-      echo
-      sed 's/^/    /' "$dir/review.log" | head -20
-      echo
-    } >> out/report.md
-    would_merge=false
+    not_finished "The review failed" "$dir/review.log"
   fi
 done
 
 label=needs-review
 [ "$would_merge" = true ] && label=auto-merge
-printf '{"label":"%s","wouldMerge":%s,"scannedSha":"%s","baseSha":"%s"}\n' "$label" "$would_merge" "$PR_HEAD_SHA" "$BASE_SHA" > out/decision.json
+printf '{"label":"%s","finished":%s,"wouldMerge":%s,"scannedSha":"%s","baseSha":"%s"}\n' "$label" "$finished" "$would_merge" "$PR_HEAD_SHA" "$BASE_SHA" > out/decision.json
 echo "$label"
