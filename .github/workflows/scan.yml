@@ -133,7 +133,13 @@ jobs:
         run: echo "$PR_NUMBER" > out/pr-number
         env:
           PR_NUMBER: ${{ github.event.pull_request.number }}
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: scan-out
+          path: out
+          retention-days: 7
       # The canary fails when a tool could not do its part; what the tools found is not its business.
+      # Last, so a red run keeps the scan-out artifact: the scanners' logs and the report say why.
       - if: env.CANARY
         run: |
           cat out/report.md >> "$GITHUB_STEP_SUMMARY"
@@ -141,8 +147,3 @@ jobs:
             echo "::error::A scanner did not run; see the summary."
             exit 1
           fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: scan-out
-          path: out
-          retention-days: 7
