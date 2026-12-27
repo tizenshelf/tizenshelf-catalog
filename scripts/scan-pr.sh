@@ -20,6 +20,8 @@ fi
 : "${TOOLS:?}" "${PR_AUTHOR:?}" "${UPDATE_BOT:?}" "${PR_HEAD_SHA:?}"
 [[ "$PR_HEAD_SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "PR_HEAD_SHA is not a commit" >&2; exit 2; }
 catalog="node $TOOLS/packages/catalog-tools/dist/cli.js"
+# The two commands that download: a server that refuses once is asked again.
+download="bash scripts/retry.sh $catalog"
 OSV_IMAGE="ghcr.io/google/osv-scanner:v2.0.0@sha256:ceea4d7c57dcb4ab65453445f7a3155d0cc9ccef66a098a516ac264677d4b61f"
 
 # Prints one line per YARA match in directory $1: rule, file, first 16 hex digits of the file's hash,
@@ -102,7 +104,7 @@ for entry in "${changed[@]}"; do
   echo >> out/report.md
 
   # The same tools, from the pinned tizenshelf commit, for the new and the old version.
-  if ! $catalog fetch-artifact --entry "$entry" --out "$dir/new" --keep "$dir/artifact" >"$dir/fetch.log" 2>&1; then
+  if ! $download fetch-artifact --entry "$entry" --out "$dir/new" --keep "$dir/artifact" >"$dir/fetch.log" 2>&1; then
     {
       echo "The artifact could not be fetched or does not match its pinned size and hash:"
       echo
@@ -113,7 +115,7 @@ for entry in "${changed[@]}"; do
     continue
   fi
   # The icon and screenshots: pinned like the artifact, checked like it, never merged unchecked.
-  if ! $catalog check-media --entry "$entry" >"$dir/media.log" 2>&1; then
+  if ! $download check-media --entry "$entry" >"$dir/media.log" 2>&1; then
     {
       echo "The icon or a screenshot could not be fetched, does not match its pin, or is not a PNG or JPEG within the limits:"
       echo
@@ -126,7 +128,7 @@ for entry in "${changed[@]}"; do
   previous_args=()
   if git cat-file -e "$BASE_SHA:$entry" 2>/dev/null; then
     git show "$BASE_SHA:$entry" > "$dir/previous.json"
-    if $catalog fetch-artifact --entry "$dir/previous.json" --out "$dir/old" >"$dir/fetch-old.log" 2>&1; then
+    if $download fetch-artifact --entry "$dir/previous.json" --out "$dir/old" >"$dir/fetch-old.log" 2>&1; then
       previous_args=(--previous "$dir/previous.json" --previous-dir "$dir/old")
     else
       echo "The earlier version could not be fetched, so this is reviewed like a new app." >> out/report.md

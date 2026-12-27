@@ -44,7 +44,7 @@ while IFS=$'\t' read -r status file; do
     continue
   fi
   mkdir -p "work-dynamic/$id"
-  if "${catalog[@]}" fetch-artifact --entry "$file" --out "work-dynamic/$id/pkg" > "work-dynamic/$id/fetch.log" 2>&1; then
+  if bash scripts/retry.sh "${catalog[@]}" fetch-artifact --entry "$file" --out "work-dynamic/$id/pkg" > "work-dynamic/$id/fetch.log" 2>&1; then
     # Three minutes per clock setting, as the plan says. The package's code runs in the jail
     # (scripts/jail.sh); the result leaves through its stdout into a shell variable and is written
     # to disk only after the jail is gone, so no process of the package can touch the file.

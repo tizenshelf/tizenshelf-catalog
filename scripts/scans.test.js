@@ -1,0 +1,72 @@
+// scan-pr.sh and rescan.sh with stand-ins for the tools, Docker and YARA.
+// Run with: node --test scripts/
+"use strict";
+const assert = require("node:assert/strict");
+const { execFileSync, spawnSync } = require("node:child_process");
+const fs = require("node:fs");
+const os = require("node:os");
+const path = require("node:path");
+const test = require("node:test");
+
+// The catalog tools: each kind of download fails once as an outside service does, then works.
+const CLI = `
+const fs = require("node:fs");
+const [command, ...args] = process.argv.slice(2);
+if (command === "fetch-artifact" || command === "check-media") {
+  const mark = command + ".tried";
+  if (!fs.existsSync(mark)) {
+    fs.writeFileSync(mark, "");
+    console.error("https://example.invalid/a.wgt: fetch failed");
+    process.exit(1);
+  }
+  const out = args[args.indexOf("--out") + 1];
+  if (command === "fetch-artifact") fs.mkdirSync(out, { recursive: true });
+}
+if (command === "review") {
+  fs.writeFileSync(args[args.indexOf("--report") + 1], "reviewed\\n");
+  fs.writeFileSync(args[args.indexOf("--decision") + 1], '{"wouldMerge":true}');
+}
+`;
+
+/** A catalog with the apps `ids`; runs `script` in it. */
+function run(t, script, ids) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "scans-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const write = (name, text, mode) => {
+    fs.mkdirSync(path.dirname(path.join(dir, name)), { recursive: true });
+    fs.writeFileSync(path.join(dir, name), text, { mode });
+  };
+  write("tools/packages/catalog-tools/dist/cli.js", CLI);
+  write("bin/docker", "#!/bin/sh\nexit 0\n", 0o755);
+  write("bin/yr", "#!/bin/sh\nexit 0\n", 0o755);
+  write("yara/rules.yar", "");
+  fs.cpSync(__dirname, path.join(dir, "scripts"), { recursive: true });
+  for (const id of ids) write(`apps/${id}.json`, JSON.stringify({ id, artifact: { sha256: "aa" } }));
+  const env = {
+    ...process.env,
+    PATH: `${path.join(dir, "bin")}:${process.env.PATH}`,
+    TOOLS: path.join(dir, "tools"),
+    RUNNER_TEMP: dir,
+    RETRY_WAITS: "0",
+    CANARY: "1",
+    PR_AUTHOR: "canary",
+    UPDATE_BOT: "none",
+    PR_HEAD_SHA: "a".repeat(40)
+  };
+  const git = (...args) =>
+    execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", ...args], { cwd: dir });
+  git("init", "-q");
+  git("add", "apps");
+  git("commit", "-q", "-m", "apps");
+  const result = spawnSync("bash", [`scripts/${script}`], { cwd: dir, env, encoding: "utf8" });
+  assert.equal(result.status, 0, result.stderr);
+  return (name) => fs.readFileSync(path.join(dir, "out", name), "utf8");
+}
+
+test("a download that fails once does not end the scan of an app", (t) => {
+  assert.equal(run(t, "scan-pr.sh", ["some-app"])("report.md"), "# Entry `some-app`\n\nreviewed\n");
+});
+
+test("a download that fails once does not leave an app out of the weekly re-scan", (t) => {
+  assert.deepEqual(JSON.parse(run(t, "rescan.sh", ["some-app"])("rescan.json")), { matches: [], unfetched: [] });
+});
