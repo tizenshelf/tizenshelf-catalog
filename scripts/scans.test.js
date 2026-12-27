@@ -13,6 +13,10 @@ const CLI = `
 const fs = require("node:fs");
 const [command, ...args] = process.argv.slice(2);
 if (command === "fetch-artifact" || command === "check-media") {
+  if (process.env.REFUSED === command) {
+    console.error("https://example.invalid/icon.png: HTTP 503");
+    process.exit(1);
+  }
   const mark = command + ".tried";
   if (!fs.existsSync(mark)) {
     fs.writeFileSync(mark, "");
@@ -24,12 +28,12 @@ if (command === "fetch-artifact" || command === "check-media") {
 }
 if (command === "review") {
   fs.writeFileSync(args[args.indexOf("--report") + 1], "reviewed\\n");
-  fs.writeFileSync(args[args.indexOf("--decision") + 1], '{"wouldMerge":true}');
+  fs.writeFileSync(args[args.indexOf("--decision") + 1], process.env.FINDING ? '{"wouldMerge":false}' : '{"wouldMerge":true}');
 }
 `;
 
-/** A catalog with the apps `ids`; runs `script` in it. */
-function run(t, script, ids) {
+/** A catalog with the apps `ids`; runs `script` in it. Returns its files in out/ by name. */
+function run(t, script, ids, more = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "scans-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const write = (name, text, mode) => {
@@ -51,7 +55,8 @@ function run(t, script, ids) {
     CANARY: "1",
     PR_AUTHOR: "canary",
     UPDATE_BOT: "none",
-    PR_HEAD_SHA: "a".repeat(40)
+    PR_HEAD_SHA: "a".repeat(40),
+    ...more
   };
   const git = (...args) =>
     execFileSync("git", ["-c", "user.name=t", "-c", "user.email=t@example.invalid", ...args], { cwd: dir });
@@ -60,11 +65,32 @@ function run(t, script, ids) {
   git("commit", "-q", "-m", "apps");
   const result = spawnSync("bash", [`scripts/${script}`], { cwd: dir, env, encoding: "utf8" });
   assert.equal(result.status, 0, result.stderr);
-  return (name) => fs.readFileSync(path.join(dir, "out", name), "utf8");
+  return Object.assign((name) => fs.readFileSync(path.join(dir, "out", name), "utf8"), { dir, log: result.stdout });
 }
 
 test("a download that fails once does not end the scan of an app", (t) => {
   assert.equal(run(t, "scan-pr.sh", ["some-app"])("report.md"), "# Entry `some-app`\n\nreviewed\n");
+});
+
+// scan.yml's last step, which makes the job red: its own command, run in the scan's folder.
+const lastStep = (dir) =>
+  spawnSync("bash", ["-e", "-c", /- name: Every entry was scanned to its end\n +run: (.+)/.exec(
+    fs.readFileSync(path.join(__dirname, "../.github/workflows/scan.yml"), "utf8"))[1]], { cwd: dir }).status;
+
+test("an icon that no try could fetch makes the scan red, and the report says that it did not finish", (t) => {
+  const out = run(t, "scan-pr.sh", ["some-app"], { REFUSED: "check-media" });
+  assert.match(out("report.md"), /^# Entry `some-app`\n\n\*\*The scan of this entry did not finish\.\*\* The icon[^]*HTTP 503/);
+  assert.equal(JSON.parse(out("decision.json")).finished, false);
+  assert.equal(lastStep(out.dir), 1);
+  // rerun.yml runs the job once more when it sees this error.
+  assert.match(out.log, /^::error title=outside service::/m);
+});
+
+test("a finding alone keeps the scan green", (t) => {
+  const out = run(t, "scan-pr.sh", ["some-app"], { FINDING: "1" });
+  const decision = JSON.parse(out("decision.json"));
+  assert.deepEqual([decision.label, decision.finished], ["needs-review", true]);
+  assert.equal(lastStep(out.dir), 0);
 });
 
 test("a download that fails once does not leave an app out of the weekly re-scan", (t) => {

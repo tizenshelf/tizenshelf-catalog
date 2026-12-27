@@ -143,7 +143,7 @@ jobs:
           path: out
           retention-days: 7
       # The canary fails when a tool could not do its part; what the tools found is not its business.
-      # Last, so a red run keeps the scan-out artifact: the scanners' logs and the report say why.
+      # After the upload, so a red run keeps the scan-out artifact: the scanners' logs and the report say why.
       - if: env.CANARY
         run: |
           cat out/report.md >> "$GITHUB_STEP_SUMMARY"
@@ -151,3 +151,7 @@ jobs:
             echo "::error::A scanner did not run; see the summary."
             exit 1
           fi
+      # Also after the upload: report.yml posts the card of a scan that did not finish, and the red
+      # check keeps the pull request from merging, whoever approves it. Run the failed job again.
+      - name: Every entry was scanned to its end
+        run: jq -e .finished out/decision.json > /dev/null || { echo "::error::The scan did not finish; the report in scan-out says why."; exit 1; }

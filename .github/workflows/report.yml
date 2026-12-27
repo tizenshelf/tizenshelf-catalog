@@ -34,7 +34,7 @@ jobs:
   hashes:
     name: hashes
     if: >-
-      github.event.workflow_run.conclusion == 'success' &&
+      contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion) &&
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.path == '.github/workflows/scan.yml' &&
       github.event.workflow_run.repository.id == github.repository_id
@@ -47,13 +47,18 @@ jobs:
       hashes: ${{ steps.hashes.outputs.hashes }}
       urls: ${{ steps.hashes.outputs.urls }}
     steps:
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      # A scan that did not finish for an entry is red and has left its report, which is posted. A scan
+      # that failed in any other way left nothing: no card then, and without one nothing merges.
+      - id: scan
+        continue-on-error: ${{ github.event.workflow_run.conclusion == 'failure' }}
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: scan-out
           path: ${{ runner.temp }}/scan-out
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ github.token }}
       - id: hashes
+        if: steps.scan.outcome == 'success'
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         env:
           SCAN_OUT: ${{ runner.temp }}/scan-out
@@ -96,6 +101,7 @@ jobs:
   virustotal:
     name: virustotal
     needs: hashes
+    if: needs.hashes.outputs.hashes != ''
     runs-on: ubuntu-latest
     timeout-minutes: 45
     # VT_API_KEY is a secret of this environment, which only main may use.
@@ -122,7 +128,7 @@ jobs:
   release:
     name: release
     needs: hashes
-    if: fromJSON(needs.hashes.outputs.hashes).tizenshelf != null
+    if: fromJSON(needs.hashes.outputs.hashes || '{}').tizenshelf != null
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -193,7 +199,7 @@ jobs:
     # It runs when the lookup failed too: the gate then reads "no result" and leaves it to a person.
     if: >-
       !cancelled() &&
-      github.event.workflow_run.conclusion == 'success' &&
+      (github.event.workflow_run.conclusion == 'success' || needs.hashes.outputs.hashes != '') &&
       github.event.workflow_run.event == 'pull_request' &&
       github.event.workflow_run.path == '.github/workflows/scan.yml' &&
       github.event.workflow_run.repository.id == github.repository_id
@@ -236,7 +242,7 @@ jobs:
           retries: 3
           script: |
             const fs = require('fs');
-            const { mayMerge } = require(`${process.env.GITHUB_WORKSPACE}/scripts/merge-gate.js`);
+            const { mayMerge, cardFooter, SCAN_UNFINISHED } = require(`${process.env.GITHUB_WORKSPACE}/scripts/merge-gate.js`);
             const virustotal = require(`${process.env.GITHUB_WORKSPACE}/scripts/virustotal.js`).parse(process.env.VT_RESULT || '');
             const { owner, repo } = context.repo;
             const run = context.payload.workflow_run;
@@ -299,20 +305,12 @@ jobs:
               virustotal,
               ownRelease: process.env.OWN_RELEASE === 'true',
             });
+            const finished = !gate.reasons.includes(SCAN_UNFINISHED);
             const marker = '<!-- tizenshelf-scan -->';
             if (onlyEntries) {
               const report = fs.readFileSync(`${process.env.SCAN_OUT}/report.md`, 'utf8').slice(0, 60000) +
               '\n' + require(`${process.env.GITHUB_WORKSPACE}/scripts/virustotal.js`).summarize(virustotal);
-              let footer;
-              const approve = `_Head ${run.head_sha}. **Approve this pull request to merge it**: it merges once every check passed._`;
-              if (gate.merge) {
-                footer = `_Head ${run.head_sha}. Every check passed and the update bot opened this: it merges in the next minutes. If main moves first, the update bot makes it again on main after that push, and the scan runs again._`;
-              } else if (botId > 0 && pr.user.id === botId) {
-                // Reasons are fixed texts of the gate, except the commit ids and entry ids it names.
-                footer = `**Not merged automatically:**\n\n${gate.reasons.map((reason) => `- ${reason}`).join('\n')}\n\n${approve}`;
-              } else {
-                footer = approve;
-              }
+              const footer = cardFooter(gate, run.head_sha, botId > 0 && pr.user.id === botId);
               // A new app can be tried on a TV before it merges: the store's developer preview opens a pull request.
               const preview = files.some((file) => file.status === 'added')
                 ? `To see it on a TV with TizenShelf: Settings, For developers, #${prNumber}.\n\n`
@@ -325,7 +323,7 @@ jobs:
               // The bot's update of one app that waits: the owner hears once per cause (scripts/waits.js).
               let note = '';
               const entryFile = `${process.env.GITHUB_WORKSPACE}/apps/${entries[0]}.json`;
-              if (!gate.merge && botId > 0 && pr.user.id === botId && entries.length === 1 && fs.existsSync(entryFile)) {
+              if (finished && !gate.merge && botId > 0 && pr.user.id === botId && entries.length === 1 && fs.existsSync(entryFile)) {
                 const { waitOf } = require(`${process.env.GITHUB_WORKSPACE}/scripts/waits.js`);
                 const { source } = JSON.parse(fs.readFileSync(entryFile, 'utf8'));
                 const wait = await waitOf({
@@ -353,10 +351,12 @@ jobs:
             await github.rest.issues.addLabels({ owner, repo, issue_number: prNumber, labels: [add] });
             // What the owner approves is what the card showed: merge-pr.js merges only a head with this status.
             await github.rest.repos.createCommitStatus({
-              owner, repo, sha: run.head_sha, context: 'review-card', state: 'success',
+              owner, repo, sha: run.head_sha, context: 'review-card', state: finished ? 'success' : 'failure',
               target_url: `${context.serverUrl}/${owner}/${repo}/pull/${prNumber}`,
-              description: onlyEntries ? 'The review card shows this commit.' : 'Not only app entries: no card, read the diff.',
+              description: !finished ? 'The scan did not finish: run its failed job again.' : onlyEntries ? 'The review card shows this commit.' : 'Not only app entries: no card, read the diff.',
             });
+            // The merge job does not start: the scan's red check would stop it.
+            if (!finished) return;
             core.setOutput('merge', gate.merge ? 'true' : 'false');
             core.setOutput('release', gate.merge && gate.ownRelease ? 'true' : 'false');
             core.setOutput('pr', String(prNumber));

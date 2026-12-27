@@ -4,12 +4,13 @@ const assert = require("node:assert/strict");
 const test = require("node:test");
 const {
   mayMerge, ownerApproved, mergeBlockers, blockers, dependabotBlockers, checksPending, DEPENDABOT_ID, WAITS_FOR_OWNER, MAIN_MOVED,
+  SCAN_UNFINISHED, cardFooter,
 } = require("./merge-gate.js");
 
 const HEAD = "a".repeat(40);
 const good = () => ({
   enabled: true,
-  decision: { label: "auto-merge", wouldMerge: true, scannedSha: HEAD },
+  decision: { label: "auto-merge", finished: true, wouldMerge: true, scannedSha: HEAD },
   scannedHead: HEAD,
   currentHead: HEAD,
   botId: 77,
@@ -42,15 +43,29 @@ test("the switch is off unless the variable is exactly true", () => {
 });
 
 test("a person decides when the scan says so, or said nothing", () => {
-  refused({ decision: { label: "needs-review", wouldMerge: false, scannedSha: HEAD } }, /person has to decide/);
-  refused({ decision: { label: "auto-merge", wouldMerge: false, scannedSha: HEAD } }, /person has to decide/);
+  refused({ decision: { label: "needs-review", finished: true, wouldMerge: false, scannedSha: HEAD } }, /person has to decide/);
+  refused({ decision: { label: "auto-merge", finished: true, wouldMerge: false, scannedSha: HEAD } }, /person has to decide/);
   refused({ decision: null }, /person has to decide/);
 });
 
 const withPr = (change) => ({ pr: { ...good().pr, ...change } });
 
+// #322: the icon answered 503, nothing was checked, and an approval would have merged it.
+test("a scan that did not finish stops every merge, and its card asks for no approval", () => {
+  const decision = { label: "needs-review", finished: false, wouldMerge: false, scannedSha: HEAD };
+  refused({ decision }, /did not finish/);
+  refused({ decision, ownRelease: true, entries: ["tizenshelf"] }, /did not finish/);
+  refused({ decision: { ...good().decision, finished: undefined } }, /did not finish/);
+  const footer = cardFooter(mayMerge({ ...good(), decision }), HEAD, true);
+  assert.match(footer, /The scan did not finish/);
+  assert.doesNotMatch(footer, /person has to decide|Approve/);
+  const checkRuns = [{ name: "required", status: "completed", conclusion: "success" }];
+  assert.deepEqual(blockers({ approved: true, cleared: false, behind: false, checkRuns, card: "failure" }), [SCAN_UNFINISHED]);
+  assert.match(cardFooter(mayMerge({ ...good(), decision: { ...decision, finished: true } }), HEAD, true), /person has to decide[^]*Approve/);
+});
+
 test("TizenShelf's own release that the owner deployed stands for his approval, and only that", () => {
-  const release = { ownRelease: true, entries: ["tizenshelf"], enabled: false, decision: { label: "needs-review", wouldMerge: false, scannedSha: HEAD } };
+  const release = { ownRelease: true, entries: ["tizenshelf"], enabled: false, decision: { label: "needs-review", finished: true, wouldMerge: false, scannedSha: HEAD } };
   assert.deepEqual(mayMerge({ ...good(), ...release }), { merge: true, ownRelease: true, reasons: [] });
   // Another app, or a second entry beside the store, is not the owner's release.
   refused({ ...release, entries: ["tizentube"] }, /switched off/);
@@ -93,7 +108,7 @@ test("the bot's commits through the API, committed by GitHub's web-flow and veri
 
 test("a force-push after the scan stops the merge", () => {
   refused({ currentHead: "b".repeat(40) }, /changed after it was scanned/);
-  refused({ decision: { label: "auto-merge", wouldMerge: true, scannedSha: "c".repeat(40) } }, /does not match/);
+  refused({ decision: { label: "auto-merge", finished: true, wouldMerge: true, scannedSha: "c".repeat(40) } }, /does not match/);
   refused({ currentHead: undefined }, /unknown/);
   refused({ scannedHead: "main" }, /unknown/);
 });
@@ -141,7 +156,7 @@ test("a merge waits for every check and the review card; only the dynamic run ma
   });
   assert.deepEqual(reasons, [
     "The check `gate` has not finished: the merge is tried again when it finishes.",
-    "The check `y ara ` did not pass: a fix is a new head, which needs a new approval.",
+    "The check `y ara ` did not pass: run it again, or push a fix, which is a new head and needs a new approval.",
     "No review card was posted for this commit yet: the merge is tried again when the scan reports.",
   ]);
   assert.deepEqual(mergeBlockers({ checkRuns: [], card: "success" }), [

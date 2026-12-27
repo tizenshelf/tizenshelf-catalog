@@ -8,10 +8,12 @@ const SHA = /^[0-9a-f]{40}$/;
 // GitHub's own account "web-flow": it commits for whoever writes through the API or the web, the bot too.
 const WEB_FLOW_ID = 19864447;
 
+const SCAN_UNFINISHED = "The scan did not finish (see the report above). Run its failed job again: nothing merges before that.";
+
 /**
  * @param {object} facts
  * @param {boolean} facts.enabled      the repository variable AUTO_MERGE_ENABLED is exactly "true"
- * @param {object|null} facts.decision the scan's decision.json: { label, wouldMerge, scannedSha }
+ * @param {object|null} facts.decision the scan's decision.json: { label, finished, wouldMerge, scannedSha }
  * @param {string} facts.scannedHead   the pull request head the scan workflow ran on (workflow_run.head_sha)
  * @param {string} facts.currentHead   the head the API reports now
  * @param {object} facts.pr            what the API says about the pull request now: { userId, userType, headRepo, headRef, baseRef, commits: [{ authorId, committerId, verified }] }
@@ -31,7 +33,9 @@ function mayMerge(facts) {
   const decision = facts.decision;
   const ownRelease = facts.ownRelease === true && facts.entries.length === 1 && facts.entries[0] === "tizenshelf";
   if (!facts.enabled && !ownRelease) reasons.push("Automatic merging is switched off (the repository variable AUTO_MERGE_ENABLED is not true).");
-  if (!ownRelease && (!decision || decision.label !== "auto-merge" || decision.wouldMerge !== true)) {
+  if (decision && decision.finished !== true) {
+    reasons.push(SCAN_UNFINISHED);
+  } else if (!ownRelease && (!decision || decision.label !== "auto-merge" || decision.wouldMerge !== true)) {
     reasons.push("The scan says a person has to decide (see the report above).");
   }
   const { pr, run, repo } = facts;
@@ -80,6 +84,23 @@ function mayMerge(facts) {
 }
 
 /**
+ * The review card's last part: what happens next with the pull request.
+ * @param {{ merge: boolean, reasons: string[] }} gate mayMerge's answer
+ * @param {string} head the scanned commit
+ * @param {boolean} isBot the pull request is the update bot's
+ */
+function cardFooter(gate, head, isBot) {
+  // No word on approval: an approval would not merge it.
+  if (gate.reasons.includes(SCAN_UNFINISHED)) return `**${SCAN_UNFINISHED}**\n\n_Head ${head}._`;
+  if (gate.merge) {
+    return `_Head ${head}. Every check passed and the update bot opened this: it merges in the next minutes. If main moves first, the update bot makes it again on main after that push, and the scan runs again._`;
+  }
+  const approve = `_Head ${head}. **Approve this pull request to merge it**: it merges once every check passed._`;
+  // Reasons are fixed texts of the gate, except the commit ids and entry ids it names.
+  return isBot ? `**Not merged automatically:**\n\n${gate.reasons.map((reason) => `- ${reason}`).join("\n")}\n\n${approve}` : approve;
+}
+
+/**
  * The repository owner's last word on the pull request approves exactly this head commit. A comment
  * changes nothing; a later "changes requested" or a dismissed review takes the approval back, and an
  * approval of an earlier head says nothing about this one.
@@ -116,7 +137,7 @@ function mergeBlockers({ checkRuns, card }) {
   for (const run of checkRuns) {
     if (run.status !== "completed") reasons.push("The check " + name(run) + " has not finished: the merge is tried again when it finishes.");
     else if (!["success", "neutral", "skipped"].includes(run.conclusion) && !MAY_FAIL.includes(run.name)) {
-      reasons.push("The check " + name(run) + " did not pass: a fix is a new head, which needs a new approval.");
+      reasons.push("The check " + name(run) + " did not pass: run it again, or push a fix, which is a new head and needs a new approval.");
     }
   }
   for (const required of REQUIRED_CHECKS) {
@@ -144,6 +165,8 @@ const MAIN_MOVED =
  * @param {string|undefined} facts.card the head's review-card status
  */
 function blockers({ approved, cleared, behind, checkRuns, card }) {
+  // report.yml's status for a scan that did not finish: no approval changes that.
+  if (card === "failure") return [SCAN_UNFINISHED];
   if (!approved && !cleared) return [WAITS_FOR_OWNER];
   // What lands must be what was scanned on this main; the owner's approval is for the change itself.
   if (!approved && behind) return [MAIN_MOVED];
@@ -202,4 +225,5 @@ function checksPending(checkRuns) {
 
 module.exports = {
   mayMerge, ownerApproved, mergeBlockers, blockers, dependabotBlockers, checksPending, DEPENDABOT_ID, WAITS_FOR_OWNER, MAIN_MOVED,
+  SCAN_UNFINISHED, cardFooter,
 };

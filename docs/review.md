@@ -131,6 +131,14 @@ it, at most three lines. Under "Details" it shows:
 
 The workflow also marks the scanned commit with the status `review-card`.
 
+When the package, the icon or a screenshot cannot be fetched, or YARA or the
+review itself fails, the scan did not finish. Then the check `scan` is red and
+the card says so. Nothing merges, whoever approves it, until the scan ran to
+its end. When an outside service was the cause, the `rerun` workflow runs the
+job once more after a few minutes. After that, run the failed job of the `scan`
+run by hand. The update bot also scans an update again when `main` moves, but
+not one that the owner approved. A scan that finished and found something stays green.
+
 The owner approves the pull request with a review.
 [For the owner](owner.md#approval-by-the-owner) lists what the merge needs.
 
