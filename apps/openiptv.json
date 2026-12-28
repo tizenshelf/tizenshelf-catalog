@@ -1,7 +1,7 @@
 {
   "id": "openiptv",
   "name": "OpenIPTV",
-  "summary": "An IPTV player for your own M3U playlists and Xtream accounts.",
+  "summary": "An IPTV player. You need your own M3U playlist or Xtream account.",
   "category": "video",
   "kind": "wgt",
   "source": {
