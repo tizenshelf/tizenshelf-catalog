@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.8.2",
-    "asset": "NuvioTV-Tizen-1.8.2.wgt"
+    "tag": "1.8.3",
+    "asset": "NuvioTV-Tizen-1.8.3.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.8.2/NuvioTV-Tizen-1.8.2.wgt",
-    "sha256": "ff9307040506603cef7b27704e7d087ce39e8ad2fb337b44247d9d8fad98a04d",
-    "size": 18272460
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.8.3/NuvioTV-Tizen-1.8.3.wgt",
+    "sha256": "1ecc585e5de0a9c211739eae9663aeb55b32a7d4caff60bc8f6f310f54179c6d",
+    "size": 19244205
   },
   "author": {
     "name": "NuvioMedia",
@@ -80,9 +80,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-25",
+  "released": "2026-12-28",
   "listed": "2026-12-01",
-  "changes": "Fire TV with Vega OS: install without external steps\nNuvio TV can now be installed on Fire TV devices with Vega OS entirely from Nuvio TV Installer 2.2.0, on Windows, macOS, Linux, Android, iPhone and iPad. No Vega SDK or command line is needed.\n\nSelect Vega OS and choose Install. If Developer Mode is off, a guided setup turns it on during the installation:\n1. Sign in to Amazon and allow the request. A free Amazon developer account with completed registration is required.\n2. Follow the steps on the TV and type the code it shows.\n3. Set Connection Mode to TCP/IP on the TV. The Installer finds…",
+  "changes": "Improvements & Fixes\n- Read single-Cluster units ahead during conversion (#2103) (@WhiteGiso)\n- Retry failed card artwork and bypass stalled image hosts (#2212) (@WhiteGiso)\n- Keep a prepared seek within the buffer budget (#2103) (@WhiteGiso)\n- Announce an update only once its WGT is uploaded (@JayChauhan2)\n- Do not crop the poster while a constrained card expands (@JayChauhan2)\n- Announce an update only once the TV's IPK is uploaded (@WhiteGiso)\n- Keep live HLS channels playing on the Samsung players (#2340) (@WhiteGiso)\n- Keep the IMDb rating that comes with catalog items (@JayChauhan2)\n-…",
   "languages": [
     "en",
     "ar",
