@@ -1,0 +1,188 @@
+{
+  "id": "moonlight",
+  "name": "Moonlight",
+  "summary": "Stream games from your PC to the TV with NVIDIA GameStream or Sunshine.",
+  "category": "games",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "brightcraft/moonlight-tizen",
+    "ownerId": 72756158,
+    "tag": "v2.0.0",
+    "asset": "Moonlight.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/brightcraft/moonlight-tizen/releases/download/v2.0.0/Moonlight.wgt",
+    "sha256": "530ac2cc51fef988e3d1a30ed6a918e5785d18ad3cb751ace04fd09d4728739e",
+    "size": 2442273
+  },
+  "author": {
+    "name": "brightcraft",
+    "confirmed": false,
+    "github": "brightcraft"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/fullscreen",
+    "http://tizen.org/privilege/ime",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/mediastorage",
+    "http://tizen.org/privilege/network.get",
+    "http://tizen.org/privilege/system",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/unlimitedstorage"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "auto",
+    "mergedAt": "2026-12-16T15:46:02Z"
+  },
+  "background": [
+    "app-control",
+    "preview",
+    "service-start"
+  ],
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/brightcraft/moonlight-tizen/v1.20.0/res/icon.png",
+    "sha256": "66faa10df11928c430e03a3b7ecb6e323e1cf4addbc9434fc0a420feb5665ffa",
+    "size": 36483
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/3b639658781ec0eca136f7e58187aed510079c69/screenshots/moonlight/1.jpg",
+      "sha256": "f77ce664bc739bcc575c6823f717d2b28bf94c68acb203a1a761fe448ee0cfc5",
+      "size": 23697,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/3b639658781ec0eca136f7e58187aed510079c69/screenshots/moonlight/2.jpg",
+      "sha256": "e5ab9da3f9f66df683b61d160cdaff2ded43bd09f5a743444734f8f12e6c94c7",
+      "size": 23583,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/3b639658781ec0eca136f7e58187aed510079c69/screenshots/moonlight/3.jpg",
+      "sha256": "f9cd3d4c8844c0919f3a7606948dd6c572c11db77c8e676024d6ee60626a3de2",
+      "size": 23526,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Moonlight Tizen is a port of Moonlight ChromeOS, an open-source client for NVIDIA GameStream and Sunshine. It streams games from a PC on your network to the TV.\n\nYou need a gaming PC with a GPU that can encode video, a good home network (a wired PC is recommended) and a gamepad the TV supports.",
+  "localized": {
+    "it": {
+      "summary": "Trasmetti i giochi dal PC alla TV con NVIDIA GameStream o Sunshine."
+    },
+    "ar": {
+      "summary": "ابث الألعاب من حاسوبك إلى التلفاز عبر NVIDIA GameStream أو Sunshine."
+    },
+    "bs": {
+      "summary": "Prenosite igre s računara na televizor uz NVIDIA GameStream ili Sunshine."
+    },
+    "ca": {
+      "summary": "Transmet els jocs del PC al televisor amb NVIDIA GameStream o Sunshine."
+    },
+    "cs": {
+      "summary": "Streamujte hry z počítače do televize přes NVIDIA GameStream nebo Sunshine."
+    },
+    "da": {
+      "summary": "Stream spil fra din pc til tv'et med NVIDIA GameStream eller Sunshine."
+    },
+    "de": {
+      "summary": "Streame Spiele von deinem PC auf den Fernseher, mit NVIDIA GameStream oder Sunshine."
+    },
+    "el": {
+      "summary": "Μεταδώστε παιχνίδια από τον υπολογιστή στην τηλεόραση με NVIDIA GameStream ή Sunshine."
+    },
+    "es": {
+      "summary": "Transmite juegos de tu PC al televisor con NVIDIA GameStream o Sunshine."
+    },
+    "fi": {
+      "summary": "Suoratoista pelejä tietokoneelta televisioon: NVIDIA GameStream tai Sunshine."
+    },
+    "fr": {
+      "summary": "Diffusez les jeux de votre PC sur la TV avec NVIDIA GameStream ou Sunshine."
+    },
+    "hr": {
+      "summary": "Prenosite igre s računala na televizor uz NVIDIA GameStream ili Sunshine."
+    },
+    "hu": {
+      "summary": "Játékok a számítógépedről a tévére, NVIDIA GameStream vagy Sunshine segítségével."
+    },
+    "ja": {
+      "summary": "NVIDIA GameStream または Sunshine で、PC のゲームをテレビにストリーミングします。"
+    },
+    "lt": {
+      "summary": "Transliuokite žaidimus iš kompiuterio į televizorių per „NVIDIA GameStream“ arba „Sunshine“."
+    },
+    "nl": {
+      "summary": "Stream games van je pc naar de tv met NVIDIA GameStream of Sunshine."
+    },
+    "pl": {
+      "summary": "Przesyłaj gry z komputera na telewizor przez NVIDIA GameStream lub Sunshine."
+    },
+    "pt-BR": {
+      "summary": "Transmita jogos do seu PC para a TV com NVIDIA GameStream ou Sunshine."
+    },
+    "pt-PT": {
+      "summary": "Transmita jogos do seu PC para a TV com NVIDIA GameStream ou Sunshine."
+    },
+    "ru": {
+      "summary": "Трансляция игр с ПК на телевизор через NVIDIA GameStream или Sunshine."
+    },
+    "sr": {
+      "summary": "Преносите игре са рачунара на телевизор уз NVIDIA GameStream или Sunshine."
+    },
+    "sr-Latn": {
+      "summary": "Prenosite igre sa računara na televizor uz NVIDIA GameStream ili Sunshine."
+    },
+    "th": {
+      "summary": "สตรีมเกมจากพีซีของคุณไปยังทีวีด้วย NVIDIA GameStream หรือ Sunshine"
+    },
+    "tr": {
+      "summary": "NVIDIA GameStream veya Sunshine ile oyunları bilgisayarınızdan TV'ye aktarın."
+    },
+    "vi": {
+      "summary": "Truyền game từ PC của bạn lên TV bằng NVIDIA GameStream hoặc Sunshine."
+    },
+    "zh": {
+      "summary": "透過 NVIDIA GameStream 或 Sunshine，把電腦上的遊戲串流到電視。"
+    }
+  },
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/brightcraft/moonlight-tizen"
+  },
+  "tags": [
+    "game-streaming",
+    "gamestream",
+    "sunshine"
+  ],
+  "released": "2026-12-16",
+  "listed": "2026-12-01",
+  "changes": "Moonlight Tizen v2.0.0 (Final Update)\n\n- Ensure your setup meets the necessary requirements for the best possible streaming experience.\n- Choose one of the available installation methods and follow the instructions to install the application on your TV.\n\nWhat's Changed:\n\n- Added French, German, and Italian language support to the language selector by @brightcraft in https://github.com/brightcraft/moonlight-tizen/pull/193\n- Introduced a new 'Swap mouse buttons' setting that swaps the left and right mouse buttons while streaming by @brightcraft in…",
+  "requires": [
+    "gaming-pc"
+  ],
+  "languages": [
+    "en",
+    "es",
+    "pt-BR",
+    "sq"
+  ]
+}

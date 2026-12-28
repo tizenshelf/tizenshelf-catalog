@@ -1,0 +1,430 @@
+{
+  "id": "nuvio",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "NuvioMedia/NuvioTVSmart",
+    "ownerId": 267417830,
+    "tag": "1.8.2",
+    "asset": "NuvioTV-Tizen-1.8.2.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.8.2/NuvioTV-Tizen-1.8.2.wgt",
+    "sha256": "ff9307040506603cef7b27704e7d087ce39e8ad2fb337b44247d9d8fad98a04d",
+    "size": 18272460
+  },
+  "author": {
+    "name": "NuvioMedia",
+    "confirmed": false,
+    "github": "NuvioMedia",
+    "url": "https://nuvio.tv"
+  },
+  "badge": "reviewed",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/unlimitedstorage"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-25T11:59:38Z"
+  },
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
+  ],
+  "observedHosts": [
+    "api.github.com",
+    "api.nuvio.tv",
+    "cinemeta-catalogs.strem.io",
+    "fonts.googleapis.com",
+    "fonts.gstatic.com",
+    "opensubtitles-v3.strem.io",
+    "v3-cinemeta.strem.io"
+  ],
+  "name": "Nuvio",
+  "summary": "Catalogs, add-ons and your own sources in one TV app, from NuvioMedia.",
+  "category": "video",
+  "icon": {
+    "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/1.5.3/assets/images/tizenIcon.png",
+    "sha256": "cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994",
+    "size": 73029
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/5b1d09bcf6c0f349abae2149e4042a15346ebcc8/store-assets/samsung/03-search-results-1920x1080.jpg",
+      "sha256": "4fab10f5bcc3fefd6985873d0c91c34bd9fab31411cb6080d00e3f6a4dda3681",
+      "size": 425574
+    },
+    {
+      "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/5b1d09bcf6c0f349abae2149e4042a15346ebcc8/store-assets/samsung/01-home-1920x1080.jpg",
+      "sha256": "13fc45304552edc5a6bcbfd1bdb7aa8645150e309540d135ae4a865ebbffa570",
+      "size": 359105
+    },
+    {
+      "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/5b1d09bcf6c0f349abae2149e4042a15346ebcc8/store-assets/samsung/05-appearance-1920x1080.jpg",
+      "sha256": "f29d2e5e06f0ad871d09faff225f532063cb9612bb0f956b2a99ca051c32239e",
+      "size": 176315
+    }
+  ],
+  "description": "Nuvio brings catalogs, add-ons and your own sources together in one TV app, with Trakt, Simkl and debrid services as options.\n\nThis is NuvioMedia's own Tizen build, listed as published in their releases. All credit for Nuvio goes to NuvioMedia and its contributors.",
+  "localized": {
+    "it": {
+      "summary": "Cataloghi, add-on e le tue fonti in un'unica app per la TV, di NuvioMedia."
+    },
+    "ar": {
+      "summary": "الكتالوجات والإضافات ومصادرك الخاصة في تطبيق تلفاز واحد، من NuvioMedia."
+    },
+    "bs": {
+      "summary": "Katalozi, dodaci i vaši izvori u jednoj TV aplikaciji, od NuvioMedia."
+    },
+    "ca": {
+      "summary": "Catàlegs, complements i les teves fonts en una sola app per al televisor, de NuvioMedia."
+    },
+    "cs": {
+      "summary": "Katalogy, doplňky a vaše vlastní zdroje v jedné televizní aplikaci od NuvioMedia."
+    },
+    "da": {
+      "summary": "Kataloger, tilføjelser og dine egne kilder i én tv-app, fra NuvioMedia."
+    },
+    "de": {
+      "summary": "Kataloge, Add-ons und deine eigenen Quellen in einer TV-App, von NuvioMedia."
+    },
+    "el": {
+      "summary": "Κατάλογοι, πρόσθετα και οι δικές σας πηγές σε μία εφαρμογή τηλεόρασης, από τη NuvioMedia."
+    },
+    "es": {
+      "summary": "Catálogos, complementos y tus propias fuentes en una sola app para la TV, de NuvioMedia."
+    },
+    "fi": {
+      "summary": "Luettelot, lisäosat ja omat lähteesi yhdessä TV-sovelluksessa, tekijänä NuvioMedia."
+    },
+    "fr": {
+      "summary": "Catalogues, extensions et vos propres sources dans une seule app TV, par NuvioMedia."
+    },
+    "hr": {
+      "summary": "Katalozi, dodaci i vaši izvori u jednoj TV aplikaciji, od NuvioMedia."
+    },
+    "hu": {
+      "summary": "Katalógusok, kiegészítők és a saját forrásaid egyetlen tévés alkalmazásban, a NuvioMediától."
+    },
+    "ja": {
+      "summary": "カタログ、アドオン、自分のソースを 1 つにまとめたテレビアプリ。NuvioMedia 製。"
+    },
+    "lt": {
+      "summary": "Katalogai, priedai ir jūsų šaltiniai vienoje televizoriaus programoje, iš „NuvioMedia“."
+    },
+    "nl": {
+      "summary": "Catalogi, add-ons en je eigen bronnen in één tv-app, van NuvioMedia."
+    },
+    "pl": {
+      "summary": "Katalogi, dodatki i własne źródła w jednej aplikacji na telewizor, od NuvioMedia."
+    },
+    "pt-BR": {
+      "summary": "Catálogos, complementos e suas próprias fontes em um só app de TV, da NuvioMedia."
+    },
+    "pt-PT": {
+      "summary": "Catálogos, suplementos e as suas próprias fontes numa só app de TV, da NuvioMedia."
+    },
+    "ru": {
+      "summary": "Каталоги, дополнения и ваши источники в одном ТВ-приложении от NuvioMedia."
+    },
+    "sr": {
+      "summary": "Каталози, додаци и ваши извори у једној ТВ апликацији, од NuvioMedia."
+    },
+    "sr-Latn": {
+      "summary": "Katalozi, dodaci i vaši izvori u jednoj TV aplikaciji, od NuvioMedia."
+    },
+    "th": {
+      "summary": "แคตตาล็อก ส่วนเสริม และแหล่งของคุณเองในแอปทีวีเดียว จาก NuvioMedia"
+    },
+    "tr": {
+      "summary": "Kataloglar, eklentiler ve kendi kaynaklarınız tek bir TV uygulamasında, NuvioMedia'dan."
+    },
+    "vi": {
+      "summary": "Danh mục, tiện ích bổ sung và nguồn của riêng bạn trong một ứng dụng TV, từ NuvioMedia."
+    },
+    "zh": {
+      "summary": "NuvioMedia 推出的電視應用程式，集合目錄、附加元件和你自己的來源。"
+    }
+  },
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://github.com/NuvioMedia/NuvioTVSmart",
+    "source": "https://github.com/NuvioMedia/NuvioTVSmart",
+    "support": "https://github.com/NuvioMedia/NuvioTVSmart/issues"
+  },
+  "tags": [
+    "addons",
+    "catalogs",
+    "plugins"
+  ],
+  "released": "2026-12-28",
+  "listed": "2026-12-01",
+  "changes": "Improvements & Fixes\n- Read single-Cluster units ahead during conversion (#2103) (@WhiteGiso)\n- Retry failed card artwork and bypass stalled image hosts (#2212) (@WhiteGiso)\n- Keep a prepared seek within the buffer budget (#2103) (@WhiteGiso)\n- Announce an update only once its WGT is uploaded (@JayChauhan2)\n- Do not crop the poster while a constrained card expands (@JayChauhan2)\n- Announce an update only once the TV's IPK is uploaded (@WhiteGiso)\n- Keep live HLS channels playing on the Samsung players (#2340) (@WhiteGiso)\n- Keep the IMDb rating that comes with catalog items (@JayChauhan2)\n-…",
+  "languages": [
+    "en",
+    "ar",
+    "bg",
+    "bn",
+    "bs",
+    "cs",
+    "da",
+    "de",
+    "el",
+    "es",
+    "es-419",
+    "fr",
+    "he",
+    "hi",
+    "hr",
+    "hu",
+    "id",
+    "it",
+    "ja",
+    "lt",
+    "nl",
+    "no",
+    "pl",
+    "pt-BR",
+    "pt-PT",
+    "ro",
+    "ru",
+    "sk",
+    "sl",
+    "sr-Latn",
+    "sq",
+    "sv",
+    "ta",
+    "tr",
+    "uk",
+    "vi",
+    "zh-CN",
+    "zh-TW"
+  ],
+  "staged": {
+    "id": "nuvio",
+    "name": "Nuvio",
+    "summary": "Catalogs, add-ons and your own sources in one TV app, from NuvioMedia.",
+    "category": "video",
+    "kind": "wgt",
+    "source": {
+      "type": "github-release",
+      "repo": "NuvioMedia/NuvioTVSmart",
+      "ownerId": 267417830,
+      "tag": "1.8.3",
+      "asset": "NuvioTV-Tizen-1.8.3.wgt"
+    },
+    "artifact": {
+      "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.8.3/NuvioTV-Tizen-1.8.3.wgt",
+      "sha256": "1ecc585e5de0a9c211739eae9663aeb55b32a7d4caff60bc8f6f310f54179c6d",
+      "size": 19244205
+    },
+    "author": {
+      "name": "NuvioMedia",
+      "confirmed": false,
+      "github": "NuvioMedia",
+      "url": "https://nuvio.tv"
+    },
+    "badge": "reviewed",
+    "privileges": [
+      "http://developer.samsung.com/privilege/network.public",
+      "http://tizen.org/privilege/application.launch",
+      "http://tizen.org/privilege/filesystem.read",
+      "http://tizen.org/privilege/filesystem.write",
+      "http://tizen.org/privilege/internet",
+      "http://tizen.org/privilege/tv.inputdevice",
+      "http://tizen.org/privilege/unlimitedstorage"
+    ],
+    "hosts": [
+      "*"
+    ],
+    "minTizen": "5.5",
+    "debugStart": false,
+    "rollout": {
+      "approvedBy": "auto",
+      "mergedAt": "2026-12-28T01:50:33Z"
+    },
+    "effects": [
+      "home-network",
+      "listens",
+      "service"
+    ],
+    "icon": {
+      "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/1.5.3/assets/images/tizenIcon.png",
+      "sha256": "cb8a9cc9b1d891724f7124cdd84cee107bf6ceeb92f7b95763a30dc2462ac994",
+      "size": 73029
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/5b1d09bcf6c0f349abae2149e4042a15346ebcc8/store-assets/samsung/03-search-results-1920x1080.jpg",
+        "sha256": "4fab10f5bcc3fefd6985873d0c91c34bd9fab31411cb6080d00e3f6a4dda3681",
+        "size": 425574
+      },
+      {
+        "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/5b1d09bcf6c0f349abae2149e4042a15346ebcc8/store-assets/samsung/01-home-1920x1080.jpg",
+        "sha256": "13fc45304552edc5a6bcbfd1bdb7aa8645150e309540d135ae4a865ebbffa570",
+        "size": 359105
+      },
+      {
+        "url": "https://raw.githubusercontent.com/NuvioMedia/NuvioTVSmart/5b1d09bcf6c0f349abae2149e4042a15346ebcc8/store-assets/samsung/05-appearance-1920x1080.jpg",
+        "sha256": "f29d2e5e06f0ad871d09faff225f532063cb9612bb0f956b2a99ca051c32239e",
+        "size": 176315
+      }
+    ],
+    "description": "Nuvio brings catalogs, add-ons and your own sources together in one TV app, with Trakt, Simkl and debrid services as options.\n\nThis is NuvioMedia's own Tizen build, listed as published in their releases. All credit for Nuvio goes to NuvioMedia and its contributors.",
+    "localized": {
+      "it": {
+        "summary": "Cataloghi, add-on e le tue fonti in un'unica app per la TV, di NuvioMedia."
+      },
+      "ar": {
+        "summary": "الكتالوجات والإضافات ومصادرك الخاصة في تطبيق تلفاز واحد، من NuvioMedia."
+      },
+      "bs": {
+        "summary": "Katalozi, dodaci i vaši izvori u jednoj TV aplikaciji, od NuvioMedia."
+      },
+      "ca": {
+        "summary": "Catàlegs, complements i les teves fonts en una sola app per al televisor, de NuvioMedia."
+      },
+      "cs": {
+        "summary": "Katalogy, doplňky a vaše vlastní zdroje v jedné televizní aplikaci od NuvioMedia."
+      },
+      "da": {
+        "summary": "Kataloger, tilføjelser og dine egne kilder i én tv-app, fra NuvioMedia."
+      },
+      "de": {
+        "summary": "Kataloge, Add-ons und deine eigenen Quellen in einer TV-App, von NuvioMedia."
+      },
+      "el": {
+        "summary": "Κατάλογοι, πρόσθετα και οι δικές σας πηγές σε μία εφαρμογή τηλεόρασης, από τη NuvioMedia."
+      },
+      "es": {
+        "summary": "Catálogos, complementos y tus propias fuentes en una sola app para la TV, de NuvioMedia."
+      },
+      "fi": {
+        "summary": "Luettelot, lisäosat ja omat lähteesi yhdessä TV-sovelluksessa, tekijänä NuvioMedia."
+      },
+      "fr": {
+        "summary": "Catalogues, extensions et vos propres sources dans une seule app TV, par NuvioMedia."
+      },
+      "hr": {
+        "summary": "Katalozi, dodaci i vaši izvori u jednoj TV aplikaciji, od NuvioMedia."
+      },
+      "hu": {
+        "summary": "Katalógusok, kiegészítők és a saját forrásaid egyetlen tévés alkalmazásban, a NuvioMediától."
+      },
+      "ja": {
+        "summary": "カタログ、アドオン、自分のソースを 1 つにまとめたテレビアプリ。NuvioMedia 製。"
+      },
+      "lt": {
+        "summary": "Katalogai, priedai ir jūsų šaltiniai vienoje televizoriaus programoje, iš „NuvioMedia“."
+      },
+      "nl": {
+        "summary": "Catalogi, add-ons en je eigen bronnen in één tv-app, van NuvioMedia."
+      },
+      "pl": {
+        "summary": "Katalogi, dodatki i własne źródła w jednej aplikacji na telewizor, od NuvioMedia."
+      },
+      "pt-BR": {
+        "summary": "Catálogos, complementos e suas próprias fontes em um só app de TV, da NuvioMedia."
+      },
+      "pt-PT": {
+        "summary": "Catálogos, suplementos e as suas próprias fontes numa só app de TV, da NuvioMedia."
+      },
+      "ru": {
+        "summary": "Каталоги, дополнения и ваши источники в одном ТВ-приложении от NuvioMedia."
+      },
+      "sr": {
+        "summary": "Каталози, додаци и ваши извори у једној ТВ апликацији, од NuvioMedia."
+      },
+      "sr-Latn": {
+        "summary": "Katalozi, dodaci i vaši izvori u jednoj TV aplikaciji, od NuvioMedia."
+      },
+      "th": {
+        "summary": "แคตตาล็อก ส่วนเสริม และแหล่งของคุณเองในแอปทีวีเดียว จาก NuvioMedia"
+      },
+      "tr": {
+        "summary": "Kataloglar, eklentiler ve kendi kaynaklarınız tek bir TV uygulamasında, NuvioMedia'dan."
+      },
+      "vi": {
+        "summary": "Danh mục, tiện ích bổ sung và nguồn của riêng bạn trong một ứng dụng TV, từ NuvioMedia."
+      },
+      "zh": {
+        "summary": "NuvioMedia 推出的電視應用程式，集合目錄、附加元件和你自己的來源。"
+      }
+    },
+    "license": "GPL-3.0-only",
+    "links": {
+      "homepage": "https://github.com/NuvioMedia/NuvioTVSmart",
+      "source": "https://github.com/NuvioMedia/NuvioTVSmart",
+      "support": "https://github.com/NuvioMedia/NuvioTVSmart/issues"
+    },
+    "tags": [
+      "addons",
+      "catalogs",
+      "plugins"
+    ],
+    "released": "2026-12-28",
+    "listed": "2026-12-01",
+    "changes": "Improvements & Fixes\n- Read single-Cluster units ahead during conversion (#2103) (@WhiteGiso)\n- Retry failed card artwork and bypass stalled image hosts (#2212) (@WhiteGiso)\n- Keep a prepared seek within the buffer budget (#2103) (@WhiteGiso)\n- Announce an update only once its WGT is uploaded (@JayChauhan2)\n- Do not crop the poster while a constrained card expands (@JayChauhan2)\n- Announce an update only once the TV's IPK is uploaded (@WhiteGiso)\n- Keep live HLS channels playing on the Samsung players (#2340) (@WhiteGiso)\n- Keep the IMDb rating that comes with catalog items (@JayChauhan2)\n-…",
+    "languages": [
+      "en",
+      "ar",
+      "bg",
+      "bn",
+      "bs",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "es-419",
+      "fr",
+      "he",
+      "hi",
+      "hr",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "lt",
+      "nl",
+      "no",
+      "pl",
+      "pt-BR",
+      "pt-PT",
+      "ro",
+      "ru",
+      "sk",
+      "sl",
+      "sr-Latn",
+      "sq",
+      "sv",
+      "ta",
+      "tr",
+      "uk",
+      "vi",
+      "zh-CN",
+      "zh-TW"
+    ],
+    "observedHosts": [
+      "api.github.com",
+      "api.nuvio.tv",
+      "cinemeta-catalogs.strem.io",
+      "fonts.googleapis.com",
+      "fonts.gstatic.com",
+      "opensubtitles-v3.strem.io",
+      "v3-cinemeta.strem.io"
+    ]
+  }
+}
