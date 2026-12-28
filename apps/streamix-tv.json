@@ -60,5 +60,6 @@
     "homepage": "https://streamix.mahina.cloud",
     "source": "https://github.com/gabrielmaialva33/streamix-tv"
   },
-  "released": "2026-10-12"
+  "released": "2026-10-12",
+  "changes": "✨ Onde assistir — escolha de fonte\n\nO mesmo título costuma existir em vários provedores, em cópias diferentes (dublada ou legendada, 4K ou 720p, provedor no ar ou não). O site já deixava escolher; agora a TV também.\n\n- Filme: abaixo dos botões aparece \"Onde assistir\" com cada cópia tocável — provedor, saúde (ponto verde/amarelo/vermelho), badges da versão (MP4 · LEG, 4K, DUAL…), RECOMENDADA, Instável ou Fora do ar. OK toca exatamente aquela cópia.\n- Cópia fora do ar: se a cópia aberta está fora do ar e não há progresso salvo nela, \"Assistir\" já toca a primeira que está no ar, e a tela avisa…"
 }
