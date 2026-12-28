@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2026-12-27-0040",
+    "tag": "2026-12-28-1633",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-27-0040/Jellyfin.wgt",
-    "sha256": "abeccc3ad0254e62d19d637f3ec9520469d1ba1ea57737cda7996dfb9b0eb4ce",
-    "size": 10768530
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-28-1633/Jellyfin.wgt",
+    "sha256": "146a609f7ad5886f6b3c40f3bc78566a8de64f4a11b6ce2d85959f899c8ae4f5",
+    "size": 10768541
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
@@ -152,9 +152,9 @@
     "shows",
     "music"
   ],
-  "released": "2026-12-27",
+  "released": "2026-12-28",
   "listed": "2026-12-01",
-  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/2c66775741d52c455065ac0c37b7bc2baf2a13ff\n Translated using Weblate (Kurdish (Sorani))\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/ckb/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
+  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/4b2f78112c2c512b2e23dac8552d7cac87787ffb\n Translated using Weblate (Vietnamese)\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/vi/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
   "requires": [
     "own-server"
   ]
