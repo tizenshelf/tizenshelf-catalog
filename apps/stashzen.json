@@ -1,0 +1,104 @@
+{
+  "id": "stashzen",
+  "name": "StashZen",
+  "summary": "A Stash client for Samsung Tizen TVs. Firm grip, steady strokes, and a happy ending in every scene.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Stashified/StashZen",
+    "ownerId": 143062645,
+    "tag": "v0.45.0",
+    "asset": "StashZen-0.45.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Stashified/StashZen/releases/download/v0.45.0/StashZen-0.45.0.wgt",
+    "sha256": "0548034a29ccd7759d5b31de9c75d59f8256ad8b3db58ac7a76bd3ded0c47909",
+    "size": 314390
+  },
+  "author": {
+    "name": "Stashified",
+    "confirmed": false,
+    "github": "Stashified"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "6.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-28T08:54:49.087Z"
+  },
+  "effects": [
+    "home-network"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Stashified/StashZen/v0.45.0/tizen/icon-black.png",
+    "sha256": "1ddca7f7ef6bad8af6352e764771fb93601f0e6120c2accccc260e01581de91d",
+    "size": 17031
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/Stashified/StashZen/a305e463cb14a5e603a791c68ea432117a6381e3/docs/screenshots/home.png",
+      "sha256": "2d347cbf90b21dcce9795632ccc1e9f3ee9ef9f527bea3c489eb38170e1ff2f5",
+      "size": 478726,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Stashified/StashZen/a305e463cb14a5e603a791c68ea432117a6381e3/docs/screenshots/scene-detail.png",
+      "sha256": "62260f3d5f479dc3411b6bc061353eec996a6f5a9b03cc63f1eb7eae835a593c",
+      "size": 267587,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Stashified/StashZen/a305e463cb14a5e603a791c68ea432117a6381e3/docs/screenshots/performers.png",
+      "sha256": "edfba4086153be2ebb48bea08274a0c79f605bec660aa7e0d88b6892f5ee3f37",
+      "size": 494134,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Stashified/StashZen/a305e463cb14a5e603a791c68ea432117a6381e3/docs/screenshots/performer-detail.png",
+      "sha256": "0aac4b07bddef642a76d444a2a9f7455482a415f58fd559a2dddb7891c4f1234",
+      "size": 368799,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Stashified/StashZen/a305e463cb14a5e603a791c68ea432117a6381e3/docs/screenshots/galleries.png",
+      "sha256": "770e94fda0ed3f9386098b08a3b1c72251e0471fee5ef4304df956775ff1add9",
+      "size": 538543,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Stashified/StashZen/a305e463cb14a5e603a791c68ea432117a6381e3/docs/screenshots/image-viewer.png",
+      "sha256": "155f278339779e02d3e3485865e9fcb9782541e4d5fc2d56ba569d5c945212ef",
+      "size": 104221,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Stashified/StashZen/a305e463cb14a5e603a791c68ea432117a6381e3/docs/screenshots/settings-updates.png",
+      "sha256": "6c0503f31c855f5a0eb1a870f8db25393ec6684618672066cadfaaf04f864a0f",
+      "size": 318315,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Stashified/StashZen/a305e463cb14a5e603a791c68ea432117a6381e3/docs/screenshots/settings-stats.png",
+      "sha256": "4bd8273552dad25107b9338869414821ae54c5d96adc4d0d2122cb78a153524f",
+      "size": 297064,
+      "by": "project"
+    }
+  ],
+  "description": "StashZen is a Tizen web app by Stashified. TizenShelf lists version v0.45.0 from the GitHub repository Stashified/StashZen, released on 2026-11-13. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "homepage": "https://stashified.github.io/StashZen/",
+    "source": "https://github.com/Stashified/StashZen"
+  },
+  "released": "2026-11-13"
+}
