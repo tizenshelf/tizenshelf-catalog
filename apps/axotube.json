@@ -76,5 +76,6 @@
     "homepage": "https://editwgt.pages.dev/",
     "source": "https://github.com/TizenDroid/axotube"
   },
-  "released": "2026-12-25"
+  "released": "2026-12-25",
+  "changes": "TBI_METADATA: {\"appId\":\"axotubeapp.AxoTubeStandalone\",\"appName\":\"AxoTube\"}\n\nProxy, Service & Loader Fixes\n- GenerateIT Crash, Lounge Streaming & Timedtext Gunzip (service/proxy.js, service/proxy/rewrite.js, service/proxy/timedtextFallback.js): Fixed missing GENERATEITDIAGMAXBYTES import in proxy.js, rewrote JSON-escaped /api/lounge URLs while bypassing /api/lounge/bc/bind buffering so YouTube Lounge stays streaming, and handled gzipped timedtext fallback responses cleanly.\n- Diagnostics Auth, QR Overflow & DoH Propagation (service/routes/auth.js, service/diagnostics.js,…"
 }
