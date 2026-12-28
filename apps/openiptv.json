@@ -79,6 +79,86 @@
     }
   ],
   "description": "OpenIPTV plays live channels from an extended M3U playlist, or the live TV, films and series of an Xtream account. Browse, search and organise channels with the remote, or pair a phone on the same network to manage playlists.\n\nIt includes no channels or subscriptions: you bring a playlist or provider you have the right to use. Playlists and favourites stay on the TV.",
+  "localized": {
+    "it": {
+      "summary": "Un lettore IPTV. Ti serve una tua playlist M3U o un tuo account Xtream."
+    },
+    "ar": {
+      "summary": "مشغّل IPTV. تحتاج إلى قائمة تشغيل M3U أو حساب Xtream خاص بك."
+    },
+    "bs": {
+      "summary": "IPTV plejer. Potrebna vam je vlastita M3U playlista ili Xtream račun."
+    },
+    "ca": {
+      "summary": "Un reproductor d'IPTV. Et cal una llista M3U o un compte Xtream propis."
+    },
+    "cs": {
+      "summary": "Přehrávač IPTV. Potřebujete vlastní playlist M3U nebo účet Xtream."
+    },
+    "da": {
+      "summary": "En IPTV-afspiller. Du skal bruge din egen M3U-playliste eller Xtream-konto."
+    },
+    "de": {
+      "summary": "Ein IPTV-Player. Du brauchst eine eigene M3U-Playlist oder ein eigenes Xtream-Konto."
+    },
+    "el": {
+      "summary": "Πρόγραμμα αναπαραγωγής IPTV. Χρειάζεστε δική σας λίστα M3U ή λογαριασμό Xtream."
+    },
+    "es": {
+      "summary": "Un reproductor de IPTV. Necesitas tu propia lista M3U o cuenta Xtream."
+    },
+    "fi": {
+      "summary": "IPTV-soitin. Tarvitset oman M3U-soittolistan tai Xtream-tilin."
+    },
+    "fr": {
+      "summary": "Un lecteur IPTV. Il vous faut votre propre playlist M3U ou compte Xtream."
+    },
+    "hr": {
+      "summary": "IPTV player. Potreban vam je vlastiti M3U popis ili Xtream račun."
+    },
+    "hu": {
+      "summary": "IPTV-lejátszó. Saját M3U lejátszási lista vagy Xtream-fiók kell hozzá."
+    },
+    "ja": {
+      "summary": "IPTV プレーヤー。ご自身の M3U プレイリストか Xtream アカウントが必要です。"
+    },
+    "lt": {
+      "summary": "IPTV leistuvė. Reikia savo M3U grojaraščio arba „Xtream“ paskyros."
+    },
+    "nl": {
+      "summary": "Een IPTV-speler. Je hebt een eigen M3U-afspeellijst of Xtream-account nodig."
+    },
+    "pl": {
+      "summary": "Odtwarzacz IPTV. Potrzebujesz własnej playlisty M3U lub konta Xtream."
+    },
+    "pt-BR": {
+      "summary": "Um player de IPTV. Você precisa da sua própria lista M3U ou conta Xtream."
+    },
+    "pt-PT": {
+      "summary": "Um leitor de IPTV. Precisa da sua própria lista M3U ou conta Xtream."
+    },
+    "ru": {
+      "summary": "IPTV-плеер. Нужен свой плейлист M3U или учётная запись Xtream."
+    },
+    "sr": {
+      "summary": "IPTV плејер. Потребна вам је сопствена M3U плејлиста или Xtream налог."
+    },
+    "sr-Latn": {
+      "summary": "IPTV plejer. Potrebna vam je sopstvena M3U plejlista ili Xtream nalog."
+    },
+    "th": {
+      "summary": "เครื่องเล่น IPTV ต้องมีเพลย์ลิสต์ M3U หรือบัญชี Xtream ของคุณเอง"
+    },
+    "tr": {
+      "summary": "Bir IPTV oynatıcı. Kendi M3U listeniz veya Xtream hesabınız gerekir."
+    },
+    "vi": {
+      "summary": "Trình phát IPTV. Bạn cần có danh sách phát M3U hoặc tài khoản Xtream của riêng mình."
+    },
+    "zh": {
+      "summary": "IPTV 播放器。你需要自備 M3U 播放清單或 Xtream 帳號。"
+    }
+  },
   "license": "MIT",
   "links": {
     "source": "https://github.com/shayanline/OpenIPTV",

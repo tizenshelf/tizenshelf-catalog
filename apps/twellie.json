@@ -51,6 +51,86 @@
     }
   ],
   "description": "Twellie is an independent TV client for watching Twitch, built for remote-friendly browsing on older and newer Samsung TVs. It plays live streams, VODs and clips with quality selection and chat, without a Twellie server in between.\n\nIt is not affiliated with Twitch, Amazon or Samsung.",
+  "localized": {
+    "it": {
+      "summary": "Un client Twitch non ufficiale per la TV: dirette, chat, VOD e clip."
+    },
+    "ar": {
+      "summary": "عميل Twitch غير رسمي للتلفاز: بث مباشر ودردشة وتسجيلات VOD ومقاطع."
+    },
+    "bs": {
+      "summary": "Nezvanični Twitch klijent za televizor: prijenosi uživo, chat, VOD i klipovi."
+    },
+    "ca": {
+      "summary": "Un client no oficial de Twitch per al televisor: directes, xat, VOD i clips."
+    },
+    "cs": {
+      "summary": "Neoficiální klient Twitche pro televizi: živá vysílání, chat, VOD a klipy."
+    },
+    "da": {
+      "summary": "En uofficiel Twitch-klient til tv'et: livestreams, chat, VOD'er og klip."
+    },
+    "de": {
+      "summary": "Ein inoffizieller Twitch-Client für den Fernseher: Livestreams, Chat, VODs und Clips."
+    },
+    "el": {
+      "summary": "Ανεπίσημη εφαρμογή Twitch για την τηλεόραση: ζωντανές ροές, συνομιλία, VOD και κλιπ."
+    },
+    "es": {
+      "summary": "Un cliente no oficial de Twitch para la TV: directos, chat, VOD y clips."
+    },
+    "fi": {
+      "summary": "Epävirallinen Twitch-sovellus televisioon: suorat lähetykset, chat, VODit ja klipit."
+    },
+    "fr": {
+      "summary": "Un client Twitch non officiel pour la TV : directs, chat, VOD et clips."
+    },
+    "hr": {
+      "summary": "Neslužbeni Twitch klijent za televizor: prijenosi uživo, chat, VOD i isječci."
+    },
+    "hu": {
+      "summary": "Nem hivatalos Twitch-kliens a tévére: élő közvetítések, csevegés, VOD-ok és klipek."
+    },
+    "ja": {
+      "summary": "テレビ用の非公式 Twitch クライアント。ライブ配信、チャット、VOD、クリップに対応。"
+    },
+    "lt": {
+      "summary": "Neoficiali „Twitch“ programa televizoriui: tiesioginės transliacijos, pokalbiai, VOD ir klipai."
+    },
+    "nl": {
+      "summary": "Een onofficiële Twitch-client voor de tv: livestreams, chat, VOD's en clips."
+    },
+    "pl": {
+      "summary": "Nieoficjalny klient Twitcha na telewizor: transmisje na żywo, czat, VOD-y i klipy."
+    },
+    "pt-BR": {
+      "summary": "Um cliente não oficial da Twitch para a TV: transmissões ao vivo, chat, VODs e clipes."
+    },
+    "pt-PT": {
+      "summary": "Um cliente não oficial da Twitch para a TV: transmissões em direto, chat, VOD e clipes."
+    },
+    "ru": {
+      "summary": "Неофициальный клиент Twitch для телевизора: прямые трансляции, чат, записи VOD и клипы."
+    },
+    "sr": {
+      "summary": "Незванични Twitch клијент за телевизор: преноси уживо, чет, VOD и клипови."
+    },
+    "sr-Latn": {
+      "summary": "Nezvanični Twitch klijent za televizor: prenosi uživo, čet, VOD i klipovi."
+    },
+    "th": {
+      "summary": "ไคลเอนต์ Twitch อย่างไม่เป็นทางการสำหรับทีวี: สตรีมสด แชท VOD และคลิป"
+    },
+    "tr": {
+      "summary": "TV için resmî olmayan bir Twitch istemcisi: canlı yayınlar, sohbet, VOD'lar ve klipler."
+    },
+    "vi": {
+      "summary": "Ứng dụng Twitch không chính thức cho TV: phát trực tiếp, trò chuyện, VOD và clip."
+    },
+    "zh": {
+      "summary": "電視用的非官方 Twitch 用戶端：直播、聊天、VOD 和剪輯。"
+    }
+  },
   "license": "GPL-3.0-only",
   "links": {
     "homepage": "https://nkatchik.github.io/smarttv-twitch/",

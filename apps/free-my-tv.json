@@ -62,6 +62,86 @@
     }
   ],
   "description": "Free My TV is a fast home screen without ads or sponsored rows. Your streaming apps sit on one shelf, with trending picks from the apps you have, the weather and a look that follows the sunset.\n\nOn Samsung TVs it runs as an app; the TV's own home screen stays as it is.",
+  "localized": {
+    "it": {
+      "summary": "Una schermata Home senza pubblicità: le tue app in una fila, i titoli del momento e il meteo."
+    },
+    "ar": {
+      "summary": "شاشة رئيسية بلا إعلانات: تطبيقاتك في صف واحد، والأعمال الرائجة، والطقس."
+    },
+    "bs": {
+      "summary": "Početni ekran bez oglasa: vaše aplikacije u jednom redu, popularni naslovi i vrijeme."
+    },
+    "ca": {
+      "summary": "Una pantalla d'inici sense anuncis: les teves apps en una fila, les tendències i el temps."
+    },
+    "cs": {
+      "summary": "Domovská obrazovka bez reklam: vaše aplikace v jedné řadě, populární tituly a počasí."
+    },
+    "da": {
+      "summary": "En startskærm uden reklamer: dine apps på én række, populære titler og vejret."
+    },
+    "de": {
+      "summary": "Ein Startbildschirm ohne Werbung: deine Apps in einer Reihe, Titel im Trend und das Wetter."
+    },
+    "el": {
+      "summary": "Αρχική οθόνη χωρίς διαφημίσεις: οι εφαρμογές σας σε μία σειρά, οι τάσεις και ο καιρός."
+    },
+    "es": {
+      "summary": "Una pantalla de inicio sin anuncios: tus apps en una fila, las tendencias y el tiempo."
+    },
+    "fi": {
+      "summary": "Aloitusnäyttö ilman mainoksia: sovelluksesi yhdellä rivillä, suositut ohjelmat ja sää."
+    },
+    "fr": {
+      "summary": "Un écran d'accueil sans publicité : vos apps sur une rangée, les tendances et la météo."
+    },
+    "hr": {
+      "summary": "Početni zaslon bez oglasa: vaše aplikacije u jednom redu, popularni naslovi i vrijeme."
+    },
+    "hu": {
+      "summary": "Reklámmentes kezdőképernyő: az alkalmazásaid egy sorban, felkapott címek és az időjárás."
+    },
+    "ja": {
+      "summary": "広告のないホーム画面。アプリの一覧、話題の作品、天気を表示します。"
+    },
+    "lt": {
+      "summary": "Pradžios ekranas be reklamų: jūsų programos vienoje eilėje, populiarūs kūriniai ir orai."
+    },
+    "nl": {
+      "summary": "Een startscherm zonder reclame: je apps op één rij, populaire titels en het weer."
+    },
+    "pl": {
+      "summary": "Ekran główny bez reklam: Twoje aplikacje w jednym rzędzie, popularne tytuły i pogoda."
+    },
+    "pt-BR": {
+      "summary": "Uma tela inicial sem anúncios: seus apps em uma fileira, os títulos em alta e o clima."
+    },
+    "pt-PT": {
+      "summary": "Um ecrã inicial sem anúncios: as suas apps numa fila, os títulos do momento e o tempo."
+    },
+    "ru": {
+      "summary": "Главный экран без рекламы: ваши приложения в одном ряду, популярное и погода."
+    },
+    "sr": {
+      "summary": "Почетни екран без огласа: ваше апликације у једном реду, популарни наслови и време."
+    },
+    "sr-Latn": {
+      "summary": "Početni ekran bez oglasa: vaše aplikacije u jednom redu, popularni naslovi i vreme."
+    },
+    "th": {
+      "summary": "หน้าจอหลักไร้โฆษณา: แอปของคุณในแถวเดียว เรื่องที่กำลังนิยม และสภาพอากาศ"
+    },
+    "tr": {
+      "summary": "Reklamsız bir ana ekran: uygulamalarınız tek sırada, öne çıkan yapımlar ve hava durumu."
+    },
+    "vi": {
+      "summary": "Màn hình chính không quảng cáo: ứng dụng của bạn trên một hàng, nội dung thịnh hành và thời tiết."
+    },
+    "zh": {
+      "summary": "沒有廣告的主畫面：你的應用程式排成一列，還有熱門影視和天氣。"
+    }
+  },
   "license": "MIT",
   "links": {
     "homepage": "https://freemytv.io",

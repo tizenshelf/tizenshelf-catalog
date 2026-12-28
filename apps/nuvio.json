@@ -69,6 +69,86 @@
     }
   ],
   "description": "Nuvio brings catalogs, add-ons and your own sources together in one TV app, with Trakt, Simkl and debrid services as options.\n\nThis is NuvioMedia's own Tizen build, listed as published in their releases. All credit for Nuvio goes to NuvioMedia and its contributors.",
+  "localized": {
+    "it": {
+      "summary": "Cataloghi, add-on e le tue fonti in un'unica app per la TV, di NuvioMedia."
+    },
+    "ar": {
+      "summary": "الكتالوجات والإضافات ومصادرك الخاصة في تطبيق تلفاز واحد، من NuvioMedia."
+    },
+    "bs": {
+      "summary": "Katalozi, dodaci i vaši izvori u jednoj TV aplikaciji, od NuvioMedia."
+    },
+    "ca": {
+      "summary": "Catàlegs, complements i les teves fonts en una sola app per al televisor, de NuvioMedia."
+    },
+    "cs": {
+      "summary": "Katalogy, doplňky a vaše vlastní zdroje v jedné televizní aplikaci od NuvioMedia."
+    },
+    "da": {
+      "summary": "Kataloger, tilføjelser og dine egne kilder i én tv-app, fra NuvioMedia."
+    },
+    "de": {
+      "summary": "Kataloge, Add-ons und deine eigenen Quellen in einer TV-App, von NuvioMedia."
+    },
+    "el": {
+      "summary": "Κατάλογοι, πρόσθετα και οι δικές σας πηγές σε μία εφαρμογή τηλεόρασης, από τη NuvioMedia."
+    },
+    "es": {
+      "summary": "Catálogos, complementos y tus propias fuentes en una sola app para la TV, de NuvioMedia."
+    },
+    "fi": {
+      "summary": "Luettelot, lisäosat ja omat lähteesi yhdessä TV-sovelluksessa, tekijänä NuvioMedia."
+    },
+    "fr": {
+      "summary": "Catalogues, extensions et vos propres sources dans une seule app TV, par NuvioMedia."
+    },
+    "hr": {
+      "summary": "Katalozi, dodaci i vaši izvori u jednoj TV aplikaciji, od NuvioMedia."
+    },
+    "hu": {
+      "summary": "Katalógusok, kiegészítők és a saját forrásaid egyetlen tévés alkalmazásban, a NuvioMediától."
+    },
+    "ja": {
+      "summary": "カタログ、アドオン、自分のソースを 1 つにまとめたテレビアプリ。NuvioMedia 製。"
+    },
+    "lt": {
+      "summary": "Katalogai, priedai ir jūsų šaltiniai vienoje televizoriaus programoje, iš „NuvioMedia“."
+    },
+    "nl": {
+      "summary": "Catalogi, add-ons en je eigen bronnen in één tv-app, van NuvioMedia."
+    },
+    "pl": {
+      "summary": "Katalogi, dodatki i własne źródła w jednej aplikacji na telewizor, od NuvioMedia."
+    },
+    "pt-BR": {
+      "summary": "Catálogos, complementos e suas próprias fontes em um só app de TV, da NuvioMedia."
+    },
+    "pt-PT": {
+      "summary": "Catálogos, suplementos e as suas próprias fontes numa só app de TV, da NuvioMedia."
+    },
+    "ru": {
+      "summary": "Каталоги, дополнения и ваши источники в одном ТВ-приложении от NuvioMedia."
+    },
+    "sr": {
+      "summary": "Каталози, додаци и ваши извори у једној ТВ апликацији, од NuvioMedia."
+    },
+    "sr-Latn": {
+      "summary": "Katalozi, dodaci i vaši izvori u jednoj TV aplikaciji, od NuvioMedia."
+    },
+    "th": {
+      "summary": "แคตตาล็อก ส่วนเสริม และแหล่งของคุณเองในแอปทีวีเดียว จาก NuvioMedia"
+    },
+    "tr": {
+      "summary": "Kataloglar, eklentiler ve kendi kaynaklarınız tek bir TV uygulamasında, NuvioMedia'dan."
+    },
+    "vi": {
+      "summary": "Danh mục, tiện ích bổ sung và nguồn của riêng bạn trong một ứng dụng TV, từ NuvioMedia."
+    },
+    "zh": {
+      "summary": "NuvioMedia 推出的電視應用程式，集合目錄、附加元件和你自己的來源。"
+    }
+  },
   "license": "GPL-3.0-only",
   "links": {
     "homepage": "https://github.com/NuvioMedia/NuvioTVSmart",

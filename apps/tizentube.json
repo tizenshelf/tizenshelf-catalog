@@ -65,6 +65,86 @@
     }
   ],
   "description": "TizenTube removes the ads from YouTube's TV site and adds SponsorBlock, to skip sponsored segments, and DeArrow, for better titles and thumbnails.\n\nIt is a site modification: the TV opens YouTube and TizenTube's script runs inside the page. It needs the DevTools relaunch, so it starts with the debugger open on your network.",
+  "localized": {
+    "it": {
+      "summary": "YouTube sulla TV con blocco della pubblicità, SponsorBlock e DeArrow, come modulo TizenBrew."
+    },
+    "ar": {
+      "summary": "YouTube على التلفاز مع حجب الإعلانات وSponsorBlock وDeArrow، كوحدة TizenBrew."
+    },
+    "bs": {
+      "summary": "YouTube na televizoru uz blokiranje oglasa, SponsorBlock i DeArrow, kao TizenBrew modul."
+    },
+    "ca": {
+      "summary": "YouTube al televisor amb bloqueig d'anuncis, SponsorBlock i DeArrow, com a mòdul de TizenBrew."
+    },
+    "cs": {
+      "summary": "YouTube na televizi s blokováním reklam, SponsorBlock a DeArrow, jako modul TizenBrew."
+    },
+    "da": {
+      "summary": "YouTube på tv'et med reklameblokering, SponsorBlock og DeArrow, som TizenBrew-modul."
+    },
+    "de": {
+      "summary": "YouTube auf dem Fernseher mit Werbeblocker, SponsorBlock und DeArrow, als TizenBrew-Modul."
+    },
+    "el": {
+      "summary": "YouTube στην τηλεόραση με αποκλεισμό διαφημίσεων, SponsorBlock και DeArrow, ως μονάδα TizenBrew."
+    },
+    "es": {
+      "summary": "YouTube en la TV con bloqueo de anuncios, SponsorBlock y DeArrow, como módulo de TizenBrew."
+    },
+    "fi": {
+      "summary": "YouTube televisiossa: mainosten esto, SponsorBlock ja DeArrow, TizenBrew-moduulina."
+    },
+    "fr": {
+      "summary": "YouTube sur la TV avec blocage des publicités, SponsorBlock et DeArrow, en module TizenBrew."
+    },
+    "hr": {
+      "summary": "YouTube na televizoru uz blokiranje oglasa, SponsorBlock i DeArrow, kao TizenBrew modul."
+    },
+    "hu": {
+      "summary": "YouTube a tévén reklámblokkolással, SponsorBlockkal és DeArrow-val, TizenBrew-modulként."
+    },
+    "ja": {
+      "summary": "広告ブロック、SponsorBlock、DeArrow を備えたテレビ用 YouTube。TizenBrew モジュールです。"
+    },
+    "lt": {
+      "summary": "„YouTube“ televizoriuje su reklamų blokavimu, „SponsorBlock“ ir „DeArrow“, kaip „TizenBrew“ modulis."
+    },
+    "nl": {
+      "summary": "YouTube op de tv met adblocker, SponsorBlock en DeArrow, als TizenBrew-module."
+    },
+    "pl": {
+      "summary": "YouTube na telewizorze z blokowaniem reklam, SponsorBlock i DeArrow, jako moduł TizenBrew."
+    },
+    "pt-BR": {
+      "summary": "YouTube na TV com bloqueio de anúncios, SponsorBlock e DeArrow, como módulo do TizenBrew."
+    },
+    "pt-PT": {
+      "summary": "YouTube na TV com bloqueio de anúncios, SponsorBlock e DeArrow, como módulo do TizenBrew."
+    },
+    "ru": {
+      "summary": "YouTube на телевизоре с блокировкой рекламы, SponsorBlock и DeArrow, как модуль TizenBrew."
+    },
+    "sr": {
+      "summary": "YouTube на телевизору уз блокирање огласа, SponsorBlock и DeArrow, као TizenBrew модул."
+    },
+    "sr-Latn": {
+      "summary": "YouTube na televizoru uz blokiranje oglasa, SponsorBlock i DeArrow, kao TizenBrew modul."
+    },
+    "th": {
+      "summary": "YouTube บนทีวี พร้อมการบล็อกโฆษณา SponsorBlock และ DeArrow ในรูปแบบโมดูล TizenBrew"
+    },
+    "tr": {
+      "summary": "TV'de YouTube: reklam engelleme, SponsorBlock ve DeArrow ile, TizenBrew modülü olarak."
+    },
+    "vi": {
+      "summary": "YouTube trên TV có chặn quảng cáo, SponsorBlock và DeArrow, dưới dạng mô-đun TizenBrew."
+    },
+    "zh": {
+      "summary": "電視上的 YouTube，具備廣告封鎖、SponsorBlock 和 DeArrow，是 TizenBrew 模組。"
+    }
+  },
   "license": "GPL-3.0-only",
   "links": {
     "homepage": "https://tizentube.app",
