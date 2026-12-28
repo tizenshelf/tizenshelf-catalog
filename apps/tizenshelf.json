@@ -77,6 +77,86 @@
     }
   ],
   "description": "TizenShelf installs and updates the apps of this catalog on the TV. This entry is the store's own package: the store-unsigned.wgt of each TizenShelf release, built reproducibly from its tag and signed on the TV with the TV's own certificate.\n\nIt is how the store learns of its own new versions. The store asks before it updates itself.",
+  "localized": {
+    "it": {
+      "summary": "Lo store TizenShelf stesso: è in elenco per poter offrire i propri aggiornamenti."
+    },
+    "ar": {
+      "summary": "متجر TizenShelf نفسه، مدرج هنا ليتمكن من عرض تحديثاته."
+    },
+    "bs": {
+      "summary": "Sama trgovina TizenShelf, na popisu da bi mogla nuditi vlastita ažuriranja."
+    },
+    "ca": {
+      "summary": "La mateixa botiga TizenShelf: hi surt per poder oferir les seves pròpies actualitzacions."
+    },
+    "cs": {
+      "summary": "Samotný obchod TizenShelf. Je v seznamu, aby mohl nabízet vlastní aktualizace."
+    },
+    "da": {
+      "summary": "Selve butikken TizenShelf. Den er på listen, så den kan tilbyde sine egne opdateringer."
+    },
+    "de": {
+      "summary": "Der Store TizenShelf selbst. Er steht hier, damit er seine eigenen Updates anbieten kann."
+    },
+    "el": {
+      "summary": "Το ίδιο το κατάστημα TizenShelf. Είναι στη λίστα για να προσφέρει τις δικές του ενημερώσεις."
+    },
+    "es": {
+      "summary": "La propia tienda TizenShelf: aparece aquí para poder ofrecer sus propias actualizaciones."
+    },
+    "fi": {
+      "summary": "Itse TizenShelf-kauppa. Se on luettelossa, jotta se voi tarjota omat päivityksensä."
+    },
+    "fr": {
+      "summary": "Le store TizenShelf lui-même, présent ici pour pouvoir proposer ses propres mises à jour."
+    },
+    "hr": {
+      "summary": "Sama trgovina TizenShelf, na popisu kako bi mogla nuditi vlastita ažuriranja."
+    },
+    "hu": {
+      "summary": "Maga a TizenShelf áruház. Azért van a listában, hogy a saját frissítéseit is kínálhassa."
+    },
+    "ja": {
+      "summary": "TizenShelf ストア本体です。ストア自身の更新を提供するために掲載しています。"
+    },
+    "lt": {
+      "summary": "Pati „TizenShelf“ parduotuvė. Ji yra sąraše, kad galėtų siūlyti savo naujinimus."
+    },
+    "nl": {
+      "summary": "De TizenShelf-store zelf. Hij staat in de lijst om zijn eigen updates te kunnen aanbieden."
+    },
+    "pl": {
+      "summary": "Sam sklep TizenShelf. Jest na liście, aby mógł oferować własne aktualizacje."
+    },
+    "pt-BR": {
+      "summary": "A própria loja TizenShelf, listada para poder oferecer as próprias atualizações."
+    },
+    "pt-PT": {
+      "summary": "A própria loja TizenShelf, incluída na lista para poder oferecer as suas atualizações."
+    },
+    "ru": {
+      "summary": "Сам магазин TizenShelf. Он в списке, чтобы предлагать собственные обновления."
+    },
+    "sr": {
+      "summary": "Сама продавница TizenShelf, на списку да би могла да нуди сопствена ажурирања."
+    },
+    "sr-Latn": {
+      "summary": "Sama prodavnica TizenShelf, na spisku da bi mogla da nudi sopstvena ažuriranja."
+    },
+    "th": {
+      "summary": "ตัวสโตร์ TizenShelf เอง อยู่ในรายการเพื่อให้เสนออัปเดตของตัวเองได้"
+    },
+    "tr": {
+      "summary": "TizenShelf mağazasının kendisi. Kendi güncellemelerini sunabilmek için listede."
+    },
+    "vi": {
+      "summary": "Chính cửa hàng TizenShelf, có trong danh sách để cung cấp bản cập nhật của chính nó."
+    },
+    "zh": {
+      "summary": "TizenShelf 商店本身。列在這裡，才能提供商店自己的更新。"
+    }
+  },
   "license": "GPL-3.0-only",
   "links": {
     "homepage": "https://tizenshelf.github.io/tizenshelf/",

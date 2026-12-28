@@ -63,6 +63,86 @@
     }
   ],
   "description": "StremioK is a from-scratch client for Stremio add-ons, written in ES5 for the old Chromium of Tizen 3.0 TVs and tested up to Tizen 6.0. Catalogs, sources and subtitles come from the add-ons you add.\n\nIt syncs Continue Watching with Trakt or Stremio, plays through Samsung's AVPlay with resume and skip intro, and also handles IPTV playlists and radio.",
+  "localized": {
+    "it": {
+      "summary": "Un client per gli add-on di Stremio, da Tizen 3.0 in poi: cataloghi, fonti, sottotitoli e Trakt."
+    },
+    "ar": {
+      "summary": "عميل لإضافات Stremio على Tizen 3.0 والأحدث: كتالوجات ومصادر وترجمات وTrakt."
+    },
+    "bs": {
+      "summary": "Klijent za Stremio dodatke, za Tizen 3.0 i novije: katalozi, izvori, titlovi i Trakt."
+    },
+    "ca": {
+      "summary": "Un client per als complements de Stremio, per a Tizen 3.0 o posterior: catàlegs, fonts, subtítols i Trakt."
+    },
+    "cs": {
+      "summary": "Klient pro doplňky Stremio na Tizenu 3.0 a novějším: katalogy, zdroje, titulky a Trakt."
+    },
+    "da": {
+      "summary": "En klient til Stremio-tilføjelser på Tizen 3.0 og nyere: kataloger, kilder, undertekster og Trakt."
+    },
+    "de": {
+      "summary": "Ein Client für Stremio-Add-ons ab Tizen 3.0: Kataloge, Quellen, Untertitel und Trakt."
+    },
+    "el": {
+      "summary": "Εφαρμογή για πρόσθετα Stremio, για Tizen 3.0 και νεότερο: κατάλογοι, πηγές, υπότιτλοι και Trakt."
+    },
+    "es": {
+      "summary": "Un cliente para complementos de Stremio, desde Tizen 3.0: catálogos, fuentes, subtítulos y Trakt."
+    },
+    "fi": {
+      "summary": "Stremio-lisäosien sovellus Tizen 3.0:lle ja uudemmille: luettelot, lähteet, tekstitykset ja Trakt."
+    },
+    "fr": {
+      "summary": "Un client pour les extensions Stremio, dès Tizen 3.0 : catalogues, sources, sous-titres et Trakt."
+    },
+    "hr": {
+      "summary": "Klijent za Stremio dodatke, za Tizen 3.0 i novije: katalozi, izvori, titlovi i Trakt."
+    },
+    "hu": {
+      "summary": "Kliens a Stremio kiegészítőihez, Tizen 3.0-tól: katalógusok, források, feliratok és Trakt."
+    },
+    "ja": {
+      "summary": "Tizen 3.0 以降で使える Stremio アドオン用クライアント。カタログ、ソース、字幕、Trakt に対応。"
+    },
+    "lt": {
+      "summary": "„Stremio“ priedų programa, „Tizen 3.0“ ir naujesnėms versijoms: katalogai, šaltiniai, subtitrai ir „Trakt“."
+    },
+    "nl": {
+      "summary": "Een client voor Stremio-add-ons, vanaf Tizen 3.0: catalogi, bronnen, ondertiteling en Trakt."
+    },
+    "pl": {
+      "summary": "Klient dodatków Stremio dla Tizen 3.0 i nowszych: katalogi, źródła, napisy i Trakt."
+    },
+    "pt-BR": {
+      "summary": "Um cliente para complementos do Stremio, do Tizen 3.0 em diante: catálogos, fontes, legendas e Trakt."
+    },
+    "pt-PT": {
+      "summary": "Um cliente para suplementos do Stremio, a partir do Tizen 3.0: catálogos, fontes, legendas e Trakt."
+    },
+    "ru": {
+      "summary": "Клиент дополнений Stremio для Tizen 3.0 и новее: каталоги, источники, субтитры и Trakt."
+    },
+    "sr": {
+      "summary": "Клијент за Stremio додатке, за Tizen 3.0 и новије: каталози, извори, титлови и Trakt."
+    },
+    "sr-Latn": {
+      "summary": "Klijent za Stremio dodatke, za Tizen 3.0 i novije: katalozi, izvori, titlovi i Trakt."
+    },
+    "th": {
+      "summary": "ไคลเอนต์สำหรับส่วนเสริม Stremio บน Tizen 3.0 ขึ้นไป: แคตตาล็อก แหล่ง คำบรรยาย และ Trakt"
+    },
+    "tr": {
+      "summary": "Tizen 3.0 ve üstü için Stremio eklentileri istemcisi: kataloglar, kaynaklar, altyazılar ve Trakt."
+    },
+    "vi": {
+      "summary": "Ứng dụng dùng tiện ích bổ sung Stremio, cho Tizen 3.0 trở lên: danh mục, nguồn, phụ đề và Trakt."
+    },
+    "zh": {
+      "summary": "適用於 Tizen 3.0 以上的 Stremio 附加元件用戶端：目錄、來源、字幕和 Trakt。"
+    }
+  },
   "license": "MIT",
   "links": {
     "source": "https://github.com/Kepler75/StremioK",

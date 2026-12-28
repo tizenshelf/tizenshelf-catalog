@@ -35,7 +35,10 @@ what the app may do:
   few. The store marks the second kind as not the project's.
 - `description`: a few paragraphs in English.
 - `localized`: the summary and the description in other languages, keyed by
-  language tag (`"it"`, `"pt-BR"`).
+  language tag (`"it"`, `"pt-BR"`). Use the codes of
+  [the store's languages](https://github.com/tizenshelf/tizenshelf/blob/main/packages/store/src/page/lang/index.ts);
+  there, `"zh"` is Traditional Chinese. When the English text changes, change
+  these too.
 - `license` (an SPDX expression) and `links`: `homepage`, `source`,
   `support` (where people get help, such as the issues page) and `privacy`
   (the app's privacy page). Each is an https address. Leave out `homepage`
