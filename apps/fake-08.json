@@ -68,5 +68,8 @@
   "changes": "Full Changelog: https://github.com/giobauermeister/fake08_tv/compare/v1.0.0...v1.0.1",
   "requires": [
     "gamepad"
+  ],
+  "languages": [
+    "en"
   ]
 }

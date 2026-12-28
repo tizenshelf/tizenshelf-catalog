@@ -77,5 +77,35 @@
     "sponsorblock"
   ],
   "released": "2026-10-16",
-  "listed": "2026-12-01"
+  "listed": "2026-12-01",
+  "languages": [
+    "en",
+    "ar",
+    "az",
+    "bs",
+    "cs",
+    "da",
+    "de",
+    "el",
+    "es",
+    "fr",
+    "hr",
+    "hu",
+    "id",
+    "it",
+    "ja",
+    "lt",
+    "lv",
+    "pl",
+    "pt-PT",
+    "ro",
+    "ru",
+    "sr",
+    "sr-Latn",
+    "tr",
+    "uk",
+    "vi",
+    "zh-CN",
+    "zh-TW"
+  ]
 }
