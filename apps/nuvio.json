@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.8.3",
-    "asset": "NuvioTV-Tizen-1.8.3.wgt"
+    "tag": "1.9.0",
+    "asset": "NuvioTV-Tizen-1.9.0.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.8.3/NuvioTV-Tizen-1.8.3.wgt",
-    "sha256": "1ecc585e5de0a9c211739eae9663aeb55b32a7d4caff60bc8f6f310f54179c6d",
-    "size": 19244205
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.9.0/NuvioTV-Tizen-1.9.0.wgt",
+    "sha256": "dd82d95a4c2a3eb044ea772cfc2a13b49ae2296dc88a7058e7dd31ee5bd0390a",
+    "size": 19263703
   },
   "author": {
     "name": "NuvioMedia",
@@ -160,9 +160,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-28",
+  "released": "2026-12-29",
   "listed": "2026-12-01",
-  "changes": "Improvements & Fixes\n- Read single-Cluster units ahead during conversion (#2103) (@WhiteGiso)\n- Retry failed card artwork and bypass stalled image hosts (#2212) (@WhiteGiso)\n- Keep a prepared seek within the buffer budget (#2103) (@WhiteGiso)\n- Announce an update only once its WGT is uploaded (@JayChauhan2)\n- Do not crop the poster while a constrained card expands (@JayChauhan2)\n- Announce an update only once the TV's IPK is uploaded (@WhiteGiso)\n- Keep live HLS channels playing on the Samsung players (#2340) (@WhiteGiso)\n- Keep the IMDb rating that comes with catalog items (@JayChauhan2)\n-…",
+  "changes": "Improvements & Fixes\n- Added the list details at once when their add-on is the source (@WhiteGiso)\n- Look up the rows once when restoring their scroll positions (@WhiteGiso)\n- Keep a single scroll listener for the Grid sticky header (@WhiteGiso)\n- Reuse the library badge setting when rendering posters (@WhiteGiso)\n- Crossfade the hero backdrop on every TV (@WhiteGiso)\n- Check row focus only when it can change the fade (@WhiteGiso)\n- Stop reading catalogs once the hero has its ten titles (@WhiteGiso)\n- Read the fast navigation setting only where it can apply (@WhiteGiso)\n- Stop the status…",
   "languages": [
     "en",
     "ar",
