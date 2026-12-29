@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "Kepler75/StremioK",
     "ownerId": 5480393,
-    "tag": "v2.5.1",
-    "asset": "StremioK-2.5.1.wgt"
+    "tag": "v2.5.2",
+    "asset": "StremioK-2.5.2.wgt"
   },
   "artifact": {
-    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.1/StremioK-2.5.1.wgt",
-    "sha256": "0c65585d4f33c24c2ab3d86f070b62373aad2cd0642b13430a52767653c618d2",
-    "size": 3817856
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.2/StremioK-2.5.2.wgt",
+    "sha256": "c401eaa27bd64cb775863eb04c167a42a464ce2d1b243525a30e7cf47e39dea6",
+    "size": 3819868
   },
   "author": {
     "name": "Kepler75",
@@ -157,9 +157,9 @@
     "plex",
     "trakt"
   ],
-  "released": "2026-12-27",
+  "released": "2026-12-28",
   "listed": "2026-12-01",
-  "changes": "New:\n- An Xtream account's end: under the playlist in Settings › Content › IPTV, the date its\n  provider gives and how many connections it allows. From 7 days before, a reminder once a day; a\n  playlist that can't be read because the account ended says so.\n- A user agent per playlist: OK on a playlist › User agent: Automatic, VLC, IPTV Smarters,\n  Android (okhttp), Kodi or your own, for providers that play only to apps they know. A channel\n  the playlist gives its own keeps that.\n- Back to live: a live channel you paused, or that was held up buffering, plays on from where\n  it stopped; hold…",
+  "changes": "Fixed:\n- Nuvio plugins for anime from Kitsu catalogs: they weren't asked at all. They now are, by\n  the title's IMDb id and the season and episode the Kitsu addon gives for each episode.\n- Anime and your Stremio account: an anime from a Kitsu catalog removed from Continue\n  Watching came back with the next sync, and its watched marks didn't reach the account.\n- The info line after you pick another audio track (#53): with a 24-bit PCM track made 16\n  bit, it kept saying PCM 24 bit → 16 bit (converted on the TV) after a switch to another track.\n  It now says so only while that track plays.\n-…",
   "languages": [
     "en",
     "ar",
