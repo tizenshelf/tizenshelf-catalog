@@ -1,0 +1,376 @@
+{
+  "id": "stremiok",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "Kepler75/StremioK",
+    "ownerId": 5480393,
+    "tag": "v2.5.0",
+    "asset": "StremioK-2.5.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.0/StremioK-2.5.0.wgt",
+    "sha256": "f74f76601532b9b30fc9f60e813c7b1c77c778c460eadde5bfb9231086a3ebab",
+    "size": 3800561
+  },
+  "author": {
+    "name": "Kepler75",
+    "confirmed": false,
+    "github": "Kepler75"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/drmplay",
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "auto",
+    "mergedAt": "2026-12-25T17:28:48Z"
+  },
+  "background": [
+    "app-control",
+    "preview"
+  ],
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
+  ],
+  "observedHosts": [
+    "cinemeta-catalogs.strem.io",
+    "opensubtitles-v3.strem.io",
+    "registry.npmjs.org",
+    "v3-cinemeta.strem.io"
+  ],
+  "name": "StremioK",
+  "summary": "A Stremio add-on client for Tizen 3.0 and newer: catalogs, sources, subtitles and Trakt.",
+  "category": "video",
+  "icon": {
+    "url": "https://raw.githubusercontent.com/Kepler75/StremioK/v2.4.17/icon.png",
+    "sha256": "56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc",
+    "size": 85615
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/0b07b15cbfd2739ed6d0775070da48fb480ebe5a/screenshots/stremiok/1.jpg",
+      "sha256": "8f1ecfaa1cffc08b47a13f075eb9a0bef9de66abdbc63ece8e0a435eb918f191",
+      "size": 29303,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "StremioK is a from-scratch client for Stremio add-ons, written in ES5 for the old Chromium of Tizen 3.0 TVs and tested up to Tizen 6.0. Catalogs, sources and subtitles come from the add-ons you add.\n\nIt syncs Continue Watching with Trakt or Stremio, plays through Samsung's AVPlay with resume and skip intro, and also handles IPTV playlists and radio.",
+  "localized": {
+    "it": {
+      "summary": "Un client per gli add-on di Stremio, da Tizen 3.0 in poi: cataloghi, fonti, sottotitoli e Trakt."
+    },
+    "ar": {
+      "summary": "عميل لإضافات Stremio على Tizen 3.0 والأحدث: كتالوجات ومصادر وترجمات وTrakt."
+    },
+    "bs": {
+      "summary": "Klijent za Stremio dodatke, za Tizen 3.0 i novije: katalozi, izvori, titlovi i Trakt."
+    },
+    "ca": {
+      "summary": "Un client per als complements de Stremio, per a Tizen 3.0 o posterior: catàlegs, fonts, subtítols i Trakt."
+    },
+    "cs": {
+      "summary": "Klient pro doplňky Stremio na Tizenu 3.0 a novějším: katalogy, zdroje, titulky a Trakt."
+    },
+    "da": {
+      "summary": "En klient til Stremio-tilføjelser på Tizen 3.0 og nyere: kataloger, kilder, undertekster og Trakt."
+    },
+    "de": {
+      "summary": "Ein Client für Stremio-Add-ons ab Tizen 3.0: Kataloge, Quellen, Untertitel und Trakt."
+    },
+    "el": {
+      "summary": "Εφαρμογή για πρόσθετα Stremio, για Tizen 3.0 και νεότερο: κατάλογοι, πηγές, υπότιτλοι και Trakt."
+    },
+    "es": {
+      "summary": "Un cliente para complementos de Stremio, desde Tizen 3.0: catálogos, fuentes, subtítulos y Trakt."
+    },
+    "fi": {
+      "summary": "Stremio-lisäosien sovellus Tizen 3.0:lle ja uudemmille: luettelot, lähteet, tekstitykset ja Trakt."
+    },
+    "fr": {
+      "summary": "Un client pour les extensions Stremio, dès Tizen 3.0 : catalogues, sources, sous-titres et Trakt."
+    },
+    "hr": {
+      "summary": "Klijent za Stremio dodatke, za Tizen 3.0 i novije: katalozi, izvori, titlovi i Trakt."
+    },
+    "hu": {
+      "summary": "Kliens a Stremio kiegészítőihez, Tizen 3.0-tól: katalógusok, források, feliratok és Trakt."
+    },
+    "ja": {
+      "summary": "Tizen 3.0 以降で使える Stremio アドオン用クライアント。カタログ、ソース、字幕、Trakt に対応。"
+    },
+    "lt": {
+      "summary": "„Stremio“ priedų programa, „Tizen 3.0“ ir naujesnėms versijoms: katalogai, šaltiniai, subtitrai ir „Trakt“."
+    },
+    "nl": {
+      "summary": "Een client voor Stremio-add-ons, vanaf Tizen 3.0: catalogi, bronnen, ondertiteling en Trakt."
+    },
+    "pl": {
+      "summary": "Klient dodatków Stremio dla Tizen 3.0 i nowszych: katalogi, źródła, napisy i Trakt."
+    },
+    "pt-BR": {
+      "summary": "Um cliente para complementos do Stremio, do Tizen 3.0 em diante: catálogos, fontes, legendas e Trakt."
+    },
+    "pt-PT": {
+      "summary": "Um cliente para suplementos do Stremio, a partir do Tizen 3.0: catálogos, fontes, legendas e Trakt."
+    },
+    "ru": {
+      "summary": "Клиент дополнений Stremio для Tizen 3.0 и новее: каталоги, источники, субтитры и Trakt."
+    },
+    "sr": {
+      "summary": "Клијент за Stremio додатке, за Tizen 3.0 и новије: каталози, извори, титлови и Trakt."
+    },
+    "sr-Latn": {
+      "summary": "Klijent za Stremio dodatke, za Tizen 3.0 i novije: katalozi, izvori, titlovi i Trakt."
+    },
+    "th": {
+      "summary": "ไคลเอนต์สำหรับส่วนเสริม Stremio บน Tizen 3.0 ขึ้นไป: แคตตาล็อก แหล่ง คำบรรยาย และ Trakt"
+    },
+    "tr": {
+      "summary": "Tizen 3.0 ve üstü için Stremio eklentileri istemcisi: kataloglar, kaynaklar, altyazılar ve Trakt."
+    },
+    "vi": {
+      "summary": "Ứng dụng dùng tiện ích bổ sung Stremio, cho Tizen 3.0 trở lên: danh mục, nguồn, phụ đề và Trakt."
+    },
+    "zh": {
+      "summary": "適用於 Tizen 3.0 以上的 Stremio 附加元件用戶端：目錄、來源、字幕和 Trakt。"
+    }
+  },
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/Kepler75/StremioK",
+    "support": "https://github.com/Kepler75/StremioK/issues",
+    "privacy": "https://github.com/Kepler75/StremioK/blob/v2.4.21/docs/PRIVACY.md"
+  },
+  "tags": [
+    "stremio",
+    "addons",
+    "iptv",
+    "jellyfin",
+    "plex",
+    "trakt"
+  ],
+  "released": "2026-12-28",
+  "listed": "2026-12-01",
+  "changes": "Fixed:\n- Nuvio plugins for anime from Kitsu catalogs: they weren't asked at all. They now are, by\n  the title's IMDb id and the season and episode the Kitsu addon gives for each episode.\n- Anime and your Stremio account: an anime from a Kitsu catalog removed from Continue\n  Watching came back with the next sync, and its watched marks didn't reach the account.\n- The info line after you pick another audio track (#53): with a 24-bit PCM track made 16\n  bit, it kept saying PCM 24 bit → 16 bit (converted on the TV) after a switch to another track.\n  It now says so only while that track plays.\n-…",
+  "languages": [
+    "en",
+    "ar",
+    "ca",
+    "de",
+    "es",
+    "fi",
+    "fr",
+    "he",
+    "hi",
+    "it",
+    "ja",
+    "ko",
+    "pl",
+    "pt-BR",
+    "ru",
+    "tr",
+    "zh-CN"
+  ],
+  "staged": {
+    "id": "stremiok",
+    "name": "StremioK",
+    "summary": "A Stremio add-on client for Tizen 3.0 and newer: catalogs, sources, subtitles and Trakt.",
+    "category": "video",
+    "kind": "wgt",
+    "source": {
+      "type": "github-release",
+      "repo": "Kepler75/StremioK",
+      "ownerId": 5480393,
+      "tag": "v2.5.2",
+      "asset": "StremioK-2.5.2.wgt"
+    },
+    "artifact": {
+      "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.2/StremioK-2.5.2.wgt",
+      "sha256": "c401eaa27bd64cb775863eb04c167a42a464ce2d1b243525a30e7cf47e39dea6",
+      "size": 3819868
+    },
+    "author": {
+      "name": "Kepler75",
+      "confirmed": false,
+      "github": "Kepler75"
+    },
+    "badge": "community",
+    "privileges": [
+      "http://developer.samsung.com/privilege/drmplay",
+      "http://developer.samsung.com/privilege/network.public",
+      "http://developer.samsung.com/privilege/productinfo",
+      "http://tizen.org/privilege/application.launch",
+      "http://tizen.org/privilege/filesystem.read",
+      "http://tizen.org/privilege/internet",
+      "http://tizen.org/privilege/tv.inputdevice"
+    ],
+    "hosts": [
+      "*"
+    ],
+    "minTizen": "3.0",
+    "debugStart": false,
+    "rollout": {
+      "approvedBy": "auto",
+      "mergedAt": "2026-12-29T01:36:17Z"
+    },
+    "background": [
+      "app-control",
+      "preview"
+    ],
+    "effects": [
+      "home-network",
+      "listens",
+      "service"
+    ],
+    "icon": {
+      "url": "https://raw.githubusercontent.com/Kepler75/StremioK/v2.4.17/icon.png",
+      "sha256": "56b8be2c52667ba2ba6696dec56ab550ef75ae0a5982a0131686a516309cbbdc",
+      "size": 85615
+    },
+    "screenshots": [
+      {
+        "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/0b07b15cbfd2739ed6d0775070da48fb480ebe5a/screenshots/stremiok/1.jpg",
+        "sha256": "8f1ecfaa1cffc08b47a13f075eb9a0bef9de66abdbc63ece8e0a435eb918f191",
+        "size": 29303,
+        "by": "tizenshelf"
+      }
+    ],
+    "description": "StremioK is a from-scratch client for Stremio add-ons, written in ES5 for the old Chromium of Tizen 3.0 TVs and tested up to Tizen 6.0. Catalogs, sources and subtitles come from the add-ons you add.\n\nIt syncs Continue Watching with Trakt or Stremio, plays through Samsung's AVPlay with resume and skip intro, and also handles IPTV playlists and radio.",
+    "localized": {
+      "it": {
+        "summary": "Un client per gli add-on di Stremio, da Tizen 3.0 in poi: cataloghi, fonti, sottotitoli e Trakt."
+      },
+      "ar": {
+        "summary": "عميل لإضافات Stremio على Tizen 3.0 والأحدث: كتالوجات ومصادر وترجمات وTrakt."
+      },
+      "bs": {
+        "summary": "Klijent za Stremio dodatke, za Tizen 3.0 i novije: katalozi, izvori, titlovi i Trakt."
+      },
+      "ca": {
+        "summary": "Un client per als complements de Stremio, per a Tizen 3.0 o posterior: catàlegs, fonts, subtítols i Trakt."
+      },
+      "cs": {
+        "summary": "Klient pro doplňky Stremio na Tizenu 3.0 a novějším: katalogy, zdroje, titulky a Trakt."
+      },
+      "da": {
+        "summary": "En klient til Stremio-tilføjelser på Tizen 3.0 og nyere: kataloger, kilder, undertekster og Trakt."
+      },
+      "de": {
+        "summary": "Ein Client für Stremio-Add-ons ab Tizen 3.0: Kataloge, Quellen, Untertitel und Trakt."
+      },
+      "el": {
+        "summary": "Εφαρμογή για πρόσθετα Stremio, για Tizen 3.0 και νεότερο: κατάλογοι, πηγές, υπότιτλοι και Trakt."
+      },
+      "es": {
+        "summary": "Un cliente para complementos de Stremio, desde Tizen 3.0: catálogos, fuentes, subtítulos y Trakt."
+      },
+      "fi": {
+        "summary": "Stremio-lisäosien sovellus Tizen 3.0:lle ja uudemmille: luettelot, lähteet, tekstitykset ja Trakt."
+      },
+      "fr": {
+        "summary": "Un client pour les extensions Stremio, dès Tizen 3.0 : catalogues, sources, sous-titres et Trakt."
+      },
+      "hr": {
+        "summary": "Klijent za Stremio dodatke, za Tizen 3.0 i novije: katalozi, izvori, titlovi i Trakt."
+      },
+      "hu": {
+        "summary": "Kliens a Stremio kiegészítőihez, Tizen 3.0-tól: katalógusok, források, feliratok és Trakt."
+      },
+      "ja": {
+        "summary": "Tizen 3.0 以降で使える Stremio アドオン用クライアント。カタログ、ソース、字幕、Trakt に対応。"
+      },
+      "lt": {
+        "summary": "„Stremio“ priedų programa, „Tizen 3.0“ ir naujesnėms versijoms: katalogai, šaltiniai, subtitrai ir „Trakt“."
+      },
+      "nl": {
+        "summary": "Een client voor Stremio-add-ons, vanaf Tizen 3.0: catalogi, bronnen, ondertiteling en Trakt."
+      },
+      "pl": {
+        "summary": "Klient dodatków Stremio dla Tizen 3.0 i nowszych: katalogi, źródła, napisy i Trakt."
+      },
+      "pt-BR": {
+        "summary": "Um cliente para complementos do Stremio, do Tizen 3.0 em diante: catálogos, fontes, legendas e Trakt."
+      },
+      "pt-PT": {
+        "summary": "Um cliente para suplementos do Stremio, a partir do Tizen 3.0: catálogos, fontes, legendas e Trakt."
+      },
+      "ru": {
+        "summary": "Клиент дополнений Stremio для Tizen 3.0 и новее: каталоги, источники, субтитры и Trakt."
+      },
+      "sr": {
+        "summary": "Клијент за Stremio додатке, за Tizen 3.0 и новије: каталози, извори, титлови и Trakt."
+      },
+      "sr-Latn": {
+        "summary": "Klijent za Stremio dodatke, za Tizen 3.0 i novije: katalozi, izvori, titlovi i Trakt."
+      },
+      "th": {
+        "summary": "ไคลเอนต์สำหรับส่วนเสริม Stremio บน Tizen 3.0 ขึ้นไป: แคตตาล็อก แหล่ง คำบรรยาย และ Trakt"
+      },
+      "tr": {
+        "summary": "Tizen 3.0 ve üstü için Stremio eklentileri istemcisi: kataloglar, kaynaklar, altyazılar ve Trakt."
+      },
+      "vi": {
+        "summary": "Ứng dụng dùng tiện ích bổ sung Stremio, cho Tizen 3.0 trở lên: danh mục, nguồn, phụ đề và Trakt."
+      },
+      "zh": {
+        "summary": "適用於 Tizen 3.0 以上的 Stremio 附加元件用戶端：目錄、來源、字幕和 Trakt。"
+      }
+    },
+    "license": "MIT",
+    "links": {
+      "source": "https://github.com/Kepler75/StremioK",
+      "support": "https://github.com/Kepler75/StremioK/issues",
+      "privacy": "https://github.com/Kepler75/StremioK/blob/v2.4.21/docs/PRIVACY.md"
+    },
+    "tags": [
+      "stremio",
+      "addons",
+      "iptv",
+      "jellyfin",
+      "plex",
+      "trakt"
+    ],
+    "released": "2026-12-28",
+    "listed": "2026-12-01",
+    "changes": "Fixed:\n- Nuvio plugins for anime from Kitsu catalogs: they weren't asked at all. They now are, by\n  the title's IMDb id and the season and episode the Kitsu addon gives for each episode.\n- Anime and your Stremio account: an anime from a Kitsu catalog removed from Continue\n  Watching came back with the next sync, and its watched marks didn't reach the account.\n- The info line after you pick another audio track (#53): with a 24-bit PCM track made 16\n  bit, it kept saying PCM 24 bit → 16 bit (converted on the TV) after a switch to another track.\n  It now says so only while that track plays.\n-…",
+    "languages": [
+      "en",
+      "ar",
+      "ca",
+      "de",
+      "es",
+      "fi",
+      "fr",
+      "he",
+      "hi",
+      "it",
+      "ja",
+      "ko",
+      "pl",
+      "pt-BR",
+      "ru",
+      "tr",
+      "zh-CN"
+    ],
+    "observedHosts": [
+      "cinemeta-catalogs.strem.io",
+      "opensubtitles-v3.strem.io",
+      "registry.npmjs.org",
+      "v3-cinemeta.strem.io"
+    ]
+  }
+}
