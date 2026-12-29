@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "Kepler75/StremioK",
     "ownerId": 5480393,
-    "tag": "v2.5.2",
-    "asset": "StremioK-2.5.2.wgt"
+    "tag": "v2.5.3",
+    "asset": "StremioK-2.5.3.wgt"
   },
   "artifact": {
-    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.2/StremioK-2.5.2.wgt",
-    "sha256": "c401eaa27bd64cb775863eb04c167a42a464ce2d1b243525a30e7cf47e39dea6",
-    "size": 3819868
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.3/StremioK-2.5.3.wgt",
+    "sha256": "65f3349778322b931f03685492348d9f42c044267b0163db5645ff71b1f9c20a",
+    "size": 3826613
   },
   "author": {
     "name": "Kepler75",
@@ -157,9 +157,9 @@
     "plex",
     "trakt"
   ],
-  "released": "2026-12-28",
+  "released": "2026-12-29",
   "listed": "2026-12-01",
-  "changes": "Fixed:\n- Nuvio plugins for anime from Kitsu catalogs: they weren't asked at all. They now are, by\n  the title's IMDb id and the season and episode the Kitsu addon gives for each episode.\n- Anime and your Stremio account: an anime from a Kitsu catalog removed from Continue\n  Watching came back with the next sync, and its watched marks didn't reach the account.\n- The info line after you pick another audio track (#53): with a 24-bit PCM track made 16\n  bit, it kept saying PCM 24 bit → 16 bit (converted on the TV) after a switch to another track.\n  It now says so only while that track plays.\n-…",
+  "changes": "New:\n- Plugins at once: Settings › Content › Nuvio plugins, on 2021 and newer TVs: 2 (as\n  before), 3, 4 or 6. More finds sources sooner with many plugins on, and uses more memory.\n- People in Search: Settings › Home › Search results: Off leaves the People row out of\n  Search.\n\nFixed:\n- Nuvio anime plugins with any Kitsu catalog: a plugin made for anime (AnimeUnity,\n  AnimeWorld, AnimeSaturn) now gets the title's own Kitsu id and finds the episode itself.\n  Before, a catalog whose details don't give the IMDb season and episode (Easy Catalogs) left\n  every plugin out.\n- Nuvio plugins from…",
   "languages": [
     "en",
     "ar",
