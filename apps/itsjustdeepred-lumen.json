@@ -1,0 +1,65 @@
+{
+  "id": "itsjustdeepred-lumen",
+  "name": "Lumen",
+  "summary": "A Glasshouse-style Home screen for Samsung TVs running Vetro: clock, weather, Home Assistant values, apps and inputs over a wallpaper for each time of day.",
+  "category": "photos",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "itsjustdeepred/lumen",
+    "ownerId": 77492125,
+    "tag": "v0.8.1",
+    "asset": "Lumen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/itsjustdeepred/lumen/releases/download/v0.8.1/Lumen.wgt",
+    "sha256": "e82ceb54f365a052c33fba68017bcc71c84f3d8b3aeeaa3c2813891525fe21c4",
+    "size": 71677
+  },
+  "author": {
+    "name": "itsjustdeepred",
+    "confirmed": false,
+    "github": "itsjustdeepred"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*",
+    "127.0.0.1",
+    "localhost"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-29T08:38:34.620Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/itsjustdeepred/lumen/v0.8.1/wgt/icon.png",
+    "sha256": "5ee133153671ad7282de93e24d04f576863f20b7373a21dab7cc01e58643183a",
+    "size": 69589
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/itsjustdeepred/lumen/d8c8cfbda057bb8c64701d7a9a98889d7720dfbb/docs/screenshots/all-apps.png",
+      "sha256": "64a0db260fb5aad3eeb887b6a2078636556a89f19b19c7b4d95fbe0f28e85386",
+      "size": 225295,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/c32d41e0905975770f099e9f94e7df0a95982df4/screenshots/itsjustdeepred-lumen/1.jpg",
+      "sha256": "1d394ecfb6e1d0323c21825577109bd452cd21b0161111eb643f4b37537125f5",
+      "size": 22526,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Lumen is a Tizen web app by itsjustdeepred. TizenShelf lists version v0.8.1 from the GitHub repository itsjustdeepred/lumen, released on 2026-12-24. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/itsjustdeepred/lumen"
+  },
+  "released": "2026-12-24"
+}
