@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.9.0",
-    "asset": "NuvioTV-Tizen-1.9.0.wgt"
+    "tag": "1.9.1",
+    "asset": "NuvioTV-Tizen-1.9.1.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.9.0/NuvioTV-Tizen-1.9.0.wgt",
-    "sha256": "dd82d95a4c2a3eb044ea772cfc2a13b49ae2296dc88a7058e7dd31ee5bd0390a",
-    "size": 19263703
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.9.1/NuvioTV-Tizen-1.9.1.wgt",
+    "sha256": "a3fbb484d2b606ee28aa8163de33a049ee6655f6e4ccb9e873913df71429862a",
+    "size": 19268235
   },
   "author": {
     "name": "NuvioMedia",
@@ -162,7 +162,7 @@
   ],
   "released": "2026-12-29",
   "listed": "2026-12-01",
-  "changes": "Improvements & Fixes\n- Added the list details at once when their add-on is the source (@WhiteGiso)\n- Look up the rows once when restoring their scroll positions (@WhiteGiso)\n- Keep a single scroll listener for the Grid sticky header (@WhiteGiso)\n- Reuse the library badge setting when rendering posters (@WhiteGiso)\n- Crossfade the hero backdrop on every TV (@WhiteGiso)\n- Check row focus only when it can change the fade (@WhiteGiso)\n- Stop reading catalogs once the hero has its ten titles (@WhiteGiso)\n- Read the fast navigation setting only where it can apply (@WhiteGiso)\n- Stop the status…",
+  "changes": "Improvements & Fixes\n- Start converted audio directly (#2676) (@JordiSRodriguez)\n- Fixed VIDAA subtitle, calendar and TV UI issues (@WhiteGiso)",
   "languages": [
     "en",
     "ar",
