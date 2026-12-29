@@ -100,5 +100,6 @@
     "homepage": "https://stashified.github.io/StashZen/",
     "source": "https://github.com/Stashified/StashZen"
   },
-  "released": "2026-11-13"
+  "released": "2026-11-13",
+  "changes": "New\n\n- List, carousel, and coverflow modes now display the scene's performer(s) and resolution. Carousel mode also includes a brief scene description.\n- The player's top bar now names the scene's performer(s) and shows the file's resolution.\n- With the controls hidden, up and down raise the bar instead of changing scene.\n- Slideshow interval is now a setting: 3, 6, 10, 15 or 30 seconds.\n\nFixes\n\n- Minor bug fixes.\n\nFully compatible with Stash 0.32.1."
 }
