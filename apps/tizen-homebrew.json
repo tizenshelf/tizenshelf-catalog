@@ -1,0 +1,71 @@
+{
+  "id": "tizen-homebrew",
+  "name": "Tizen Homebrew",
+  "summary": "Tizen Homebrew",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "SushyDev/tizen-homebrew",
+    "ownerId": 43114803,
+    "tag": "v0.3.1",
+    "asset": "tizen-homebrew-0.3.1.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/SushyDev/tizen-homebrew/releases/download/v0.3.1/tizen-homebrew-0.3.1.wgt",
+    "sha256": "567279c1c8c1569e113a23afa96ed0fe13da857b691f5fdfaf95c504a364d784",
+    "size": 1923121
+  },
+  "author": {
+    "name": "SushyDev",
+    "confirmed": false,
+    "github": "SushyDev"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/unlimitedstorage"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-19T08:13:23.680Z"
+  },
+  "effects": [
+    "listens",
+    "service"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ee86cf20f9a354d1623309fafd07a259bb1a991a/screenshots/tizen-homebrew/1.jpg",
+      "sha256": "010d790e8eb11ba405821313a7cb56018bbb000599868354187ca1f31aac0a10",
+      "size": 150421,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ee86cf20f9a354d1623309fafd07a259bb1a991a/screenshots/tizen-homebrew/2.jpg",
+      "sha256": "2105c6af63bade82dc3ec34af4f8a4dde48873263836f369d35b98f0aacf345b",
+      "size": 148615,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ee86cf20f9a354d1623309fafd07a259bb1a991a/screenshots/tizen-homebrew/3.jpg",
+      "sha256": "e0d0e2f27e251a0ad99c6bc6ddf29fb34ab1e4e2bc74416c8c214bddae04ee84",
+      "size": 148817,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Tizen Homebrew is a Tizen web app by SushyDev. TizenShelf lists version v0.3.1 from the GitHub repository SushyDev/tizen-homebrew, released on 2026-11-07. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/SushyDev/tizen-homebrew"
+  },
+  "released": "2026-11-07",
+  "changes": "What's Changed\n- Read packages written with zip data descriptors by @SushyDev in https://github.com/SushyDev/tizen-homebrew/pull/28\n- Keep the service alive and explainable: crash mode, last run, diag page by @SushyDev in https://github.com/SushyDev/tizen-homebrew/pull/29\n- TV screen: version, plain status, help view with QR, start services on Tizen 9/10 by @SushyDev in https://github.com/SushyDev/tizen-homebrew/pull/30\n\nFull Changelog: https://github.com/SushyDev/tizen-homebrew/compare/v0.2.2...v0.3.1"
+}
