@@ -17,7 +17,7 @@ Your app must be open source and run on a Samsung TV.
 1. Add `apps/<id>.json`. It pins one version of your app: the URL, the size in bytes and the
    SHA-256 hash. [Catalog entries](docs/entries.md) lists the fields.
 2. Open a pull request. The scan runs, and a bot posts a review card with the result.
-3. The owner reads the card and approves the listing. Your app is marked Community until a reviewer
+3. The owner reads the card and approves the listing. Your app is marked Not reviewed until a reviewer
    has read its package in depth.
 
 [`tizenshelf submit`](https://github.com/tizenshelf/tizenshelf/blob/main/docs/developers.md#tizenshelf-submit)
@@ -29,7 +29,7 @@ get into the entry.
 - **One pinned version.** The TV installs a package only when its size and hash match the entry.
 - **A scan of every version**: every file, malware scanners, and a run in a TV emulator.
   [The scan](docs/review.md#the-scan)
-- **A badge.** Reviewed: a reviewer read the package. Community: the TV warns before it installs.
+- **A badge.** Reviewed: a reviewer read the package. Not reviewed: the TV warns before it installs.
   [Badges](docs/review.md#badges-in-full)
 - **Its updates.** Every 15 minutes the update bot looks for a new version and
   proposes it.
