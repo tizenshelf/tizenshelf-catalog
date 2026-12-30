@@ -62,5 +62,6 @@
   "links": {
     "source": "https://github.com/batjeciftci/openxcloud"
   },
-  "released": "2026-12-29"
+  "released": "2026-12-29",
+  "changes": "[1.5.1] - 2026-12-29\n\nFixed\n\n- Samsung Tizen 5.5 second-session EMSS frozen frame, productinfo privilege URI, and Samsung CSE probe scope: EmssMediaSink now pauses HTMLMediaElement before Close(), retries transient state-change refusals up to 1 s, detaches via HasSrc()-guarded SetSrc(nullptr) including in ~EmssMediaSink(), and recreates ElementaryMediaStreamSource cleanly per session; config.xml now declares Samsung http://developer.samsung.com/privilege/productinfo for DUID availability; and Samsung CSE TLS probing and logging now run only for actual Samsung CSE hosts (pending physical…"
 }
