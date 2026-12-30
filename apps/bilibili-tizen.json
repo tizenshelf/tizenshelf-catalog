@@ -1,0 +1,104 @@
+{
+  "id": "bilibili-tizen",
+  "name": "bilibili",
+  "summary": "三星 Tizen 电视上的 bilibili 客户端 —— 遥控器操作，直连不需要后端，支持多账号 · A bilibili client for Samsung Tizen TVs",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "titlog/bilibili-tizen",
+    "ownerId": 49548138,
+    "tag": "v1.6.9",
+    "asset": "bilibili-tizen-1.6.9.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/titlog/bilibili-tizen/releases/download/v1.6.9/bilibili-tizen-1.6.9.wgt",
+    "sha256": "73cf344bcae3d5fa51ede9a18ad18a360c2e741dc549810534a469c8aef6b1dd",
+    "size": 695515
+  },
+  "author": {
+    "name": "titlog",
+    "confirmed": false,
+    "github": "titlog"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/websetting"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-21T08:50:00.227Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/titlog/bilibili-tizen/v1.6.9/app/icon.png",
+    "sha256": "8953b93d1391253061b6b6c3a6eee8b3a4f05b75d575e7ed34d73be8c477ea55",
+    "size": 43524
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/titlog/bilibili-tizen/d49024b82aefea854c66e14596230b2ffab8b575/docs/screenshots/01-home.jpg",
+      "sha256": "0a497c24152754cf02b8b80aa5f687e3d486c78648927dbfa739c70d76fb30ba",
+      "size": 374107,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/bilibili-tizen/d49024b82aefea854c66e14596230b2ffab8b575/docs/screenshots/03-player-danmaku.jpg",
+      "sha256": "3432852295db751bf1220e6faa067724ba00d23c18ce60c6cdd7f1f8ba57c146",
+      "size": 280805,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/bilibili-tizen/d49024b82aefea854c66e14596230b2ffab8b575/docs/screenshots/04-panel.jpg",
+      "sha256": "096bd391a33a62d87199258279d06cd63f01ec636e795f0b01ee99982e06a6f6",
+      "size": 211727,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/bilibili-tizen/d49024b82aefea854c66e14596230b2ffab8b575/docs/screenshots/05-comments.jpg",
+      "sha256": "ca208ba90a76e56f33a1f69d0fec31b2a34dac1fb78e61bb2e37260ca397b6e3",
+      "size": 160557,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/bilibili-tizen/d49024b82aefea854c66e14596230b2ffab8b575/docs/screenshots/06-settings.jpg",
+      "sha256": "1bc53ee0f0cdc71f6feaaa9e61dc052c260b3efcb1aa5b56a52d9f55a2812c30",
+      "size": 110765,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/bilibili-tizen/d49024b82aefea854c66e14596230b2ffab8b575/docs/screenshots/02-search.jpg",
+      "sha256": "619c82869af52fe22ccb785a305b53e8893a554bb2ecb26bfc4caecebf260708",
+      "size": 198642,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/bilibili-tizen/d49024b82aefea854c66e14596230b2ffab8b575/docs/screenshots/07-live.jpg",
+      "sha256": "2951c9bdcaae1912f5304001fda5a2efc0bbb3e2030a6b38b43b9b5cbc4392d2",
+      "size": 310925,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/bilibili-tizen/d49024b82aefea854c66e14596230b2ffab8b575/docs/screenshots/08-bar.jpg",
+      "sha256": "f59518632730374b936f887ab2156f0dd90d50c0388efe7d8ab368c246c6bdbf",
+      "size": 127436,
+      "by": "project"
+    }
+  ],
+  "description": "bilibili is a Tizen web app by titlog. TizenShelf lists version v1.6.9 from the GitHub repository titlog/bilibili-tizen, released on 2026-12-20. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/titlog/bilibili-tizen"
+  },
+  "released": "2026-12-20",
+  "changes": "修复\n\n- 电视待机时应用开着，醒来那一刻推荐、动态等页面有时直接出错误页（其实是请求跨过了待机）。现在当作刚醒来，自动再要一次。\n- 有的电视一直更新不到新版本：开机后很快就开始看视频、一个接一个看，更新检查就一直往后推。现在每次开机或醒来都会先查一次（只取一个很小的清单），有新版本的话等暂停或退出视频再下载。\n- 只有预告花絮、还没有正片的影视（比如还没上映的电影），点开会提示「番剧集数信息不完整」。现在会放第一个预告；一个能放的都没有就说一声。\n\n改进\n\n- 诊断日志里会记下上一次启动走到了哪一步，方便查老版本安装包把更新包标坏的原因。\n\n---\n\nFixed\n\n- With the app left open in standby, pages such as Recommended or Dynamics sometimes showed the error page the moment the TV woke (the request had spanned the standby). The app now treats that as a wake and asks again.\n- Some TVs never got new versions: when videos started soon after launch and ran one after…"
+}
