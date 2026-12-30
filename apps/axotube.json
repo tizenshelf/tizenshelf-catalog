@@ -1,0 +1,81 @@
+{
+  "id": "axotube",
+  "name": "axotube",
+  "summary": "advanced youtube tv client for samsung and android tvs with many utility features",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "TizenDroid/axotube",
+    "ownerId": 317617031,
+    "tag": "v1.93.0",
+    "asset": "AxoTube-1.93.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/TizenDroid/axotube/releases/download/v1.93.0/AxoTube-1.93.0.wgt",
+    "sha256": "df673f125e54fa5f2eb0c7752c2a3362729b3ad1a9c6c7f148666e165de0e73b",
+    "size": 812326
+  },
+  "author": {
+    "name": "TizenDroid",
+    "confirmed": false,
+    "github": "TizenDroid"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/mediacapture",
+    "http://tizen.org/privilege/recorder",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/unlimitedstorage"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-27T08:22:24.067Z"
+  },
+  "effects": [
+    "listens",
+    "service"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/TizenDroid/axotube/v1.93.0/standalone/icon_16b9.png",
+    "sha256": "87a7e5dd1e164585aec2488de2088a48706db195b73c4ee508f90ed53e77dd54",
+    "size": 24589
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/df6e844a7f0d5e7aadadfe407ed0dcbbe3274ae0/screenshots/axotube/1.jpg",
+      "sha256": "6786868cdaeb6dab17178dc32b183504e19f7e029a594bfe97db4f20d8a31869",
+      "size": 39588,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/df6e844a7f0d5e7aadadfe407ed0dcbbe3274ae0/screenshots/axotube/2.jpg",
+      "sha256": "251b7420281a1920e8fe5fe612f736fcb24d9da6fc0e01e099ab40e83a7e7dd2",
+      "size": 29036,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/df6e844a7f0d5e7aadadfe407ed0dcbbe3274ae0/screenshots/axotube/3.jpg",
+      "sha256": "caa84e5be7fc7b9f926a01290835036ccea358e6a4e18306f7d8c9cc38b62a21",
+      "size": 32702,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "axotube is a Tizen web app by TizenDroid. TizenShelf lists version v1.93.0 from the GitHub repository TizenDroid/axotube, released on 2026-12-25. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://editwgt.pages.dev/",
+    "source": "https://github.com/TizenDroid/axotube"
+  },
+  "released": "2026-12-25",
+  "changes": "TBI_METADATA: {\"appId\":\"axotubeapp.AxoTubeStandalone\",\"appName\":\"AxoTube\"}\n\nProxy, Service & Loader Fixes\n- GenerateIT Crash, Lounge Streaming & Timedtext Gunzip (service/proxy.js, service/proxy/rewrite.js, service/proxy/timedtextFallback.js): Fixed missing GENERATEITDIAGMAXBYTES import in proxy.js, rewrote JSON-escaped /api/lounge URLs while bypassing /api/lounge/bc/bind buffering so YouTube Lounge stays streaming, and handled gzipped timedtext fallback responses cleanly.\n- Diagnostics Auth, QR Overflow & DoH Propagation (service/routes/auth.js, service/diagnostics.js,…"
+}
