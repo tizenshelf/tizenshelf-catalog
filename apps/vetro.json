@@ -1,0 +1,75 @@
+{
+  "id": "vetro",
+  "name": "Vetro",
+  "summary": "Launcher, debloater and remapper for Samsung Tizen TVs: the all-in-one TV manager.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "andrearicci93/vetro",
+    "ownerId": 205091452,
+    "tag": "v0.7.9",
+    "asset": "vetro-0.7.9.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/andrearicci93/vetro/releases/download/v0.7.9/vetro-0.7.9.wgt",
+    "sha256": "0bd1f87ea6ca775d78963eab058ad7db424ee069123c0f4b9f4faf614fa9926e",
+    "size": 4328025
+  },
+  "author": {
+    "name": "andrearicci93",
+    "confirmed": false,
+    "github": "andrearicci93"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/package.info",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/unlimitedstorage"
+  ],
+  "hosts": [
+    "127.0.0.1"
+  ],
+  "minTizen": "6.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-23T08:40:50.267Z"
+  },
+  "effects": [
+    "listens",
+    "service"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/andrearicci93/vetro/d774a95deadd9953b9159e341e53cbadec3485ff/app/docs/images/vetro-ui-0.7.jpg",
+      "sha256": "fa93058556dcc633e7e41a33d5fcdeb1eb98708fb98c8747da1290767fe8ce73",
+      "size": 122616,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/andrearicci93/vetro/d774a95deadd9953b9159e341e53cbadec3485ff/app/docs/images/task-manager-0.5.jpg",
+      "sha256": "c8b80cd5be3fd97845466dfa058a8240dcedb722a39adac96576074666cc1d49",
+      "size": 154928,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/andrearicci93/vetro/d774a95deadd9953b9159e341e53cbadec3485ff/app/docs/images/remapper-0.5.jpg",
+      "sha256": "38f0a5f1942a7ddce54b3aaafe72978b40975d74851140f7fc0432d05932cbd4",
+      "size": 87472,
+      "by": "project"
+    }
+  ],
+  "description": "Vetro is a Tizen web app by andrearicci93. TizenShelf lists version v0.7.9 from the GitHub repository andrearicci93/vetro, released on 2026-12-23. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/andrearicci93/vetro"
+  },
+  "released": "2026-12-23",
+  "changes": "Vetro 0.7.9 is built from main at d774a95, and the same commit is tagged v0.7.9.\n\nWhat changed\n\nUpdates confirm before they announce\n\nThe dashboard used to say an update had succeeded as soon as the new version started. It now waits for the TV to confirm it. If you reopen the dashboard while confirmation is pending, it keeps checking. If Vetro comes back on the previous version, the dashboard reports that version and does not guess why. The updater and its confirmation are unchanged: this is a reporting fix (#484).\n\nRoot Companion when the route does not use it\n\nOn a TV whose root comes from…"
+}
