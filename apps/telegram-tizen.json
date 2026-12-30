@@ -1,0 +1,94 @@
+{
+  "id": "telegram-tizen",
+  "name": "TG 视频",
+  "summary": "在三星电视（Tizen）上放 Telegram 群和频道里的视频 · Watch videos from Telegram groups and channels on Samsung Tizen TVs",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "titlog/telegram-tizen",
+    "ownerId": 49548138,
+    "tag": "v1.4.4",
+    "asset": "telegram-tizen-1.4.4.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/titlog/telegram-tizen/releases/download/v1.4.4/telegram-tizen-1.4.4.wgt",
+    "sha256": "35d336467aff06d8a0aee50dea6552a7315453aacf7c0d002312fb1d36b29007",
+    "size": 2060044
+  },
+  "author": {
+    "name": "titlog",
+    "confirmed": false,
+    "github": "titlog"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-28T08:54:45.801Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/titlog/telegram-tizen/v1.4.4/app/icon.png",
+    "sha256": "25b838686f8992832dedc64abeaa5181d15f58faa81a98e8a88e00f2f838c4a7",
+    "size": 3215
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/titlog/telegram-tizen/9313fd06e06792722572bda677ef01a4e216d1b1/docs/screenshots/en-01-home.jpg",
+      "sha256": "699374055da6b1c60eee0c751222d86859773ba897c079357c77c85dbfb87a3f",
+      "size": 325458,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/telegram-tizen/9313fd06e06792722572bda677ef01a4e216d1b1/docs/screenshots/en-02-sources.jpg",
+      "sha256": "14c792a727f802114b44d06f39533ddf72e49f3e4998253cb6c6f7dd7cce9678",
+      "size": 203185,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/telegram-tizen/9313fd06e06792722572bda677ef01a4e216d1b1/docs/screenshots/en-03-player.jpg",
+      "sha256": "7d77af61dd41641533efea7934a5d8457ea536ded65ffad2fab4c2a015ea7f71",
+      "size": 243179,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/telegram-tizen/9313fd06e06792722572bda677ef01a4e216d1b1/docs/screenshots/en-04-menu.jpg",
+      "sha256": "ffe12c13c36d69a4c9b61b1325af95d8668a42997f8263caef9f156a2a76f4b9",
+      "size": 92287,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/telegram-tizen/9313fd06e06792722572bda677ef01a4e216d1b1/docs/screenshots/en-05-web.jpg",
+      "sha256": "9ef4eeb026d7a353c018858595f8e8dadee2d5bf3c0ee2cab715b30f177825bc",
+      "size": 210528,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/telegram-tizen/9313fd06e06792722572bda677ef01a4e216d1b1/docs/screenshots/en-06-music.jpg",
+      "sha256": "8627dd19f7dcad42835714a4b4e4997454ec991bc2b02bcaaf07d4a67a086c14",
+      "size": 124090,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/telegram-tizen/9313fd06e06792722572bda677ef01a4e216d1b1/docs/screenshots/en-07-history.jpg",
+      "sha256": "28d4c5cf6d80e162184611f170c68bf317fa5d8ffdef8c600405ac24f9081252",
+      "size": 310168,
+      "by": "project"
+    }
+  ],
+  "description": "TG 视频 is a Tizen web app by titlog. TizenShelf lists version v1.4.4 from the GitHub repository titlog/telegram-tizen, released on 2026-12-27. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/titlog/telegram-tizen"
+  },
+  "released": "2026-12-27",
+  "changes": "Fixed\n\n- Switching to another video right after one finished downloading no longer breaks the next one. With short videos, or episodes played one after another, the next video could occasionally fail to open with a player error.\n\nTVs on 1.1.0 or later update themselves (from the next launch).\n\n---\n\n修复\n\n- 刚下完一部就换片，下一部不再打不开：短视频、一集接一集放的时候，偶尔会遇到下一部一打开就报播放器出错。\n\n装着 1.1.0 以后版本的电视会自动更新（下次打开生效）。\n\n```\nsha256  35d336467aff06d8a0aee50dea6552a7315453aacf7c0d002312fb1d36b29007  telegram-tizen-1.4.4.wgt\n```"
+}
