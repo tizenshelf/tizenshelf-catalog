@@ -61,5 +61,6 @@
   "links": {
     "source": "https://github.com/itsjustdeepred/lumen"
   },
-  "released": "2026-12-24"
+  "released": "2026-12-24",
+  "changes": "Update both: the Shard in Vetro and Lumen.wgt with Apps2Samsung. Includes 0.8.0, which had no release.\n\nNew\n- The app row follows what is really installed, also when Vetro answers with an old list.\n- With Vetro TV Tuner on, the tuner steps aside while a channel's consent banner asks for an answer, and comes back afterwards (settings page, Live TV).\n\nFixed\n- A Home Assistant card switched while the page was reading it keeps its new state.\n- With the internet down, the cards no longer wait for the weather on every press.\n- Requests to Home Assistant, Vetro and Open-Meteo give up in time while…"
 }
