@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2026-12-29-2241",
+    "tag": "2026-12-30-1149",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-29-2241/Jellyfin.wgt",
-    "sha256": "57ecf3002343de721495bb21a55e8946f0a384aa761d4e57917c124d18fb44e5",
-    "size": 10768536
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-30-1149/Jellyfin.wgt",
+    "sha256": "f8ab3fe0e0f47ad8ae1425ac277f6f47aef7ba1916781c1fe0c0e92f84c809ed",
+    "size": 10768537
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
@@ -152,9 +152,9 @@
     "shows",
     "music"
   ],
-  "released": "2026-12-29",
+  "released": "2026-12-30",
   "listed": "2026-12-01",
-  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/bd1c34c91469485f750a612b18b50f6fb70918c8\n Translated using Weblate (Kurdish (Sorani))\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/ckb/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
+  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/9a336656206dcbcbb32d6971b3aa394f336ac845\n Translated using Weblate (Polish)\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/pl/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
   "requires": [
     "own-server"
   ]
