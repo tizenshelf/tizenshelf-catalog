@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.9.3",
-    "asset": "NuvioTV-Tizen-1.9.3.wgt"
+    "tag": "1.9.5",
+    "asset": "NuvioTV-Tizen-1.9.5.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.9.3/NuvioTV-Tizen-1.9.3.wgt",
-    "sha256": "3f66e00c88f3021aff73a1bb794cd42d657354214a796801f8be9e8fc61f9a0a",
-    "size": 19287134
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.9.5/NuvioTV-Tizen-1.9.5.wgt",
+    "sha256": "8df69f0ddd89684942251b9d1abd6802a1e82dc3aedc0aeac7dd8b1af70a6f43",
+    "size": 19287133
   },
   "author": {
     "name": "NuvioMedia",
@@ -162,7 +162,7 @@
   ],
   "released": "2026-12-30",
   "listed": "2026-12-01",
-  "changes": "Localization\n- Updated Italian translations (@WhiteGiso)",
+  "changes": "Improvements & Fixes\n- Move all VIDAA subtitle parsing to the worker and scale the 1080p plane (@WhiteGiso)",
   "languages": [
     "en",
     "ar",
