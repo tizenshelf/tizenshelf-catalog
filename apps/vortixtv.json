@@ -58,6 +58,18 @@
       "sha256": "4714e72778a9cffc72d4cd1d93bc6b08138ed64c4565f35232a8e4b9c299c6a3",
       "size": 108615,
       "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Rusty24h/VortixTV/e8a8c8c0d10be55739c5af48a4a47667b2947595/.github/screenshots/home-hub-liquid-glass.png",
+      "sha256": "ce24619b35849076e977d040a5d0e6129c5b6b4e3a843a3c9a42a26ec2dab65c",
+      "size": 285680,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/Rusty24h/VortixTV/e8a8c8c0d10be55739c5af48a4a47667b2947595/.github/screenshots/live-tv-guide.png",
+      "sha256": "9fa6a15d2f8b0320099d0e58c6b28f5964e2e6636c4cc70b7bf25f3c25f16cb9",
+      "size": 317846,
+      "by": "project"
     }
   ],
   "description": "VortixTV is a Tizen web app by Rusty24h. TizenShelf lists version 2.3.2 from the GitHub repository Rusty24h/VortixTV, released on 2026-12-25. Its licence is MIT.",
