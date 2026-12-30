@@ -1,0 +1,65 @@
+{
+  "id": "streamix-tv",
+  "name": "Streamix",
+  "summary": "📺 Smart TV streaming app built with Lightning 3 + SolidJS for Tizen, webOS, Android TV and Fire TV. Personalized rails, semantic search and native IME.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "gabrielmaialva33/streamix-tv",
+    "ownerId": 26732067,
+    "tag": "v1.0.027",
+    "asset": "Streamix-v1.0.027-e95b603.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/gabrielmaialva33/streamix-tv/releases/download/v1.0.027/Streamix-v1.0.027-e95b603.wgt",
+    "sha256": "0c8b44096b59c253f150767ca49770c7a459be6e311370c6a39ca9f09e56e4ec",
+    "size": 3322262
+  },
+  "author": {
+    "name": "gabrielmaialva33",
+    "confirmed": false,
+    "github": "gabrielmaialva33"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/network.get",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/tv.window"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-27T08:22:26.551Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/gabrielmaialva33/streamix-tv/v1.0.027/public/icon.png",
+    "sha256": "0e8f7c702a6cce030de53fc2fbebdb1fb105363a9089f64bba4819bb83d69286",
+    "size": 13164
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/7ffb91c5e75889a0c57bc805d13e0a9c5373eca4/screenshots/streamix-tv/1.jpg",
+      "sha256": "56fd04e8c4a4796b1c77f47487279a849af841208daf545a822dd2023760ae49",
+      "size": 57710,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Streamix is a Tizen web app by gabrielmaialva33. TizenShelf lists version v1.0.027 from the GitHub repository gabrielmaialva33/streamix-tv, released on 2026-10-12. Its licence is Apache-2.0.",
+  "license": "Apache-2.0",
+  "links": {
+    "homepage": "https://streamix.mahina.cloud",
+    "source": "https://github.com/gabrielmaialva33/streamix-tv"
+  },
+  "released": "2026-10-12",
+  "changes": "✨ Onde assistir — escolha de fonte\n\nO mesmo título costuma existir em vários provedores, em cópias diferentes (dublada ou legendada, 4K ou 720p, provedor no ar ou não). O site já deixava escolher; agora a TV também.\n\n- Filme: abaixo dos botões aparece \"Onde assistir\" com cada cópia tocável — provedor, saúde (ponto verde/amarelo/vermelho), badges da versão (MP4 · LEG, 4K, DUAL…), RECOMENDADA, Instável ou Fora do ar. OK toca exatamente aquela cópia.\n- Cópia fora do ar: se a cópia aberta está fora do ar e não há progresso salvo nela, \"Assistir\" já toca a primeira que está no ar, e a tela avisa…"
+}
