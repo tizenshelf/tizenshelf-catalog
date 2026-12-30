@@ -32,7 +32,7 @@ covers what is special to the catalog.
    computer first.
 3. The scan runs. A bot posts a review card with the result.
 4. The owner reads the card and approves the listing. Your app is marked
-   Community until a reviewer has read its package in depth.
+   Not reviewed until a reviewer has read its package in depth.
 
 [The scan](docs/review.md#the-scan) lists each check.
 
