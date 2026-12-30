@@ -1,0 +1,70 @@
+{
+  "id": "crunchyroll-tizen",
+  "name": "Crunchyroll",
+  "summary": "Crunchyroll unofficial app for Smart TV Samsung Tizen OS that currently doesnt exist in appstore, requires crunchyrrol account.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "jhassan8/crunchyroll-tizen",
+    "ownerId": 55010545,
+    "tag": "v1.3.2",
+    "asset": "crunchyroll_1.3.2_offline.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/jhassan8/crunchyroll-tizen/releases/download/v1.3.2/crunchyroll_1.3.2_offline.wgt",
+    "sha256": "94cecd28fa9aaf6852f752bc9fea4c5cabeb2dad314e261e5bec868edca794b1",
+    "size": 1200086
+  },
+  "author": {
+    "name": "jhassan8",
+    "confirmed": false,
+    "github": "jhassan8"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/fullscreen",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.display",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/volume.set"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-25T08:38:26.704Z"
+  },
+  "effects": [
+    "home-network"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/jhassan8/crunchyroll-tizen/v1.3.2/icon.png",
+    "sha256": "9d3f589bfc0ba00403e6072acd7f6a9365b519f76de36b9dd231219d3b640809",
+    "size": 7104
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/090ec5513a30106292763207aeaae19db7e1cd0f/screenshots/crunchyroll-tizen/1.jpg",
+      "sha256": "2b46bf53b6b4afb9c7668d9c2777077b16cc3a82926682d7b728583503a13207",
+      "size": 71408,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Crunchyroll is a Tizen web app by jhassan8. TizenShelf lists version v1.3.2 from the GitHub repository jhassan8/crunchyroll-tizen, released on 2026-12-24. Its licence is Apache-2.0.",
+  "license": "Apache-2.0",
+  "links": {
+    "source": "https://github.com/jhassan8/crunchyroll-tizen"
+  },
+  "released": "2026-12-24",
+  "changes": "Buy Me A Coffee | PayPal Donate\n\nWhat's Changed\nPlayer\n- Pause with a single OK press: with the controls hidden, one press pauses and shows them. Skip intro and next episode still come first when offered. By @Tainan404 in #125\n- Back hides the controls, the pause sign and the next episode card before leaving the player, so you can see the whole picture while paused. Stop still closes the player right away. By @Tainan404 in #125\n- Both options are in Settings  Playback, on by default.\n- Fixed the controls sometimes hiding too early after being shown again.\n\nSettings\n- About shows the…"
+}
