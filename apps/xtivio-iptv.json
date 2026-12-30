@@ -1,0 +1,63 @@
+{
+  "id": "xtivio-iptv",
+  "name": "Xtivio",
+  "summary": "Xtivio is a free IPTV player for Android and Android TV, Windows, LG webOS and Samsung Tizen TVs. It plays the playlists you already have. Xtream Codes, M3U and",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "xtivio/xtivio-iptv",
+    "ownerId": 353164323,
+    "tag": "v1.0.15",
+    "asset": "xtivio-1.0.15.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/xtivio/xtivio-iptv/releases/download/v1.0.15/xtivio-1.0.15.wgt",
+    "sha256": "37624e78864ff376a5b354e1fce6a508a65ab6053192dbfb1e79afb3ee6b7fbc",
+    "size": 2397249
+  },
+  "author": {
+    "name": "xtivio",
+    "confirmed": false,
+    "github": "xtivio"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "4.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-22T08:20:56.857Z"
+  },
+  "effects": [
+    "service"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/xtivio/xtivio-iptv/v1.0.15/web/icon.png",
+    "sha256": "fe467d61e34d6f7da09d29aff4cbce6a0811d66a3d1585dcd256ece06ddb113b",
+    "size": 80428
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/a5dec2eecd908f16518874fa3e5a330dce4867e9/screenshots/xtivio-iptv/1.jpg",
+      "sha256": "0824264fc03e75e87d23fbf28c593f3dd7f3fc658bc16ea54a4ccda4433e5ec0",
+      "size": 88136,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Xtivio is a Tizen web app by xtivio. TizenShelf lists version v1.0.15 from the GitHub repository xtivio/xtivio-iptv, released on 2026-12-15. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://xtivio.vip",
+    "source": "https://github.com/xtivio/xtivio-iptv"
+  },
+  "released": "2026-12-15",
+  "changes": "First Windows release, updated sports screen, added multiview for Windows, Android and FireTV including an experimental multiview feature for one connection services, other minor fixes and tweaks\n\nSHA-256\n\n```\n466e588bf70d78a0af831fcf1971bd55c0743771fa83557025e8fb49af911ac6  xtivio-1.0.15.apk\n37624e78864ff376a5b354e1fce6a508a65ab6053192dbfb1e79afb3ee6b7fbc  xtivio-1.0.15.wgt\n4829bedcd01d954e1ac3ca4a005cfca9cb750519faee9f93a7df00ba95f176db  xtivio-1.0.15-720.ipk\ne092f06ed4f929883ebfb59cced3de2867b5883fddfdd3936149c408a4a6149b  xtivio-1.0.15-1080.ipk…"
+}
