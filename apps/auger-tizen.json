@@ -1,0 +1,72 @@
+{
+  "id": "auger-tizen",
+  "name": "Auger",
+  "summary": "Third-party Samsung TV client for Silo self-hosted media servers. Supports Tizen 8.0+; Tizen 5.0 to 7.0 is experimental.",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "threadalus/Auger-Tizen",
+    "ownerId": 9603319,
+    "tag": "v1.0.1",
+    "asset": "Auger.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/threadalus/Auger-Tizen/releases/download/v1.0.1/Auger.wgt",
+    "sha256": "e60671fb8bc107f09f0849658c07901d9dd27406dc31f2228542b3a9b08390a9",
+    "size": 3311599
+  },
+  "author": {
+    "name": "threadalus",
+    "confirmed": false,
+    "github": "threadalus"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-22T08:45:04.436Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/threadalus/Auger-Tizen/29738155f2eb061f3f2164b0c4590afe553e7e51/assets/readme/home.jpg",
+      "sha256": "946ee9121d7134365d7ad622e4527a59d7e81f5fb074177f5a84842f352810c8",
+      "size": 416100,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/threadalus/Auger-Tizen/29738155f2eb061f3f2164b0c4590afe553e7e51/assets/readme/movies.jpg",
+      "sha256": "825ebf9bce343d3af1c174ef159f89178bb73fa531b8d54f45a9e6c941b3a6fa",
+      "size": 391378,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/threadalus/Auger-Tizen/29738155f2eb061f3f2164b0c4590afe553e7e51/assets/readme/series-details.jpg",
+      "sha256": "c126ac25eac3cb7d6f60cf5555ac47a56e5f630aeb62a19ceadc3b2389662ebf",
+      "size": 276807,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/threadalus/Auger-Tizen/29738155f2eb061f3f2164b0c4590afe553e7e51/assets/readme/search.jpg",
+      "sha256": "0a7c5343431e4ccec66354e0c318f7f698067143d3e3406cf12bca248a5df6cd",
+      "size": 114312,
+      "by": "project"
+    }
+  ],
+  "description": "Auger is a Tizen web app by threadalus. TizenShelf lists version v1.0.1 from the GitHub repository threadalus/Auger-Tizen, released on 2026-12-19. Its licence is AGPL-3.0-only.",
+  "license": "AGPL-3.0-only",
+  "links": {
+    "source": "https://github.com/threadalus/Auger-Tizen"
+  },
+  "released": "2026-12-19",
+  "changes": "Released: 2026-12-19\n\nFixed\n\n- Opening the same series again and again, or returning to it after each episode, no longer uses more memory each time. Before, Auger kept the old pages, which could slow down TVs with less memory.\n\nFull technical details in CHANGELOG.md. Need help? See Reporting Bugs."
+}
