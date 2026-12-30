@@ -1,0 +1,43 @@
+{
+  "id": "csoroflix-tizenbrew",
+  "name": "Csoroflix",
+  "summary": "Csoroflix TizenBrew modul Samsung Tizen TV-hez: távirányítós navigáció, folytatás, média gombok, hibakezelés, beállítás menü.",
+  "category": "tools",
+  "kind": "tizenbrew-mods",
+  "source": {
+    "type": "npm",
+    "package": "@neutron95/csoroflix-tizenbrew",
+    "version": "1.0.2",
+    "maintainers": [
+      "neutron95"
+    ]
+  },
+  "artifact": {
+    "url": "https://registry.npmjs.org/@neutron95/csoroflix-tizenbrew/-/csoroflix-tizenbrew-1.0.2.tgz",
+    "sha256": "5c7ac4bf92e621c45acadc2f6e7e1ab5c4e1c0df08dd429a7a46af2aeebc9b79",
+    "size": 11970
+  },
+  "author": {
+    "name": "neutron95",
+    "confirmed": false
+  },
+  "badge": "community",
+  "privileges": [],
+  "hosts": [],
+  "minTizen": "3.0",
+  "debugStart": true,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-22T08:46:37.376Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/90500574b2236bf056700c478fec31dfccae41dd/screenshots/csoroflix-tizenbrew/1.jpg",
+      "sha256": "d4241f64296c898b04072a512bffe769b64cb5cc0bc2659a8a5d357d591830fc",
+      "size": 295618,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "Csoroflix is a TizenBrew module that changes a website by neutron95. TizenShelf lists version 1.0.2 from the npm package @neutron95/csoroflix-tizenbrew. Its licence is MIT.",
+  "license": "MIT"
+}
