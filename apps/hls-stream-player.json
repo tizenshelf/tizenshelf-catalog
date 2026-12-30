@@ -1,0 +1,96 @@
+{
+  "id": "hls-stream-player",
+  "name": "HLS Stream Player",
+  "summary": "Free, open-source HLS / M3U & Xtream Codes player for macOS and LG webOS TV",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "yavuzKomecoglu/hls-stream-player",
+    "ownerId": 5150963,
+    "tag": "v1.2.1",
+    "asset": "HLSStreamPlayer-1.2.1-Tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/yavuzKomecoglu/hls-stream-player/releases/download/v1.2.1/HLSStreamPlayer-1.2.1-Tizen.wgt",
+    "sha256": "e0befc4d0ba784eeb04c0915d4ede160d572076282e34b15154af42c929d4dd4",
+    "size": 288435
+  },
+  "author": {
+    "name": "yavuzKomecoglu",
+    "confirmed": false,
+    "github": "yavuzKomecoglu"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-22T08:45:01.232Z"
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/871827cfe3c8b96c64707db0e417bc0272f0d6ca/docs/screenshots/en/macos-home.jpg",
+      "sha256": "5d0cfdea7281b2231e2de388d46e60fda4a7009ca67b6dc356dfc17bce0716a0",
+      "size": 202271,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/871827cfe3c8b96c64707db0e417bc0272f0d6ca/docs/screenshots/en/macos-movies.jpg",
+      "sha256": "38c0f2cb5500a5a9a99d4f9edb868f3a844027ed3e0563f50270be283f6be473",
+      "size": 236045,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/871827cfe3c8b96c64707db0e417bc0272f0d6ca/docs/screenshots/en/macos-live-tv.jpg",
+      "sha256": "e5889b82529f67b7ef79c39e196372a9b02132f8993d1d8bd9339875372bb28b",
+      "size": 110774,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/871827cfe3c8b96c64707db0e417bc0272f0d6ca/docs/screenshots/en/macos-series.jpg",
+      "sha256": "f04f86e155e7433c0385030ff560835e74542bfa2273e391ae45c75e617dbd1c",
+      "size": 111692,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/871827cfe3c8b96c64707db0e417bc0272f0d6ca/docs/screenshots/en/macos-add-playlist.jpg",
+      "sha256": "f1513ad6cfac18945aff7ce64f0435e1607cf4a627ac2be7fa20651e3c4322dd",
+      "size": 76679,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/871827cfe3c8b96c64707db0e417bc0272f0d6ca/docs/screenshots/en/webos-home.jpg",
+      "sha256": "546ccbbbcb1124b9221dccdad3aa7aa40cc098fe44e1d49a99c632890f284ca2",
+      "size": 147210,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/871827cfe3c8b96c64707db0e417bc0272f0d6ca/docs/screenshots/en/webos-live-tv.jpg",
+      "sha256": "277b56e127ccc7c86b5aaae8170604c17f8bf54dff768359ff13f665bdf9789b",
+      "size": 108244,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/yavuzKomecoglu/hls-stream-player/871827cfe3c8b96c64707db0e417bc0272f0d6ca/docs/screenshots/en/webos-movies.jpg",
+      "sha256": "1353ff5b444a7bf2b49dc20d87d0f7d76431f2e14d5dffc2ef934b5701f60889",
+      "size": 149088,
+      "by": "project"
+    }
+  ],
+  "description": "HLS Stream Player is a Tizen web app by yavuzKomecoglu. TizenShelf lists version v1.2.1 from the GitHub repository yavuzKomecoglu/hls-stream-player, released on 2026-12-21. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/yavuzKomecoglu/hls-stream-player"
+  },
+  "released": "2026-12-21",
+  "changes": "Samsung Tizen TV\n\n- Apps2Samsung support: every release now also contains HLSStreamPlayer--Tizen.wgt, a plain\n    unsigned package that Apps2Samsung signs with your own Samsung certificate and\n    installs — no Tizen Studio needed. A ready catalog entry for the Apps2Samsung community list is in\n    tizen/apps2samsung/. The Tizen.zip with sign-and-install.sh is still published.\n\n   ⚠️  If the app is already installed with Tizen Studio (sign-and-install.sh), keep updating it that way:\n   a package signed with a different certificate cannot update it, and uninstalling deletes its playlists.…"
+}
