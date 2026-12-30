@@ -1,0 +1,82 @@
+{
+  "id": "pikpak-tizen",
+  "name": "PikPak",
+  "summary": "在三星电视（Tizen）上看自己的 PikPak 网盘，手机扫码登录 · Unofficial PikPak client for Samsung Tizen TVs, sign in by QR code",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "titlog/pikpak-tizen",
+    "ownerId": 49548138,
+    "tag": "v1.0.0",
+    "asset": "pikpak-tizen-1.0.0.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/titlog/pikpak-tizen/releases/download/v1.0.0/pikpak-tizen-1.0.0.wgt",
+    "sha256": "14ec020d7102ce76e6382e49ab912f70b9a271ff90ddf92be4ec0c7b2486af11",
+    "size": 256934
+  },
+  "author": {
+    "name": "titlog",
+    "confirmed": false,
+    "github": "titlog"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-28T08:56:49.034Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/titlog/pikpak-tizen/v1.0.0/app/icon.png",
+    "sha256": "9583da7cf7e280a1074572184921cc19ec2c6078cc3ef4828aedc518b2ae633e",
+    "size": 47499
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/titlog/pikpak-tizen/1434ed6f7390144b3c430478f09c473f83d8357c/docs/screenshots/en-01-files.jpg",
+      "sha256": "2c4bf74ccfe69fe0556e98bab3a069afc146566de47c8ed530ef2c36aea8ad3c",
+      "size": 248113,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/pikpak-tizen/1434ed6f7390144b3c430478f09c473f83d8357c/docs/screenshots/en-02-menu-bar.jpg",
+      "sha256": "d70a15edad3b03c0aad7a497897b55aee35b1e187c703fef8d37af6faef17ca6",
+      "size": 159137,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/pikpak-tizen/1434ed6f7390144b3c430478f09c473f83d8357c/docs/screenshots/en-03-player.jpg",
+      "sha256": "c741ba531f238629ed22e365712ec1f8ac9ad5eac2d0f9a59ab9e636bdc46c43",
+      "size": 252384,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/pikpak-tizen/1434ed6f7390144b3c430478f09c473f83d8357c/docs/screenshots/en-04-options.jpg",
+      "sha256": "c7a5b2628f5aaeacd1a21eaf370617d25ee4d8d55fad02a30712090ebedd935a",
+      "size": 246076,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/pikpak-tizen/1434ed6f7390144b3c430478f09c473f83d8357c/docs/screenshots/en-05-cloud.jpg",
+      "sha256": "03e92bbc07fda69d1f23ff1cbab99565cb4cd4f5371029aecd67ad32090b21f6",
+      "size": 190897,
+      "by": "project"
+    }
+  ],
+  "description": "PikPak is a Tizen web app by titlog. TizenShelf lists version v1.0.0 from the GitHub repository titlog/pikpak-tizen, released on 2026-12-27. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/titlog/pikpak-tizen"
+  },
+  "released": "2026-12-27",
+  "changes": "The first release: an unofficial PikPak client for Samsung Tizen TVs (Tizen 5.0 and newer).\n\n- Sign in by QR code with your phone; nothing to type on the TV.\n- Browse your drive with the remote: continue watching (PikPak's own history, shared with your phone), recently added, all files, starred, cloud downloads with their progress, and search. Magnet links can be added on the TV too.\n- Plays the original file while it downloads: MP4, MKV, WebM and MPEG-TS, up to 4K HEVC 10-bit, over several connections at once. When the TV can't play the original (AVI, WMV, DTS-only sound…), it switches to…"
+}
