@@ -1,0 +1,67 @@
+{
+  "id": "openxcloud",
+  "name": "OpenXCloud",
+  "summary": "Native C++17 Xbox Cloud Gaming & Remote Play client for LG webOS 3.5+, Samsung Tizen 5.5+, and Android / Android TV. Zero telemetry, free & open source.",
+  "category": "games",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "batjeciftci/openxcloud",
+    "ownerId": 42567591,
+    "tag": "v1.5.1",
+    "asset": "OpenXCloud_1.5.1_tizen.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/batjeciftci/openxcloud/releases/download/v1.5.1/OpenXCloud_1.5.1_tizen.wgt",
+    "sha256": "d2b6662eef976cc20b00df0fdd8d5866b770572a5ccc7f7f0d6a241cb76da31d",
+    "size": 2921309
+  },
+  "author": {
+    "name": "batjeciftci",
+    "confirmed": false,
+    "github": "batjeciftci"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/productinfo",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/fullscreen",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/mediastorage",
+    "http://tizen.org/privilege/power",
+    "http://tizen.org/privilege/tv.audio",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/unlimitedstorage"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-29T08:38:28.674Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/batjeciftci/openxcloud/v1.5.1/brand/openxcloud-app-icon-512.png",
+    "sha256": "5e40d1dd8ea552f335487fed2ef4ffe230477cb972760c16b6fc151a4721d7e1",
+    "size": 16800
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/2041fab60b4b03c286472c765ae2e76d4eaec089/screenshots/openxcloud/1.jpg",
+      "sha256": "6f87f4c965f9ba5f6cc65861b8fd71d473fc4c115fe28aea61e3b8bd3c559ac0",
+      "size": 87010,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "OpenXCloud is a Tizen web app by batjeciftci. TizenShelf lists version v1.5.1 from the GitHub repository batjeciftci/openxcloud, released on 2026-12-29. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/batjeciftci/openxcloud"
+  },
+  "released": "2026-12-29",
+  "changes": "[1.5.1] - 2026-12-29\n\nFixed\n\n- Samsung Tizen 5.5 second-session EMSS frozen frame, productinfo privilege URI, and Samsung CSE probe scope: EmssMediaSink now pauses HTMLMediaElement before Close(), retries transient state-change refusals up to 1 s, detaches via HasSrc()-guarded SetSrc(nullptr) including in ~EmssMediaSink(), and recreates ElementaryMediaStreamSource cleanly per session; config.xml now declares Samsung http://developer.samsung.com/privilege/productinfo for DUID availability; and Samsung CSE TLS probing and logging now run only for actual Samsung CSE hosts (pending physical…"
+}
