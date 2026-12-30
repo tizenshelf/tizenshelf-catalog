@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.9.1",
-    "asset": "NuvioTV-Tizen-1.9.1.wgt"
+    "tag": "1.9.3",
+    "asset": "NuvioTV-Tizen-1.9.3.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.9.1/NuvioTV-Tizen-1.9.1.wgt",
-    "sha256": "a3fbb484d2b606ee28aa8163de33a049ee6655f6e4ccb9e873913df71429862a",
-    "size": 19268235
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.9.3/NuvioTV-Tizen-1.9.3.wgt",
+    "sha256": "3f66e00c88f3021aff73a1bb794cd42d657354214a796801f8be9e8fc61f9a0a",
+    "size": 19287134
   },
   "author": {
     "name": "NuvioMedia",
@@ -160,9 +160,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-29",
+  "released": "2026-12-30",
   "listed": "2026-12-01",
-  "changes": "Improvements & Fixes\n- Start converted audio directly (#2676) (@JordiSRodriguez)\n- Fixed VIDAA subtitle, calendar and TV UI issues (@WhiteGiso)",
+  "changes": "Localization\n- Updated Italian translations (@WhiteGiso)",
   "languages": [
     "en",
     "ar",
