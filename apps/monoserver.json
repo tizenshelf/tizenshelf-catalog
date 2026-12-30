@@ -1,0 +1,75 @@
+{
+  "id": "monoserver",
+  "name": "MonoServer",
+  "summary": "MonoServer на RUST с API TorrServer MatriX",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "cash94/MonoServer",
+    "ownerId": 4427883,
+    "tag": "v2.0.22",
+    "asset": "MonoServer-Tizen2.4-3.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/cash94/MonoServer/releases/download/v2.0.22/MonoServer-Tizen2.4-3.wgt",
+    "sha256": "41f088490b9b0aad283b03713dafb441fc89b2fdb278ffd23df8608870b80bf5",
+    "size": 581293
+  },
+  "author": {
+    "name": "cash94",
+    "confirmed": false,
+    "github": "cash94"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/filesystem.read",
+    "http://tizen.org/privilege/filesystem.write",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/network.get",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "2.3",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-30T15:35:21.164Z"
+  },
+  "effects": [
+    "home-network",
+    "listens",
+    "service"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ee60d7b106780766bfb5d281076871537bfd601e/screenshots/monoserver/1.jpg",
+      "sha256": "09aa90ed68b883bebbf47058f1b800f97b0c8bb3423a1133adc23876325a2659",
+      "size": 54576,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ee60d7b106780766bfb5d281076871537bfd601e/screenshots/monoserver/2.jpg",
+      "sha256": "c08061b8e36ab13dbf8b081f365276f0083802753afa6df536e040cf2f8243f3",
+      "size": 54528,
+      "by": "tizenshelf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/tizenshelf/tizenshelf-catalog/ee60d7b106780766bfb5d281076871537bfd601e/screenshots/monoserver/3.jpg",
+      "sha256": "6a73f7e7d680d42e3708d169e9f3ddd5897622da8643d2cb266946c9c4c78fe2",
+      "size": 54444,
+      "by": "tizenshelf"
+    }
+  ],
+  "description": "MonoServer is a Tizen web app by cash94. TizenShelf lists version v2.0.22 from the GitHub repository cash94/MonoServer, released on 2026-12-30. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/cash94/MonoServer"
+  },
+  "released": "2026-12-30"
+}
