@@ -121,6 +121,8 @@ jobs:
           path: ${{ runner.temp }}/clamav-db
           key: clamav-db-${{ github.run_id }}
           restore-keys: clamav-db-
+      # As above: the tools that read a native app run in the jail.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: bash scripts/scan-pr.sh
         env:
           TOOLS: ${{ github.workspace }}/tizenshelf-tools

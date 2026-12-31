@@ -28,8 +28,10 @@ OSV_IMAGE="ghcr.io/google/osv-scanner:v2.0.0@sha256:ceea4d7c57dcb4ab65453445f7a3
 # tab separated. Fails when yr fails, so a broken rule is never taken for a clean package. The rules
 # are this repository's own (yara/*.yar), the PR's copy of them: a pull request that changes them
 # touches more than app entries, which never merges alone.
+# A package with native files (.dll, .so) is also read with the public rules (scan-yara-public.sh),
+# which know Windows and Linux programs and say little about a web app.
 yara_scan() {
-  local rules rule file
+  local rules rule file native
   for rules in yara/*.yar; do
     yr scan --recursive "$rules" "$1" > "$1.yr" || return 1
     while read -r rule file; do
@@ -38,6 +40,10 @@ yara_scan() {
     done < "$1.yr"
     rm -f "$1.yr"
   done
+  native=$(node scripts/native-files.js "$1") || return 1
+  [ -n "$native" ] || return 0
+  bash scripts/scan-yara-public.sh "$1" > "$1.yara-public.json" || return 1
+  jq -r '.matches[] | [.rule, .file, .sha256[:16]] | @tsv' "$1.yara-public.json"
 }
 
 rm -rf out work
@@ -151,6 +157,8 @@ for entry in "${changed[@]}"; do
     not_finished "YARA could not scan the package" "$dir/yara.log"
     continue
   fi
+  # What each public rule says about itself, for the card and the reader.
+  if [ -f "$dir/new.yara-public.json" ]; then cp "$dir/new.yara-public.json" "out/$id.yara-public.json"; fi
   yara_args=(--yara "$dir/yara.txt")
   if [ "${#previous_args[@]}" -gt 0 ] && yara_scan "$dir/old" > "$dir/yara-previous.txt" 2>> "$dir/yara.log"; then
     yara_args+=(--yara-previous "$dir/yara-previous.txt")
