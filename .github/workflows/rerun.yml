@@ -11,7 +11,7 @@ name: rerun
 # head of main, so a late attempt never signs an older catalog over a newer one.
 on:
   workflow_run: # zizmor: ignore[dangerous-triggers] no checkout, no artifacts: ids and annotations only
-    workflows: [check, scan, timestamp, publish]
+    workflows: [check, scan, arm, timestamp, publish]
     types: [completed]
 
 permissions: {}
