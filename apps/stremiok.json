@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "Kepler75/StremioK",
     "ownerId": 5480393,
-    "tag": "v2.5.3",
-    "asset": "StremioK-2.5.3.wgt"
+    "tag": "v2.5.4",
+    "asset": "StremioK-2.5.4.wgt"
   },
   "artifact": {
-    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.3/StremioK-2.5.3.wgt",
-    "sha256": "65f3349778322b931f03685492348d9f42c044267b0163db5645ff71b1f9c20a",
-    "size": 3826613
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.4/StremioK-2.5.4.wgt",
+    "sha256": "ae9af28b4f9fb46cbe49993a97571a94e890250b5fbdfbbcda3952f8fd75ddb1",
+    "size": 3843287
   },
   "author": {
     "name": "Kepler75",
@@ -157,9 +157,9 @@
     "plex",
     "trakt"
   ],
-  "released": "2026-12-29",
+  "released": "2026-12-31",
   "listed": "2026-12-01",
-  "changes": "New:\n- Plugins at once: Settings › Content › Nuvio plugins, on 2021 and newer TVs: 2 (as\n  before), 3, 4 or 6. More finds sources sooner with many plugins on, and uses more memory.\n- People in Search: Settings › Home › Search results: Off leaves the People row out of\n  Search.\n\nFixed:\n- Nuvio anime plugins with any Kitsu catalog: a plugin made for anime (AnimeUnity,\n  AnimeWorld, AnimeSaturn) now gets the title's own Kitsu id and finds the episode itself.\n  Before, a catalog whose details don't give the IMDb season and episode (Easy Catalogs) left\n  every plugin out.\n- Nuvio plugins from…",
+  "changes": "New:\n- StremioK's own keyboard: Settings › Appearance › Keyboard (the TV's stays the default):\n  keys on screen for letters the TV's keyboard lacks, in Search and Discover (both searching as\n  you type) and in settings' lists of words and names. Links, passwords and keys keep the TV's.\n- Keyboard layouts: English, Ukrainian, Russian, Greek, Hebrew and Arabic (right to left),\n  Korean (letters joined into syllables as you type), or English with German, Spanish, Catalan,\n  French, Italian, Portuguese, Finnish, Polish or Turkish letters. After\n  voverloker's keyboard (MIT).\n- Anime skip times…",
   "languages": [
     "en",
     "ar",
