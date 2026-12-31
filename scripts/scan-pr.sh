@@ -217,6 +217,16 @@ for entry in "${changed[@]}"; do
     fi
   fi
 
+  # Whether the project's own workflow built a native app, each file of it (scripts/origin.sh). The
+  # catalog lists no other (require-origin.sh). The token is read-only and goes to this command alone.
+  packages=("$dir/artifact")
+  for file in "$dir"/artifact.tizen-*; do if [ -f "$file" ]; then packages+=("$file"); fi; done
+  if jq -e '.kind == "tpk"' "$entry" > /dev/null &&
+    ! GH_TOKEN="$token" bash scripts/retry.sh bash scripts/origin.sh "$entry" "out/$id.origin.json" "${packages[@]}" > "$dir/origin.log" 2>&1; then
+    not_finished "GitHub could not say where the package was built" "$dir/origin.log"
+    continue
+  fi
+
   # The review asks GitHub about the source; the read-only token only raises the rate limit (without
   # it, a shared runner address ran out and the facts were "unconfirmed"). It goes to this command
   # alone: never exported, so no scanner, rebuild or container gets it.

@@ -157,3 +157,7 @@ jobs:
       # check keeps the pull request from merging, whoever approves it. Run the failed job again.
       - name: Every entry was scanned to its end
         run: jq -e .finished out/decision.json > /dev/null || { echo "::error::The scan did not finish; the report in scan-out says why."; exit 1; }
+      # A native app can remove other apps, and its machine code cannot be read: only its source can.
+      - name: Every native app was built in public, from its project's source
+        if: ${{ !cancelled() }}
+        run: bash scripts/require-origin.sh out
