@@ -70,10 +70,16 @@ The scan runs on every pull request, without any secret. It:
    package with native files (`.dll`, `.so`) is also read with the public rules
    of [YARA Forge](https://github.com/YARAHQ/yara-forge), at the release that
    `scripts/scan-yara-public.sh` pins;
-5. runs the app in the TV emulator of the TizenShelf repository, with the
+5. reads the .NET code of a native app with
+   [capa](https://github.com/mandiant/capa), which says what the code can do,
+   and writes it back as C# with [ILSpy](https://github.com/icsharpcode/ILSpy).
+   A reviewer finds the C#, and for an update the difference to the listed
+   version, in the `scan-out` artifact of the scan (`<id>.code`,
+   `<id>.code.diff`). Nothing of it is run;
+6. runs the app in the TV emulator of the TizenShelf repository, with the
    clock at now, +30, +90 and +365 days;
-6. rebuilds the app from source, when the entry has a `build` recipe;
-7. compares the version with the earlier version.
+7. rebuilds the app from source, when the entry has a `build` recipe;
+8. compares the version with the earlier version.
 
 In the emulator run, every request to a host that the entry does not
 declare is a finding. The date does not matter, and neither does what the
