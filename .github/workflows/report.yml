@@ -46,6 +46,7 @@ jobs:
     outputs:
       hashes: ${{ steps.hashes.outputs.hashes }}
       urls: ${{ steps.hashes.outputs.urls }}
+      native: ${{ steps.hashes.outputs.native }}
     steps:
       # A scan that did not finish for an entry is red and has left its report, which is posted. A scan
       # that failed in any other way left nothing: no card then, and without one nothing merges.
@@ -77,6 +78,7 @@ jobs:
             });
             const hashes = {};
             const urls = {};
+            const native = [];
             const changed = (comparison.data.files ?? []).filter((file) => /^apps\/[^/]+\.json$/.test(file.filename));
             // None is left out without a word: without this job's answer a person decides.
             if (changed.length > 20) throw new Error(`${changed.length} entries changed: VirusTotal is asked about 20 at most. Split the pull request.`);
@@ -85,25 +87,30 @@ jobs:
               if (!id || !['added', 'modified'].includes(file.status)) continue;
               const content = (await github.rest.repos.getContent({ owner, repo, path: file.filename, ref: run.head_sha })).data;
               try {
-                const { sha256: sha, url } = JSON.parse(Buffer.from(content.content, 'base64').toString('utf8')).artifact;
+                const { kind, artifact } = JSON.parse(Buffer.from(content.content, 'base64').toString('utf8'));
+                const { sha256: sha, url } = artifact;
                 hashes[id] = /^[0-9a-f]{64}$/.test(sha) ? sha : '';
                 if (typeof url === 'string' && url.length <= 500 && /^https:\/\/\S+$/.test(url)) urls[id] = url;
+                if (kind === 'tpk') native.push(id);
               } catch {
                 hashes[id] = '';
               }
             }
             core.setOutput('hashes', JSON.stringify(hashes));
             core.setOutput('urls', JSON.stringify(urls));
+            core.setOutput('native', JSON.stringify(native));
 
   # VirusTotal by hash (scripts/virustotal.js); a package it does not know is uploaded from its public
-  # address and its analysis awaited for up to 30 minutes. The key goes to this one step; the job can
-  # only read this repository, and the step does not get even that token.
+  # address and its analysis awaited for up to 30 minutes, and so is each program and library inside
+  # a native app. The key goes to this one step; the job can only read this repository, and the step
+  # does not get even that token.
   virustotal:
     name: virustotal
     needs: hashes
     if: needs.hashes.outputs.hashes != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # The most that one run asks and uploads takes 30 minutes at four requests a minute, then the wait.
+    timeout-minutes: 75
     # VT_API_KEY is a secret of this environment, which only main may use.
     environment: catalog-virustotal
     permissions:
@@ -119,6 +126,7 @@ jobs:
         env:
           HASHES: ${{ needs.hashes.outputs.hashes }}
           URLS: ${{ needs.hashes.outputs.urls }}
+          NATIVE: ${{ needs.hashes.outputs.native }}
           VT_API_KEY: ${{ secrets.VT_API_KEY }}
         run: node scripts/virustotal.js
 

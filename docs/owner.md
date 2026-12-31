@@ -115,7 +115,8 @@ still shows the old head, run `propose` by hand again.
 
 - **Environment `catalog-virustotal`** (branch `main` only, no reviewers).
   It holds the secret `VT_API_KEY`, a VirusTotal API key. The free public key
-  is enough (4 requests a minute). Only the lookup step of `report.yml` gets
+  is enough (4 requests a minute, 500 a day; a native app takes up to about
+  250 when all its files are new, a web app about 4). Only the lookup step of `report.yml` gets
   it. The step looks up hashes, and uploads a package that VirusTotal does
   not know. Every package comes from a public release, so the upload makes
   nothing public that was private. Without the key, the review card says
