@@ -1,0 +1,73 @@
+name: arm
+
+# Reads the ARM code of a native app (scripts/scan-arm.sh). It has a workflow of its own because it can
+# take long: the scan and its review card do not wait for it, but nothing merges before it is green
+# (scripts/merge-gate.js), whoever approves it. Like the scan it has no secrets and a read-only token,
+# and it runs nothing of the app. A reviewer finds the calls in the run's summary and the C in arm-out.
+# No result is kept for the next run: a pull request can write to its own cache, so a cached result
+# could be one that its author made up.
+on:
+  pull_request:
+    paths:
+      - "apps/*.json"
+      - "scripts/*arm*"
+      - "scripts/Arm*"
+      - "scripts/fixtures/arm/**"
+      - scripts/jail.sh
+      - .github/workflows/arm.yml
+
+permissions: {}
+
+# A new push to a pull request replaces its running scan.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  arm:
+    name: arm
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - id: apps
+        name: Look for native apps, and for changes to this scan
+        run: |
+          entries=$(bash scripts/arm-pr.sh --list)
+          echo "native=${entries:+yes}" >> "$GITHUB_OUTPUT"
+          git diff --quiet HEAD^1 HEAD -- ':!apps' || echo "scan=yes" >> "$GITHUB_OUTPUT"
+      # Ubuntu 24.04 blocks unprivileged user namespaces by default; the jail needs them.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - if: steps.apps.outputs.scan
+        run: JAVA_HOME=$JAVA_HOME_21_X64 bash scripts/test-scan-arm.sh
+      # The tools that download and unpack an app, from the commit that scan.yml pins.
+      - if: steps.apps.outputs.native
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: tizenshelf/tizenshelf
+          ref: 2ad1176fc0d3b6e6c2bd81e3da66e4521bb1f0b0
+          path: tizenshelf-tools
+          persist-credentials: false
+      - if: steps.apps.outputs.native
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+      - if: steps.apps.outputs.native
+        run: bash "$GITHUB_WORKSPACE/scripts/retry.sh" npm ci --ignore-scripts && npm run build
+        working-directory: tizenshelf-tools
+      - if: steps.apps.outputs.native
+        run: JAVA_HOME=$JAVA_HOME_21_X64 bash scripts/arm-pr.sh
+        env:
+          TOOLS: ${{ github.workspace }}/tizenshelf-tools
+      - if: steps.apps.outputs.native && !cancelled()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: arm-out
+          path: arm-out
+          if-no-files-found: ignore
+          retention-days: 90

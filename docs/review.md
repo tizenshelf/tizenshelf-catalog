@@ -81,6 +81,19 @@ The scan runs on every pull request, without any secret. It:
 7. rebuilds the app from source, when the entry has a `build` recipe;
 8. compares the version with the earlier version.
 
+The workflow `arm` reads the ARM code of a native app (kind `tpk`) at the same
+time. It looks only at the functions that start a program, load a library, open
+a connection, call the kernel directly or make memory executable, and writes
+those back as C with [Ghidra](https://github.com/NationalSecurityAgency/ghidra).
+The summary of its run lists each such call with its arguments. For an update
+it lists the calls of new and changed functions. The C is in the artifact
+`arm-out`. It can take up to two hours. The review card does not wait for it,
+but nothing merges before it is green, and it is red when a file cannot be
+read. It does not see a call through a pointer; the summary names the functions
+that the app can call that way. It also misses code that calls the kernel with
+instructions of its own, and code that the app makes or downloads while it runs.
+So an empty list does not say that the app is harmless.
+
 In the emulator run, every request to a host that the entry does not
 declare is a finding. The date does not matter, and neither does what the
 app thinks it runs on.
