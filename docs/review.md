@@ -66,7 +66,10 @@ The scan runs on every pull request, without any secret. It:
 3. reads every file, whatever its name, for privileges, hosts, `eval`,
    remote scripts, `child_process`, servers, the shared folder, the port of
    the debug bridge (sdbd), obfuscated code and native binaries;
-4. runs ClamAV, OSV-Scanner and YARA, with the rules in [`yara/`](../yara);
+4. runs ClamAV, OSV-Scanner and YARA, with the rules in [`yara/`](../yara). A
+   package with native files (`.dll`, `.so`) is also read with the public rules
+   of [YARA Forge](https://github.com/YARAHQ/yara-forge), at the release that
+   `scripts/scan-yara-public.sh` pins;
 5. runs the app in the TV emulator of the TizenShelf repository, with the
    clock at now, +30, +90 and +365 days;
 6. rebuilds the app from source, when the entry has a `build` recipe;

@@ -24,7 +24,10 @@ if (command === "fetch-artifact" || command === "check-media") {
     process.exit(1);
   }
   const out = args[args.indexOf("--out") + 1];
-  if (command === "fetch-artifact") fs.mkdirSync(out, { recursive: true });
+  if (command === "fetch-artifact") {
+    fs.mkdirSync(out, { recursive: true });
+    if (process.env.NATIVE) fs.writeFileSync(out + "/liba.so", "\x7fELF");
+  }
 }
 if (command === "review") {
   fs.writeFileSync(args[args.indexOf("--report") + 1], "reviewed\\n");
@@ -32,8 +35,8 @@ if (command === "review") {
 }
 `;
 
-/** A catalog with the apps `ids`; runs `script` in it. Returns its files in out/ by name. */
-function run(t, script, ids, more = {}) {
+/** A catalog with the apps `ids`; runs `script` in it, with `standIns` for some of its scripts. Returns its files in out/ by name. */
+function run(t, script, ids, more = {}, standIns = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "scans-"));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const write = (name, text, mode) => {
@@ -45,6 +48,7 @@ function run(t, script, ids, more = {}) {
   write("bin/yr", "#!/bin/sh\nexit 0\n", 0o755);
   write("yara/rules.yar", "");
   fs.cpSync(__dirname, path.join(dir, "scripts"), { recursive: true });
+  for (const [name, text] of Object.entries(standIns)) write(`scripts/${name}`, text);
   for (const id of ids) write(`apps/${id}.json`, JSON.stringify({ id, artifact: { sha256: "aa" } }));
   const env = {
     ...process.env,
@@ -91,6 +95,20 @@ test("a finding alone keeps the scan green", (t) => {
   const decision = JSON.parse(out("decision.json"));
   assert.deepEqual([decision.label, decision.finished], ["needs-review", true]);
   assert.equal(lastStep(out.dir), 0);
+});
+
+const PUBLIC = `echo '{"release":"1","matches":[{"rule":"Known_Bad","file":"liba.so","sha256":"${"ab".repeat(32)}"}]}'\n`;
+
+test("the public rules read a package with a native file, and their matches are YARA's like our own", (t) => {
+  const out = run(t, "scan-pr.sh", ["some-app"], { NATIVE: "1" }, { "scan-yara-public.sh": PUBLIC });
+  assert.equal(JSON.parse(out("some-app.yara-public.json")).matches[0].rule, "Known_Bad");
+  assert.equal(fs.readFileSync(path.join(out.dir, "work/some-app/yara.txt"), "utf8"), `Known_Bad\tliba.so\t${"ab".repeat(8)}\n`);
+});
+
+test("public rules that could not run leave the scan of the app not finished", (t) => {
+  const out = run(t, "scan-pr.sh", ["some-app"], { NATIVE: "1" }, { "scan-yara-public.sh": "echo no rules >&2\nexit 1\n" });
+  assert.match(out("report.md"), /did not finish\.\*\* YARA could not scan the package:\n\n {4}no rules/);
+  assert.equal(JSON.parse(out("decision.json")).finished, false);
 });
 
 test("a download that fails once does not leave an app out of the weekly re-scan", (t) => {

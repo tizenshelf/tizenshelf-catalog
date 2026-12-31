@@ -35,6 +35,8 @@ jobs:
         run: bash scripts/test-yara.sh
       # As in scan.yml: Ubuntu 24.04 blocks unprivileged user namespaces by default.
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: The rules for native apps hit their samples, and the public rules run
+        run: bash scripts/test-yara-native.sh
       - name: The dynamic run's jail keeps the package's code in
         run: bash scripts/test-jail.sh
       - name: A dynamic run that never ends is cut off and leaves nothing running
