@@ -92,6 +92,10 @@ hash and uploads it. Then it waits up to 30 minutes for the analysis. The
 comment shows the verdicts of the engines. A package without an analysis is
 "not known", not clean.
 
+An engine may not open the package of a native app (`.tpk`). So each program
+and library inside it (`.dll`, `.so`) is looked up in the same way, 40 at most
+in one run, and uploaded only when VirusTotal does not know it.
+
 An app may ask only for privileges of the public level. The one exception is
 TizenShelf's own store: it has `appmanager.certificate`, a partner-level
 privilege. With it, the store asks the TV which certificate signed an app
