@@ -27,6 +27,14 @@ if (command === "fetch-artifact" || command === "check-media") {
   if (command === "fetch-artifact") {
     fs.mkdirSync(out, { recursive: true });
     if (process.env.NATIVE) fs.writeFileSync(out + "/liba.so", "\x7fELF");
+    if (process.env.DOTNET) {
+      const pe = Buffer.alloc(512);
+      pe.write("MZ");
+      pe.writeUInt32LE(0x80, 0x3c);
+      pe.write("PE\0\0", 0x80);
+      pe[0x80 + 24 + 96 + 14 * 8] = 1;
+      fs.writeFileSync(out + "/App.dll", pe);
+    }
   }
 }
 if (command === "review") {
@@ -109,6 +117,19 @@ test("public rules that could not run leave the scan of the app not finished", (
   const out = run(t, "scan-pr.sh", ["some-app"], { NATIVE: "1" }, { "scan-yara-public.sh": "echo no rules >&2\nexit 1\n" });
   assert.match(out("report.md"), /did not finish\.\*\* YARA could not scan the package:\n\n {4}no rules/);
   assert.equal(JSON.parse(out("decision.json")).finished, false);
+});
+
+const NONE = `echo '{"release":"1","matches":[]}'\n`;
+
+test("the .NET code of a native app is read, and one that cannot be read leaves its scan not finished", (t) => {
+  const reads = { "scan-yara-public.sh": NONE, "scan-dotnet.sh": 'echo "$2" > "$1.capa.json"\n' };
+  const out = run(t, "scan-pr.sh", ["some-app"], { DOTNET: "1" }, reads);
+  assert.equal(out("some-app.capa.json"), "work/some-app/new\n");
+  assert.equal(JSON.parse(out("decision.json")).finished, true);
+  const fails = { ...reads, "scan-dotnet.sh": "echo capa does not run\nexit 1\n" };
+  const failed = run(t, "scan-pr.sh", ["some-app"], { DOTNET: "1" }, fails);
+  assert.match(failed("report.md"), /did not finish\.\*\* The \.NET code could not be read:\n\n {4}capa does not run/);
+  assert.equal(JSON.parse(failed("decision.json")).finished, false);
 });
 
 test("a download that fails once does not leave an app out of the weekly re-scan", (t) => {

@@ -187,7 +187,7 @@ for entry in "${changed[@]}"; do
 
   # OSV asks osv.dev: an exit other than clean (0), vulnerable (1) or nothing to scan (128) is tried again.
   for wait in 20 60 0; do
-    docker run --rm -v "$PWD/$dir/new:/scan:ro" "$OSV_IMAGE" scan source --recursive /scan >"$dir/osv.log" 2>&1
+    docker run --rm -v "$PWD/$dir/new:/scan:ro" "$OSV_IMAGE" scan source --recursive --format json /scan >"$dir/osv.json" 2>"$dir/osv.log"
     code=$?
     case $code in 0 | 1 | 128) break ;; esac
     [ "$wait" -eq 0 ] || sleep "$wait"
@@ -195,6 +195,27 @@ for entry in "${changed[@]}"; do
   case $code in 0 | 128) osv=clean ;; 1) osv=vulnerable ;; *) osv=error ;; esac
   # The scanners' own words go into the scan-out artifact, so an error says why.
   for log in clamav osv yara; do cp "$dir/$log.log" "out/$id.$log.log"; done
+  if [ -s "$dir/osv.json" ]; then cp "$dir/osv.json" "out/$id.osv.json"; fi
+
+  # A native app with .NET code: what the code can do, the code itself for the reviewer and, for an
+  # update, what changed in it (scripts/scan-dotnet.sh). The three stay in the scan-out artifact.
+  if ! dotnet=$(node scripts/native-files.js "$dir/new" dotnet 2> "$dir/dotnet.log"); then
+    not_finished "The files of the package could not be listed" "$dir/dotnet.log"
+    continue
+  fi
+  if [ -n "$dotnet" ]; then
+    old=()
+    if [ "${#previous_args[@]}" -gt 0 ]; then old=("$dir/old"); fi
+    if ! timeout 1500 bash scripts/scan-dotnet.sh "out/$id" "$dir/new" "${old[@]}" > "$dir/dotnet.log" 2>&1; then
+      not_finished "The .NET code could not be read" "$dir/dotnet.log"
+      continue
+    fi
+    if [ "$osv" != error ] && [ -s "$dir/osv.json" ] &&
+      ! node scripts/dotnet-packages.js "$dir/osv.json" "$dir/new" > "out/$id.packages.json" 2> "$dir/dotnet.log"; then
+      not_finished "The list of .NET packages could not be read" "$dir/dotnet.log"
+      continue
+    fi
+  fi
 
   # The review asks GitHub about the source; the read-only token only raises the rate limit (without
   # it, a shared runner address ran out and the facts were "unconfirmed"). It goes to this command
