@@ -1,0 +1,93 @@
+{
+  "id": "light-flow-sync",
+  "name": "Light Flow Sync",
+  "summary": "Philips Hue lights that follow the picture on a Samsung TV. Runs on the TV itself: no sync box, no camera.",
+  "category": "photos",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "vinaybothra/light-flow-sync",
+    "ownerId": 29248002,
+    "tag": "v0.3.1",
+    "asset": "LightFlowSync-0.3.1.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/vinaybothra/light-flow-sync/releases/download/v0.3.1/LightFlowSync-0.3.1.wgt",
+    "sha256": "b4347d1bf3cfd41d19d6e4486283af0d97743dfc9096002f1f0351f2e3999161",
+    "size": 4005857
+  },
+  "author": {
+    "name": "vinaybothra",
+    "confirmed": false,
+    "github": "vinaybothra"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [],
+  "minTizen": "5.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-30T15:35:23.630Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/vinaybothra/light-flow-sync/v0.3.1/tv/service/shared/res/light-flow-sync.png",
+    "sha256": "94405553142c735e85d51d05a16129cfdfe1317cdedc86b0226b5008502bc23e",
+    "size": 251026
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/vinaybothra/light-flow-sync/e850e6eefaccbc1fad353f55f0d63119b99bd296/docs/images/home-syncing.jpg",
+      "sha256": "88f0c08cdb265d1c3038dbc6dc01c315c798b0198e845d6f0746c99e0248750e",
+      "size": 82247,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vinaybothra/light-flow-sync/e850e6eefaccbc1fad353f55f0d63119b99bd296/docs/images/setup-link-button.jpg",
+      "sha256": "ca67e5c290115696524a36af03edeaca2b76584cbe51986a3687bb613db584d0",
+      "size": 63186,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vinaybothra/light-flow-sync/e850e6eefaccbc1fad353f55f0d63119b99bd296/docs/images/settings-brightness.jpg",
+      "sha256": "5690cb9129333ac474b2cfe343f9348a56fdc12e4d06a8f6adbc087e6d861a68",
+      "size": 77218,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vinaybothra/light-flow-sync/e850e6eefaccbc1fad353f55f0d63119b99bd296/docs/images/home-idle.jpg",
+      "sha256": "ca5cce357516c345a46d578d938c5d579da97d75ecef7621fdefa24d453939f7",
+      "size": 71073,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vinaybothra/light-flow-sync/e850e6eefaccbc1fad353f55f0d63119b99bd296/docs/images/help.jpg",
+      "sha256": "65d6dcf2b187365d2ddcf6d217de7987dc193c0fa1e581117d0e7b7a2f1390a1",
+      "size": 97941,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vinaybothra/light-flow-sync/e850e6eefaccbc1fad353f55f0d63119b99bd296/docs/images/lights.jpg",
+      "sha256": "0eaf15547b49541c1776024e38a054059cb9dfacd4c8967e823d9b28a1f5a4fd",
+      "size": 79322,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/vinaybothra/light-flow-sync/e850e6eefaccbc1fad353f55f0d63119b99bd296/docs/images/advanced.jpg",
+      "sha256": "043992b617a0e4df77b42b1ff9c6f19bf33f4d9a210aed34d1ed57915daa517e",
+      "size": 127316,
+      "by": "project"
+    }
+  ],
+  "description": "Light Flow Sync is a Tizen web app by vinaybothra. TizenShelf lists version v0.3.1 from the GitHub repository vinaybothra/light-flow-sync, released on 2026-12-24. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/vinaybothra/light-flow-sync"
+  },
+  "released": "2026-12-24",
+  "changes": "Changed\n\n- New icons. The launcher's icons now come from Lucide, one of\n  the most used open icon sets, in place of the hand-drawn ones: a palette for Colour, a\n  gauge for Response, and matching house, sun, help, play, stop, check and arrow shapes.\n  The arrows in the key hints, the tick on a finished setup step and the arrow keys named\n  on the bridge address screen are icons too, where they were text characters that each\n  TV drew in its own font, and the up and down marks on a bridge address number match\n  them. The key hints show the remote's own return arrow in place of the word Back.…"
+}
