@@ -90,7 +90,8 @@ The scan also asks GitHub and npm itself about the entry's source:
 - the owner's numeric id;
 - the address and the digest of the release file;
 - the commit that a tag points at;
-- npm's tarball, integrity and maintainers.
+- npm's tarball, integrity and maintainers;
+- for a native app, which workflow of its own repository built the file.
 
 The scan never takes these facts from the pull request.
 
@@ -119,6 +120,25 @@ The package's own code runs only in the `dynamic` job of the scan workflow.
 That job has no secrets. It leaves one JSON file per entry. The review
 validates the file as data: exact shape, this entry, this file, all four
 clocks. The review, the decision and the merge never run in that job.
+
+### Native apps
+
+A native app (`.tpk`) can reach the TV's debug bridge, and so remove other apps
+without a question. The TV does not stop it, and nobody can read its machine
+code in full. So the catalog lists one only when its source can be read
+instead: GitHub must show that a workflow of the app's own public repository
+built this file, on a computer of GitHub. Without that proof the check `scan`
+is red, and the pull request cannot merge.
+
+Most authors have nothing to do. When the workflow that builds the app also
+uploads it to the release, GitHub's own record of the upload is the proof. A
+build attestation is one too. A file that a person uploaded has none: the
+author lets the workflow upload it, for example with
+`gh release upload "$GITHUB_REF_NAME" App.tpk`.
+
+The proof says where the file was built, not that it is safe. A reviewer reads
+the workflow and the source. A library that the repository holds already built,
+or that the workflow downloads, has no source to read: ask for it.
 
 ## Automatic merge
 
