@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.9.6",
-    "asset": "NuvioTV-Tizen-1.9.6.wgt"
+    "tag": "1.10.0",
+    "asset": "NuvioTV-Tizen-1.10.0.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.9.6/NuvioTV-Tizen-1.9.6.wgt",
-    "sha256": "7ba26be827398f6b24e6539938d1728159fdd8c1fdb270c207d496b89cde4f70",
-    "size": 19287131
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.10.0/NuvioTV-Tizen-1.10.0.wgt",
+    "sha256": "13dcaa984df74307bd85e03fa351ad0089e138c1bd402a6a0e8b3d0feea5d456",
+    "size": 21084998
   },
   "author": {
     "name": "NuvioMedia",
@@ -162,7 +162,7 @@
   ],
   "released": "2026-12-30",
   "listed": "2026-12-01",
-  "changes": "Improvements & Fixes\n- Launch the VIDAA service through a /APPS/pkgs wrapper and find the active package (@WhiteGiso)",
+  "changes": "Added\n- Plex Media Server support (@WhiteGiso)\n- Cinematic and Dominant Color backgrounds for Modern Home and Details (@WhiteGiso)\n\nPlayback\n- Samsung: Live TV channels move to the next player at once when the TV refuses their MP2 audio or hls.js stops decoding them (#2702) (@WhiteGiso)\n- Samsung: MKV files no longer freeze during bursts of embedded subtitles (#2722) (@maximesourdin)\n- Samsung: titles resume faster by skipping repeated audio checks (#2716) (@maximesourdin)\n- LG: the selected RAM playback buffer now starts reliably (#2291) (@WhiteGiso)\n- LG webOS 5 and 6: local services…",
   "languages": [
     "en",
     "ar",
