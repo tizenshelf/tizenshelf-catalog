@@ -98,5 +98,6 @@
     "homepage": "https://github.com/StremCompat",
     "source": "https://github.com/StremCompat/samsung"
   },
-  "released": "2026-12-22"
+  "released": "2026-12-22",
+  "changes": "StremCompat 4.9.3\n\nThe stable version. Install StremCompat-v4.9.3-Samsung.wgt over the version you have; your data stays.\n\nLoading\n\n- Screens open with their layout already in place. While something loads you see soft grey shapes where the posters, text and buttons will be, instead of an empty screen or the word \"Searching\". This covers Home, Discover, search, folders, sources, the title page, the calendar, channels and the addon store.\n- Home opens right away. The app no longer waits for your catalogs before showing Home. The rows kept on your TV appear first and the others fill in.\n-…"
 }
