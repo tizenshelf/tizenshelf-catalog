@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.10.1",
-    "asset": "NuvioTV-Tizen-1.10.1.wgt"
+    "tag": "2.0.1",
+    "asset": "NuvioTV-Tizen-2.0.1.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.10.1/NuvioTV-Tizen-1.10.1.wgt",
-    "sha256": "bfbe3fb28216a6db776b75911549f7c048931a5acac854710b73a9c7312acbfd",
-    "size": 21088292
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/2.0.1/NuvioTV-Tizen-2.0.1.wgt",
+    "sha256": "0867f3e4d296e57856b59d933ed4eae3605919bcab39d24c02553c4f61770019",
+    "size": 21019899
   },
   "author": {
     "name": "NuvioMedia",
@@ -160,9 +160,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-31",
+  "released": "2027-01-01",
   "listed": "2026-12-01",
-  "changes": "Improvements & Fixes\n- Detect forced tracks by container flag and common names (@WhiteGiso)\n- Fixed Home artwork queuing outside the left prefetch margin on TVs (@swenxyzz)\n- Load visible Home posters before offscreen neighbors on constrained TVs (@WhiteGiso)\n- Proxy VIDAA debrid API requests through the local service (@WhiteGiso)\n- Release the outgoing Home backdrop when a newer swap is still loading (@WhiteGiso)\n- Release 1.10.1 (@WhiteGiso)",
+  "changes": "Improvements & Fixes\n- Keep the fourth Modern hero description line whole (@WhiteGiso)\n- Added the focus ring at once, as on Android TV (#2961) (@WhiteGiso)\n- Forward a slow source to the player in gathered pieces (#2966) (@WhiteGiso)\n- Compute backup fingerprints only for changed values (#2696) (@WhiteGiso)\n- Close expanded posters without a fade on slow TVs (@WhiteGiso)\n- Retry failed posters on focus and rescan settled rows (@WhiteGiso)\n- Drop finished series and read the whole Nuvio history (#2480) (@WhiteGiso)\n- Reapply startup audio track after playback starts (@WhiteGiso)\n- Defer…",
   "languages": [
     "en",
     "ar",
