@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2026-12-31-2238",
+    "tag": "2027-01-01-1243",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2026-12-31-2238/Jellyfin.wgt",
-    "sha256": "87f79f745e3ca48461724ef5cbe113dc8300875a68db38d8c1bdd24687401954",
-    "size": 10768541
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2027-01-01-1243/Jellyfin.wgt",
+    "sha256": "f78e1481d9787a4ef0a288a16681c6e72131e0ba332742a2b0bbfc51e436bd23",
+    "size": 10768538
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
@@ -152,9 +152,9 @@
     "shows",
     "music"
   ],
-  "released": "2026-12-31",
+  "released": "2027-01-01",
   "listed": "2026-12-01",
-  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/10aa4ba872bc7788ae591b53a0b3c20bc1727e8d\n Translated using Weblate (Kurdish (Sorani))\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/ckb/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
+  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/31bdea51b82f47a89796cf8229f10e876c0aa8a7\n Translated using Weblate (Armenian)\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/hy/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
   "requires": [
     "own-server"
   ]
