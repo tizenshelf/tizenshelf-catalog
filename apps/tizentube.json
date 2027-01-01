@@ -7,15 +7,15 @@
   "source": {
     "type": "npm",
     "package": "@foxreis/tizentube",
-    "version": "1.15.2",
+    "version": "1.15.3",
     "maintainers": [
       "foxreis"
     ]
   },
   "artifact": {
-    "url": "https://registry.npmjs.org/@foxreis/tizentube/-/tizentube-1.15.2.tgz",
-    "sha256": "1284a8f02fcde97ea20eb9674afccc0c731254f6a130076e7be20685fa5a4df1",
-    "size": 547836
+    "url": "https://registry.npmjs.org/@foxreis/tizentube/-/tizentube-1.15.3.tgz",
+    "sha256": "2d48e6c58193d6d4e0e7e8f4a55141aef438566680104352c00cb20c8254a135",
+    "size": 551304
   },
   "author": {
     "name": "reisxd",
@@ -156,7 +156,6 @@
     "ad-blocker",
     "sponsorblock"
   ],
-  "released": "2026-10-16",
   "listed": "2026-12-01",
   "languages": [
     "en",
