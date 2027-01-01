@@ -1,0 +1,100 @@
+{
+  "id": "douyin-tizen",
+  "name": "抖音",
+  "summary": "在三星电视（Tizen）上用遥控器刷抖音",
+  "category": "tools",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "titlog/douyin-tizen",
+    "ownerId": 49548138,
+    "tag": "v1.4.23",
+    "asset": "douyin-tizen-1.4.23.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/titlog/douyin-tizen/releases/download/v1.4.23/douyin-tizen-1.4.23.wgt",
+    "sha256": "caa8173754742988eca0dd933f4d27f3e8adc4ac3a42a0179f795aca777882bc",
+    "size": 331911
+  },
+  "author": {
+    "name": "titlog",
+    "confirmed": false,
+    "github": "titlog"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/websetting"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "5.5",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2027-01-01T16:09:20.295Z"
+  },
+  "icon": {
+    "url": "https://raw.githubusercontent.com/titlog/douyin-tizen/v1.4.23/app/icon.png",
+    "sha256": "8efa2b6dee7af8927136d37c592d6bffd8b32f797bd62a70bed7c10edf47cafa",
+    "size": 15554
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/titlog/douyin-tizen/3c794daa86a8b38fa73cfc07a2e8fa2a4346e1ae/docs/screenshots/01-feed.jpg",
+      "sha256": "58323b30d4ab5b6438527a8c2e947382c139e2d629ec5706b2fec77e073f6dd2",
+      "size": 219220,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/douyin-tizen/3c794daa86a8b38fa73cfc07a2e8fa2a4346e1ae/docs/screenshots/02-actions.jpg",
+      "sha256": "d31d6c8a2fdad954a14a33de03438ce7a84e91874c6fd3153822f7d1691f2925",
+      "size": 254316,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/douyin-tizen/3c794daa86a8b38fa73cfc07a2e8fa2a4346e1ae/docs/screenshots/05-comments.jpg",
+      "sha256": "e22d6228d48b3725f9d5925e2a73114bc8cadee5af84a727246b787004593617",
+      "size": 223092,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/douyin-tizen/3c794daa86a8b38fa73cfc07a2e8fa2a4346e1ae/docs/screenshots/03-author.jpg",
+      "sha256": "696bc37d3f81328647ee39948b4e703293f2cad2eaa97df21bfc458680650706",
+      "size": 380274,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/douyin-tizen/3c794daa86a8b38fa73cfc07a2e8fa2a4346e1ae/docs/screenshots/04-mix.jpg",
+      "sha256": "c856ff1465ac83bac9af13cb5e4d37467697ced5cb927da6703496d89224cac5",
+      "size": 260538,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/douyin-tizen/3c794daa86a8b38fa73cfc07a2e8fa2a4346e1ae/docs/screenshots/06-me.jpg",
+      "sha256": "ff09575555356a4a5ed4243c6edda941fbd5096f4333f763f3bc3c90148e71e5",
+      "size": 327030,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/douyin-tizen/3c794daa86a8b38fa73cfc07a2e8fa2a4346e1ae/docs/screenshots/07-jingxuan.jpg",
+      "sha256": "17c2b1d07565ef4b944d41c6f2ec70055584a00041bf6ef496b403a2319a3902",
+      "size": 438947,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/titlog/douyin-tizen/3c794daa86a8b38fa73cfc07a2e8fa2a4346e1ae/docs/screenshots/08-live.jpg",
+      "sha256": "554b5b732b686226f26aae62924ff0836ff60282d652dc96eb6b849ce0cb5f0e",
+      "size": 291240,
+      "by": "project"
+    }
+  ],
+  "description": "抖音 is a Tizen web app by titlog. TizenShelf lists version v1.4.23 from the GitHub repository titlog/douyin-tizen, released on 2027-01-01. Its licence is MIT.",
+  "license": "MIT",
+  "links": {
+    "source": "https://github.com/titlog/douyin-tizen"
+  },
+  "released": "2027-01-01"
+}
