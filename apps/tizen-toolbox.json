@@ -1,0 +1,83 @@
+{
+  "id": "tizen-toolbox",
+  "name": "TV Installer",
+  "summary": "Samsung Tizen TV apps using Developer Mode host 127.0.0.1: LAN app installer",
+  "category": "developers",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "alfrededison/tizen-toolbox",
+    "ownerId": 6639722,
+    "tag": "v1.3.0",
+    "asset": "installer-unsigned.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/alfrededison/tizen-toolbox/releases/download/v1.3.0/installer-unsigned.wgt",
+    "sha256": "40cf8cb9fb32f8d2df6905d14fd7f6fc4f62b47c4bc7c47ae2d5392a60c79362",
+    "size": 189467
+  },
+  "author": {
+    "name": "alfrededison",
+    "confirmed": false,
+    "github": "alfrededison"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.info",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2027-01-01T16:09:24.118Z"
+  },
+  "effects": [
+    "comes-forward",
+    "listens",
+    "service"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/alfrededison/tizen-toolbox/v1.3.0/apps/installer/icon.png",
+    "sha256": "14ba13f8c359634693c0ff649dcd32ed519e8b9c208ced1fcb9ef39f5460cff0",
+    "size": 3758
+  },
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/alfrededison/tizen-toolbox/5c9044fb9bf4b4f2c62c84c11f3bd3c05f3a2e05/docs/screenshots/tv-main.png",
+      "sha256": "d54ab45634e7f067ac9727f88a2700c6c5a8f0c9ccda49d47bae970c99186fd5",
+      "size": 257453,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/alfrededison/tizen-toolbox/5c9044fb9bf4b4f2c62c84c11f3bd3c05f3a2e05/docs/screenshots/tv-app-actions.png",
+      "sha256": "3365f0b679dfc2f3e9bc6b7e8cb6c8254a62d94048408d62b506f1080acded83",
+      "size": 265049,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/alfrededison/tizen-toolbox/5c9044fb9bf4b4f2c62c84c11f3bd3c05f3a2e05/docs/screenshots/tv-update.png",
+      "sha256": "09156ad02947068bdceb85041f4c200de7614da3e95a07c2638d168dc1e9a62d",
+      "size": 263457,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/alfrededison/tizen-toolbox/5c9044fb9bf4b4f2c62c84c11f3bd3c05f3a2e05/docs/screenshots/tv-setup.png",
+      "sha256": "67dd49f60b7025aeeda00c55fc59874157f4172169a3c7ff11727ac8edb645e5",
+      "size": 247456,
+      "by": "project"
+    }
+  ],
+  "description": "TV Installer is a Tizen web app by alfrededison. TizenShelf lists version v1.3.0 from the GitHub repository alfrededison/tizen-toolbox, released on 2026-12-16. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "source": "https://github.com/alfrededison/tizen-toolbox"
+  },
+  "released": "2026-12-16"
+}
