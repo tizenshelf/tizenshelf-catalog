@@ -56,5 +56,6 @@
     "homepage": "https://github.com/whoisjayd/TizenTube#readme",
     "source": "https://github.com/whoisjayd/TizenTube"
   },
-  "released": "2026-12-18"
+  "released": "2026-12-18",
+  "changes": "tube 2.4.1\n\nFixes the 2.4.0 release, which got stuck on the loading screen on Samsung TVs.\n\nFixed\n- Stuck on loading. The 2.4.0 service code needed a newer Node than a TV has, so the app never started. This affected the .wgt and the TizenBrew module. Both now use the same libraries as 2.3.0 (Express 4, chrome-remote-interface 0.25), which run on the TV.\n- Package size. The .wgt had grown because of oversized app icons. The icons are now small, and the standalone service is minified and carries only the library code it uses. The .wgt is now about 0.7 MB.\n\nChanged\n- The userscript is smaller…"
 }
