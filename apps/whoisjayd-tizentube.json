@@ -1,0 +1,61 @@
+{
+  "id": "whoisjayd-tizentube",
+  "name": "tube",
+  "summary": "tube: a maintained TizenTube fork. Ad-free YouTube userscript for Samsung Tizen and Android/Google TV with SponsorBlock, 47 languages, free.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "whoisjayd/TizenTube",
+    "ownerId": 88286024,
+    "tag": "v2.4.1",
+    "asset": "TizenTubeCobalt.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/whoisjayd/TizenTube/releases/download/v2.4.1/TizenTubeCobalt.wgt",
+    "sha256": "aa6e3a35d6af88e7000fc8b5b5965996f70d66e925b88ed979e5577650a66215",
+    "size": 632082
+  },
+  "author": {
+    "name": "whoisjayd",
+    "confirmed": false,
+    "github": "whoisjayd"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/mediacapture",
+    "http://tizen.org/privilege/recorder",
+    "http://tizen.org/privilege/tv.inputdevice",
+    "http://tizen.org/privilege/unlimitedstorage"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-31T15:43:43.451Z"
+  },
+  "effects": [
+    "comes-forward",
+    "listens",
+    "service"
+  ],
+  "icon": {
+    "url": "https://raw.githubusercontent.com/whoisjayd/TizenTube/v2.4.1/standalone/icon_16b9.png",
+    "sha256": "fcdf243669aefb2a050f50f607c038c026083113666b7efaa8884aa33d28841e",
+    "size": 1531
+  },
+  "description": "tube is a Tizen web app by whoisjayd. TizenShelf lists version v2.4.1 from the GitHub repository whoisjayd/TizenTube, released on 2026-12-18. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://github.com/whoisjayd/TizenTube#readme",
+    "source": "https://github.com/whoisjayd/TizenTube"
+  },
+  "released": "2026-12-18",
+  "changes": "tube 2.4.1\n\nFixes the 2.4.0 release, which got stuck on the loading screen on Samsung TVs.\n\nFixed\n- Stuck on loading. The 2.4.0 service code needed a newer Node than a TV has, so the app never started. This affected the .wgt and the TizenBrew module. Both now use the same libraries as 2.3.0 (Express 4, chrome-remote-interface 0.25), which run on the TV.\n- Package size. The .wgt had grown because of oversized app icons. The icons are now small, and the standalone service is minified and carries only the library code it uses. The .wgt is now about 0.7 MB.\n\nChanged\n- The userscript is smaller…"
+}
