@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "jeppevinkel/jellyfin-tizen-builds",
     "ownerId": 1492684,
-    "tag": "2027-01-01-1243",
+    "tag": "2027-01-01-2050",
     "asset": "Jellyfin.wgt"
   },
   "artifact": {
-    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2027-01-01-1243/Jellyfin.wgt",
-    "sha256": "f78e1481d9787a4ef0a288a16681c6e72131e0ba332742a2b0bbfc51e436bd23",
-    "size": 10768538
+    "url": "https://github.com/jeppevinkel/jellyfin-tizen-builds/releases/download/2027-01-01-2050/Jellyfin.wgt",
+    "sha256": "31203e13f02eaf353c0ffdf1c3d2da7277305b7f613ab01948ed462909784211",
+    "size": 10768534
   },
   "author": {
     "name": "Jellyfin project (build by jeppevinkel)",
@@ -154,7 +154,7 @@
   ],
   "released": "2027-01-01",
   "listed": "2026-12-01",
-  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/31bdea51b82f47a89796cf8229f10e876c0aa8a7\n Translated using Weblate (Armenian)\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/hy/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
+  "changes": "Cause of the update\nNew commit to master https://github.com/jellyfin/jellyfin-web/commit/039ea518c7ab7bb0b24f69316fcf089ea7af7369\n Translated using Weblate (Kurdish (Sorani))\n Translation: Jellyfin/Jellyfin Web\n Translate-URL: https://translate.jellyfin.org/projects/jellyfin/jellyfin-web/ckb/\n\nLook at the readme for information about the different versions.\nNormal Version\nJellyfin-Web: v12.4\n\nPre-release Version\nJellyfin-Web: v12.4\n10.11.z Version\nJellyfin-web: release-10.11.z\n12.z Version\nJellyfin-web: release-12.z\nMaster Version\nJellyfin-web: master",
   "requires": [
     "own-server"
   ]
