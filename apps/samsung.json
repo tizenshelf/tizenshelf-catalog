@@ -1,0 +1,103 @@
+{
+  "id": "samsung",
+  "name": "StremCompat",
+  "summary": "Stremio and Nuvio on Samsung TVs (Tizen 4 and newer). Unofficial: live channels, addon store and Nuvio profiles. Not affiliated with Stremio, Nuvio or Samsung.",
+  "category": "video",
+  "kind": "wgt",
+  "source": {
+    "type": "github-release",
+    "repo": "StremCompat/samsung",
+    "ownerId": 356607538,
+    "tag": "v4.9.3",
+    "asset": "StremCompat-v4.9.3-Samsung.wgt"
+  },
+  "artifact": {
+    "url": "https://github.com/StremCompat/samsung/releases/download/v4.9.3/StremCompat-v4.9.3-Samsung.wgt",
+    "sha256": "0821e27130722144415483baed62a03b7edafa937b8e484e6ad6e0c132827a6a",
+    "size": 1485942
+  },
+  "author": {
+    "name": "StremCompat",
+    "confirmed": false,
+    "github": "StremCompat"
+  },
+  "badge": "community",
+  "privileges": [
+    "http://developer.samsung.com/privilege/avplay",
+    "http://developer.samsung.com/privilege/network.public",
+    "http://tizen.org/privilege/application.launch",
+    "http://tizen.org/privilege/internet",
+    "http://tizen.org/privilege/tv.inputdevice"
+  ],
+  "hosts": [
+    "*"
+  ],
+  "minTizen": "3.0",
+  "debugStart": false,
+  "rollout": {
+    "approvedBy": "human",
+    "mergedAt": "2026-12-31T15:43:45.688Z"
+  },
+  "effects": [
+    "listens",
+    "service"
+  ],
+  "screenshots": [
+    {
+      "url": "https://raw.githubusercontent.com/StremCompat/samsung/b011f6487793d899f76a9e8bf9a2f8248561945f/docs/assets/screens/home.jpg",
+      "sha256": "19159452ccbd132905044c2009db0711cdcf687162837260c1fa08aea90d069a",
+      "size": 141385,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/StremCompat/samsung/b011f6487793d899f76a9e8bf9a2f8248561945f/docs/assets/screens/profiles.jpg",
+      "sha256": "74c6ede5ca09a9ac6e7dc972bfd3c9582e56c034a7bcadef3a8e43e387327c58",
+      "size": 76884,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/StremCompat/samsung/b011f6487793d899f76a9e8bf9a2f8248561945f/docs/assets/screens/series.jpg",
+      "sha256": "568840b8c438df2d7f5a28a6e5e6c03cc9cb963bf659f29a9a139043ef26b9a8",
+      "size": 291238,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/StremCompat/samsung/b011f6487793d899f76a9e8bf9a2f8248561945f/docs/assets/screens/sources.jpg",
+      "sha256": "f696c9087ab2b40d0a05bdb04f0d7e750de4c87f3fcef726a9aab6792fb9f559",
+      "size": 102141,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/StremCompat/samsung/b011f6487793d899f76a9e8bf9a2f8248561945f/docs/assets/screens/discover.jpg",
+      "sha256": "29b6ccb91021ad0eb616111cebd1fc6ce4cc24612a3262d735fbd221517f8c60",
+      "size": 225770,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/StremCompat/samsung/b011f6487793d899f76a9e8bf9a2f8248561945f/docs/assets/screens/channels.jpg",
+      "sha256": "4486dbed46ca511568047d14e9366af928b74be00152ed278da2aa11fa117189",
+      "size": 70750,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/StremCompat/samsung/b011f6487793d899f76a9e8bf9a2f8248561945f/docs/assets/screens/add-list.jpg",
+      "sha256": "4407e4710f18589e7ed89c50619f562dc787732afd2e34434f42fe8fde44c8d9",
+      "size": 107057,
+      "by": "project"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/StremCompat/samsung/b011f6487793d899f76a9e8bf9a2f8248561945f/docs/assets/screens/store.jpg",
+      "sha256": "b28c2295486546c5a4698c8f350fc3cbb6187794f901a05308e8ffc2d493bf24",
+      "size": 155544,
+      "by": "project"
+    }
+  ],
+  "description": "StremCompat is a Tizen web app by StremCompat. TizenShelf lists version v4.9.3 from the GitHub repository StremCompat/samsung, released on 2026-12-22. Its licence is GPL-3.0-only.",
+  "license": "GPL-3.0-only",
+  "links": {
+    "homepage": "https://github.com/StremCompat",
+    "source": "https://github.com/StremCompat/samsung"
+  },
+  "released": "2026-12-22",
+  "changes": "StremCompat 4.9.3\n\nThe stable version. Install StremCompat-v4.9.3-Samsung.wgt over the version you have; your data stays.\n\nLoading\n\n- Screens open with their layout already in place. While something loads you see soft grey shapes where the posters, text and buttons will be, instead of an empty screen or the word \"Searching\". This covers Home, Discover, search, folders, sources, the title page, the calendar, channels and the addon store.\n- Home opens right away. The app no longer waits for your catalogs before showing Home. The rows kept on your TV appear first and the others fill in.\n-…"
+}
