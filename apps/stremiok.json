@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "Kepler75/StremioK",
     "ownerId": 5480393,
-    "tag": "v2.5.4",
-    "asset": "StremioK-2.5.4.wgt"
+    "tag": "v2.5.5",
+    "asset": "StremioK-2.5.5.wgt"
   },
   "artifact": {
-    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.4/StremioK-2.5.4.wgt",
-    "sha256": "ae9af28b4f9fb46cbe49993a97571a94e890250b5fbdfbbcda3952f8fd75ddb1",
-    "size": 3843287
+    "url": "https://github.com/Kepler75/StremioK/releases/download/v2.5.5/StremioK-2.5.5.wgt",
+    "sha256": "fd2d196eaeff6c262236213e04dedb5789a20a5ad517eeb1cf333609b7f303ca",
+    "size": 3867787
   },
   "author": {
     "name": "Kepler75",
@@ -159,7 +159,7 @@
   ],
   "released": "2026-12-31",
   "listed": "2026-12-01",
-  "changes": "New:\n- StremioK's own keyboard: Settings › Appearance › Keyboard (the TV's stays the default):\n  keys on screen for letters the TV's keyboard lacks, in Search and Discover (both searching as\n  you type) and in settings' lists of words and names. Links, passwords and keys keep the TV's.\n- Keyboard layouts: English, Ukrainian, Russian, Greek, Hebrew and Arabic (right to left),\n  Korean (letters joined into syllables as you type), or English with German, Spanish, Catalan,\n  French, Italian, Portuguese, Finnish, Polish or Turkish letters. After\n  voverloker's keyboard (MIT).\n- Anime skip times…",
+  "changes": "New:\n- StremioK can update itself (Off by default, starting from 2.5.5): *Settings › About ›\n  Updates*: Automatic, Ask first or Off. A newer version is downloaded, checked as the one\n  StremioK published, and opens the next time you start StremioK; your settings stay.\n- Two channel browser previews: Settings › Home › IPTV tab. Preview plays the channel you\n  press OK on and keeps it while you browse; OK again watches it full screen. Auto-preview\n  plays the focused one (as before).\n\nChanged:\n- Channel groups lists your Countries first groups at the top, as the IPTV page does.\n- After an…",
   "languages": [
     "en",
     "ar",
