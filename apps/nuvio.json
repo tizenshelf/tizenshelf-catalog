@@ -8,13 +8,13 @@
     "type": "github-release",
     "repo": "NuvioMedia/NuvioTVSmart",
     "ownerId": 267417830,
-    "tag": "1.10.1",
-    "asset": "NuvioTV-Tizen-1.10.1.wgt"
+    "tag": "2.0.3",
+    "asset": "NuvioTV-Tizen-2.0.3.wgt"
   },
   "artifact": {
-    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/1.10.1/NuvioTV-Tizen-1.10.1.wgt",
-    "sha256": "bfbe3fb28216a6db776b75911549f7c048931a5acac854710b73a9c7312acbfd",
-    "size": 21088292
+    "url": "https://github.com/NuvioMedia/NuvioTVSmart/releases/download/2.0.3/NuvioTV-Tizen-2.0.3.wgt",
+    "sha256": "527db500b8f2d5e92bd48651ce4070b439edd795e07784365f3b98c509b9306f",
+    "size": 21028912
   },
   "author": {
     "name": "NuvioMedia",
@@ -160,9 +160,9 @@
     "catalogs",
     "plugins"
   ],
-  "released": "2026-12-31",
+  "released": "2027-01-02",
   "listed": "2026-12-01",
-  "changes": "Improvements & Fixes\n- Detect forced tracks by container flag and common names (@WhiteGiso)\n- Fixed Home artwork queuing outside the left prefetch margin on TVs (@swenxyzz)\n- Load visible Home posters before offscreen neighbors on constrained TVs (@WhiteGiso)\n- Proxy VIDAA debrid API requests through the local service (@WhiteGiso)\n- Release the outgoing Home backdrop when a newer swap is still loading (@WhiteGiso)\n- Release 1.10.1 (@WhiteGiso)",
+  "changes": "Improvements & Fixes\n- Keep Portuguese subtitle variants apart on Tizen (@WhiteGiso)\n- Release 2.0.3 (@WhiteGiso)",
   "languages": [
     "en",
     "ar",
