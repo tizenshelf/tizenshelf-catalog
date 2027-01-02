@@ -88,6 +88,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
+      actions: read # main's ClamAV signatures
       contents: read
       issues: read # the urgent label and comment (scan-pr.sh)
       pull-requests: read # the same, through the pull request
@@ -115,12 +116,19 @@ jobs:
           path: ${{ runner.temp }}/dynamic-in
       - run: bash scripts/install-yara-x.sh
       # ClamAV's signatures as main's runs keep them (check.yml, clamav-signatures); clamscan-dir.sh
-      # brings them up to date and uses them alone only if under 48 hours old.
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: ${{ runner.temp }}/clamav-db
-          key: clamav-db-${{ github.run_id }}
-          restore-keys: clamav-db-
+      # brings them up to date and uses them alone only if under 48 hours old. From an artifact of
+      # main, never from the cache: a pull request can write a cache that its own later runs read
+      # before main's. Without one, clamscan-dir.sh fetches them all.
+      - name: ClamAV's signatures from main
+        continue-on-error: true
+        run: |
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=clamav-db&per_page=100" --jq '
+            [.artifacts[] | select((.expired | not) and .workflow_run.head_branch == "main"
+              and .workflow_run.head_repository_id == .workflow_run.repository_id)][0].workflow_run.id // empty')
+          [ -n "$run" ] || { echo "::notice::main has no kept signatures"; exit 0; }
+          gh run download "$run" -R "$GITHUB_REPOSITORY" -n clamav-db -D "$RUNNER_TEMP/clamav-db"
+        env:
+          GH_TOKEN: ${{ github.token }}
       # As above: the tools that read a native app run in the jail.
       - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: bash scripts/scan-pr.sh
