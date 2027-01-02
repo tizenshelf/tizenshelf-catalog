@@ -78,3 +78,11 @@ test("the update bot runs after every push to main", () => {
   assert.match(push[1], /branches: \[main\]/);
   assert.doesNotMatch(push[1], /paths/);
 });
+
+// A pull request can write a cache, and its later runs read that one before main's: ClamAV's
+// signatures with a list of allowed files among them would call any file clean.
+test("no workflow of a pull request's scan reads a cache", () => {
+  for (const file of ["scan.yml", "arm.yml"]) {
+    assert.doesNotMatch(fs.readFileSync(path.join(dir, file), "utf8"), /uses: actions\/cache/, file);
+  }
+});
